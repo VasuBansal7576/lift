@@ -228,12 +228,14 @@ export function fallbackOps(
   for (const e of scan.elements) {
     // A non-native click target can become a named control only with explicit
     // author intent. The runtime still rejects structural/interactive hosts.
-    if (c.rules.keyboard && e.hasClickHandler && ["span", "div"].includes(e.tag) &&
+    if (c.rules.keyboard && e.named && e.activationHandler &&
+        keyboardRepairs < c.keyboardRepairLimit && ["span", "div"].includes(e.tag) &&
         !e.role && e.title.trim() && e.title.length <= 100 && e.text.length <= 25) {
       const title = e.title.trim();
       const name = e.text.trim() && !title.includes(e.text.trim()) ? title + " " + e.text.trim() : title;
       attr(e.selector, "aria-label", name, "author title and visible text", false);
       ops.push({ op: "promoteToControl", selector: e.selector, as: "button" });
+      keyboardRepairs++;
     }
     if (
       !e.named &&
@@ -361,6 +363,7 @@ export function fallbackOps(
       });
     if (
       c.rules.keyboard && e.named && e.activationHandler &&
+      !ops.some(o => o.op === "promoteToControl" && o.selector === e.selector) &&
       keyboardRepairs < c.keyboardRepairLimit &&
       ["div", "span"].includes(e.tag) &&
       (!e.role || ["button", "link"].includes(e.role)) &&
@@ -822,8 +825,18 @@ export async function writeSpec(
     pending.push(
       `${unique.length - c.maxPatches} candidate operations exceed configured/runtime patch budget`,
     );
+  const selected = unique.slice(0, c.maxPatches);
+  // A synthesized control name and its promotion are a dependency pair. Never
+  // truncate a budget between them and leave aria-label on a generic container.
+  const budgeted = selected.filter(op => {
+    if (op.op !== "setAttribute" || !["aria-label", "aria-labelledby"].includes(op.name)) return true;
+    const paired = unique.some(other => other.op === "promoteToControl" && other.selector === op.selector);
+    const retained = selected.some(other => other.op === "promoteToControl" && other.selector === op.selector);
+    if (paired && !retained) pending.push(`${op.selector}: name/promotion pair exceeds patch budget; both withheld`);
+    return !paired || retained;
+  });
   const spec: PatchSpec = {
-    id: `url-${digest({ url: page.url(), ops: unique.slice(0, c.maxPatches) }).slice(0, 20)}`,
+    id: `url-${digest({ url: page.url(), ops: budgeted }).slice(0, 20)}`,
     version: 0,
     scope: {
       pathname: new URL(page.url()).pathname,
@@ -832,7 +845,7 @@ export async function writeSpec(
     ops: [],
   };
   const rejected: string[] = [];
-  for (const op of unique.slice(0, c.maxPatches)) {
+  for (const op of budgeted) {
     const p = parsePatchSpec({ ...spec, ops: [op] });
     if (p.ok) {
       const clean = p.spec.ops[0];

@@ -66,8 +66,9 @@
     }
     // Native on* setters can bypass addEventListener. Wrap only native descriptors;
     // preserve getters, receiver, native return value and descriptor flags.
-    for (const host of [global.Window, global.Document, global.HTMLElement, global.SVGElement]) {
-      const owner = host?.prototype;
+    // Window owns its on* descriptors on the global object in Chromium.
+    const owners = [global, ...[global.Window, global.Document, global.HTMLElement, global.SVGElement].map(host => host?.prototype)];
+    for (const owner of owners) {
       if (!owner) continue;
       for (const name of Object.getOwnPropertyNames(owner)) {
         if (!name.startsWith("on")) continue;

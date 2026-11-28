@@ -56,7 +56,7 @@ describe("general repair safety", () => {
     expect(parsePatchSpec(spec([{ op: "contrast" } as any])).ok).toBe(false);
   });
   it("does not promote cursor-pointer div soup, unnamed handlers, or handlerless roles; caps named handlers", async () => {
-    await withPage('<main><h1>Actions</h1>' + Array.from({ length: 20 }, (_, i) => `<div id="pointer${i}" style="cursor:pointer">Pointer ${i}</div><span id="named${i}" onclick="void 0">Action ${i}</span>`).join('') + '<div role="button" id="fake">No action</div><span id="empty" onclick="void 0"></span></main>', async page => {
+    await withPage('<main><h1>Actions</h1>' + Array.from({ length: 20 }, (_, i) => `<div id="pointer${i}" style="cursor:pointer">Pointer ${i}</div><span id="named${i}" title="Action ${i}" onclick="void 0">Action ${i}</span>`).join('') + '<div role="button" id="fake">No action</div><span id="empty" onclick="void 0"></span></main>', async page => {
       const scan = { ...await collect(page, c), tasks: {} as any, tree: "" };
       const ops = fallbackOps(scan, c).ops.filter(o => o.op === "promoteToControl");
       expect(ops).toHaveLength(c.keyboardRepairLimit);
@@ -95,6 +95,15 @@ describe("general repair safety", () => {
       expect(await page.locator("#content").getAttribute("role")).toBe("main");
       const after = await collect(page, c);
       expect(after.findings.filter(f => ["label", "button-name", "link-name", "image-redundant-alt", "aria-hidden-focus", "region", "color-contrast"].includes(f.rule))).toEqual([]);
+    }); } finally { rmSync(dir, { recursive: true, force: true }); }
+  });
+  it("cannot truncate a synthesized name away from its control promotion", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "lift-s7-budget-"));
+    try { await withPage('<main><h1>Actions</h1><span id="action" title="Open details" onclick="void 0">Details</span></main>', async page => {
+      const scan = { ...await collect(page, c), tasks: {} as any, tree: "" };
+      const result = await writeSpec(page, scan, { ...c, maxPatches: 1, rules: { ...c.rules, focus: false, targets: false, contrast: false } }, dir);
+      expect(result.spec.ops).toEqual([]);
+      expect(result.pending.some(message => message.includes("name/promotion pair"))).toBe(true);
     }); } finally { rmSync(dir, { recursive: true, force: true }); }
   });
   it("cannot erase an image-only link name or reveal an inert/hidden subtree", async () => {
@@ -186,11 +195,14 @@ describe("passive activation observation", () => {
         const property = api.has(el, "click");
         (el as HTMLElement).onclick = null;
         const cleared = !api.has(el, "click");
+        window.onclick = () => {};
+        const windowProperty = api.has(window, "click");
+        window.onclick = null;
         el.addEventListener("click", action, { once: true });
         const onceNotDurable = !api.has(el, "click");
-        return { added, calls, receiver, removed, aborted, optionReads, property, cleared, onceNotDurable };
+        return { added, calls, receiver, removed, aborted, optionReads, property, cleared, windowProperty, onceNotDurable };
       });
-      expect(observed).toEqual({ added: true, calls: 1, receiver: true, removed: true, aborted: true, optionReads: 1, property: true, cleared: true, onceNotDurable: true });
+      expect(observed).toEqual({ added: true, calls: 1, receiver: true, removed: true, aborted: true, optionReads: 1, property: true, cleared: true, windowProperty: true, onceNotDurable: true });
     });
   });
   it("fails open for an unobserved listener when installed late", async () => {

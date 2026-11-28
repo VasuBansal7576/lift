@@ -21,5 +21,15 @@
   "unit_passed": 691,
   "unit_skipped": 10,
   "unit_failed": 0,
-  "score": -8.3325
+  "score": -8.3325,
+  "latest_unit_passed": 701,
+  "latest_unit_skipped": 10,
+  "latest_browser_passed": 59,
+  "upstream_base": "a2175840a6760a14eee1c3f7e366009c0e163ebd",
+  "integration_smoke": {
+    "targets": 5,
+    "passed": 4,
+    "unstable_not_judged": 1,
+    "scan_failures": 0
+  }
 }

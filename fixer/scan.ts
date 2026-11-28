@@ -358,7 +358,7 @@ export async function collect(
             ![...el.children].some(child => child.querySelector("h1") &&
               (child.textContent || "").trim().length > (document.body.textContent || "").trim().length / 2),
           clickable,
-          hasClickHandler: el.hasAttribute("onclick") || typeof (el as HTMLElement).onclick === "function",
+          hasClickHandler: activationHandler,
           tabIndex: (el as HTMLElement).tabIndex,
         });
       if (

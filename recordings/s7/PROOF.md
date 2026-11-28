@@ -8,6 +8,31 @@ Previously unstable → judged on the same target set: **1** (https://www.chumba
 
 
 
+## All twenty outcomes
+
+| Target / category | Axe before → observed after | Gate | Servable ops | Rejected ops | Completed UTC |
+| --- | ---: | --- | ---: | ---: | --- |
+| https://www.gov.uk/ · Government | 2 → 2 | passed | 0 | 0 | 2026-11-28T19:24:54.052Z |
+| https://www.usa.gov/ · Government | 3 → 3 | passed | 0 | 0 | 2026-11-28T19:25:22.913Z |
+| https://www.india.gov.in/ · Indian government | — | Deferred / failed: Origin did not return successful HTML after read-only browser-UA retry | 0 | — | See eval.json |
+| https://pib.gov.in/ · Indian government | — | Deferred / failed: Origin did not return successful HTML after read-only browser-UA retry | 0 | — | See eval.json |
+| https://www.mit.edu/ · University | 2 → 2 | passed | 0 | 0 | 2026-11-28T19:25:40.871Z |
+| https://www.stanford.edu/ · University | — | Deferred / failed: Origin did not return successful HTML after read-only browser-UA retry | 0 | — | See eval.json |
+| https://www.iitb.ac.in/ · Indian university | 20 → 20 | unstable | 0 | 0 | 2026-11-28T19:26:16.329Z |
+| https://wordpress.org/news/ · WordPress/blog | 3 → 3 | passed | 0 | 0 | 2026-11-28T19:26:36.121Z |
+| https://kottke.org/ · Blog | 366 → 366 | unstable | 0 | 0 | 2026-11-28T19:27:02.506Z |
+| https://www.smashingmagazine.com/ · Magazine | 22 → 9 | passed | 13 | 0 | 2026-11-28T19:27:18.776Z |
+| https://www.theguardian.com/international · News | 15 → 15 | passed | 47 | 3 | 2026-11-28T19:27:47.422Z |
+| https://www.bbc.com/news · News | 1 → 1 | unstable | 0 | 0 | 2026-11-28T19:28:09.307Z |
+| https://indianexpress.com/ · Indian news | 11 → 13 | unstable | 0 | 0 | 2026-11-28T19:28:43.283Z |
+| https://www.thehindu.com/ · Indian news | 105 → 105 | unstable | 0 | 6 | 2026-11-28T19:29:09.372Z |
+| https://plausible.io/ · SaaS | 30 → 19 | passed | 10 | 5 | 2026-11-28T19:29:27.373Z |
+| https://buffer.com/ · SaaS | 2 → 1 | passed | 1 | 0 | 2026-11-28T19:29:47.457Z |
+| https://posthog.com/ · SaaS | 87 → 87 | unstable | 0 | 0 | 2026-11-28T19:30:16.649Z |
+| https://www.allbirds.com/ · Retail/Shopify | 9 → 9 | passed | 3 | 1 | 2026-11-28T19:30:47.545Z |
+| https://bombas.com/ · Retail/Shopify | — | Deferred / failed: robots.txt unavailable (429); scan deferred | 0 | — | See eval.json |
+| https://www.chumbak.com/ · Indian retail | 37 → 34 | passed | 3 | 2 | 2026-11-28T19:31:30.109Z |
+
 ## Site 1: https://www.smashingmagazine.com/
 
 22 → 9 axe findings; **passed**; scan completed 2026-11-28T19:27:18.776Z.
@@ -49,3 +74,14 @@ Previously unstable → judged on the same target set: **1** (https://www.chumba
 ![After](site-5-after.png)
 
 Full local proof: `/Users/vasu/Desktop/lift-ops/proofs/s7/PROOF.md`. Unjudged snapshots show live observations, contribute zero gain and have no servable ops. Rule changes below the fold may not be visible in the viewport screenshots. OCR/secret review: `secret-review.json`.
+
+
+## Validation after the upstream S6 integration
+
+Rebased onto `a217584` (S6 reach). Its author-title control repair now shares the observed-handler requirement and per-page cap, avoids duplicate promotion, and withholds a synthesized name if its promotion falls outside the patch budget. The standalone observer also records Window-owned native on* setters. Final validation: **701 unit tests passed, 10 existing skips; typecheck passed; 59 serial Chromium runtime/checkout tests passed**.
+
+An additional five-site integration check passed Smashing Magazine (22→9), Plausible (30→19), Buffer (2→1), and the Guardian (15→15). Chumbak was unstable again and received an empty spec and zero gain. This reinforces the limitation of interpreting live-site transitions causally. The full twenty-target table above is the timestamped earlier run, not a claim that this retail target is consistently stable.
+
+Logs: `unit-rebased-final.json`, `unit-rebased-final.log`, `browser-final.log`, `integration/eval.json`. The exact pre-rebase evaluation source is retained as `evaluation-source.tar` and `final-source-manifest.json`. `artifact-validation.json` verifies empty unjudged specs, zero gain, full-denominator scoring, and no newly failing axe nodes on passed candidates.
+
+Contrast rejection strings describe the rendered ratio backstop. A standalone `contrast` operation is never emitted; repairs use typed `injectCSS` from the shared operation vocabulary.

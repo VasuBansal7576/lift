@@ -8,9 +8,9 @@
   "cookieTtlMs": 120000,
   "hysteresis": {
     "enterThreshold": 0.62,
-    "exitThreshold": 0.38,
-    "enterHoldMs": 1500,
-    "exitHoldMs": 8000,
+    "exitThreshold": 0.475,
+    "enterHoldMs": 1200,
+    "exitHoldMs": 6400,
     "cooldownMs": 10000
   },
   "signals": {
@@ -23,7 +23,7 @@
     "rapidScrollPxPerSec": 2000,
     "jitterMaxStepPx": 16,
     "jitterMaxIntervalMs": 55,
-    "jitterTurns": 18,
+    "jitterTurns": 14,
     "nearMisses": 3,
     "nearTargetPx": 22,
     "rageCount": 3,
@@ -50,7 +50,7 @@
       "rereading": 0.75
     },
     "motor_difficulty": {
-      "jitter": 0.8,
+      "jitter": 1,
       "nearMiss": 0.75
     },
     "time_pressure": {
@@ -59,13 +59,13 @@
       "rage": 0.4
     },
     "lost_memory": {
-      "hesitation": 0.45,
+      "hesitation": 0.563,
       "tabSwitch": 0.45,
       "rereading": 0.25
     },
     "form_struggle": {
       "formError": 0.85,
-      "backspace": 0.7
+      "backspace": 0.875
     }
   },
   "summary": {

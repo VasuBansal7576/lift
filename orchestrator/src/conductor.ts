@@ -2,7 +2,11 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { PatchSpec } from "../../shared/patch-spec.ts";
 import { serveSites } from "../../agent/src/serve.ts";
-import { describeResultsStatus, formatGen2Inconclusive, runAnalyst } from "./agents/analyst.ts";
+import {
+  describeResultsStatus,
+  formatGen2Inconclusive,
+  runAnalyst,
+} from "./agents/analyst.ts";
 import {
   assertApproveArgs,
   pauseForHumanApproval,
@@ -19,7 +23,9 @@ import {
 } from "./agents/flag.ts";
 import { runGatekeeper } from "./agents/gatekeeper.ts";
 import { championFocusCeilingNote, runMutator } from "./agents/mutator.ts";
-import { runRollout } from "./agents/rollout.ts";
+import { readRolledOutArm, runRollout } from "./agents/rollout.ts";
+import { selectGeneration } from "./evolution/selection.ts";
+import type { EvolutionConfig } from "./evolution/config.ts";
 import { runScanner } from "./agents/scanner.ts";
 import { runTrafficAgent } from "./agents/traffic.ts";
 import { FlagsmithHttp } from "./flagsmith/http.ts";
@@ -33,7 +39,12 @@ import { EventLog } from "./log.ts";
 import { assertAllowedUrl } from "./loopback.ts";
 import { statePath } from "./paths.ts";
 import { writePassedSpecs } from "./specs.ts";
-import { formatDuration, measureTimeSaved, TIME_SAVED_LABEL } from "./time-saved.ts";
+import {
+  formatDuration,
+  measureTimeSaved,
+  measureEvolutionTimeSaved,
+  TIME_SAVED_LABEL,
+} from "./time-saved.ts";
 import { startUiServer, type UiServer } from "./ui-server.ts";
 import type {
   AnalystRecommendation,
@@ -59,7 +70,9 @@ function loadPersistedState(): PersistedState | null {
   }
 }
 
-export function extraRoundsFromEnv(raw = process.env.LIFT_ORCH_MAX_EXTRA_ROUNDS): number {
+export function extraRoundsFromEnv(
+  raw = process.env.LIFT_ORCH_MAX_EXTRA_ROUNDS,
+): number {
   if (raw == null || String(raw).trim() === "") return 0;
   const n = Math.floor(Number(raw));
   return Number.isFinite(n) ? Math.max(0, n) : 0;
@@ -70,7 +83,10 @@ export function identitiesNeeded(visits: number, extraRounds: number): number {
   return Math.max(50, Math.floor(visits * 0.4));
 }
 
-export function trafficNForGeneration(opts: OrchOptions, generation: number): number {
+export function trafficNForGeneration(
+  opts: OrchOptions,
+  generation: number,
+): number {
   if (generation >= 2) {
     const raw = process.env.LIFT_ORCH_TRAFFIC_N_GEN2?.trim();
     if (raw) {
@@ -95,7 +111,9 @@ export function pickChampion(generation: GenerationRecord): PatchSpec | null {
   if (rec.arm === "control" || rec.arm === generation.flag?.controlKey) {
     return generation.controlSpec;
   }
-  return generation.passed.find((item) => item.specId === rec.arm)?.spec ?? null;
+  return (
+    generation.passed.find((item) => item.specId === rec.arm)?.spec ?? null
+  );
 }
 
 async function collectUntilWinner(
@@ -114,7 +132,13 @@ async function collectUntilWinner(
     "info",
     `Waiting for Flagsmith identities >= ${minIdentities} (visits=${visits.length}, extraRounds=${maxExtra})`,
   );
-  let results = await waitForResults(opts, flag.experimentId, opts.resultsWaitMs, undefined, minIdentities);
+  let results = await waitForResults(
+    opts,
+    flag.experimentId,
+    opts.resultsWaitMs,
+    undefined,
+    minIdentities,
+  );
   let recommendation = runAnalyst(results, log, opts.threshold);
   let extra = 0;
   while (recommendation.kind !== "winner" && extra < maxExtra) {
@@ -132,7 +156,13 @@ async function collectUntilWinner(
     minIdentities = resultsAreReady(results, 0)
       ? previousCount + 1
       : Math.max(identitiesNeeded(visits.length, maxExtra), previousCount);
-    results = await waitForResults(opts, flag.experimentId, opts.resultsWaitMs, undefined, minIdentities);
+    results = await waitForResults(
+      opts,
+      flag.experimentId,
+      opts.resultsWaitMs,
+      undefined,
+      minIdentities,
+    );
     recommendation = runAnalyst(results, log, opts.threshold);
   }
   return { visits, recommendation };
@@ -150,7 +180,11 @@ export async function runOrchestrator(
   const log = new EventLog();
   assertAllowedUrl(opts.siteUrl, opts.allowRemote, "site URL");
   assertAllowedUrl(opts.apiUrl, opts.allowRemote, "FLAGSMITH_API_URL");
-  assertAllowedUrl(opts.adminApiUrl, opts.allowRemote, "FLAGSMITH_ADMIN_API_URL");
+  assertAllowedUrl(
+    opts.adminApiUrl,
+    opts.allowRemote,
+    "FLAGSMITH_ADMIN_API_URL",
+  );
   assertAllowedUrl(opts.eventsUrl, opts.allowRemote, "FLAGSMITH_EVENTS_URL");
 
   if (opts.cleanup) {
@@ -168,7 +202,11 @@ export async function runOrchestrator(
       finishedAt: new Date().toISOString(),
       timeSaved: measureTimeSaved(Date.now() - started),
     };
-    log.emit("conductor", "done", `Deleted ${removed.length} lift_orch_ flags`);
+    log.emit(
+      "conductor",
+      "done",
+      `Archived ${removed.length} lift_orch_ flags`,
+    );
     saveState(state);
     return state;
   }
@@ -204,23 +242,35 @@ export async function runOrchestrator(
   const startedExperiments: Array<{ id: number; envKey: string }> = [];
   let failed = true;
   try {
-
-    log.emit("conductor", "start", opts.apply ? "Apply mode" : "Dry-run (pass --apply to mutate Flagsmith)");
+    log.emit(
+      "conductor",
+      "start",
+      opts.apply ? "Apply mode" : "Dry-run (pass --apply to mutate Flagsmith)",
+    );
     const generations: GenerationRecord[] = [];
     let previousChampion: PatchSpec | null = null;
     let previousFlag: FlagSetup | undefined;
-    const startGen = Math.max(1, Math.min(opts.generations, opts.fromGeneration || 1));
+    const startGen = Math.max(
+      1,
+      Math.min(opts.generations, opts.fromGeneration || 1),
+    );
     if (startGen >= 2) {
       const previous = loadPersistedState();
       if (!previous?.generations?.length) {
-        throw new Error("--from-generation requires run-state.json from a prior generation");
+        throw new Error(
+          "--from-generation requires run-state.json from a prior generation",
+        );
       }
-      generations.push(...previous.generations.filter((item) => item.generation < startGen));
+      generations.push(
+        ...previous.generations.filter((item) => item.generation < startGen),
+      );
       const last = generations[generations.length - 1];
       previousChampion = last ? pickChampion(last) : null;
       previousFlag = last?.flag;
       if (!previousChampion || !previousFlag) {
-        throw new Error(`Generation ${startGen} requires a Flagsmith winner from generation ${startGen - 1}`);
+        throw new Error(
+          `Generation ${startGen} requires a Flagsmith winner from generation ${startGen - 1}`,
+        );
       }
       log.emit(
         "conductor",
@@ -229,13 +279,24 @@ export async function runOrchestrator(
       );
     }
 
-    for (let generation = startGen; generation <= opts.generations; generation += 1) {
+    for (
+      let generation = startGen;
+      generation <= opts.generations;
+      generation += 1
+    ) {
       if (generation >= 2) {
         if (!previousChampion || !previousFlag) {
-          throw new Error("Generation 2 requires a Flagsmith winner from generation 1 (no axe-hit fallback).");
+          throw new Error(
+            "Generation 2 requires a Flagsmith winner from generation 1 (no axe-hit fallback).",
+          );
         }
         if (opts.apply && !previousFlag.dryRun && opts.environmentKey) {
-          await pauseExperiment(flagsmithHttp(opts), opts.environmentKey, previousFlag.experimentId, log);
+          await pauseExperiment(
+            flagsmithHttp(opts),
+            opts.environmentKey,
+            previousFlag.experimentId,
+            log,
+          );
           log.emit(
             "conductor",
             "info",
@@ -247,11 +308,19 @@ export async function runOrchestrator(
           "info",
           `${controlArmLabel(generation, previousChampion.id)} (payload key remains "control")`,
         );
-        log.emit("conductor", "info", championFocusCeilingNote(previousChampion));
+        log.emit(
+          "conductor",
+          "info",
+          championFocusCeilingNote(previousChampion),
+        );
       }
 
       log.setPhase("scanning");
-      log.emit("conductor", "info", `Generation ${generation}/${opts.generations}`);
+      log.emit(
+        "conductor",
+        "info",
+        `Generation ${generation}/${opts.generations}`,
+      );
       const scan = await runScanner(opts.siteUrl, log);
 
       log.setPhase("mutating");
@@ -273,7 +342,11 @@ export async function runOrchestrator(
       const rejected = gated.filter((item) => !item.passed);
       if (passed.length === 0) {
         log.setPhase("aborted");
-        log.emit("conductor", "error", "No axe-gated variants. Refusing to send traffic.");
+        log.emit(
+          "conductor",
+          "error",
+          "No axe-gated variants. Refusing to send traffic.",
+        );
         const aborted: PersistedState = {
           phase: "aborted",
           siteUrl: opts.siteUrl,
@@ -282,7 +355,15 @@ export async function runOrchestrator(
           threshold: opts.threshold,
           generations: [
             ...generations,
-            { generation, scan, candidates, gated, passed, rejected, controlSpec: previousChampion },
+            {
+              generation,
+              scan,
+              candidates,
+              gated,
+              passed,
+              rejected,
+              controlSpec: previousChampion,
+            },
           ],
           events: log.events,
           startedAt: new Date(started).toISOString(),
@@ -300,12 +381,20 @@ export async function runOrchestrator(
       const controlSpec = generation === 1 ? null : previousChampion;
       process.env.LIFT_ORCH_CONTROL_SPEC = generation >= 2 ? "1" : "";
       writePassedSpecs(passed, controlSpec);
-      process.env.LIFT_ORCH_FLAG = generation === 1 ? opts.flagName : `${opts.flagName}_g${generation}`;
+      process.env.LIFT_ORCH_FLAG =
+        generation === 1 ? opts.flagName : `${opts.flagName}_g${generation}`;
 
       log.setPhase("flagging");
-      const flag = await runFlagAgent(opts, passed, generation, controlKey, log, {
-        championId: previousChampion?.id,
-      });
+      const flag = await runFlagAgent(
+        opts,
+        passed,
+        generation,
+        controlKey,
+        log,
+        {
+          championId: previousChampion?.id,
+        },
+      );
       site.setAllowMock(false);
       log.snapshot = {
         generations,
@@ -314,13 +403,19 @@ export async function runOrchestrator(
       };
       log.writeLive();
       if (opts.apply && !flag.dryRun) {
-        startedExperiments.push({ id: flag.experimentId, envKey: opts.environmentKey });
+        startedExperiments.push({
+          id: flag.experimentId,
+          envKey: opts.environmentKey,
+        });
       }
 
       let visits: TrafficVisit[] | undefined;
       let recommendation: AnalystRecommendation | undefined;
       if (opts.apply && !flag.dryRun) {
-        const genOpts = { ...opts, trafficN: trafficNForGeneration(opts, generation) };
+        const genOpts = {
+          ...opts,
+          trafficN: trafficNForGeneration(opts, generation),
+        };
         if (generation >= 2) {
           log.emit(
             "conductor",
@@ -329,7 +424,13 @@ export async function runOrchestrator(
           );
         }
         log.setPhase("traffic");
-        const collected = await collectUntilWinner(genOpts, flag, passed, controlSpec, log);
+        const collected = await collectUntilWinner(
+          genOpts,
+          flag,
+          passed,
+          controlSpec,
+          log,
+        );
         visits = collected.visits;
         recommendation = collected.recommendation;
         if (generation === 1 && recommendation.kind === "winner") {
@@ -340,7 +441,11 @@ export async function runOrchestrator(
           );
         }
         if (generation >= 2 && recommendation.kind === "keep_collecting") {
-          log.emit("analyst", "wait", formatGen2Inconclusive(recommendation, visits.length));
+          log.emit(
+            "analyst",
+            "wait",
+            formatGen2Inconclusive(recommendation, visits.length),
+          );
         }
       } else {
         log.emit("conductor", "info", "Skipping traffic and analyst (dry-run)");
@@ -410,9 +515,17 @@ export async function runOrchestrator(
       for (const exp of startedExperiments) {
         try {
           await pauseExperiment(flagsmithHttp(opts), exp.envKey, exp.id, log);
-          log.emit("conductor", "warn", `Paused experiment ${exp.id} after a crash`);
+          log.emit(
+            "conductor",
+            "warn",
+            `Paused experiment ${exp.id} after a crash`,
+          );
         } catch {
-          log.emit("conductor", "warn", `Could not pause experiment ${exp.id} after a crash`);
+          log.emit(
+            "conductor",
+            "warn",
+            `Could not pause experiment ${exp.id} after a crash`,
+          );
         }
       }
     }
@@ -430,10 +543,35 @@ async function approveExisting(
   assertApproveArgs(opts.approve, opts.approveExperimentId);
   const experimentId = opts.approveExperimentId as number;
   const http = flagsmithHttp(opts);
+  const { data: approvalExperiment } = await http.get<ExperimentRecord>(
+    `/environments/${opts.environmentKey}/experiments/${experimentId}/`,
+  );
+  if (approvalExperiment.status === "completed")
+    throw new Error("Experiment already completed; rollout cannot restart it.");
   const flag = await loadFlagSetupFromExperiment(opts, experimentId, http);
-  log.emit("approval", "info", `Re-fetching Flagsmith /results for experiment ${experimentId}`);
+  log.emit(
+    "approval",
+    "info",
+    `Re-fetching Flagsmith /results for experiment ${experimentId}`,
+  );
+  const previousState = loadPersistedState();
+  const previousGeneration = previousState?.generations.find(
+    (g) => g.flag?.experimentId === experimentId,
+  );
+  const evolution = (
+    previousState as
+      (PersistedState & { evolution?: { config: EvolutionConfig } }) | null
+  )?.evolution;
   const results = await fetchExperimentResults(opts, experimentId, true, http);
-  const recommendation = runAnalyst(results, log, opts.threshold);
+  const recommendation =
+    evolution && previousGeneration
+      ? selectGeneration(
+          results,
+          evolution.config,
+          previousGeneration.passed.map((p) => p.spec),
+          previousGeneration.controlSpec,
+        ).recommendation
+      : runAnalyst(results, log, opts.threshold);
   if (recommendation.kind !== "winner") {
     throw new Error(
       recommendation.kind === "keep_collecting"
@@ -444,24 +582,50 @@ async function approveExisting(
   await requireTypedApproval(experimentId, approvalIo);
   log.setPhase("rolling_out");
   const result = await runRollout(opts, flag, recommendation, log, http);
-  const timeSaved = measureTimeSaved(Date.now() - started);
+  const lifecycleStarted = previousGeneration
+    ? Date.parse(previousState!.startedAt)
+    : started;
+  const timeSaved =
+    evolution && previousGeneration
+      ? measureEvolutionTimeSaved(
+          Date.now() - lifecycleStarted,
+          previousState!.generations.length,
+          previousState!.generations.reduce(
+            (n, g) => n + g.candidates.length,
+            0,
+          ),
+        )
+      : measureTimeSaved(Date.now() - lifecycleStarted);
   const state: PersistedState = {
+    ...(previousState?.generations.some(
+      (g) => g.flag?.experimentId === experimentId,
+    )
+      ? previousState
+      : {}),
     phase: "complete",
     siteUrl: opts.siteUrl,
     flagName: flag.flagName,
     metricEvent: opts.metricEvent,
     threshold: opts.threshold,
-    generations: [],
-    events: log.events,
+    generations: previousState?.generations.some(
+      (g) => g.flag?.experimentId === experimentId,
+    )
+      ? previousState.generations
+      : [],
+    events: [...(previousState?.events ?? []), ...log.events],
     recommendation,
     flag,
     timeSaved,
     dashboardExperimentUrl: flag.dashboardUrl,
-    startedAt: new Date(started).toISOString(),
+    startedAt: new Date(lifecycleStarted).toISOString(),
     finishedAt: new Date().toISOString(),
   };
   log.setPhase("complete");
-  log.emit("conductor", "done", `Rolled out ${result.winner}. Experiment ${result.experimentId} completed.`);
+  log.emit(
+    "conductor",
+    "done",
+    `Rolled out ${result.winner}. Experiment ${result.experimentId} completed.`,
+  );
   saveState(state);
   log.snapshot = state;
   log.writeLive();
@@ -499,17 +663,22 @@ export async function printExperimentResults(
   } catch {
     flagsmithStatus = "";
   }
-  const described = describeResultsStatus(flagsmithStatus, recommendation);
-  if (described.line) {
-    log.emit("analyst", "done", described.line);
-  }
   let flag: FlagSetup | undefined;
   try {
     flag = await loadFlagSetupFromExperiment(opts, experimentId, http);
   } catch {
     flag = undefined;
   }
-  const timeSaved = measureTimeSaved(Date.now() - started);
+  const rolledOutArm =
+    flagsmithStatus === "completed" && flag
+      ? await readRolledOutArm(opts, flag, http).catch(() => null)
+      : null;
+  const described = describeResultsStatus(
+    flagsmithStatus,
+    recommendation,
+    rolledOutArm,
+  );
+  if (described.line) log.emit("analyst", "done", described.line);
   const state: PersistedState = {
     phase: described.phase,
     siteUrl: opts.siteUrl,
@@ -520,7 +689,6 @@ export async function printExperimentResults(
     events: log.events,
     recommendation,
     flag,
-    timeSaved,
     dashboardExperimentUrl: flag?.dashboardUrl,
     startedAt: new Date(started).toISOString(),
     finishedAt: new Date().toISOString(),

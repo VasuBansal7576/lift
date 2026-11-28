@@ -43,7 +43,8 @@
     "orch:approve": "tsx orchestrator/src/cli.ts --approve",
     "orch:selfhost": "bash orchestrator/scripts/flagsmith-selfhost.sh",
     "selfhost:edge": "tsx scripts/selfhost-edge.ts",
-    "skill:measure": "tsx scripts/skill-measure.ts"
+    "skill:measure": "tsx scripts/skill-measure.ts",
+    "eval:evolution": "tsx orchestrator/src/evolution/eval.ts"
   },
   "engines": {
     "node": ">=20"

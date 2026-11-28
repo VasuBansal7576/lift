@@ -42,3 +42,6 @@ blob-report/
 edge/.dev.vars
 edge/.wrangler/
 tests/e2e/.dev.vars
+
+orchestrator/data/evolution/
+orchestrator/data/llm-cache/

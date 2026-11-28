@@ -17,7 +17,9 @@ export async function fetchExperimentResults(
     });
   if (refresh) {
     try {
-      await client.post(`/environments/${opts.environmentKey}/experiments/${experimentId}/results/refresh/`);
+      await client.post(
+        `/environments/${opts.environmentKey}/experiments/${experimentId}/results/refresh/`,
+      );
     } catch (err) {
       if (!(err instanceof FlagsmithHttpError)) throw err;
     }
@@ -28,16 +30,23 @@ export async function fetchExperimentResults(
   return data;
 }
 
-export function resultsIdentityCount(envelope: FlagsmithResultsLike | null): number {
+export function resultsIdentityCount(
+  envelope: FlagsmithResultsLike | null,
+): number {
   const variants = envelope?.results?.payload?.metrics?.[0]?.variants ?? {};
   return Object.values(variants).reduce((sum, row) => sum + (row?.n ?? 0), 0);
 }
 
-export function resultsAreReady(envelope: FlagsmithResultsLike | null, minIdentities = 0): boolean {
+export function resultsAreReady(
+  envelope: FlagsmithResultsLike | null,
+  minIdentities = 0,
+): boolean {
   const inference = envelope?.results?.payload?.metrics?.[0]?.inference;
   const hasChance = Boolean(
     inference &&
-      Object.values(inference).some((arm) => arm && typeof arm.chance_to_win === "number"),
+    Object.values(inference).some(
+      (arm) => arm && typeof arm.chance_to_win === "number",
+    ),
   );
   if (!hasChance) return false;
   return resultsIdentityCount(envelope) >= minIdentities;
@@ -47,14 +56,18 @@ export async function waitForResults(
   opts: OrchOptions,
   experimentId: number,
   waitMs: number,
-  sleep: (ms: number) => Promise<void> = (ms) => new Promise((r) => setTimeout(r, ms)),
+  sleep: (ms: number) => Promise<void> = (ms) =>
+    new Promise((r) => setTimeout(r, ms)),
   minIdentities = 0,
 ): Promise<FlagsmithResultsLike | null> {
   const deadline = Date.now() + waitMs;
   let latest: FlagsmithResultsLike | null = null;
   let delay = 4_000;
   let lastRefresh = 0;
-  const initialWait = Math.max(0, Number(process.env.LIFT_ORCH_RESULTS_INITIAL_MS ?? 8_000));
+  const initialWait = Math.max(
+    0,
+    Number(process.env.LIFT_ORCH_RESULTS_INITIAL_MS ?? 8_000),
+  );
   // Let the SDK flush and the warehouse land rows before the first refresh.
   if (waitMs > 0) await sleep(Math.min(initialWait, waitMs));
   while (Date.now() < deadline) {
@@ -71,5 +84,6 @@ export async function waitForResults(
     await sleep(Math.min(delay, Math.max(0, deadline - Date.now())));
     delay = Math.min(Math.floor(delay * 1.4), 30_000);
   }
-  return latest;
+  // A deadline never relaxes the pre-registered sample floor.
+  return resultsAreReady(latest, minIdentities) ? latest : null;
 }

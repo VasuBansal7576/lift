@@ -19,8 +19,15 @@ export interface UiServer {
   close: () => Promise<void>;
 }
 
-export function startUiServer(log: EventLog, port: number): Promise<UiServer> {
-  const clients = new Set<{ write: (chunk: string) => void; end: () => void }>();
+export function startUiServer(
+  log: EventLog,
+  port: number,
+  options: { screenshotRoot?: string } = {},
+): Promise<UiServer> {
+  const clients = new Set<{
+    write: (chunk: string) => void;
+    end: () => void;
+  }>();
   log.on((event) => {
     const payload = `data: ${JSON.stringify({ event, state: log.livePayload() })}\n\n`;
     for (const client of clients) {
@@ -39,8 +46,58 @@ export function startUiServer(log: EventLog, port: number): Promise<UiServer> {
       res.end("bad request");
       return;
     }
+    const imageMatch = url.pathname.match(
+      /^\/screenshots\/(g\d+)\/([a-z0-9-]+)\.png$/,
+    );
+    if (imageMatch && options.screenshotRoot) {
+      const image = resolve(
+        options.screenshotRoot,
+        imageMatch[1],
+        `${imageMatch[2]}.png`,
+      );
+      if (!isInsideRoot(resolve(options.screenshotRoot), image)) {
+        res.writeHead(403);
+        res.end();
+        return;
+      }
+      try {
+        res.writeHead(200, { "Content-Type": "image/png" });
+        res.end(await readFile(image));
+      } catch {
+        res.writeHead(404);
+        res.end();
+      }
+      return;
+    }
+    const approveMatch = url.pathname.match(/^\/approve\/(\d+)$/);
+    if (approveMatch) {
+      const id = Number(approveMatch[1]);
+      const current = log.livePayload() as {
+        flag?: { experimentId: number };
+        phase?: string;
+      };
+      if (
+        current.flag?.experimentId !== id ||
+        current.phase !== "WAITING_FOR_HUMAN_APPROVAL"
+      ) {
+        res.writeHead(409);
+        res.end("No approval-ready winner for this experiment");
+        return;
+      }
+      res.writeHead(200, {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-store",
+      });
+      res.end(
+        `<!doctype html><html lang="en"><meta name="viewport" content="width=device-width"><title>Approve Lift rollout</title><h1>Review experiment ${id}</h1><p>SIMULATED traffic. Review the gate and Flagsmith results before rollout.</p><p>On the owner's terminal, using the same Flagsmith environment as this run (--selfhost for shared local), run:</p><pre>npm run orch -- --approve ${id}</pre><p>Type <strong>APPROVE ${id}</strong> at the TTY. This link never bypasses human approval.</p><a href="/">Return to evidence</a></html>`,
+      );
+      return;
+    }
     if (url.pathname === "/api/state") {
-      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+      res.writeHead(200, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+      });
       res.end(JSON.stringify(log.livePayload()));
       return;
     }
@@ -66,7 +123,9 @@ export function startUiServer(log: EventLog, port: number): Promise<UiServer> {
     }
     try {
       const body = await readFile(filePath);
-      res.writeHead(200, { "Content-Type": MIME[extname(filePath)] ?? "text/plain" });
+      res.writeHead(200, {
+        "Content-Type": MIME[extname(filePath)] ?? "text/plain",
+      });
       res.end(body);
     } catch {
       res.writeHead(404);

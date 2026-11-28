@@ -1,6 +1,6 @@
 import { parseArgv } from "./config.ts";
 import { runOrchestrator } from "./conductor.ts";
-import { formatDuration, TIME_SAVED_LABEL } from "./time-saved.ts";
+import { formatDuration } from "./time-saved.ts";
 
 function help(): string {
   return `Lift orchestrator — Track 2 multi-agent conductor.
@@ -13,7 +13,8 @@ Options:
   --apply                 Create the Flagsmith flag, metric, and experiment (default: dry-run)
   --approve <id>          Roll out after a TTY prompt typing APPROVE <id>
   --results <id>          Fetch Flagsmith /results and print the analyst decision line
-  --cleanup               Delete lift_orch_ flags marked as orchestrator-owned
+  --cleanup               Archive lift_orch_ flags marked as orchestrator-owned
+  --selfhost              Use private LIFT_SELFHOST_FLAGSMITH_* credentials
   --allow-remote          Allow non-loopback FLAGSMITH_API_URL / site URL
   --generations N         1 (default) or 2 for the L2 evolutionary step
   --from-generation N     Resume at generation N using run-state.json (L2 split)
@@ -49,13 +50,20 @@ async function main() {
   const opts = parseArgv();
   const state = await runOrchestrator(opts);
   const saved = state.timeSaved
-    ? ` wall=${formatDuration(state.timeSaved.wallClockMs)} ${TIME_SAVED_LABEL} saved=${formatDuration(state.timeSaved.savedMs)}`
+    ? ` wall=${formatDuration(state.timeSaved.wallClockMs)} vs est. manual ${state.timeSaved.manualEstimateMinutes} min (itemised estimate) saved=${formatDuration(state.timeSaved.savedMs)}`
     : "";
-  process.stdout.write(`phase=${state.phase} generations=${state.generations.length}${saved}\n`);
-  if (state.phase === "WAITING_FOR_HUMAN_APPROVAL" || state.phase === "KEEP_COLLECTING") {
+  process.stdout.write(
+    `phase=${state.phase} generations=${state.generations.length}${saved}\n`,
+  );
+  if (
+    state.phase === "WAITING_FOR_HUMAN_APPROVAL" ||
+    state.phase === "KEEP_COLLECTING"
+  ) {
     const id = state.flag?.experimentId;
     if (state.phase === "KEEP_COLLECTING") {
-      process.stdout.write("No winner yet (KEEP_COLLECTING). Do not type APPROVE.\n");
+      process.stdout.write(
+        "No winner yet (KEEP_COLLECTING). Do not type APPROVE.\n",
+      );
     } else {
       process.stdout.write(
         id
@@ -68,7 +76,9 @@ async function main() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   main().catch((err) => {
-    process.stderr.write(`${err instanceof Error ? err.stack ?? err.message : err}\n`);
+    process.stderr.write(
+      `${err instanceof Error ? (err.stack ?? err.message) : err}\n`,
+    );
     process.exit(1);
   });
 }

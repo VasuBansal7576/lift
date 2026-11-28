@@ -29,3 +29,20 @@ export function formatDuration(ms: number): string {
   const rem = Math.round(seconds % 60);
   return `${minutes}m ${rem}s`;
 }
+
+/** Evolution estimate scales only completed work; does not claim measured human labour. */
+export function measureEvolutionTimeSaved(
+  wallClockMs: number,
+  generations: number,
+  candidates: number,
+): TimeSaved {
+  // scan/triage 10 per generation; write+review 10 per candidate; UI/personas/analysis 45 per generation.
+  const manualEstimateMinutes = generations * 55 + candidates * 10;
+  const manualEstimateMs = manualEstimateMinutes * 60000;
+  return {
+    wallClockMs,
+    manualEstimateMs,
+    manualEstimateMinutes,
+    savedMs: Math.max(0, manualEstimateMs - wallClockMs),
+  };
+}

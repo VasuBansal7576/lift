@@ -72,12 +72,6 @@
         const code = document.createElement("code");
         code.textContent = String(flag.name ?? "");
         nameTd.appendChild(code);
-        if (!flag.managed) {
-          const other = document.createElement("span");
-          other.className = "note";
-          other.textContent = " (other)";
-          nameTd.appendChild(other);
-        }
         tr.appendChild(nameTd);
         const typeTd = document.createElement("td");
         typeTd.textContent = `${flag.type ?? ""}${flag.enabled ? "" : " (off)"}`;

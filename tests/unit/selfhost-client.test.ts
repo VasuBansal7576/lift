@@ -399,7 +399,8 @@ exit 0
               value: "control",
               variants: [],
               status: "experimenting",
-              managed: true,
+              managed: false,
+              group: "active",
             },
           ],
         }),
@@ -410,7 +411,7 @@ exit 0
     window.eval(script);
     await window.happyDOM.waitUntilComplete();
     expect(window.document.getElementById("xss")).toBeNull();
-    expect(window.document.getElementById("archive-rows")?.textContent).toContain("<img id=xss>");
+    expect(window.document.getElementById("rows")?.textContent).toContain("<img id=xss>");
   });
 
   it("checkout Flagsmith options stay realtime:false and stop listening on lift_no_poll", async () => {

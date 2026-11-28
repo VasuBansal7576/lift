@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-28T17:59:44.977Z",
+  "experimentId": 1739,
+  "status": "completed",
+  "rolloutDecision": "variant",
+  "rolloutVariant": 38725,
+  "rolledOutArm": "g1-v7",
+  "featureId": 308337,
+  "defaultAllocations": [
+    {
+      "id": 396213,
+      "multivariate_feature_option": 38725,
+      "percentage_allocation": 100
+    }
+  ]
+}

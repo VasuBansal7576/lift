@@ -50,6 +50,7 @@ export interface ExperimentRecord {
   name: string;
   status: string;
   feature?: number | { id: number };
+  metrics?: Array<{ metric: number | { id: number } }>;
 }
 
 function equalWeights(variantCount: number): number {
@@ -398,7 +399,10 @@ export async function loadFlagSetupFromExperiment(
     dryRun: false,
     flagName: feature.name,
     flagId: feature.id,
-    metricId: 0,
+    metricId:
+      typeof experiment.metrics?.[0]?.metric === "number"
+        ? experiment.metrics[0].metric
+        : (experiment.metrics?.[0]?.metric?.id ?? 0),
     metricEvent: opts.metricEvent,
     experimentId: experiment.id,
     experimentName: experiment.name,

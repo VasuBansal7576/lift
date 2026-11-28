@@ -1,0 +1,62 @@
+[
+  {
+    "id": "idea",
+    "start": 0,
+    "end": 8.0,
+    "source": "recordings/s2/worker-real-site.mp4",
+    "sourceStart": 12,
+    "sourceSpan": 8,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "gate",
+    "start": 8.0,
+    "end": 18.766666666666666,
+    "source": "recordings/s3/gemini-gate.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "results",
+    "start": 18.766666666666666,
+    "end": 30.866666666666667,
+    "source": "recordings/s3/cloud-completed.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "approve",
+    "start": 30.866666666666667,
+    "end": 40.86666666666667,
+    "source": "recordings/s3/approve.mp4",
+    "sourceStart": 7,
+    "sourceSpan": 15,
+    "playbackSpeed": 1.5,
+    "heldFrame": false
+  },
+  {
+    "id": "winner",
+    "start": 40.86666666666667,
+    "end": 46.333333333333336,
+    "source": "recordings/s3/cloud-allocation.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "limits2",
+    "start": 46.333333333333336,
+    "end": 54.56666666666667,
+    "source": "recordings/s8/passport-dark-100.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  }
+]

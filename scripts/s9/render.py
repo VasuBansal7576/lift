@@ -69,4 +69,4 @@ for name,ids in {'lift-explainer':[r['id'] for r in records if not r.get('trackO
   transcript.append(f"[{stamp(at)}] {r['title']}\n{r['text']}\nVisual disclosure: {r['note']}\n")
   for c in r['cues']:vtt+=f'{stamp(at+c["start"])} --> {stamp(at+c["end"])}\n{c["text"]}\n\n'
   at+=r['duration']
- (out/f'{name}.vtt').write_text(vtt);(out/f'{name}-transcript.txt').write_text('\n'.join(transcript));(out/f'{name}-chapters.json').write_text(json.dumps(chapters,indent=2)+'\n');print(name,at,flush=True)
+ (out/f'{name}.vtt').write_text(vtt.rstrip()+'\n');(out/f'{name}-transcript.txt').write_text('\n'.join(transcript));(out/f'{name}-chapters.json').write_text(json.dumps(chapters,indent=2)+'\n');print(name,at,flush=True)

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "idea",
+    "start": 0,
+    "end": 8.0,
+    "source": "recordings/s2/worker-real-site.mp4",
+    "sourceStart": 12,
+    "sourceSpan": 8,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "t4whole",
+    "start": 8.0,
+    "end": 82.1,
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 118.416667,
+    "playbackSpeed": 1.6,
+    "heldFrame": true
+  }
+]

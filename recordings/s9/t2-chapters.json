@@ -1,0 +1,72 @@
+[
+  {
+    "id": "idea",
+    "start": 0,
+    "end": 8.0,
+    "source": "recordings/s2/worker-real-site.mp4",
+    "sourceStart": 12,
+    "sourceSpan": 8,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "l1",
+    "start": 8.0,
+    "end": 35.56666666666666,
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 53.916667,
+    "playbackSpeed": 2,
+    "heldFrame": true
+  },
+  {
+    "id": "drafts",
+    "start": 35.56666666666666,
+    "end": 43.666666666666664,
+    "source": "recordings/s3/gemini-review.webm",
+    "sourceStart": 0,
+    "sourceSpan": 4.56,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "generations",
+    "start": 43.666666666666664,
+    "end": 52.233333333333334,
+    "source": "recordings/s3/three-generation-review.webm",
+    "sourceStart": 0,
+    "sourceSpan": 4.48,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "approve",
+    "start": 52.233333333333334,
+    "end": 62.233333333333334,
+    "source": "recordings/s3/approve.mp4",
+    "sourceStart": 7,
+    "sourceSpan": 15,
+    "playbackSpeed": 1.5,
+    "heldFrame": false
+  },
+  {
+    "id": "winner",
+    "start": 62.233333333333334,
+    "end": 67.7,
+    "source": "recordings/s3/cloud-allocation.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "limits2",
+    "start": 67.7,
+    "end": 75.93333333333334,
+    "source": "recordings/s8/passport-dark-100.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  }
+]

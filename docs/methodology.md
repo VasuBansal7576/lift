@@ -28,4 +28,3 @@ Eight fixture sites (checkout, signup, pricing, newsletter, donate, booking, log
 - The legacy fixture scanner reads `data-barrier` markers. The newer live-URL auditor uses rendered pages; see [fixer.md](fixer.md).
 - Completing from local math requires `LIFT_ALLOW_LOCAL_DECISION=true` and is labelled everywhere.
 - Abandoned experiment IDs are 615, 617, 620, 622, 623, and the unused IDs in 626–651: 626, 627, 628, 629, 630, 631, 633, 634, 636, 638, 639, 641, 643, 645, 646, 648, 649 and 650. The cause of those gaps is unknown. Current dashboard experiments in that range are 632, 635, 637, 640, 642, 644, 647 and 651. Superseded experiment IDs are 586, 593, 605, 613, 614, 616, 618, 619, 621, 624 and 625.
-

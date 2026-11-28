@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.834
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a
+
+00:00:05.834 --> 00:00:06.564
+way back.
+
+00:00:08.000 --> 00:00:12.733
+One command starts self-hosted Flagsmith and bootstraps the local experiment setup.
+
+00:00:12.733 --> 00:00:16.605
+Lift adds a reusable client, dashboard and Worker integration.
+
+00:00:18.000 --> 00:00:20.623
+This is the actual local Flagsmith interface.
+
+00:00:20.623 --> 00:00:24.744
+Changing the allocation changes the repaired page for the same visitor.
+
+00:00:27.400 --> 00:00:29.269
+Easy read simplifies wording.
+
+00:00:29.269 --> 00:00:32.073
+Local speech recognition produces labelled captions.
+
+00:00:32.073 --> 00:00:34.409
+Both need review for accuracy.
+
+00:00:35.133 --> 00:00:37.884
+The visible banner offers Undo or Keep always.
+
+00:00:37.884 --> 00:00:41.322
+A failed Flagsmith connection leaves the original page in place.
+
+00:00:43.467 --> 00:00:44.792
+Traffic is simulated.
+
+00:00:44.792 --> 00:00:46.118
+Hindi stays off.
+
+00:00:46.118 --> 00:00:48.327
+Site policies can block repairs.
+
+00:00:48.327 --> 00:00:50.979
+Real disabled-user testing is still needed.

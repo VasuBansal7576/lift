@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.869
+Blind and keyboard-only visitors hit barriers.
+
+00:00:02.869 --> 00:00:08.608
+WebAIM found detectable accessibility failures on 95.9 percent of a million homepages.
+
+00:00:10.000 --> 00:00:15.834
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a
+
+00:00:15.834 --> 00:00:16.564
+way back.
+
+00:00:18.000 --> 00:00:19.557
+Give Lift a URL.
+
+00:00:19.557 --> 00:00:24.228
+It scans the real page, proposes guarded fixes, and checks the result.
+
+00:00:24.228 --> 00:00:28.509
+This owner report plays a failing task beside the repaired version.
+
+00:00:28.509 --> 00:00:32.402
+These are browser accessibility-tree and keyboard probes, not disabled-user testing.
+
+00:00:32.402 --> 00:00:34.348
+Repairs start at zero traffic.
+
+00:00:34.348 --> 00:00:37.073
+The owner approves; Flagsmith confirms the rollout.
+
+00:00:37.073 --> 00:00:39.797
+One Undo returns visitors to the original.
+
+00:00:39.797 --> 00:00:44.858
+Approved repairs can also be exported for review in the site's own code.
+
+00:00:45.567 --> 00:00:47.847
+Layer two creates candidate designs.
+
+00:00:47.847 --> 00:00:53.321
+This deliberately bad test variant fails the accessibility gate before any traffic.
+
+00:00:53.321 --> 00:00:55.602
+Automated checks cannot certify accessibility.
+
+00:00:56.333 --> 00:01:00.031
+Ten real Gemini drafts: one passes, nine fail closed.
+
+00:01:00.031 --> 00:01:03.729
+The main evolution run uses a labelled template fallback.
+
+00:01:04.433 --> 00:01:07.181
+Three generations cross and mutate measured parents.
+
+00:01:07.181 --> 00:01:10.321
+Later generations did not prove a better winner.
+
+00:01:10.321 --> 00:01:12.283
+Lift keeps the established champion.
+
+00:01:13.000 --> 00:01:18.690
+Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty.
+
+00:01:18.690 --> 00:01:22.009
+This completed experiment has a template-fallback winner.
+
+00:01:22.009 --> 00:01:24.379
+Every conversion here is simulated.
+
+00:01:25.100 --> 00:01:29.604
+The agent waits for exact terminal approval and checks fresh results before rollout.
+
+00:01:29.604 --> 00:01:34.108
+This recording uses a disclosed approval harness; it is not a human review.
+
+00:01:35.100 --> 00:01:39.847
+The actual Flagsmith allocation confirms the winning version is at one hundred percent.
+
+00:01:40.567 --> 00:01:44.658
+Layer three responds to signs of overload, without diagnosing anyone.
+
+00:01:44.658 --> 00:01:46.704
+Signals stay in the browser.
+
+00:01:46.704 --> 00:01:51.205
+Flagsmith evaluates the session's need state, and the page becomes calmer.
+
+00:01:51.933 --> 00:01:57.750
+On this real public page, small controls grow after a simulated motor-difficulty signal.
+
+00:01:57.750 --> 00:01:59.092
+Undo restores them.
+
+00:01:59.092 --> 00:02:04.014
+Reading support, form help, recaps and reduced urgency address other barriers.
+
+00:02:04.733 --> 00:02:07.484
+The visible banner offers Undo or Keep always.
+
+00:02:07.484 --> 00:02:10.922
+A failed Flagsmith connection leaves the original page in place.
+
+00:02:13.067 --> 00:02:19.081
+The browser passport carries saved reading and target preferences across sites, including sites without Lift.
+
+00:02:20.067 --> 00:02:23.923
+A role-and-label shopping probe fails before repair and finishes afterwards.
+
+00:02:23.923 --> 00:02:26.623
+This is a bounded local checkout task.
+
+00:02:28.067 --> 00:02:34.657
+Deploy guard detects a changed page, revokes unsafe approval, and stages a gated repair at zero percent.
+
+00:02:36.067 --> 00:02:37.936
+Easy read simplifies wording.
+
+00:02:37.936 --> 00:02:40.739
+Local speech recognition produces labelled captions.
+
+00:02:40.739 --> 00:02:43.076
+Both need review for accuracy.
+
+00:02:43.800 --> 00:02:48.324
+Talk to buy navigates the repaired accessibility tree and asks for confirmation.
+
+00:02:48.324 --> 00:02:50.209
+This proof uses typed commands.
+
+00:02:51.800 --> 00:02:56.533
+One command starts self-hosted Flagsmith and bootstraps the local experiment setup.
+
+00:02:56.533 --> 00:03:00.405
+Lift adds a reusable client, dashboard and Worker integration.
+
+00:03:01.800 --> 00:03:04.423
+This is the actual local Flagsmith interface.
+
+00:03:04.423 --> 00:03:08.544
+Changing the allocation changes the repaired page for the same visitor.
+
+00:03:11.200 --> 00:03:16.740
+The packaged Agent Skill completes a Flagsmith job: dry run, gate, experiment,
+
+00:03:16.740 --> 00:03:19.972
+results, exact approval, rollout and stale-flag cleanup.
+
+00:03:19.972 --> 00:03:23.203
+Remote and production changes have explicit guards.
+
+00:03:23.203 --> 00:03:28.743
+Skill-file footprint fell eighteen point eight percent, separate from full agent usage.
+
+00:03:29.700 --> 00:03:36.295
+On sixteen unseen sites, generalisation fixes reduced new violations from twenty four to zero.
+
+00:03:36.295 --> 00:03:40.535
+Ordinary sites gained little; unjudgeable pages got no fixes.
+
+00:03:40.535 --> 00:03:42.419
+Basic-error pages benefit most.
+
+00:03:43.133 --> 00:03:44.459
+Traffic is simulated.
+
+00:03:44.459 --> 00:03:45.785
+Hindi stays off.
+
+00:03:45.785 --> 00:03:47.994
+Site policies can block repairs.
+
+00:03:47.994 --> 00:03:50.645
+Real disabled-user testing is still needed.
+
+00:03:51.367 --> 00:03:55.310
+Lift gives visitors a clearer path and owners a reversible first step.
+
+00:03:55.310 --> 00:03:58.267
+Try it, inspect the proof, and help improve it.

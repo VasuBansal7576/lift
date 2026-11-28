@@ -25,7 +25,7 @@
     {
       "id": "l1",
       "title": "Layer 1 \u00b7 Watch the customer fail, then review the repair",
-      "note": "2\u00d7 playback \u00b7 continuous owner report \u00b7 keyboard / accessibility-tree SIMULATION; not a real screen reader",
+      "note": "2\u00d7 playback \u00b7 SIMULATED keyboard / accessibility-tree probes and business scenario \u00b7 not a real screen reader",
       "source": "recordings/s2/owner-approve-undo.mp4",
       "start": 0,
       "span": 53.916667,

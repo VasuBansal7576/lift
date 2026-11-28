@@ -1,0 +1,776 @@
+{
+  "sourceCommit": "5fcdc89e20d4b0869504e19d689945821a82a7f3",
+  "story": [
+    {
+      "id": "problem",
+      "title": "Blind and keyboard-only visitors get locked out",
+      "note": "WebAIM Million 2026 \u00b7 webaim.org/projects/million/ \u00b7 automated homepage study",
+      "source": "recordings/s2/owner-approve-undo.mp4",
+      "start": 0,
+      "span": 5,
+      "min": 10,
+      "text": "Blind and keyboard-only visitors hit barriers. WebAIM found detectable accessibility failures on 95.9 percent of a million homepages.",
+      "duration": 10.0,
+      "voiceDuration": 8.607664,
+      "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.8692213333333334,
+          "text": "Blind and keyboard-only visitors hit barriers."
+        },
+        {
+          "start": 2.8692213333333334,
+          "end": 8.607664,
+          "text": "WebAIM found detectable accessibility failures on 95.9 percent of a million homepages."
+        }
+      ]
+    },
+    {
+      "id": "idea",
+      "title": "Lift: repair barriers, test carefully, keep people in control",
+      "note": "Real local Worker \u00b7 public W3C demonstration page \u00b7 recorded proof",
+      "source": "recordings/s2/worker-real-site.mp4",
+      "start": 12,
+      "span": 8,
+      "min": 8,
+      "text": "Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.",
+      "duration": 8.0,
+      "voiceDuration": 6.563583,
+      "sourceSha256": "9f63fb9ac2d8c54dd0a29d612bbb1216646caab9e87eddc8649d1e8c92bd031a",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.834296,
+          "text": "Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a"
+        },
+        {
+          "start": 5.834296,
+          "end": 6.563583,
+          "text": "way back."
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "title": "Layer 1 \u00b7 Watch the customer fail, then review the repair",
+      "note": "2\u00d7 playback \u00b7 SIMULATED keyboard / accessibility-tree probes and business scenario \u00b7 not a real screen reader",
+      "source": "recordings/s2/owner-approve-undo.mp4",
+      "start": 0,
+      "span": 53.916667,
+      "speed": 2,
+      "min": 27,
+      "text": "Give Lift a URL. It scans the real page, proposes guarded fixes, and checks the result. This owner report plays a failing task beside the repaired version. These are browser accessibility-tree and keyboard probes, not disabled-user testing. Repairs start at zero traffic. The owner approves; Flagsmith confirms the rollout. One Undo returns visitors to the original. Approved repairs can also be exported for review in the site's own code.",
+      "duration": 27.566666666666666,
+      "voiceDuration": 26.857506,
+      "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 1.5569568695652174,
+          "text": "Give Lift a URL."
+        },
+        {
+          "start": 1.5569568695652174,
+          "end": 6.22782747826087,
+          "text": "It scans the real page, proposes guarded fixes, and checks the result."
+        },
+        {
+          "start": 6.22782747826087,
+          "end": 10.509458869565218,
+          "text": "This owner report plays a failing task beside the repaired version."
+        },
+        {
+          "start": 10.509458869565218,
+          "end": 14.401851043478262,
+          "text": "These are browser accessibility-tree and keyboard probes, not disabled-user testing."
+        },
+        {
+          "start": 14.401851043478262,
+          "end": 16.348047130434782,
+          "text": "Repairs start at zero traffic."
+        },
+        {
+          "start": 16.348047130434782,
+          "end": 19.07272165217391,
+          "text": "The owner approves; Flagsmith confirms the rollout."
+        },
+        {
+          "start": 19.07272165217391,
+          "end": 21.797396173913043,
+          "text": "One Undo returns visitors to the original."
+        },
+        {
+          "start": 21.797396173913043,
+          "end": 26.857506,
+          "text": "Approved repairs can also be exported for review in the site's own code."
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "title": "Layer 2 \u00b7 A failed accessibility check gets no traffic",
+      "note": "Recorded gate self-test \u00b7 deliberately bad canary \u00b7 never an eligible experiment arm",
+      "source": "recordings/s3/gemini-gate.png",
+      "min": 9,
+      "text": "Layer two creates candidate designs. This deliberately bad test variant fails the accessibility gate before any traffic. Automated checks cannot certify accessibility.",
+      "duration": 10.766666666666667,
+      "voiceDuration": 10.035374,
+      "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.2807668181818177,
+          "text": "Layer two creates candidate designs."
+        },
+        {
+          "start": 2.2807668181818177,
+          "end": 7.754607181818182,
+          "text": "This deliberately bad test variant fails the accessibility gate before any traffic."
+        },
+        {
+          "start": 7.754607181818182,
+          "end": 10.035374,
+          "text": "Automated checks cannot certify accessibility."
+        }
+      ]
+    },
+    {
+      "id": "drafts",
+      "title": "Real model drafts, with rejected outputs kept visible",
+      "note": "Saved-state review \u00b7 10 Gemini drafts: 1 passes, 9 rejected \u00b7 main run uses labelled fallback",
+      "source": "recordings/s3/gemini-review.webm",
+      "start": 0,
+      "span": 4.56,
+      "min": 7,
+      "text": "Ten real Gemini drafts: one passes, nine fail closed. The main evolution run uses a labelled template fallback.",
+      "duration": 8.1,
+      "voiceDuration": 7.395465,
+      "sourceSha256": "d7d06e19585bc6b3c86bffd71c8c8f9e54b2c04f19939ee0932d40f433c1c0ea",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.6977325,
+          "text": "Ten real Gemini drafts: one passes, nine fail closed."
+        },
+        {
+          "start": 3.6977325,
+          "end": 7.395465,
+          "text": "The main evolution run uses a labelled template fallback."
+        }
+      ]
+    },
+    {
+      "id": "generations",
+      "title": "Cross and mutate measured parents, then test again",
+      "note": "Saved-state review \u00b7 3 generations \u00b7 2,400 SIMULATED attempts \u00b7 later generations inconclusive",
+      "source": "recordings/s3/three-generation-review.webm",
+      "start": 0,
+      "span": 4.48,
+      "min": 7,
+      "text": "Three generations cross and mutate measured parents. Later generations did not prove a better winner. Lift keeps the established champion.",
+      "duration": 8.566666666666666,
+      "voiceDuration": 7.849796,
+      "sourceSha256": "d3ef599f1c50a1d63b02a8d9dda8baa1dfd995cfcf43a4f383e4938b9bff90c8",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.7474286,
+          "text": "Three generations cross and mutate measured parents."
+        },
+        {
+          "start": 2.7474286,
+          "end": 5.887347,
+          "text": "Later generations did not prove a better winner."
+        },
+        {
+          "start": 5.887347,
+          "end": 7.849796,
+          "text": "Lift keeps the established champion."
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "title": "Flagsmith runs the experiment and reports the evidence",
+      "note": "SIMULATED conversions \u00b7 experiment 1739 \u00b7 template-fallback winner \u00b7 real Cloud results",
+      "source": "recordings/s3/cloud-completed.png",
+      "min": 9,
+      "text": "Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty. This completed experiment has a template-fallback winner. Every conversion here is simulated.",
+      "duration": 12.1,
+      "voiceDuration": 11.379229,
+      "sourceSha256": "04cf9a25df62f9a7c595d2a0676ba264689b708ca75f9111927a39549e753499",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.6896145,
+          "text": "Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty."
+        },
+        {
+          "start": 5.6896145,
+          "end": 9.008556291666668,
+          "text": "This completed experiment has a template-fallback winner."
+        },
+        {
+          "start": 9.008556291666668,
+          "end": 11.379229,
+          "text": "Every conversion here is simulated."
+        }
+      ]
+    },
+    {
+      "id": "approve",
+      "title": "An agent proposes; a person must approve rollout",
+      "note": "SIMULATED traffic \u00b7 recorded approval uses an explicitly disclosed harness stand-in",
+      "source": "recordings/s3/approve.mp4",
+      "start": 7,
+      "span": 15,
+      "speed": 1.5,
+      "min": 10,
+      "text": "The agent waits for exact terminal approval and checks fresh results before rollout. This recording uses a disclosed approval harness; it is not a human review.",
+      "duration": 10.0,
+      "voiceDuration": 9.007891,
+      "sourceSha256": "e21f4a01d570aed1c5938a4be41097b83977a7cc5bee818156b0564de199983a",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.5039455,
+          "text": "The agent waits for exact terminal approval and checks fresh results before rollout."
+        },
+        {
+          "start": 4.5039455,
+          "end": 9.007891,
+          "text": "This recording uses a disclosed approval harness; it is not a human review."
+        }
+      ]
+    },
+    {
+      "id": "winner",
+      "title": "Winner at 100%; control at 0%",
+      "note": "SIMULATED outcome \u00b7 actual Flagsmith allocation read-back \u00b7 not customer revenue evidence",
+      "source": "recordings/s3/cloud-allocation.png",
+      "min": 5,
+      "text": "The actual Flagsmith allocation confirms the winning version is at one hundred percent.",
+      "duration": 5.466666666666667,
+      "voiceDuration": 4.747029,
+      "sourceSha256": "0c64485baf333c64bb9be1b96f81e21ecb282884e3910e20203b40e295808c5b",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.747029,
+          "text": "The actual Flagsmith allocation confirms the winning version is at one hundred percent."
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "title": "Layer 3 \u00b7 Make room for the task",
+      "note": "SIMULATED raw-event replay \u00b7 real Flagsmith evaluation \u00b7 signals processed in-browser",
+      "source": "recordings/s4/overload.mp4",
+      "start": 0,
+      "span": 10,
+      "min": 10,
+      "text": "Layer three responds to signs of overload, without diagnosing anyone. Signals stay in the browser. Flagsmith evaluates the session's need state, and the page becomes calmer.",
+      "duration": 11.366666666666667,
+      "voiceDuration": 10.638685,
+      "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.091801923076924,
+          "text": "Layer three responds to signs of overload, without diagnosing anyone."
+        },
+        {
+          "start": 4.091801923076924,
+          "end": 6.137702884615385,
+          "text": "Signals stay in the browser."
+        },
+        {
+          "start": 6.137702884615385,
+          "end": 10.638685,
+          "text": "Flagsmith evaluates the session's need state, and the page becomes calmer."
+        }
+      ]
+    },
+    {
+      "id": "motor",
+      "title": "Bigger targets; a visible way to undo",
+      "note": "SIMULATED pointer-jitter replay \u00b7 real public Bootstrap page \u00b7 actual enlargement and Undo",
+      "source": "recordings/s4/targets.mp4",
+      "start": 0,
+      "span": 11.866667,
+      "min": 12,
+      "text": "On this real public page, small controls grow after a simulated motor-difficulty signal. Undo restores them. Reading support, form help, recaps and reduced urgency address other barriers.",
+      "duration": 12.8,
+      "voiceDuration": 12.08059,
+      "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.816580370370371,
+          "text": "On this real public page, small controls grow after a simulated motor-difficulty signal."
+        },
+        {
+          "start": 5.816580370370371,
+          "end": 7.158868148148149,
+          "text": "Undo restores them."
+        },
+        {
+          "start": 7.158868148148149,
+          "end": 12.08059,
+          "text": "Reading support, form help, recaps and reduced urgency address other barriers."
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "title": "\u201cWe simplified this page\u201d \u00b7 Undo \u00b7 Keep always",
+      "note": "Current in-flow consent layout \u00b7 original page retained if Flagsmith is unavailable",
+      "source": "recordings/s4/banner.mp4",
+      "start": 0,
+      "span": 8.266667,
+      "min": 8.3,
+      "text": "The visible banner offers Undo or Keep always. A failed Flagsmith connection leaves the original page in place.",
+      "duration": 8.333333333333334,
+      "voiceDuration": 6.188571,
+      "sourceSha256": "9389952d70463be1ba5eb8a09503f7781cc15a2833efee7423ad0acd1675d4a3",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.750476,
+          "text": "The visible banner offers Undo or Keep always."
+        },
+        {
+          "start": 2.750476,
+          "end": 6.188571,
+          "text": "A failed Flagsmith connection leaves the original page in place."
+        }
+      ]
+    },
+    {
+      "id": "passport",
+      "title": "Passport \u00b7 state your preferences once",
+      "note": "Real extension on public pages \u00b7 excerpt of measured off \u2192 on \u2192 off recording",
+      "source": "recordings/s5/preferences-v2/passport-off-on-off.webm",
+      "start": 15,
+      "span": 10,
+      "min": 7,
+      "speed": 1.5,
+      "text": "The browser passport carries saved reading and target preferences across sites, including sites without Lift.",
+      "duration": 7.0,
+      "voiceDuration": 6.014422,
+      "sourceSha256": "197d7273b5d6a378d0c250be7cbd06d856460ce0ac01a4b10c2e2d80f53ffb0b",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 6.014422,
+          "text": "The browser passport carries saved reading and target preferences across sites, including sites without Lift."
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "title": "Accessible controls help software agents too",
+      "note": "SIMULATED local checkout \u00b7 roles and names only \u00b7 not an autonomous shopping claim",
+      "source": "recordings/s5/agent-side-by-side.webm",
+      "start": 0,
+      "span": 10.76,
+      "speed": 1.4,
+      "min": 8,
+      "text": "A role-and-label shopping probe fails before repair and finishes afterwards. This is a bounded local checkout task.",
+      "duration": 8.0,
+      "voiceDuration": 6.556372,
+      "sourceSha256": "9640a2f842cabc77a73ac1fe12a9984a851b0ae1d6af6c59f2c977502c7b3920",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.8566894117647053,
+          "text": "A role-and-label shopping probe fails before repair and finishes afterwards."
+        },
+        {
+          "start": 3.8566894117647053,
+          "end": 6.556372,
+          "text": "This is a bounded local checkout task."
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "title": "Deploy guard \u00b7 detect a regression and stage a repair",
+      "note": "Real local deployment change \u00b7 new candidate held at 0% pending approval",
+      "source": "recordings/s5/deploy-guard.webm",
+      "start": 16,
+      "span": 11,
+      "speed": 1.4,
+      "min": 8,
+      "text": "Deploy guard detects a changed page, revokes unsafe approval, and stages a gated repair at zero percent.",
+      "duration": 8.0,
+      "voiceDuration": 6.590295,
+      "sourceSha256": "61bfb581c9c5c969b4b27a5ccea2bfbe542946742f9ddf55a8a85c2d86613f38",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 6.590295,
+          "text": "Deploy guard detects a changed page, revokes unsafe approval, and stages a gated repair at zero percent."
+        }
+      ]
+    },
+    {
+      "id": "easy",
+      "title": "Easy read and generated captions",
+      "note": "Real self-hosted flags \u00b7 AI output may be wrong \u00b7 generated captions require review",
+      "source": "recordings/s6/easy-read-captions.webm",
+      "start": 0,
+      "span": 9,
+      "speed": 1.2,
+      "min": 7.5,
+      "text": "Easy read simplifies wording. Local speech recognition produces labelled captions. Both need review for accuracy.",
+      "duration": 7.733333333333333,
+      "voiceDuration": 7.00898,
+      "sourceSha256": "0e44b4f5c16409e09e1c536385c6ed43bcc99423bba9b6930b2c68bbcee7b607",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 1.8690613333333335,
+          "text": "Easy read simplifies wording."
+        },
+        {
+          "start": 1.8690613333333335,
+          "end": 4.672653333333334,
+          "text": "Local speech recognition produces labelled captions."
+        },
+        {
+          "start": 4.672653333333334,
+          "end": 7.00898,
+          "text": "Both need review for accuracy."
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "title": "Talk to buy \u00b7 confirm before completing",
+      "note": "Typed commands through the shared speech / typed path \u00b7 SIMULATED shop \u00b7 microphone unverified",
+      "source": "recordings/s6/talk-to-buy.webm",
+      "start": 0,
+      "span": 9.96,
+      "speed": 1.3,
+      "min": 8,
+      "text": "Talk to buy navigates the repaired accessibility tree and asks for confirmation. This proof uses typed commands.",
+      "duration": 8.0,
+      "voiceDuration": 6.408617,
+      "sourceSha256": "3b10dc2f3155b7092026b1071fb4451438301e075353d981ce7b65250984f531",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.523729647058823,
+          "text": "Talk to buy navigates the repaired accessibility tree and asks for confirmation."
+        },
+        {
+          "start": 4.523729647058823,
+          "end": 6.408617,
+          "text": "This proof uses typed commands."
+        }
+      ]
+    },
+    {
+      "id": "selfhost",
+      "title": "Run it yourself with open-source Flagsmith",
+      "note": "Real cold-start command output \u00b7 excerpt \u00b7 pinned Docker setup + Postgres evaluation warehouse",
+      "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+      "start": 44,
+      "span": 16,
+      "speed": 1.6,
+      "min": 10,
+      "text": "One command starts self-hosted Flagsmith and bootstraps the local experiment setup. Lift adds a reusable client, dashboard and Worker integration.",
+      "duration": 10.0,
+      "voiceDuration": 8.60517,
+      "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.7328434999999995,
+          "text": "One command starts self-hosted Flagsmith and bootstraps the local experiment setup."
+        },
+        {
+          "start": 4.7328434999999995,
+          "end": 8.60517,
+          "text": "Lift adds a reusable client, dashboard and Worker integration."
+        }
+      ]
+    },
+    {
+      "id": "selfhostflag",
+      "title": "Change a real local flag; the same visitor gets the repair",
+      "note": "Continuous real local SDK proof \u00b7 excerpt \u00b7 actual Flagsmith UI allocation change",
+      "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+      "start": 25,
+      "span": 14,
+      "speed": 1.5,
+      "min": 9.4,
+      "text": "This is the actual local Flagsmith interface. Changing the allocation changes the repaired page for the same visitor.",
+      "duration": 9.4,
+      "voiceDuration": 6.743764,
+      "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 2.622574888888889,
+          "text": "This is the actual local Flagsmith interface."
+        },
+        {
+          "start": 2.622574888888889,
+          "end": 6.743764,
+          "text": "Changing the allocation changes the repaired page for the same visitor."
+        }
+      ]
+    },
+    {
+      "id": "skill",
+      "title": "Agent Skill \u00b7 gate \u2192 experiment \u2192 approve \u2192 rollout \u2192 cleanup",
+      "note": "SIMULATED events \u00b7 official Flagsmith CLI \u00b7 approval harness disclosed in source recording",
+      "source": "recordings/t3-t4/t4-skill-run.mp4",
+      "start": 44,
+      "span": 37,
+      "speed": 2,
+      "min": 18.5,
+      "text": "The packaged Agent Skill completes a Flagsmith job: dry run, gate, experiment, results, exact approval, rollout and stale-flag cleanup. Remote and production changes have explicit guards. Skill-file footprint fell eighteen point eight percent, separate from full agent usage.",
+      "duration": 18.5,
+      "voiceDuration": 17.543129,
+      "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.539935473684211,
+          "text": "The packaged Agent Skill completes a Flagsmith job: dry run, gate, experiment,"
+        },
+        {
+          "start": 5.539935473684211,
+          "end": 8.7715645,
+          "text": "results, exact approval, rollout and stale-flag cleanup."
+        },
+        {
+          "start": 8.7715645,
+          "end": 12.00319352631579,
+          "text": "Remote and production changes have explicit guards."
+        },
+        {
+          "start": 12.00319352631579,
+          "end": 17.543129,
+          "text": "Skill-file footprint fell eighteen point eight percent, separate from full agent usage."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Safe by default on unfamiliar sites; modest gains are normal",
+      "note": "Illustrative training-site capture \u00b7 independent 16-site private evaluation supplied by orchestrator",
+      "source": "recordings/s7/site-1-after.png",
+      "min": 13,
+      "text": "On sixteen unseen sites, generalisation fixes reduced new violations from twenty four to zero. Ordinary sites gained little; unjudgeable pages got no fixes. Basic-error pages benefit most.",
+      "duration": 13.433333333333334,
+      "voiceDuration": 12.719138,
+      "sourceSha256": "ceecd93f9b669f33478b6e900bf0552217cae5d5d414ccb5ccd8288ebd1e976c",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 6.595108592592592,
+          "text": "On sixteen unseen sites, generalisation fixes reduced new violations from twenty four to zero."
+        },
+        {
+          "start": 6.595108592592592,
+          "end": 10.834821259259257,
+          "text": "Ordinary sites gained little; unjudgeable pages got no fixes."
+        },
+        {
+          "start": 10.834821259259257,
+          "end": 12.719138,
+          "text": "Basic-error pages benefit most."
+        }
+      ]
+    },
+    {
+      "id": "limits2",
+      "title": "Honest limits \u00b7 SIMULATED traffic \u00b7 Hindi off \u00b7 human review needed",
+      "note": "No compliance claim \u00b7 strict CSP / dynamic pages can block repairs \u00b7 no physical microphone verification",
+      "source": "recordings/s8/passport-dark-100.png",
+      "min": 8,
+      "text": "Traffic is simulated. Hindi stays off. Site policies can block repairs. Real disabled-user testing is still needed.",
+      "duration": 8.233333333333333,
+      "voiceDuration": 7.511882,
+      "sourceSha256": "ee4ef616c171ed3c8691d77a1fde7a57abdcd9a3ef44c2aef74dcab42a021bfd",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 1.3256262352941177,
+          "text": "Traffic is simulated."
+        },
+        {
+          "start": 1.3256262352941177,
+          "end": 2.6512524705882354,
+          "text": "Hindi stays off."
+        },
+        {
+          "start": 2.6512524705882354,
+          "end": 4.860629529411765,
+          "text": "Site policies can block repairs."
+        },
+        {
+          "start": 4.860629529411765,
+          "end": 7.511882,
+          "text": "Real disabled-user testing is still needed."
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "Lift \u00b7 remove a barrier, prove the path, keep an Undo",
+      "note": "github.com/VasuBansal7576/lift \u00b7 MIT \u00b7 all four Toggle Wars tracks",
+      "source": "recordings/s8/timeline-restored.png",
+      "min": 6,
+      "text": "Lift gives visitors a clearer path and owners a reversible first step. Try it, inspect the proof, and help improve it.",
+      "duration": 7.633333333333334,
+      "voiceDuration": 6.90068,
+      "sourceSha256": "34a7126d8bf769b477e32453998210d19904ac9dda9d3412603dda9df2fa791c",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.9432457142857142,
+          "text": "Lift gives visitors a clearer path and owners a reversible first step."
+        },
+        {
+          "start": 3.9432457142857142,
+          "end": 6.90068,
+          "text": "Try it, inspect the proof, and help improve it."
+        }
+      ]
+    },
+    {
+      "id": "t4whole",
+      "trackOnly": true,
+      "title": "T4 \u00b7 A whole Flagsmith CLI job, with safety stops",
+      "note": "1.6\u00d7 continuous playback \u00b7 SIMULATED events \u00b7 disclosed approval harness; no human review claimed",
+      "source": "recordings/t3-t4/t4-skill-run.mp4",
+      "start": 0,
+      "span": 118.416667,
+      "speed": 1.6,
+      "min": 74.1,
+      "text": "This is Lift's packaged Flagsmith Agent Skill, completing the whole job through the official CLI. The command begins a real local run. First, a deliberately bad candidate is rejected. The served repair must pass before traffic can start. The skill creates a keyed flag and an experiment. The visitors are simulated, but their task events go to real self-hosted Flagsmith. It waits for the actual results and checks the sample floors. A winner is a proposal, not permission. Rollout requires exact terminal approval, with fresh results checked again. This demonstration uses an explicitly disclosed recording harness to type approval, not a human reviewer. The workflow completes the experiment, verifies the winning allocation, and deletes only its own recorded stale flag. The native Flagsmith results remain visible at the end. The skill defaults to dry run. Remote mutation and production changes need explicit guards. Its scripts require the Lift repository. File footprint improved eighteen point eight percent; full agent usage is measured separately.",
+      "duration": 74.1,
+      "voiceDuration": 61.972245,
+      "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.738170833333333,
+          "text": "This is Lift's packaged Flagsmith Agent Skill, completing the whole job through the official CLI."
+        },
+        {
+          "start": 5.738170833333333,
+          "end": 8.415983888888888,
+          "text": "The command begins a real local run."
+        },
+        {
+          "start": 8.415983888888888,
+          "end": 11.093796944444444,
+          "text": "First, a deliberately bad candidate is rejected."
+        },
+        {
+          "start": 11.093796944444444,
+          "end": 14.536699444444444,
+          "text": "The served repair must pass before traffic can start."
+        },
+        {
+          "start": 14.536699444444444,
+          "end": 17.979601944444443,
+          "text": "The skill creates a keyed flag and an experiment."
+        },
+        {
+          "start": 17.979601944444443,
+          "end": 22.952683333333333,
+          "text": "The visitors are simulated, but their task events go to real self-hosted Flagsmith."
+        },
+        {
+          "start": 22.952683333333333,
+          "end": 27.160675277777777,
+          "text": "It waits for the actual results and checks the sample floors."
+        },
+        {
+          "start": 27.160675277777777,
+          "end": 29.838488333333334,
+          "text": "A winner is a proposal, not permission."
+        },
+        {
+          "start": 29.838488333333334,
+          "end": 33.663935555555554,
+          "text": "Rollout requires exact terminal approval, with fresh results checked again."
+        },
+        {
+          "start": 33.663935555555554,
+          "end": 39.40210638888889,
+          "text": "This demonstration uses an explicitly disclosed recording harness to type approval, not a human reviewer."
+        },
+        {
+          "start": 39.40210638888889,
+          "end": 45.905366666666666,
+          "text": "The workflow completes the experiment, verifies the winning allocation, and deletes only its own recorded stale flag."
+        },
+        {
+          "start": 45.905366666666666,
+          "end": 49.34826916666667,
+          "text": "The native Flagsmith results remain visible at the end."
+        },
+        {
+          "start": 49.34826916666667,
+          "end": 51.6435375,
+          "text": "The skill defaults to dry run."
+        },
+        {
+          "start": 51.6435375,
+          "end": 54.703895277777775,
+          "text": "Remote mutation and production changes need explicit guards."
+        },
+        {
+          "start": 54.703895277777775,
+          "end": 56.99916361111111,
+          "text": "Its scripts require the Lift repository."
+        },
+        {
+          "start": 56.99916361111111,
+          "end": 61.972245,
+          "text": "File footprint improved eighteen point eight percent; full agent usage is measured separately."
+        }
+      ]
+    }
+  ],
+  "tracks": {
+    "t1": [
+      "idea",
+      "gate",
+      "results",
+      "approve",
+      "winner",
+      "limits2"
+    ],
+    "t2": [
+      "idea",
+      "l1",
+      "drafts",
+      "generations",
+      "approve",
+      "winner",
+      "limits2"
+    ],
+    "t3": [
+      "idea",
+      "selfhost",
+      "selfhostflag",
+      "easy",
+      "consent",
+      "limits2"
+    ],
+    "t4": [
+      "idea",
+      "t4whole"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "clip": "/Users/vasu/Desktop/lift-ops/final/t1.mp4",
+  "sha256": "73edcc449d6b44a0f151e518897cfbbc8a4f390b4854da11b39ed43df32b6609",
+  "md5": "c29868f97325e98ebeea2ec06476b191",
+  "duration": "54.566667",
+  "coverage": "2fps-plus-scene-changes",
+  "sampled_frames": 111,
+  "expected_frames": "1637",
+  "unique_pngs_ocr": 58,
+  "all_frames_covered": false,
+  "ocr_hits": [],
+  "strings_hit": true,
+  "freezes": [],
+  "ok": false
+}

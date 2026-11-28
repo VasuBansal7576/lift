@@ -1,6 +1,6 @@
 # Captain’s submission checklist
 
-**Prepared only. No upload, public deployment, post or submission was performed by S9.** Opening/merging this PR is not submitting the project. Dashboard changes deploy through the existing Pages workflow only after a main-branch merge; the captain/orchestrator controls that decision.
+**Prepared only. No video-host upload, public deployment, post or submission was performed by S9.** Opening/merging this PR is not submitting the project. Dashboard changes deploy through the existing Pages workflow only after a main-branch merge; the captain/orchestrator controls that decision.
 
 ## Rules checked
 

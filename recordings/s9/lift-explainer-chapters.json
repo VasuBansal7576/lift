@@ -1,0 +1,232 @@
+[
+  {
+    "id": "problem",
+    "start": 0,
+    "end": 10.0,
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 5,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "idea",
+    "start": 10.0,
+    "end": 18.0,
+    "source": "recordings/s2/worker-real-site.mp4",
+    "sourceStart": 12,
+    "sourceSpan": 8,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "l1",
+    "start": 18.0,
+    "end": 45.56666666666666,
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 53.916667,
+    "playbackSpeed": 2,
+    "heldFrame": true
+  },
+  {
+    "id": "gate",
+    "start": 45.56666666666666,
+    "end": 56.33333333333333,
+    "source": "recordings/s3/gemini-gate.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "drafts",
+    "start": 56.33333333333333,
+    "end": 64.43333333333332,
+    "source": "recordings/s3/gemini-review.webm",
+    "sourceStart": 0,
+    "sourceSpan": 4.56,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "generations",
+    "start": 64.43333333333332,
+    "end": 72.99999999999999,
+    "source": "recordings/s3/three-generation-review.webm",
+    "sourceStart": 0,
+    "sourceSpan": 4.48,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "results",
+    "start": 72.99999999999999,
+    "end": 85.09999999999998,
+    "source": "recordings/s3/cloud-completed.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "approve",
+    "start": 85.09999999999998,
+    "end": 95.09999999999998,
+    "source": "recordings/s3/approve.mp4",
+    "sourceStart": 7,
+    "sourceSpan": 15,
+    "playbackSpeed": 1.5,
+    "heldFrame": false
+  },
+  {
+    "id": "winner",
+    "start": 95.09999999999998,
+    "end": 100.56666666666665,
+    "source": "recordings/s3/cloud-allocation.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "calm",
+    "start": 100.56666666666665,
+    "end": 111.93333333333331,
+    "source": "recordings/s4/overload.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 10,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "motor",
+    "start": 111.93333333333331,
+    "end": 124.7333333333333,
+    "source": "recordings/s4/targets.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 11.866667,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "consent",
+    "start": 124.7333333333333,
+    "end": 133.06666666666663,
+    "source": "recordings/s4/banner.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 8.266667,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "passport",
+    "start": 133.06666666666663,
+    "end": 140.06666666666663,
+    "source": "recordings/s5/preferences-v2/passport-off-on-off.webm",
+    "sourceStart": 15,
+    "sourceSpan": 10,
+    "playbackSpeed": 1.5,
+    "heldFrame": true
+  },
+  {
+    "id": "agent",
+    "start": 140.06666666666663,
+    "end": 148.06666666666663,
+    "source": "recordings/s5/agent-side-by-side.webm",
+    "sourceStart": 0,
+    "sourceSpan": 10.76,
+    "playbackSpeed": 1.4,
+    "heldFrame": true
+  },
+  {
+    "id": "guard",
+    "start": 148.06666666666663,
+    "end": 156.06666666666663,
+    "source": "recordings/s5/deploy-guard.webm",
+    "sourceStart": 16,
+    "sourceSpan": 11,
+    "playbackSpeed": 1.4,
+    "heldFrame": true
+  },
+  {
+    "id": "easy",
+    "start": 156.06666666666663,
+    "end": 163.79999999999995,
+    "source": "recordings/s6/easy-read-captions.webm",
+    "sourceStart": 0,
+    "sourceSpan": 9,
+    "playbackSpeed": 1.2,
+    "heldFrame": true
+  },
+  {
+    "id": "talk",
+    "start": 163.79999999999995,
+    "end": 171.79999999999995,
+    "source": "recordings/s6/talk-to-buy.webm",
+    "sourceStart": 0,
+    "sourceSpan": 9.96,
+    "playbackSpeed": 1.3,
+    "heldFrame": true
+  },
+  {
+    "id": "selfhost",
+    "start": 171.79999999999995,
+    "end": 181.79999999999995,
+    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+    "sourceStart": 44,
+    "sourceSpan": 16,
+    "playbackSpeed": 1.6,
+    "heldFrame": false
+  },
+  {
+    "id": "selfhostflag",
+    "start": 181.79999999999995,
+    "end": 191.19999999999996,
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "sourceStart": 25,
+    "sourceSpan": 14,
+    "playbackSpeed": 1.5,
+    "heldFrame": true
+  },
+  {
+    "id": "skill",
+    "start": 191.19999999999996,
+    "end": 209.69999999999996,
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 44,
+    "sourceSpan": 37,
+    "playbackSpeed": 2,
+    "heldFrame": false
+  },
+  {
+    "id": "limits",
+    "start": 209.69999999999996,
+    "end": 223.1333333333333,
+    "source": "recordings/s7/site-1-after.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "limits2",
+    "start": 223.1333333333333,
+    "end": 231.36666666666662,
+    "source": "recordings/s8/passport-dark-100.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "close",
+    "start": 231.36666666666662,
+    "end": 238.99999999999994,
+    "source": "recordings/s8/timeline-restored.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  }
+]

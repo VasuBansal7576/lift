@@ -1,0 +1,62 @@
+[
+  {
+    "id": "idea",
+    "start": 0,
+    "end": 8.0,
+    "source": "recordings/s2/worker-real-site.mp4",
+    "sourceStart": 12,
+    "sourceSpan": 8,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  },
+  {
+    "id": "selfhost",
+    "start": 8.0,
+    "end": 18.0,
+    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+    "sourceStart": 44,
+    "sourceSpan": 16,
+    "playbackSpeed": 1.6,
+    "heldFrame": false
+  },
+  {
+    "id": "selfhostflag",
+    "start": 18.0,
+    "end": 27.4,
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "sourceStart": 25,
+    "sourceSpan": 14,
+    "playbackSpeed": 1.5,
+    "heldFrame": true
+  },
+  {
+    "id": "easy",
+    "start": 27.4,
+    "end": 35.13333333333333,
+    "source": "recordings/s6/easy-read-captions.webm",
+    "sourceStart": 0,
+    "sourceSpan": 9,
+    "playbackSpeed": 1.2,
+    "heldFrame": true
+  },
+  {
+    "id": "consent",
+    "start": 35.13333333333333,
+    "end": 43.46666666666667,
+    "source": "recordings/s4/banner.mp4",
+    "sourceStart": 0,
+    "sourceSpan": 8.266667,
+    "playbackSpeed": 1,
+    "heldFrame": true
+  },
+  {
+    "id": "limits2",
+    "start": 43.46666666666667,
+    "end": 51.7,
+    "source": "recordings/s8/passport-dark-100.png",
+    "sourceStart": 0,
+    "sourceSpan": null,
+    "playbackSpeed": 1,
+    "heldFrame": false
+  }
+]

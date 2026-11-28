@@ -95,3 +95,4 @@ export {
   resultsPresent,
   CHANCE_TO_WIN_THRESHOLD,
 } from "./results.ts";
+export { assertProofPageSafe, recordBrowserProof } from "./browser-capture.ts";

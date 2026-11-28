@@ -93,3 +93,5 @@ npx playwright test --config playwright.selfhost.config.ts
 ```
 
 The last check exercises the real shared self-hosted API and Worker using its own temporary feature and ports 4125/4126. Unit tests do not need Docker.
+
+For scripted Playwright capture, `recordBrowserProof({url, outFile: 'proof.webm', run, privateValues})` is exported by the module. It owns a fresh browser/context, scans the actual DOM (including form values, attributes, open shadows and same-origin frames) throughout `run`, and removes aborted output. The `run(page)` callback performs real Playwright input. Run one capture at a time and close it when finished; convert/scan the resulting WebM before publishing. The supplied final clips were captured through the shared preview tab recorder instead.

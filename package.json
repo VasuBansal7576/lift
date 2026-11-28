@@ -17,6 +17,14 @@
     "fleet:estimate": "tsx agent/src/fleet.ts --estimate",
     "site": "tsx scripts/serve-site.ts",
     "dashboard": "tsx scripts/serve-site.ts --dashboard",
+    "selfhost:up": "tsx scripts/selfhost-up.ts",
+    "selfhost:proof-up": "bash scripts/selfhost-proof-up.sh",
+    "selfhost:down": "bash scripts/selfhost-down.sh",
+    "selfhost:dashboard": "tsx scripts/selfhost-dashboard.ts",
+    "selfhost:record": "tsx scripts/selfhost-record-live.ts",
+    "skill:a11y": "tsx scripts/skill-run.ts",
+    "skill:a11y:apply": "tsx scripts/skill-run.ts --apply --start",
+    "skill:tokens": "tsx scripts/skill-tokens.ts",
     "fleet:rebuild": "tsx agent/src/fleet.ts --rebuild",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
@@ -38,7 +46,9 @@
     "eval:l3": "node scripts/l3-eval.mjs",
     "l3:v2:bootstrap": "node scripts/l3-v2-bootstrap.mjs",
     "l3:v2:experiment": "node scripts/l3-v2-experiment.mjs",
-    "test:e2e:l3-v2": "playwright test -c playwright.l3-v2.config.ts --workers=1"
+    "test:e2e:l3-v2": "playwright test -c playwright.l3-v2.config.ts --workers=1",
+    "selfhost:edge": "tsx scripts/selfhost-edge.ts",
+    "skill:measure": "tsx scripts/skill-measure.ts"
   },
   "engines": {
     "node": ">=20"
@@ -50,12 +60,15 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@flagsmith/cli": "^2.0.0",
     "@playwright/test": "^1.51.0",
     "@types/node": "^22.13.10",
+    "@xterm/xterm": "^6.0.0",
     "ajv": "^8.20.0",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.50.0"
+    "wrangler": "^4.50.0",
+    "yaml": "^2.9.1"
   }
 }

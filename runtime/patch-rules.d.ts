@@ -13,6 +13,7 @@ export const MOUNT_ID_RE: RegExp;
 export const INSERT_TAGS: Set<string>;
 export const PATCH_OP_LIMIT: 50;
 export const CSS_MATCH_LIMIT: 50;
+export function redundantControlImage(el: Element, originalAlt: string): boolean;
 export const FORBIDDEN_OP_HOSTS: Set<string>;
 export const INTERACTIVE_ROLES: Set<string>;
 export const LANDMARK_ROLES: Set<string>;

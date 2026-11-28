@@ -28,7 +28,7 @@ function setText(el, value) {
 function renderAgents(state) {
   agentsEl.replaceChildren();
   for (const name of AGENTS) {
-    const event = lastEvent(state.events || [], name);
+    const event = state.roleEvents?.[name] || lastEvent(state.events || [], name);
     const kind = event?.kind || "idle";
     const card = document.createElement("div");
     card.className = `agent ${kind}`;
@@ -109,9 +109,10 @@ function renderResults(state) {
   );
   if (state.timeSaved) {
     const minutes = (state.timeSaved.savedMs / 60000).toFixed(1);
+    const wallMinutes = (state.timeSaved.wallClockMs / 60000).toFixed(1);
     setText(
       document.getElementById("time-saved"),
-      `${minutes} min vs est. manual ${state.timeSaved.manualEstimateMinutes} min (itemised estimate)`,
+      `${minutes} min saved · ${wallMinutes} min wall vs est. manual ${state.timeSaved.manualEstimateMinutes} min (itemised estimate)`,
     );
   }
   resultsEl.replaceChildren();

@@ -4,6 +4,8 @@ import { eventsPath, LIVE_PATH } from "./paths.ts";
 import { redactRecord } from "./secrets.ts";
 import type { AgentName, EventKind, OrchEvent, PersistedState, Phase } from "./types.ts";
 import { assertNever } from "./types.ts";
+import { roleHistory } from "./role-history.ts";
+import type { GenerationRecord } from "./types.ts";
 
 const RESET = "\x1b[0m";
 
@@ -74,7 +76,11 @@ export class EventLog {
   private readonly listeners = new Set<EventListener>();
   snapshot: Omit<PersistedState, "events" | "phase"> | Record<string, unknown> = {};
 
-  constructor(private readonly persist = true) {}
+  constructor(private readonly persist = true, history: readonly OrchEvent[] = []) {
+    // Restore recorded events without re-emitting or appending them a second time.
+    this.events.push(...history);
+    this.seq = history.reduce((seq, event) => Math.max(seq, event.seq), 0);
+  }
 
   on(listener: EventListener): () => void {
     this.listeners.add(listener);
@@ -114,9 +120,10 @@ export class EventLog {
 
   livePayload(): Record<string, unknown> {
     return {
+      ...this.snapshot,
       phase: this.phase,
       events: this.events,
-      ...this.snapshot,
+      roleEvents: roleHistory(this.events, this.snapshot.generations as GenerationRecord[] | undefined),
     };
   }
 

@@ -27,6 +27,7 @@ test("full orchestrator flow against self-hosted Flagsmith", async () => {
   const flagName = `lift_orch_e2e_${Date.now().toString(36)}`;
   try {
     const opts = parseArgv([
+      "--selfhost",
       "--apply",
       "--no-ui",
       "--traffic-n",
@@ -57,7 +58,7 @@ test("full orchestrator flow against self-hosted Flagsmith", async () => {
     expect(gen.visits?.length ?? 0).toBeGreaterThan(0);
 
     if (state.recommendation?.kind === "winner" && gen.flag?.experimentId) {
-      const approveOpts = parseArgv(["--approve", String(gen.flag.experimentId), "--apply", "--no-ui"]);
+      const approveOpts = parseArgv(["--selfhost", "--approve", String(gen.flag.experimentId), "--apply", "--no-ui"]);
       const rolled = await runOrchestrator(approveOpts, {
         approvalIo: {
           isTTY: true,
@@ -69,7 +70,7 @@ test("full orchestrator flow against self-hosted Flagsmith", async () => {
     }
   } finally {
     try {
-      const cleanup = parseArgv(["--cleanup", "--apply", "--no-ui"]);
+      const cleanup = parseArgv(["--selfhost", "--cleanup", "--apply", "--no-ui"]);
       cleanup.flagName = flagName;
       await runOrchestrator(cleanup);
     } catch {

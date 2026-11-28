@@ -95,3 +95,29 @@ npx playwright test --config playwright.selfhost.config.ts
 The last check exercises the real shared self-hosted API and Worker using its own temporary feature and ports 4125/4126. Unit tests do not need Docker.
 
 For scripted Playwright capture, `recordBrowserProof({url, outFile: 'proof.webm', run, privateValues})` is exported by the module. It owns a fresh browser/context, scans the actual DOM (including form values, attributes, open shadows and same-origin frames) throughout `run`, and removes aborted output. The `run(page)` callback performs real Playwright input. Run one capture at a time and close it when finished; convert/scan the resulting WebM before publishing. The supplied final clips were captured through the shared preview tab recorder instead.
+
+### Dashboard lifecycle and local tidy
+
+The Lift dashboard groups flags by explicit description markers: `[lift:active]`,
+`[lift:test]`, and `[lift:archived]`. Test, archived, and unclassified legacy flags
+start collapsed. Unknown names never imply active ownership or permission to
+remove anything. Existing exact owner-provenance descriptions can remain unchanged.
+New edge integrations and skill-created flags carry a marker; interrupted local
+creations are also appended to ignored `selfhost/run-ledger.jsonl` with ID, name,
+origin, project, purpose, and timestamp. Use `lifecycle: "test"` in an edge test
+configuration; reusable integrations default to active.
+
+`npm run selfhost:tidy` is a dry-run. `--apply` deletes only explicitly recorded
+throwaway tests whose **current ID and name both match**, whose description still
+contains `[lift:test]`, and which have no running experiment. Active, archived,
+unknown, mismatched and missing flags stay. Every configured API endpoint must use
+the same loopback origin; there is no remote override and production environments
+are refused. Flagsmith Cloud is never a tidy target.
+
+By default it reads the local creation ledger and skill last-run file. To inspect
+an older local Lift run, pass `--ledger /absolute/path/to/run.log` (repeatable).
+Legacy logs qualify only explicit successful `stale-flag` creation events, never
+all `createdFlags` or flag-name patterns. New structured records qualify only
+`purpose: "throwaway-test"`; recorded origin/project must match this local instance.
+A marker alone is insufficient. Retain logs for interrupted runs; absent provenance
+means a flag stays for manual review. Tidy does not remove experiments or metrics.

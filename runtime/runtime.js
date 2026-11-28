@@ -36,6 +36,7 @@ import {
   isContentEditableHost,
   promoteHostAllowed,
   roleAllowedOnElement,
+  redundantControlImage,
   sanitizeInsertHtml,
   STRUCTURAL_ROLES,
   WATCH_NODE_CAP,
@@ -315,9 +316,8 @@ function applySetAttribute(root, op, index) {
       getComputedStyle(el).visibility === "hidden" || !el.getClientRects().length))
     return { status: "miss", error: `ops[${index}] visible focusable control required` };
   if (attrName === "alt" && op.value === "" && el.getAttribute("alt")?.trim()) {
-    const link = el.closest("a[href]");
-    if (link && !(link.textContent || "").trim() && !link.getAttribute("aria-label")?.trim())
-      return { status: "miss", error: `ops[${index}] cannot erase image-only link name` };
+    if (!redundantControlImage(el, el.getAttribute("alt")))
+      return { status: "miss", error: `ops[${index}] alt is not duplicate visible same-control text` };
   }
   if (attrName.startsWith("data-lift-")) {
     return { status: "miss", error: `ops[${index}] disallowed attribute` };
@@ -2089,9 +2089,8 @@ function monotonicityViolation(root, snapshots, opts) {
       const e = take(live, "changed role");
       if (e) return e;
     }
-    const redundantImage = localTagName(live) === "img" && !before.focusable &&
-      live.getAttribute("alt") === "" && live.closest("a[href]") &&
-      normalizeName(live.closest("a[href]").textContent) === normalizeName(before.name);
+    const redundantImage = !before.focusable && live.getAttribute("alt") === "" &&
+      redundantControlImage(live, before.name);
     if (before.name && !after.name && !redundantImage) {
       const e = take(live, "lost name");
       if (e) return e;
@@ -2428,6 +2427,15 @@ function runGuardCheck(root, spec, snapshots, records, opts) {
   const skipBy = opts && opts.skipBy;
   const onlyNode = opts && opts.onlyNode;
   const guardOpts = { skipBy, onlyNode };
+  for (const op of spec.ops) {
+    if (op.op !== "setAttribute" || op.name !== "alt" || op.value !== "") continue;
+    const { el } = queryOne(root, op.selector);
+    const before = snapshots.find(s => s.el === el);
+    if (before?.name && el?.getAttribute("alt") === "" && !redundantControlImage(el, before.name)) {
+      lastFailNode = el;
+      return "lost redundant alt evidence";
+    }
+  }
   return withRectCache(() => {
     const contrastErr = specContrastError(root, spec, "guard", records, guardOpts);
     if (contrastErr) return contrastErr;
@@ -2618,6 +2626,10 @@ function recordsTouchNode(records, node) {
 }
 
 function attributeGuardViolation(root, spec, snapshots, records, undos, err) {
+  if (err === "lost redundant alt evidence") {
+    undoAll(undos);
+    return "spec";
+  }
   if (isCapacityGuardError(err)) {
     return "page";
   }

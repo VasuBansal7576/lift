@@ -9,6 +9,7 @@ test("real self-hosted flag controls the Worker and served repair", async ({page
   test.setTimeout(120_000);
   const config=JSON.parse(readFileSync("selfhost/edge.example.json","utf8")) as EdgeStarterConfig;
   config.flagName=`lift_edge_e2e_${Date.now()}`;config.workerPort=4125;config.originPort=4126;config.origin="http://127.0.0.1:4126";
+  config.lifecycle="test";
   const lift=createLiftSelfhost(loadSelfhostEnv());
   const stack=await startSelfhostEdge(config,true);
   try {

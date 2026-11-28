@@ -12,6 +12,7 @@ selfhost/.env.proof
 selfhost/flagsmith.env
 selfhost/flagsmith.json
 selfhost/state.json
+selfhost/run-ledger.jsonl
 selfhost/bootstrap-proof.json
 skills/flagsmith-a11y-experiment/last-run.json
 recordings/t3-t4/raw-*

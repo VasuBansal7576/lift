@@ -7,6 +7,9 @@ export const L3_STYLE = `
 #lift-l3-banner button{max-width:100%;white-space:normal;overflow-wrap:anywhere;flex:0 1 auto}
 [data-lift-l3-ui] button{font:inherit!important;color:#fff!important;background:#244c62!important;border:2px solid #244c62!important;border-radius:6px;padding:8px 12px!important;margin:4px;min-height:44px;cursor:pointer}
 [data-lift-l3-ui] button:focus-visible{outline:3px solid #ab4c00!important;outline-offset:3px}
+[data-lift-l3-ui]{--lift-ink:#172638;--lift-surface:#fff;--lift-accent:#244c62;color:var(--lift-ink)!important;background:var(--lift-surface)!important;border-color:var(--lift-accent)!important;color-scheme:light}
+[data-lift-l3-ui] button{background:var(--lift-accent)!important;border-color:var(--lift-accent)!important;touch-action:manipulation}
+@media(prefers-color-scheme:dark){[data-lift-l3-ui]{--lift-ink:#eef5f3;--lift-surface:#192c35;--lift-accent:#b3dcf2;color-scheme:dark}[data-lift-l3-ui] button{color:#172638!important}[data-lift-l3-ui] button:focus-visible{outline-color:#ffbf75!important}}
 html[data-lift-l3-overload] *,html[data-lift-l3-overload] *::before,html[data-lift-l3-overload] *::after{animation-play-state:paused!important;scroll-behavior:auto!important;transition-duration:0s!important}
 html[data-lift-l3-reading_difficulty] :is(main,article,[role=main]) :is(p,li){line-height:1.8!important;letter-spacing:.035em!important;word-spacing:.12em!important;max-width:70ch}
 html[data-lift-l3-motor_difficulty] :is(button,a,input,select,[role=button],summary){min-height:44px!important;min-width:44px!important;touch-action:manipulation}

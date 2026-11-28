@@ -3,6 +3,8 @@ import { AdminCli, AdminHttp, listResults, type FetchFn } from "./http.ts";
 import { parseSdkFlags, type LiftFlag } from "./flags.ts";
 import type { SelfhostEnv } from "./env.ts";
 import { flagsmithApi, runFlagsmith, type CliResult } from "./cli.ts";
+import { recordLocalFlag } from "./run-ledger.ts";
+import { flagGroup } from "./tidy.ts";
 
 export interface SelfhostOptions {
   apiUrl: string;
@@ -38,6 +40,7 @@ export interface MvOptionRecord {
 export interface FeatureRecord {
   id: number;
   name: string;
+  description?: string;
   type?: string;
   multivariate_options?: Array<{
     id: number;
@@ -164,6 +167,10 @@ export class LiftSelfhost {
       const extra = parseSdkFlags(expanded);
       const merged = new Map(sdk.map((f) => [f.name, f]));
       for (const flag of extra) merged.set(flag.name, { ...merged.get(flag.name), ...flag, type: merged.get(flag.name)?.type ?? flag.type });
+      try {
+        const metadata = new Map((await this.listFeatures()).map(f => [f.id, f]));
+        for (const flag of merged.values()) flag.description = metadata.get(flag.id)?.description ?? "";
+      } catch { /* Keep expanded states if lifecycle metadata is unavailable. */ }
       return [...merged.values()];
     } catch {
       return sdk;
@@ -186,12 +193,23 @@ export class LiftSelfhost {
     return listResults<FeatureRecord>(data).find((f) => f.name === name) ?? null;
   }
 
+  async listFeatures(): Promise<FeatureRecord[]> {
+    const rows: FeatureRecord[] = [];
+    for (let page = 1; page <= 100; page++) {
+      const payload = await this.requireAdmin().get<unknown>(`/projects/${this.projectId}/features/?page=${page}`);
+      rows.push(...listResults<FeatureRecord>(payload));
+      if (Array.isArray(payload) || !(payload as {next?: unknown})?.next) return rows;
+    }
+    throw Error("Feature metadata pagination exceeds budget");
+  }
+
   async createMultivariateFlag(name: string, description: string): Promise<FeatureRecord> {
     const existing = await this.findFeature(name);
     if (existing) {
       await this.ensureTreatmentKey(existing);
       return existing;
     }
+    if (flagGroup(description) === "unclassified") description = "[lift:active] " + description;
     if (this.management === "cli") {
       const created = await runFlagsmith(["feature", "create", name, "--value", "control", "--enabled", "--description", description, "--json", "--no-input"], {
         apiUrl: this.cliApiUrl, apiKey: this.adminToken, project: this.projectId,
@@ -199,6 +217,7 @@ export class LiftSelfhost {
       if (!created.ok) throw new Error(`feature create failed: ${created.stderr}`);
       const feature = await this.findFeature(name);
       if (!feature) throw new Error("CLI create returned without creating the feature");
+      recordLocalFlag({id:feature.id,name:feature.name,purpose:flagGroup(description)==="test"?"throwaway-test":"active",apiOrigin:new URL(this.apiUrl).origin,projectId:this.projectId});
       await this.ensureTreatmentKey(feature);
       return feature;
     }
@@ -217,6 +236,7 @@ export class LiftSelfhost {
         },
       ],
     });
+    recordLocalFlag({id:created.id,name:created.name,purpose:flagGroup(description)==="test"?"throwaway-test":"active",apiOrigin:new URL(this.apiUrl).origin,projectId:this.projectId});
     await this.ensureTreatmentKey(created);
     return created;
   }

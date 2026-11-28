@@ -79,6 +79,17 @@ export const INSERT_TAGS = new Set([
 export const PATCH_OP_LIMIT = 50;
 export const CSS_MATCH_LIMIT = 50;
 
+/** Existing alt may be cleared only when visible text in its own control
+ * supplies the same name. Also used during the runtime's mutation guard. */
+export function redundantControlImage(el, originalAlt) {
+  if (el.localName !== "img" || el.tabIndex >= 0) return false;
+  const control = el.closest('a[href],button,[role="button"],[role="link"]');
+  if (!control || control.closest('[hidden],[inert],[aria-hidden="true"]')) return false;
+  const text = control.innerText;
+  const normalize = value => String(value || "").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+  return !!normalize(originalAlt) && normalize(text) === normalize(originalAlt);
+}
+
 const SET_ATTR_NAMES = new Set([
   "tabindex",
   "role",

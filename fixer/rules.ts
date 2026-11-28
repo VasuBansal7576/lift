@@ -251,7 +251,7 @@ export function fallbackOps(
         );
     }
     if (c.rules.alt && e.redundantAlt)
-      attr(e.selector, "alt", "", "decorative: exact duplicate of visible same-link text");
+      attr(e.selector, "alt", "", "decorative: exact duplicate of visible same-control text");
     if (c.rules.labels && e.mainCandidate)
       attr(e.selector, "role", "main", "unique heading and majority of page text in an unlandmarked container");
     if (c.rules.keyboard && e.hiddenFocusable)

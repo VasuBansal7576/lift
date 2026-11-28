@@ -15,6 +15,7 @@ export interface LiftFlag {
   variants: LiftFlagVariant[];
   status: LiftFlagStatus;
   managed: boolean;
+  description?: string;
 }
 
 const MANAGED = /^(lift_|checkout_|a11y_|signup_|pricing_|newsletter_|donate_|booking_|login_|search_)/;

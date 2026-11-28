@@ -1,0 +1,184 @@
+{
+  "source": "Accepted S3 approved-state.json; headline-only excerpt, generation flags retained to test completed-run selection",
+  "sourceSha256": "a6f6b07917d6e2edf969c14687e7034bb2b025b2e24a42ba4afc9adc100c7da6",
+  "state": {
+    "phase": "complete",
+    "startedAt": "2026-11-28T17:17:37.340Z",
+    "finishedAt": "2026-11-28T17:58:09.790Z",
+    "timeSaved": {
+      "wallClockMs": 2432450,
+      "manualEstimateMs": 25500000,
+      "manualEstimateMinutes": 425,
+      "savedMs": 23067550
+    },
+    "flag": {
+      "dryRun": false,
+      "flagName": "lift_orch_evo_mx0ob4ql",
+      "flagId": 308337,
+      "metricId": 580,
+      "metricEvent": "checkout_completed",
+      "experimentId": 1739,
+      "experimentName": "Lift orch g1 lift_orch_evo_mx0ob4ql",
+      "variants": [
+        {
+          "key": "g1-v7",
+          "specId": "g1-v7",
+          "optionId": 38725,
+          "title": "g1-v7"
+        }
+      ],
+      "controlKey": "control",
+      "dashboardUrl": "https://app.flagsmith.com/project/56470/environment/LA6mpev9Bggh3nyPCZVsUg/experiments/1739",
+      "usedCli": false
+    },
+    "generations": [
+      {
+        "generation": 1,
+        "flag": {
+          "dryRun": false,
+          "flagName": "lift_orch_evo_mx0ob4ql",
+          "flagId": 308337,
+          "metricId": 580,
+          "metricEvent": "checkout_completed",
+          "experimentId": 1739,
+          "experimentName": "Lift orch g1 lift_orch_evo_mx0ob4ql",
+          "variants": [
+            {
+              "key": "g1-v1",
+              "specId": "g1-v1",
+              "optionId": 38720,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g1-v3",
+              "specId": "g1-v3",
+              "optionId": 38721,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g1-v4",
+              "specId": "g1-v4",
+              "optionId": 38723,
+              "title": "TEMPLATE FALLBACK 2: labels, contrast, target spacing 2"
+            },
+            {
+              "key": "g1-v5",
+              "specId": "g1-v5",
+              "optionId": 38724,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g1-v7",
+              "specId": "g1-v7",
+              "optionId": 38725,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g1-v8",
+              "specId": "g1-v8",
+              "optionId": 38726,
+              "title": "TEMPLATE FALLBACK 2: labels, contrast, target spacing 2"
+            },
+            {
+              "key": "g1-v9",
+              "specId": "g1-v9",
+              "optionId": 38727,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            }
+          ],
+          "controlKey": "control",
+          "dashboardUrl": "http://127.0.0.1:8000/project/56470/environment/LA6mpev9Bggh3nyPCZVsUg/experiments/1739",
+          "usedCli": false
+        }
+      },
+      {
+        "generation": 2,
+        "flag": {
+          "dryRun": false,
+          "flagName": "lift_orch_evo_mx0ob4ql_g2",
+          "flagId": 308343,
+          "metricId": 580,
+          "metricEvent": "checkout_completed",
+          "experimentId": 1744,
+          "experimentName": "Lift orch g2 lift_orch_evo_mx0ob4ql_g2 (Control = gen-1 champion g1-v7)",
+          "variants": [
+            {
+              "key": "g2-v1",
+              "specId": "g2-v1",
+              "optionId": 38732,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g2-v5",
+              "specId": "g2-v5",
+              "optionId": 38733,
+              "title": "Improve checkout for keyboard and screen reader users"
+            },
+            {
+              "key": "g2-v9",
+              "specId": "g2-v9",
+              "optionId": 38734,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            }
+          ],
+          "controlKey": "control",
+          "dashboardUrl": "https://app.flagsmith.com/project/56470/environment/LA6mpev9Bggh3nyPCZVsUg/experiments/1744",
+          "usedCli": false
+        }
+      },
+      {
+        "generation": 3,
+        "flag": {
+          "dryRun": false,
+          "flagName": "lift_orch_evo_mx0ob4ql_g3",
+          "flagId": 308353,
+          "metricId": 580,
+          "metricEvent": "checkout_completed",
+          "experimentId": 1748,
+          "experimentName": "Lift orch g3 lift_orch_evo_mx0ob4ql_g3 (Control = gen-2 champion g1-v7)",
+          "variants": [
+            {
+              "key": "g3-v1",
+              "specId": "g3-v1",
+              "optionId": 38742,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g3-v2",
+              "specId": "g3-v2",
+              "optionId": 38743,
+              "title": "TEMPLATE FALLBACK 2: labels, contrast, target spacing 2"
+            },
+            {
+              "key": "g3-v3",
+              "specId": "g3-v3",
+              "optionId": 38744,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g3-v4",
+              "specId": "g3-v4",
+              "optionId": 38745,
+              "title": "TEMPLATE FALLBACK 2: labels, contrast, target spacing 2"
+            },
+            {
+              "key": "g3-v5",
+              "specId": "g3-v5",
+              "optionId": 38746,
+              "title": "TEMPLATE FALLBACK 1: labels, contrast, target spacing 1"
+            },
+            {
+              "key": "g3-v6",
+              "specId": "g3-v6",
+              "optionId": 38747,
+              "title": "TEMPLATE FALLBACK 2: labels, contrast, target spacing 2"
+            }
+          ],
+          "controlKey": "control",
+          "dashboardUrl": "https://app.flagsmith.com/project/56470/environment/LA6mpev9Bggh3nyPCZVsUg/experiments/1748",
+          "usedCli": false
+        }
+      }
+    ]
+  }
+}

@@ -21,6 +21,7 @@
     "selfhost:proof-up": "bash scripts/selfhost-proof-up.sh",
     "selfhost:down": "bash scripts/selfhost-down.sh",
     "selfhost:dashboard": "tsx scripts/selfhost-dashboard.ts",
+    "selfhost:tidy": "tsx scripts/selfhost-tidy.ts",
     "selfhost:record": "tsx scripts/selfhost-record-live.ts",
     "skill:a11y": "tsx scripts/skill-run.ts",
     "skill:a11y:apply": "tsx scripts/skill-run.ts --apply --start",

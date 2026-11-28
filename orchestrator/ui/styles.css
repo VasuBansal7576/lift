@@ -101,6 +101,7 @@ body {
 .agent .step {
   margin-top: 6px;
   font-size: 13px;
+  overflow-wrap: anywhere;
 }
 .agent.pass {
   border-color: var(--pass);

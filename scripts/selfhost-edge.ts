@@ -16,8 +16,9 @@ import { waitHttpOk } from "../selfhost/src/docker.ts";
 import { REPO_ROOT } from "../selfhost/src/paths.ts";
 import { validateSpecFile, putSpecToLocalKv } from "../edge/put-spec.ts";
 import { printJson } from "../selfhost/src/redact.ts";
+import { recordLocalFlag } from "../selfhost/src/run-ledger.ts";
 
-export type EdgeStarterConfig = { flagName: string; specFile: string; specId: string; origin: string; originPort?: number; workerPort: number; gatePath: string; treatmentPercent: number; evalTimeoutMs: number };
+export type EdgeStarterConfig = { flagName: string; specFile: string; specId: string; origin: string; originPort?: number; workerPort: number; gatePath: string; treatmentPercent: number; evalTimeoutMs: number; lifecycle?: "active" | "test" };
 
 export async function startSelfhostEdge(config: EdgeStarterConfig, apply = false) {
   const env = loadSelfhostEnv();
@@ -30,11 +31,14 @@ export async function startSelfhostEdge(config: EdgeStarterConfig, apply = false
   if (!Number.isFinite(config.treatmentPercent) || config.treatmentPercent < 0 || config.treatmentPercent > 100) throw new Error("treatmentPercent must be 0..100");
   const admin = new AdminHttp(env.adminApiUrl,env.adminToken);
   let feature = await lift.findFeature(config.flagName);
-  if (!feature) feature = await admin.post(`/projects/${env.projectId}/features/`, {
+  if (!feature) {
+    feature = await admin.post(`/projects/${env.projectId}/features/`, {
     name:config.flagName,default_enabled:true,initial_value:"control",type:"MULTIVARIATE",
-    description:"Local Lift edge starter; axe-gated before allocation",
+    description:`[lift:${config.lifecycle ?? "active"}] Local Lift edge starter; axe-gated before allocation`,
     multivariate_options:[{type:"unicode",string_value:config.specId,key:"treatment",default_percentage_allocation:0}],
   });
+    recordLocalFlag({id:feature!.id,name:feature!.name,purpose:config.lifecycle === "test" ? "throwaway-test" : "active",apiOrigin:new URL(env.apiUrl).origin,projectId:env.projectId});
+  }
   let options = await lift.listMvOptions(feature!.id);
   const unkeyed = options.find(o => o.string_value === config.specId && !o.key);
   if (unkeyed) {

@@ -412,7 +412,7 @@ async function main(): Promise<number> {
     const staleName = `lift_a11y_stale_${Date.now()}`;
     let stale;
     try {
-      stale = await createFlagViaCliOrApi(lift, ctx, staleName, "stale flag for cleanup demo");
+      stale = await createFlagViaCliOrApi(lift, ctx, staleName, "[lift:test] stale flag for cleanup demo");
     } catch (err) {
       printJson({
         ok: false,

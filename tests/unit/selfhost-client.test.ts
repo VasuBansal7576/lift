@@ -378,7 +378,8 @@ exit 0
     window.eval(script);
     await window.happyDOM.waitUntilComplete();
     const rows = window.document.getElementById("rows");
-    expect(rows?.textContent).toContain("checkout_a11y");
+    expect(window.document.getElementById("archive-rows")?.textContent).toContain("checkout_a11y");
+    expect(window.document.getElementById("archive")?.hasAttribute("open")).toBe(false);
     expect(window.document.querySelector("img")).toBeNull();
   });
 
@@ -398,7 +399,8 @@ exit 0
               value: "control",
               variants: [],
               status: "experimenting",
-              managed: true,
+              managed: false,
+              group: "active",
             },
           ],
         }),

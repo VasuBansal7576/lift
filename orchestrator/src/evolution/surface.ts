@@ -9,7 +9,7 @@ import type { TaskContract } from "./config.ts";
 export async function installRuntime(page: Page): Promise<void> {
   await page.route("**/__lift-evolution-runtime/*.js", async (route) => {
     const name = new URL(route.request().url()).pathname.split("/").pop()!;
-    if (!["runtime.js", "patch-rules.js", "css-typed.js"].includes(name))
+    if (!["runtime.js", "patch-rules.js", "css-typed.js", "activation-observer.js"].includes(name))
       return route.abort();
     await route.fulfill({
       contentType: "text/javascript",

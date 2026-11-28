@@ -2,6 +2,7 @@ import { collectDom } from "../fixer/dom.ts";
 import { fallbackOps } from "../fixer/rules.ts";
 import config from "../fixer/config.json" with { type: "json" };
 import { applyPatchSpec } from "../runtime/runtime.js";
+import { applyPresentation } from "./presentation.ts";
 import { readingAid } from "./plain-language.ts";
 import { createResponses, extractSummary } from "../runtime/l3-responses.js";
 import { preferences, sessionTraits } from "./preferences.ts";
@@ -50,6 +51,7 @@ async function start() {
       "Site CSP blocked Passport styling. No repairs applied; original page retained.";
     return;
   }
+  const originalWidth = document.documentElement.scrollWidth;
   const before = await axe.run(document, {
     elementRef: true,
     runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
@@ -120,20 +122,19 @@ async function start() {
   const extra = document.createElement("style");
   // User-requested presentation, separate from machine-generated repairs. Reversible with one Undo.
   extra.textContent = [
-    p.largerText
-      ? "html{font-size:125%!important} :is(p,li,input,textarea,select,button){font-size:max(1rem,18px)!important}"
-      : "",
-    p.focusBoost
-      ? ":focus-visible{outline:3px solid #a04a00!important;outline-offset:3px!important;box-shadow:0 0 0 6px white!important}"
-      : "",
     p.contrast !== "original"
       ? `:is(body,main,article,section,p,li,h1,h2,h3,header,footer,nav,label){color:${p.contrast === "high" ? "#111111" : "#293b36"}!important;background-color:${p.contrast === "high" ? "#ffffff" : "#f2eee3"}!important}`
       : "",
   ].join("\n");
   document.head.append(extra);
+  let presentation: ReturnType<typeof applyPresentation> | undefined;
+  let undoButton: HTMLButtonElement | undefined;
   const stop = () => {
     if (stopped) return;
     stopped = true;
+    window.removeEventListener("pagehide", stop);
+    presentation?.undo();
+    undoButton?.remove();
     extra.remove();
     responses.destroy();
     applied.undo?.();
@@ -166,28 +167,34 @@ async function start() {
       readingAid(extractSummary(document));
     document.getElementById("lift-l3-banner")?.append(aid);
   }
+  presentation = applyPresentation(document, p);
   const preferenceGate = await axe.run(document, {
     elementRef: true,
     runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
   });
-  if (
-    preferenceGate.violations.some((v) =>
-      v.nodes.some((n) => !keys.has(key(v.id, n))),
-    )
-  ) {
+  const overflowed =
+    document.documentElement.scrollWidth >
+    Math.max(innerWidth, originalWidth) + 1;
+  const newRules = preferenceGate.violations.filter((v) =>
+    v.nodes.some((n) => !keys.has(key(v.id, n))),
+  );
+  if (overflowed || newRules.length) {
     stop();
     message =
       "Presentation safety gate rejected adaptations: " +
-      preferenceGate.violations
-        .filter((v) => v.nodes.some((n) => !keys.has(key(v.id, n))))
-        .map(
+      [
+        ...(overflowed
+          ? ["New horizontal overflow; original layout restored"]
+          : []),
+        ...newRules.map(
           (v) => v.id + ":" + v.nodes.map((n) => n.target.join("|")).join("; "),
-        )
-        .join(", ") +
+        ),
+      ].join(", ") +
       ". Original page retained.";
     return;
   }
   const undo = document.createElement("button");
+  undoButton = undo;
   undo.type = "button";
   undo.textContent = "Undo Passport for this page";
   undo.addEventListener("click", () => {
@@ -220,10 +227,24 @@ async function start() {
   }
   window.addEventListener("pagehide", stop, { once: true });
 }
-start().catch(() => {
+function failed() {
   try {
     rollback?.();
   } catch {}
   message =
     "Passport could not complete its safety gate; no success claimed. Refresh for original page.";
+}
+let queue = Promise.resolve();
+function schedule() {
+  queue = queue
+    .then(async () => {
+      rollback?.();
+      rollback = undefined;
+      await start();
+    })
+    .catch(failed);
+}
+chrome.storage.onChanged.addListener((changes: any, area: string) => {
+  if (area === "local" && changes.preferences) schedule();
 });
+schedule();

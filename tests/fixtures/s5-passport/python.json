@@ -1,0 +1,10 @@
+{
+  "sourceUrl": "https://www.python.org/",
+  "capturedAt": "2026-11-28T19:27:23.012Z",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "htmlSha256": "5cce9962f7e611d564132ef5b487789d69a3943d8dff10d2b13fe8e6ed800a43",
+  "method": "Actual public rendered DOM plus author CSS; scripts/frames removed. Replay blocks network. No Passport or fixture-specific author style changes."
+}

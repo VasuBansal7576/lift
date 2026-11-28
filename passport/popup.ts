@@ -25,13 +25,12 @@ form.addEventListener("submit", async (e) => {
       }),
   );
   await chrome.storage.local.set({ preferences: preferences(raw) });
-  status.textContent = "Saved on this device. Refresh open pages to apply.";
+  status.textContent = "Saved on this device. Applying to open pages.";
 });
 document.getElementById("reset")!.addEventListener("click", async () => {
   await chrome.storage.local.remove("preferences");
   display(defaults);
-  status.textContent =
-    "Preferences reset. Refresh open pages to restore the original view.";
+  status.textContent = "Preferences reset. Applying defaults to open pages.";
 });
 chrome.tabs.query({ currentWindow: true }).then(async (tabs: any[]) => {
   // Also support opening the popup document as a diagnostic tab: inspect the

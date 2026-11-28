@@ -1,7 +1,7 @@
 import { parseArgs, flagString } from "../selfhost/src/args.ts";
 import { createLiftSelfhost } from "../selfhost/src/client.ts";
 import { loadSelfhostEnv } from "../selfhost/src/env.ts";
-import { printJson } from "../selfhost/src/redact.ts";
+import { printJson } from "../selfhost/src/skill-output.ts";
 import {
   createExperimentViaApi,
   guardApply,

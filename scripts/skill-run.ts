@@ -8,7 +8,8 @@ import { parseArgs, flagBool, flagString } from "../selfhost/src/args.ts";
 import { compareAxeGate, type AxeViolationSummary, type GateResult } from "../selfhost/src/axe-gate.ts";
 import { createLiftSelfhost, type ExperimentRecord, type LiftSelfhost } from "../selfhost/src/client.ts";
 import { loadSelfhostEnv } from "../selfhost/src/env.ts";
-import { printJson, redactSecrets } from "../selfhost/src/redact.ts";
+import { redactSecrets } from "../selfhost/src/redact.ts";
+import { printJson } from "../selfhost/src/skill-output.ts";
 import { writeSiteConfigForSelfhost } from "../selfhost/src/site-config.ts";
 import {
   assertApprovalCommand,

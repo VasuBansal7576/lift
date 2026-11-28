@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
-cd "$ROOT"
-exec npx tsx "$ROOT/scripts/skill-cleanup.ts" "$@"
+cd "$(dirname "$0")/../../.."
+exec npx tsx scripts/skill-cleanup.ts "$@"

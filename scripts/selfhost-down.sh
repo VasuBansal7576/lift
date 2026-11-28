@@ -9,10 +9,10 @@ if ! docker info >/dev/null 2>&1; then
   echo "docker info failed. Start Docker as this user and retry. VM-only tip: if compose DNS fails, set net.bridge.bridge-nf-call-iptables=0 manually."
   exit 1
 fi
-ENV_FILE="$ROOT/selfhost/.env"
+ENV_FILE="$HOME/.config/lift/lift.env"
 if [[ -f "$ENV_FILE" ]]; then
   docker compose -f "$ROOT/selfhost/docker-compose.yml" --env-file "$ENV_FILE" --project-name lift-selfhost down
 else
-  echo "selfhost/.env missing; compose down without --env-file"
+  echo "~/.config/lift/lift.env missing; compose down without --env-file"
   docker compose -f "$ROOT/selfhost/docker-compose.yml" --project-name lift-selfhost down || true
 fi

@@ -1,3 +1,4 @@
+import { redactSecrets } from "./redact.ts";
 import { createServer, type Server } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
@@ -33,7 +34,7 @@ export async function serveDir(
         res.end(body);
       } catch (err) {
         res.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
-        res.end(JSON.stringify({ error: err instanceof Error ? err.message : String(err) }));
+        res.end(JSON.stringify({ error: redactSecrets(err instanceof Error ? err.message : String(err)) }));
       }
       return;
     }

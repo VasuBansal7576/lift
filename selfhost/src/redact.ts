@@ -16,8 +16,13 @@ const CONFIGURED_SECRET_ENV = [
   "FLAGSMITH_ADMIN_API_TOKEN",
 ] as const;
 
+const runtimeSecrets = new Set<string>();
+export function registerSecrets(values: readonly string[]): void {
+  for (const value of values) if (value.length >= 4) runtimeSecrets.add(value);
+}
+
 function configuredSecretValues(): string[] {
-  const values: string[] = [];
+  const values: string[] = [...runtimeSecrets];
   for (const name of CONFIGURED_SECRET_ENV) {
     const value = process.env[name];
     if (value && value.length >= 4) values.push(value);

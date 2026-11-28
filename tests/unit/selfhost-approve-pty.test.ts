@@ -13,18 +13,23 @@ function runWithScript(
   opts: { tty: boolean } = { tty: true },
 ): Promise<{ code: number; output: string }> {
   return new Promise((resolvePromise) => {
-    const command = `npx tsx ${JSON.stringify(cli)} --experiment-id 7 --out ${JSON.stringify(outFile)}`;
-    const child = spawn("script", ["-qefc", command, "/dev/null"], {
+    const child = spawn("python3", ["-u", "scripts/pty-bridge.py", process.execPath, "node_modules/tsx/dist/cli.mjs", cli, "--experiment-id", "7", "--out", outFile], {
       cwd: ROOT,
       stdio: ["pipe", "pipe", "pipe"],
     });
     let output = "";
     let sent = false;
+    let pending = "";
     const onChunk = (buf: Buffer) => {
-      output += buf.toString();
+      pending += buf.toString();
+      let at;
+      while ((at = pending.indexOf("\n")) >= 0) {
+        const line = pending.slice(0, at); pending = pending.slice(at + 1);
+        output += Buffer.from(JSON.parse(line).output, "base64").toString();
+      }
       if (opts.tty && typed !== null && !sent && (output.includes("Type exactly:") || output.includes("chance_to_win"))) {
         sent = true;
-        child.stdin?.write(typed);
+        child.stdin?.write(`${JSON.stringify({ input: Buffer.from(typed).toString("base64") })}\n`);
       }
     };
     child.stdout?.on("data", onChunk);
@@ -41,9 +46,10 @@ function runWithScript(
 
 function runNoTty(outFile: string): Promise<{ code: number; output: string }> {
   return new Promise((resolvePromise) => {
-    const child = spawn("setsid", ["npx", "tsx", cli, "--experiment-id", "7", "--out", outFile], {
+    const child = spawn(process.execPath, ["node_modules/tsx/dist/cli.mjs", cli, "--experiment-id", "7", "--out", outFile], {
       cwd: ROOT,
       stdio: ["ignore", "pipe", "pipe"],
+      detached: true,
     });
     let output = "";
     child.stdout?.on("data", (buf: Buffer) => {

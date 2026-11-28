@@ -1,4 +1,5 @@
-import { AdminHttp, listResults, type FetchFn } from "./http.ts";
+import { registerSecrets, redactSecrets } from "./redact.ts";
+import { AdminCli, AdminHttp, listResults, type FetchFn } from "./http.ts";
 import { parseSdkFlags, type LiftFlag } from "./flags.ts";
 import type { SelfhostEnv } from "./env.ts";
 import { flagsmithApi, runFlagsmith, type CliResult } from "./cli.ts";
@@ -16,6 +17,7 @@ export interface SelfhostOptions {
   environmentId?: string;
   environmentName?: string;
   fetchImpl?: FetchFn;
+  management?: "http" | "cli";
 }
 
 export interface HealthStatus {
@@ -85,6 +87,7 @@ export interface ExperimentRecord {
  * ```
  */
 export class LiftSelfhost {
+  readonly management: "http" | "cli";
   readonly apiUrl: string;
   readonly adminApiUrl: string;
   readonly cliApiUrl: string;
@@ -97,6 +100,8 @@ export class LiftSelfhost {
   private readonly fetchImpl: FetchFn;
 
   constructor(opts: SelfhostOptions) {
+    registerSecrets([opts.environmentKey,opts.adminToken ?? "",opts.serverKey ?? ""]);
+    this.management = opts.management ?? "http";
     this.apiUrl = opts.apiUrl.replace(/\/?$/, "/");
     this.adminApiUrl = (opts.adminApiUrl || opts.apiUrl).replace(/\/?$/, "/");
     this.cliApiUrl = (opts.cliApiUrl || this.adminApiUrl.replace(/\/api\/v1\/$/i, "")).replace(/\/+$/, "");
@@ -107,7 +112,9 @@ export class LiftSelfhost {
     this.adminToken = opts.adminToken ?? "";
     this.fetchImpl = opts.fetchImpl ?? fetch;
     if (this.adminToken) {
-      this.admin = new AdminHttp(this.adminApiUrl, this.adminToken, this.fetchImpl);
+      this.admin = this.management === "cli"
+        ? new AdminCli({ apiUrl: new URL(this.adminApiUrl).origin, apiKey: this.adminToken, project: this.projectId, environment: this.environmentKey }, new URL(this.adminApiUrl).pathname.replace(/\/+$/, ""))
+        : new AdminHttp(this.adminApiUrl, this.adminToken, this.fetchImpl);
     }
   }
 
@@ -136,31 +143,25 @@ export class LiftSelfhost {
       },
     });
     const text = await res.text();
-    if (!res.ok) throw new Error(`GET flags -> ${res.status}: ${text.slice(0, 400)}`);
+    if (!res.ok) throw new Error(redactSecrets(`GET flags -> ${res.status}: ${text.slice(0, 400)}`));
     const sdk = parseSdkFlags(JSON.parse(text) as unknown);
     if (!this.admin || !this.projectId) return sdk;
     try {
       const states = listResults<Record<string, unknown>>(
         await this.admin.get(`/environments/${this.environmentKey}/featurestates/`),
       );
-      const byName = new Map(sdk.map((f) => [f.name, f]));
-      const extra = parseSdkFlags(
-        states.map((row) => {
-          const feature = row.feature;
-          const name =
-            feature && typeof feature === "object"
-              ? String((feature as { name?: string }).name ?? "")
-              : "";
-          const sdkRow = byName.get(name);
-          return {
-            ...row,
-            feature:
-              feature && typeof feature === "object"
-                ? { ...(feature as object), type: sdkRow?.type ?? (feature as { type?: string }).type }
-                : { name, type: sdkRow?.type ?? "MULTIVARIATE" },
-          };
-        }),
-      );
+      const byId = new Map(sdk.map(flag => [flag.id,flag]));
+      const expanded = await Promise.all(states.map(async row => {
+        const rawFeature = row.feature;
+        const featureId = typeof rawFeature === "number" ? rawFeature : Number((rawFeature as {id?:number})?.id);
+        const fromSdk = byId.get(featureId);
+        const feature = typeof rawFeature === "object" ? rawFeature : {id:featureId,name:fromSdk?.name,type:fromSdk?.type};
+        const values = Array.isArray(row.multivariate_feature_state_values) ? row.multivariate_feature_state_values as Record<string,unknown>[] : [];
+        const needsOptions = values.some(value => typeof value.multivariate_feature_option === "number");
+        const options = needsOptions ? await this.listMvOptions(featureId) : [];
+        return {...row,feature,multivariate_feature_state_values:values.map(value=>({...value,multivariate_feature_option:typeof value.multivariate_feature_option === "number" ? options.find(option=>option.id===value.multivariate_feature_option) : value.multivariate_feature_option}))};
+      }));
+      const extra = parseSdkFlags(expanded);
       const merged = new Map(sdk.map((f) => [f.name, f]));
       for (const flag of extra) merged.set(flag.name, { ...merged.get(flag.name), ...flag, type: merged.get(flag.name)?.type ?? flag.type });
       return [...merged.values()];
@@ -190,6 +191,16 @@ export class LiftSelfhost {
     if (existing) {
       await this.ensureTreatmentKey(existing);
       return existing;
+    }
+    if (this.management === "cli") {
+      const created = await runFlagsmith(["feature", "create", name, "--value", "control", "--enabled", "--description", description, "--json", "--no-input"], {
+        apiUrl: this.cliApiUrl, apiKey: this.adminToken, project: this.projectId,
+      });
+      if (!created.ok) throw new Error(`feature create failed: ${created.stderr}`);
+      const feature = await this.findFeature(name);
+      if (!feature) throw new Error("CLI create returned without creating the feature");
+      await this.ensureTreatmentKey(feature);
+      return feature;
     }
     const created = await this.requireAdmin().post<FeatureRecord>(`/projects/${this.projectId}/features/`, {
       name,
@@ -282,7 +293,10 @@ export class LiftSelfhost {
       },
     );
     const via: "cli" | "admin_api" = cli.ok ? "cli" : "admin_api";
-    if (via !== "cli") await this.setTreatmentWeightAdmin(flagName, weight);
+    if (via !== "cli") {
+      if (this.management === "cli") throw new Error(`flag update failed: ${cli.stderr}`);
+      await this.setTreatmentWeightAdmin(flagName, weight);
+    }
     await this.assertTreatmentWeight(flagName, weight);
     return { via, flag: flagName, percent: weight };
   }
@@ -618,7 +632,7 @@ export class LiftSelfhost {
   }
 }
 
-export function createLiftSelfhost(env: SelfhostEnv, fetchImpl?: FetchFn): LiftSelfhost {
+export function createLiftSelfhost(env: SelfhostEnv, fetchImpl?: FetchFn, management: "http" | "cli" = "http"): LiftSelfhost {
   return new LiftSelfhost({
     apiUrl: env.apiUrl,
     adminApiUrl: env.adminApiUrl,
@@ -632,5 +646,6 @@ export function createLiftSelfhost(env: SelfhostEnv, fetchImpl?: FetchFn): LiftS
     environmentId: env.environmentId,
     environmentName: env.environmentName,
     fetchImpl,
+    management,
   });
 }

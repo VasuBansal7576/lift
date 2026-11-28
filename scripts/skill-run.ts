@@ -134,6 +134,7 @@ async function scanServedVariant(
         const text = document.getElementById("flag-status")?.textContent ?? "";
         return text.includes("=") && !text.includes("Waiting");
       },
+      null,
       { timeout: 30_000 },
     );
     const status = (await page.locator("#flag-status").textContent()) ?? "";
@@ -339,7 +340,7 @@ async function main(): Promise<number> {
   if (env.environmentKey) process.env.FLAGSMITH_ENVIRONMENT_KEY = env.environmentKey;
   if (env.serverKey) process.env.FLAGSMITH_SERVER_KEY = env.serverKey;
   if (env.adminToken) process.env.FLAGSMITH_ADMIN_API_TOKEN = env.adminToken;
-  const lift = createLiftSelfhost(env);
+  const lift = createLiftSelfhost(env, undefined, "cli");
   const ctx = mutationContext(flags, lift);
   const wantStart = flagBool(flags, "start");
   const reuseFlag = flagBool(flags, "reuse-flag");
@@ -351,7 +352,11 @@ async function main(): Promise<number> {
   const steps: Record<string, unknown>[] = [];
   function emit(step: Record<string, unknown>): void {
     steps.push(step);
-    printJson(step);
+    const { experiment, control, variant, ...rest } = step;
+    const summary = String(step.step).startsWith("axe-gate-fixtures") ? rest : { ...rest, ...(control ? {control} : {}), ...(variant ? {variant} : {}) };
+    printJson({ ...summary, ...(experiment && typeof experiment === "object" ? { experiment: { id: (experiment as ExperimentRecord).id, status: (experiment as ExperimentRecord).status } } : {}) });
+    if (ctx.apply && createdFlags.length) writeFileSync(lastRunPath, `${JSON.stringify({flagName,createdFlags,steps},null,2)}\n`);
+
   }
 
   const mixed = assertApprovalCommand(flags);
@@ -425,6 +430,7 @@ async function main(): Promise<number> {
     }
     if (typeof stale.id === "number" && stale.reused !== true) {
       createdFlags.push({ name: staleName, id: stale.id });
+      writeFileSync(lastRunPath, `${JSON.stringify({flagName,createdFlags})}\n`);
     }
 
     let createdFlag;
@@ -453,7 +459,7 @@ async function main(): Promise<number> {
       printJson({ ok: false, reason: "create-flag failed", steps });
       return 1;
     }
-    if (typeof createdFlag.id === "number") createdFlags.push({ name: flagName, id: createdFlag.id });
+    if (typeof createdFlag.id === "number" && (!createdFlag.reused || previous.createdFlags?.some(r=>r.name===flagName && r.id===createdFlag.id))) createdFlags.push({ name: flagName, id: createdFlag.id });
 
     let servedGate: GateResult | null = null;
     let servedOutcomes: { control: A11yOutcome; treatment: A11yOutcome } | null = null;
@@ -473,33 +479,6 @@ async function main(): Promise<number> {
       servedOutcomes = gated.outcomes;
     }
 
-    if (ctx.apply && typeof createdFlag.id === "number") {
-      const featureId = createdFlag.id;
-      let leftover: ExperimentRecord[] = [];
-      try {
-        leftover = await lift.listExperiments();
-      } catch (err) {
-        process.stderr.write(
-          `listExperiments failed: ${err instanceof Error ? err.message : String(err)}\n`,
-        );
-      }
-      for (const exp of leftover) {
-        const feature =
-          typeof exp.feature === "number"
-            ? exp.feature
-            : exp.feature && typeof exp.feature === "object"
-              ? exp.feature.id
-              : undefined;
-        if (feature !== featureId) continue;
-        if (experimentIsRunning(exp.status ?? "")) continue;
-        if (!String(exp.name ?? "").startsWith("lift a11y ")) continue;
-        try {
-          await lift.deleteExperiment(exp.id);
-        } catch {
-          /* leftover completed experiment */
-        }
-      }
-    }
     const experimentName = `lift a11y ${Date.now()}`;
     const experiment = await createExperimentViaApi(lift, ctx, {
       flagName,
@@ -530,7 +509,7 @@ async function main(): Promise<number> {
     }
 
     if (ctx.apply && wantStart && expId) {
-      const n = Number(flagString(flags, "traffic-n", "120"));
+      const n = Number(flagString(flags, "traffic-n", "200"));
       const label = simulatedConversionsLabel(n);
       banner(label);
       if (!servedOutcomes) {
@@ -603,7 +582,7 @@ async function main(): Promise<number> {
       const deleted = cleaned.deleted ?? [];
       if (cleaned.ok && deleted.includes(staleName)) {
         banner(`stale-flag deleted ${staleName}`);
-        printJson(out);
+        printJson({ok:true,experimentId:expId,flagName,winner: (rolled.pick as {winner?:string})?.winner,cleanup:deleted});
         printJson({ step: "stale-flag-deleted", name: staleName, deleted });
         process.stderr.write("\n");
         return 0;
@@ -612,7 +591,7 @@ async function main(): Promise<number> {
         ? "stale name was not in the deleted list"
         : String(cleaned.reason ?? "stale flag was not deleted");
       banner(`stale-flag NOT deleted ${staleName}`);
-      printJson(out);
+      printJson({ok:false,experimentId:expId,flagName});
       printJson({ step: "stale-flag-not-deleted", name: staleName, reason, deleted });
       process.stderr.write("\n");
       return 1;
@@ -627,10 +606,10 @@ async function main(): Promise<number> {
       createdFlags,
       steps,
     };
-    writeFileSync(lastRunPath, `${redactSecrets(JSON.stringify(snapshot, null, 2))}\n`);
+    if (ctx.apply) writeFileSync(lastRunPath, `${redactSecrets(JSON.stringify(snapshot, null, 2))}\n`);
     banner("WAITING_FOR_HUMAN_APPROVAL — rerun with --apply --start to prompt APPROVE <id> after results");
     printJson({
-      ...snapshot,
+      ok:true,dryRun:!ctx.apply,code:snapshot.code,experimentId:expId,flagName,
       hint: "With --apply --start, type APPROVE <experimentId> at the TTY after chance_to_win is printed",
     });
     return 3;
@@ -639,5 +618,9 @@ async function main(): Promise<number> {
   }
 }
 
-const code = await main();
-process.exit(code);
+try {
+  process.exit(await main());
+} catch (err) {
+  printJson({ ok: false, reason: err instanceof Error ? err.message : String(err) });
+  process.exit(1);
+}

@@ -11,10 +11,10 @@ export async function finishCapture(
   outFile: string,
   io: CaptureFinishIo,
 ): Promise<void> {
-  await io.stopFfmpeg();
-  if (!ok) {
-    if (io.exists(outFile)) io.rm(outFile);
-    return;
+  try {
+    await io.stopFfmpeg();
+    if (ok) io.publish(outFile);
+  } finally {
+    if (!ok && io.exists(outFile)) io.rm(outFile);
   }
-  io.publish(outFile);
 }

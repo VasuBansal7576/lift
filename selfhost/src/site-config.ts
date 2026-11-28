@@ -45,7 +45,7 @@ export function siteConfigFromEnv(
     flagName,
     metricEvent,
     allowMock: false,
-    simulatedTrafficLabel: simulatedConversionsLabel(120),
+    simulatedTrafficLabel: simulatedConversionsLabel(200),
     barrierFlags: Object.values(CHECKOUT_BARRIERS),
     barrierFlagMap: CHECKOUT_BARRIERS,
   };

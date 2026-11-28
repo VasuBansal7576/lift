@@ -1,3 +1,6 @@
+import { flagsmithApi, type CliOpts } from "./cli.ts";
+import { redactSecrets } from "./redact.ts";
+
 export class AdminHttpError extends Error {
   constructor(
     message: string,
@@ -48,9 +51,9 @@ export class AdminHttp {
     }
     if (!res.ok) {
       throw new AdminHttpError(
-        `${method} ${path} -> ${res.status}: ${text.slice(0, 800)}`,
+        redactSecrets(`${method} ${path} -> ${res.status}: ${text.slice(0, 800)}`),
         res.status,
-        text,
+        redactSecrets(text),
       );
     }
     return data;
@@ -84,4 +87,16 @@ export function listResults<T>(payload: unknown): T[] {
     if (Array.isArray(results)) return results as T[];
   }
   return [];
+}
+
+/** Experiments have no native CLI verb; raw `flagsmith api` still owns auth and transport. */
+export class AdminCli extends AdminHttp {
+  constructor(private readonly opts: CliOpts, private readonly prefix = "/api/v1") {
+    super(opts.apiUrl, "");
+  }
+  override async request<T>(method: string, path: string, body?: unknown): Promise<T> {
+    const result = await flagsmithApi(`${this.prefix}/${path.replace(/^\/+/, "")}`, { ...this.opts, method, body });
+    if (!result.ok) throw new Error(redactSecrets(`flagsmith api ${method} failed: ${result.stderr || result.stdout}`));
+    return (result.stdout.trim() ? JSON.parse(result.stdout) : null) as T;
+  }
 }

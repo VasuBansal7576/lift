@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve } from "node:path";
+import { REPO_ROOT } from "./paths.ts";
 import { redactSecrets } from "./redact.ts";
 
 export interface CliResult {
@@ -23,6 +24,8 @@ export interface CliOpts {
 }
 
 function flagsmithBin(): string {
+  const packaged = resolve(REPO_ROOT, "node_modules/.bin/flagsmith");
+  if (existsSync(packaged)) return packaged;
   const local = resolve(homedir(), ".local/bin/flagsmith");
   if (existsSync(local)) return local;
   return "flagsmith";

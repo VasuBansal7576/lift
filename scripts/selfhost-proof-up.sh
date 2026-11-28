@@ -2,15 +2,6 @@
 # Cold-start a SEPARATE Flagsmith compose project for the T3 recording.
 # Never stops or downs the shared lift-selfhost stack on 127.0.0.1:8000.
 set -euo pipefail
-if [[ -z "${LIFT_STDBUF:-}" ]]; then
-  export LIFT_STDBUF=1
-  exec stdbuf -o0 -e0 bash "$0" "$@"
-fi
-if [[ -z "${LIFT_PROOF_UP_TEE:-}" ]]; then
-  export LIFT_PROOF_UP_TEE=1
-  exec > >(stdbuf -o0 tee /tmp/lift-proof-up.log)
-  exec 2>&1
-fi
 cd "$(dirname "$0")/.."
 
 PROJECT="${COMPOSE_PROJECT_NAME:-lift-selfhost-proof}"
@@ -46,7 +37,7 @@ COMPOSE=(
   docker compose
   -f selfhost/docker-compose.yml
   -f selfhost/docker-compose.proof.yml
-  --env-file selfhost/.env
+  --env-file "$HOME/.config/lift/lift.env"
   --project-name "$PROJECT"
   --progress quiet
 )
@@ -97,7 +88,7 @@ scroll_line() {
   local filled=$((i % 28 + 4))
   local bar
   bar=$(printf '%*s' "$filled" | tr ' ' '#')$(printf '%*s' $((32 - filled)) | tr ' ' '.')
-  printf '%s %s %s\n' "$label" "$i" "$bar"
+  printf '\r\033[2K%s %s %s' "$label" "$i" "$bar"
 }
 
 tick() {
@@ -119,6 +110,7 @@ run_up() {
   kill "$tick_pid" 2>/dev/null || true
   wait "$tick_pid" 2>/dev/null || true
   scroll_line "${label} done" 1
+  printf "\n"
 }
 
 run_up "postgres up" postgres
@@ -142,11 +134,12 @@ for _ in $(seq 1 120); do
   fi
   sleep 1
 done
+printf "\n"
 run_up "flagsmith up"
 
 poll
 
-echo "==> bootstrap ${ORIGIN} (writes selfhost/.env.proof only; no leftover SDK keys)"
+echo "==> bootstrap ${ORIGIN} (private namespaced config; fresh SDK state)"
 FLAGSMITH_PROOF_ORIGIN="$ORIGIN" npx tsx scripts/selfhost-proof-bootstrap.ts
 echo "==> proof stack ready at ${ORIGIN}"
 touch /tmp/lift-proof-up.done

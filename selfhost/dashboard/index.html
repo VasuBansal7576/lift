@@ -29,13 +29,14 @@
       <tr>
         <th>Flag</th>
         <th>Type</th>
-        <th>Value</th>
+        <th>Environment default</th>
         <th>Variants</th>
         <th>Status</th>
       </tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
+  <h2>Experiments</h2><p class="note">Demo experiment conversions are SIMULATED. Results come from this self-hosted instance.</p><table><thead><tr><th>Experiment</th><th>Status</th><th>Users / conversions</th><th>Chance to win</th></tr></thead><tbody id="experiments"></tbody></table>
   <p class="note">Reusable module: <code>selfhost/src/index.ts</code> → <code>createLiftSelfhost(loadSelfhostEnv()).listManagedFlags()</code></p>
   <script>
     async function main() {
@@ -45,6 +46,15 @@
       meta.textContent = `API ${doc.apiUrl} · env ${doc.environmentName} · ${doc.flags.length} flags`;
       const body = document.getElementById("rows");
       body.replaceChildren();
+      const experiments=document.getElementById("experiments");
+      experiments.replaceChildren();
+      for (const experiment of doc.experiments || []) {
+        const row=document.createElement("tr");
+        for (const value of [experiment.name,experiment.status,Object.entries(experiment.results || {}).map(([arm,v])=>`${arm}: ${v.n} / ${v.sum}`).join(", "),Object.entries(experiment.chances).map(([arm,p])=>`${arm}: ${(100*p).toFixed(2)}%`).join(", ") || "Collecting"]) {
+          const cell=document.createElement("td");cell.textContent=String(value);row.appendChild(cell);
+        }
+        experiments.appendChild(row);
+      }
       for (const flag of doc.flags) {
         const tr = document.createElement("tr");
         const nameTd = document.createElement("td");

@@ -188,6 +188,15 @@ describe("flag parsing", () => {
   });
 });
 
+describe("generic variant status", () => {
+  it("handles arbitrary keyed variants at zero, partial and full allocation", () => {
+    const variant={key:"blue",value:"spec-17",weight:0};
+    expect(flagStatus(true,[variant])).toBe("control");
+    expect(flagStatus(true,[{...variant,weight:50}])).toBe("experimenting");
+    expect(flagStatus(true,[{...variant,weight:100}])).toBe("rolled_out");
+  });
+});
+
 describe("api url split", () => {
   it("gives CLI origin without /api/v1 and SDK with it", () => {
     const split = splitApiUrl("http://127.0.0.1:8000/api/v1/");

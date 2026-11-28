@@ -16,7 +16,7 @@ if (mixed.ok === false) {
   process.exit(1);
 }
 const env = loadSelfhostEnv();
-const lift = createLiftSelfhost(env);
+const lift = createLiftSelfhost(env, undefined, "cli");
 const ctx = mutationContext(flags, lift);
 if (ctx.apply) {
   const plan = guardApply(ctx);

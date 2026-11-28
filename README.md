@@ -137,3 +137,9 @@ Lift’s barrier catalogue and persona idea follow [curbcut](https://github.com/
 ## License
 
 [MIT](LICENSE) © 2026 VasuBansal7576
+
+### T3: reusable self-hosted integration; T4: packaged skill
+
+`npm run selfhost:up` starts pinned OSS Flagsmith at `127.0.0.1:8000` and bootstraps its experiment warehouse. Run `npm run selfhost:dashboard -- --port 4121` for Lift's flags/results dashboard, and `npm run selfhost:edge -- --apply` for the configurable local Worker starter with a served-page axe gate. Credentials are generated into the private central Lift env file, never tracked config. See [selfhost/README.md](selfhost/README.md) for ports, reuse and safety.
+
+The [Flagsmith Agent Skill](skills/flagsmith-a11y-experiment/SKILL.md) uses the official CLI for its complete job: dry-run, keyed flag, served gate, experiment, simulated events, real results, exact TTY approval and stale cleanup. [TOKENS.md](skills/flagsmith-a11y-experiment/TOKENS.md) reports measured full-agent usage. [Fresh proof clips](recordings/t3-t4/README.md) disclose automated approval in the recording demonstration.

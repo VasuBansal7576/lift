@@ -1,12 +1,12 @@
 import { writeFileSync } from "node:fs";
 import { bootstrapSelfhost } from "../selfhost/src/bootstrap.ts";
-import { generateBootstrapPassword, readEnvFile, type SelfhostEnv } from "../selfhost/src/env.ts";
+import { generateBootstrapPassword, readSelfhostSecrets, type SelfhostEnv } from "../selfhost/src/env.ts";
 import { PROOF_ENV_FILE } from "../selfhost/src/paths.ts";
 import { printJson, redactSecrets } from "../selfhost/src/redact.ts";
 
 const origin = process.env.FLAGSMITH_PROOF_ORIGIN ?? "http://127.0.0.1:8010";
 process.stderr.write(`bootstrap start ${origin}\n`);
-const proof = readEnvFile(PROOF_ENV_FILE);
+const proof = readSelfhostSecrets("LIFT_PROOF_");
 const cfg: SelfhostEnv = {
   apiUrl: `${origin}/api/v1/`,
   adminApiUrl: `${origin}/api/v1/`,
@@ -34,6 +34,7 @@ const boot = await bootstrapSelfhost(cfg, {
   persistSharedState: false,
   writeRootEnv: false,
   freshInstance: true,
+  envPrefix: "LIFT_PROOF_",
 });
 writeFileSync("/tmp/lift-proof-bootstrap.json", `${redactSecrets(JSON.stringify(boot, null, 2))}\n`);
 printJson({

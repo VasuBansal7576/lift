@@ -1,119 +1,95 @@
-# Self-host Flagsmith for Lift (T3)
+# Lift with open-source Flagsmith (T3)
 
-Official compose + API bootstrap so Lift reads flags from **your** Flagsmith, not cloud.
+A reusable TypeScript client, live flags/results dashboard, and local Cloudflare Worker starter around self-hosted Flagsmith. It runs locally; nothing here deploys a public Worker.
 
-Facts (CLI vs API, OSS experiments, win probability): [FINDINGS.md](FINDINGS.md)
+## Start Flagsmith
 
-## One command
+Node 20+, Docker Compose (Docker Desktop or Colima), and Playwright Chromium are required.
 
 ```bash
+npm ci
+npx playwright install chromium
 npm run selfhost:up
 ```
 
-That is:
+The last command starts compose project `lift-selfhost`, waits for health, and idempotently creates the local account, organisation, project, Development environment, Postgres experiment warehouse, and sample flag. UI/API: **http://127.0.0.1:8000**. The task processor is not published. Images are pinned to OSS Flagsmith 2.295.2.
+
+Credentials and compose secrets are generated into `~/.config/lift/lift.env` (0600), under **`LIFT_SELFHOST_`** prefixes; unrelated cloud variables are preserved. To see your generated login, read the `LIFT_SELFHOST_FLAGSMITH_BOOTSTRAP_EMAIL` and `LIFT_SELFHOST_FLAGSMITH_BOOTSTRAP_PASSWORD` entries privately. Bootstrap never prints credentials. Public ids and the demo's public client configuration are generated under gitignored paths.
+
+On the shared hackathon Mac, the private login handoff is `/Users/vasu/Desktop/lift-ops/selfhost-access.md`. Leave the shared stack running. `npm run selfhost:down -- --yes-shared` is the explicit opt-in stop command. The recorder and skill never call it. If Colima has stopped, use only `colima start`; do not restart, delete or prune it.
+
+The compose file is derived from [Flagsmith's official Docker setup](https://docs.flagsmith.com/deployment-self-hosting/hosting-guides/docker). Deviations: pinned image, generated secrets, compose-owned container names, loopback API binding, and an unpublished processor. The built-in Postgres warehouse is an evaluation setup, not a production warehouse.
+
+## Run the demo and dashboard
 
 ```bash
-docker compose -f selfhost/docker-compose.yml --project-name lift-selfhost up -d
-# wait until http://127.0.0.1:8000/health/liveness/ is 200
-# POST /api/v1/auth/users/ (admin), org, project, Development env, warehouse, checkout_a11y
+npm run site -- --selfhost --port 4120
+npm run selfhost:dashboard -- --port 4121
 ```
 
-`selfhost:up` always bootstraps the compose instance at **http://127.0.0.1:8000**. It never reads `FLAGSMITH_API_URL` from the repo-root `.env`.
+Open http://127.0.0.1:4120/checkout/ and http://127.0.0.1:4121. The demo uses the real SDK against the local API. The dashboard lists flags, keyed variant weights, rollout state, and actual experiment counts/probabilities. Demo conversions are labelled **SIMULATED**.
 
-Compose file is the official one, images pinned to `flagsmith:2.295.2`: https://raw.githubusercontent.com/Flagsmith/flagsmith/main/docker-compose.yml  
-Docs: https://docs.flagsmith.com/deployment-self-hosting/hosting-guides/docker
-
-Stop: `npm run selfhost:down`
-
-### Proof-up (recording-only instance on 8010)
-
-`npm run selfhost:proof-up` starts a **separate** compose project (`lift-selfhost-proof` by default) on **http://127.0.0.1:8010**. It never downs `lift-selfhost` on port 8000.
-
-- `COMPOSE_PROJECT_NAME` must end with `-proof`. The value `lift-selfhost` is refused.
-- `FLAGSMITH_HTTP_PORT` selects the host port (default `8010`) and is interpolated in `selfhost/docker-compose.proof.yml`.
-- Bootstrap writes **only** `selfhost/.env.proof` (gitignored). It does not reuse leftover SDK keys from that file; a fresh 8010 database registers a new admin and environment.
-- The script prints compose progress and a one-line `health-poll N liveness HTTP <code>` until liveness is 200. It does not tail Flagsmith container logs.
+## Run the Worker integration
 
 ```bash
-COMPOSE_PROJECT_NAME=lift-selfhost-proof FLAGSMITH_HTTP_PORT=8010 npm run selfhost:proof-up
+npm run selfhost:edge -- --config selfhost/edge.example.json
+# default: control only, no treatment traffic
+npm run selfhost:edge -- --config selfhost/edge.example.json --apply
+# gates the served repair before allocating the configured percentage
 ```
 
-### Secrets
+Run one of those commands at a time. The example starts an unmodified demo origin on 4124 and the real local Worker on **4122**. It creates `lift_edge_s1`, puts the validated patch spec into local KV, and supplies the local Flagsmith URL/public environment key to Wrangler at runtime. It does not change `edge/.dev.vars` or embed a key in tracked config.
 
-Credentials live **only** in gitignored `selfhost/.env` (mode 0600). A random bootstrap password is generated on first run. `selfhost/.env.example` is the template (password left blank).
+`--apply` scans actual Worker responses at control and at a gate-only identity override. New/increased axe violations reject allocation. The override is removed afterwards. A running experiment blocks resetting a feature. The Worker preserves the original page when evaluation fails.
 
-`--write-root-env` is required to also write the repo-root `.env`. That flag is refused if the root file already holds a non-loopback `FLAGSMITH_API_URL`.
+Copy `edge.example.json` for another origin/spec: set `origin`, omit `originPort` when supplying your own server, set `specFile`, `specId`, `gatePath`, `flagName`, `workerPort`, `treatmentPercent`, and `evalTimeoutMs`. It does not generate patches for arbitrary sites; the spec must already implement that site's repair. The existing checkout spec is a demo, not a universal accessibility fix. Use a separate origin/Worker port pair for concurrent copies.
 
-Never commit keys.
+## Reuse the client
 
-### Ports and compose demo secrets
+Import `selfhost/src/index.ts` from an ESM TypeScript file:
 
-Compose binds `127.0.0.1:8000` (API/UI) and does **not** publish the task processor. That is a **deviation from the official compose**, which publishes `0.0.0.0` and includes an `8001` mapping.
-
-`selfhost:up` generates `POSTGRES_PASSWORD`, `DJANGO_SECRET_KEY`, and `WAREHOUSE_CREDENTIALS_SECRET` into `selfhost/.env` (mode 0600) and passes `--env-file`. Compose uses `${VAR:?}` — there are no default secrets in the YAML.
-
-### Container VMs (manual)
-
-Some container VMs drop Docker bridge DNS unless `net.bridge.bridge-nf-call-iptables` is 0. **VM only — set it yourself.** If `docker info` fails, `selfhost:up` exits with a JSON error.
-
-## Point Lift at it (`FLAGSMITH_API_URL`)
-
-Bootstrap sets (in `selfhost/.env`):
-
-```
-FLAGSMITH_API_URL=http://127.0.0.1:8000/api/v1/
-```
-
-and writes `sites/checkout/config.selfhost.json` (gitignored). Serve it with `npx tsx scripts/serve-site.ts --selfhost` so `config.json` is not clobbered.
-
-```bash
-npx tsx scripts/serve-site.ts --selfhost   # http://127.0.0.1:4174/checkout/
-npm run selfhost:dashboard                 # http://127.0.0.1:4175  flags / variants / status
-```
-
-Toggle the flag (100% treatment) with the reusable module or:
-
-```bash
-npx tsx -e "import { createLiftSelfhost, loadSelfhostEnv } from './selfhost/src/index.ts';
+```ts
+import { createLiftSelfhost, loadSelfhostEnv } from './selfhost/src/index.ts';
 const lift = createLiftSelfhost(loadSelfhostEnv());
-await lift.setTreatmentWeight('checkout_a11y', 100);
-"
+const flags = await lift.listManagedFlags();
+const experiments = await lift.listExperiments();
 ```
 
-## Safety
+`createLiftSelfhost(env, undefined, 'cli')` routes management through official CLI v2. Native feature/variant/weight verbs cover supported operations; `flagsmith api` covers experiments and id-based cleanup. The default client uses Admin HTTP for dashboard/integration callers. Bootstrap uses HTTP to obtain the first credential. `npm ci` installs the official CLI locally.
 
-Mutating scripts default-deny any Admin or SDK URL that is not loopback (`127.0.0.1`, `localhost`, `::1`). Pass `--allow-remote` for a remote Flagsmith, and also `--confirm-prod` when the environment name looks like production.
+`loadSelfhostEnv()` maps the namespaced central configuration to the client fields. You may also pass an explicit `SelfhostEnv` to reuse the client with a different Flagsmith instance. Low-level client methods assume caller authorization; packaged skill workflows enforce dry-run, URL and production guards.
 
-Dry-run unless `--apply`. `--start` requires a passing axe gate on the **served** control (0% environment default) and treatment (gate-only identity override). After results, type exactly `APPROVE <experimentId>` at the TTY.
+## Packaged Agent Skill (T4)
 
-## Reusable module
-
-`selfhost/src/index.ts`
-
-| Function | What |
-| --- | --- |
-| `loadSelfhostEnv()` | Read `selfhost/.env` (not the root `.env`) |
-| `composeLocalEnv()` | URLs forced to `http://127.0.0.1:8000` |
-| `createLiftSelfhost(env)` | Client |
-| `lift.health()` | Liveness |
-| `lift.listFlags()` / `listManagedFlags()` | SDK flags API |
-| `lift.setTreatmentWeight(name, percent)` | CLI `flag update --weight`, Admin API fallback |
-| `lift.createMultivariateFlag(name, desc)` | Admin API |
-| `compareAxeGate(control, variant)` | Reject variants that **add** axe violations |
-| `assertSafeToMutate({ environmentName, confirmProd, apiUrl, allowRemote })` | Loopback + prod guard |
-| `pickRolloutFromResults(payload)` | Highest `chance_to_win` (threshold 0.95) |
-| `bootstrapSelfhost()` | First-run API bootstrap of the compose instance |
-| `writeSiteConfigForSelfhost(env, site, flag, event)` | Write `sites/checkout/config.selfhost.json` (served via `--selfhost`; does not clobber `config.json`) |
-
-## Agent skill (T4)
-
-`skills/flagsmith-a11y-experiment/` — see its `SKILL.md`.
+Start with [SKILL.md](../skills/flagsmith-a11y-experiment/SKILL.md). Its scripts depend on this repository, not a standalone npm package.
 
 ```bash
-npx tsx scripts/skill-run.ts                  # dry-run, fixture demo + plan
-npx tsx scripts/skill-run.ts --apply --start  # gate, start, traffic, TTY APPROVE <id>
+npm run skill:a11y                            # dry-run; exit 3 = waiting
+npm run skill:a11y -- --apply --start --flag my_a11y_demo
 ```
 
-## Proof recordings
+The whole bundled run gates the served checkout demo, starts a real Flagsmith experiment, sends SIMULATED SDK events, reads real results, and prompts for `APPROVE <id>` from `/dev/tty`. It completes/pins only after exact approval and a fresh results check, then deletes the run's stale flag by recorded name and id. Remote mutation needs `--allow-remote`; production needs `--confirm-prod`. No TTY means no rollout. The winner remains in place.
 
-Listed in [recordings/t3-t4/README.md](../recordings/t3-t4/README.md).
+[Measured agent usage and reproduction](../skills/flagsmith-a11y-experiment/TOKENS.md) includes provider-reported counts for a complete coding-agent run, not just a file-size estimate.
+
+## Capture and verify proof
+
+`npm run selfhost:record -- --port 4123` starts a browser terminal backed by one owned POSIX PTY. Capture it in a fresh browser profile with tab recording/Playwright `recordVideo`. Input/output stays local to that terminal; it uses no desktop input tool, screen capture, browser process search or global process kill.
+
+`npm run selfhost:proof-up` cold-starts **only** the separate `lift-selfhost-proof` project on 8010. Migrations execute with their logs hidden. Health updates one terminal line. Its credentials use `LIFT_PROOF_` entries in the same central secret file. It never downs port 8000.
+
+The live terminal aborts on a private credential or server-style key. That assertion does not hide or replace output. Before publishing any clip, OCR at **2 fps plus scene changes** and run strings/freezedetect:
+
+```bash
+nice -n 15 python3 scripts/proof-scan.py path/to/clip.mp4 --report artifacts/scan.json
+```
+
+Requires ffmpeg and Tesseract. Identical PNGs reuse OCR by content hash; sample coverage is reported explicitly; `--every-frame` is available for an unshared machine. The scanner reports frame/time on a hit without printing its text. Commit only passing final clips; raw captures remain outside git.
+
+```bash
+npm run typecheck
+npm run test:unit -- --maxWorkers=2
+npx playwright test --config playwright.selfhost.config.ts
+```
+
+The last check exercises the real shared self-hosted API and Worker using its own temporary feature and ports 4125/4126. Unit tests do not need Docker.

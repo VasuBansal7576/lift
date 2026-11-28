@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -12,32 +12,14 @@ import {
   collectDomSecretScanText,
   liftScanFiles,
 } from "../../selfhost/src/redact.ts";
-import { experimentOpenTarget, reloadButtonScreenPoint } from "../../selfhost/src/record-pointer.ts";
+import { experimentOpenTarget } from "../../selfhost/src/record-pointer.ts";
 
 const RECORDER = resolve(ROOT, "scripts/selfhost-record-live.ts");
 const PROOF_UP = resolve(ROOT, "scripts/selfhost-proof-up.sh");
 const PROOF_COMPOSE = resolve(ROOT, "selfhost/docker-compose.proof.yml");
 
-const HIDDEN_NAV = [
-  /\.(click|fill|press|type|check|hover|dblclick|tap)\(/,
-  /keyboard\./,
-  /mouse\./,
-  /location\.(href|assign|replace)/,
-];
-
-describe("E1 no hidden Playwright navigation after capture starts", () => {
-  it("bans click/fill/press/type/check/hover/dblclick/tap, keyboard, mouse, and location.href file-wide after startFfmpeg", () => {
-    const src = readFileSync(RECORDER, "utf8");
-    const def = src.indexOf("function startFfmpeg");
-    expect(def).toBeGreaterThan(-1);
-    const captured = src.slice(src.indexOf("startFfmpeg(", def + 1));
-    const helpers = src.slice(0, def);
-    for (const ban of HIDDEN_NAV) {
-      expect(captured, "after startFfmpeg").not.toMatch(ban);
-      expect(helpers, "helpers used during capture").not.toMatch(ban);
-    }
-  });
-});
+// Browser input now goes through a single owned PTY; native desktop injection is gone.
+// Behaviour is exercised by selfhost-proof-terminal.test.ts and TTY tests.
 
 describe("W1 proof-up project name", () => {
   it("refuses COMPOSE_PROJECT_NAME=lift-selfhost", () => {
@@ -128,11 +110,6 @@ describe("recorder guards", () => {
     expect(() => abortIfServerKeyInFiles(liftScanFiles(dir))).toThrow(/server-style ser/);
   });
 
-  it("places the reload icon click on the toolbar centre, not 24px left", () => {
-    expect(reloadButtonScreenPoint(0, 0)).toEqual({ x: 108, y: 56 });
-    expect(reloadButtonScreenPoint(10, 20)).toEqual({ x: 118, y: 76 });
-  });
-
   it("aborts when a hidden input holds a server-style key", () => {
     const window = new Window({ url: "http://127.0.0.1/" });
     window.document.body.innerHTML = `<input type="hidden" value="ser.x">`;
@@ -155,6 +132,7 @@ describe("recorder guards", () => {
           exists: () => true,
           rm: (path) => {
             removed.push(path);
+            rmSync(path);
           },
           publish: (path) => {
             published.push(path);
@@ -164,6 +142,19 @@ describe("recorder guards", () => {
     }).rejects.toThrow(/server-style ser/);
     expect(published).toEqual([]);
     expect(removed).toEqual([file]);
+    expect(existsSync(file)).toBe(false);
+  });
+
+  it("removes an aborted clip even when stopping its encoder throws", async () => {
+    const file=join(mkdtempSync(join(tmpdir(),"lift-stop-")),"aborted.mp4");
+    writeFileSync(file,"partial");
+    let published=false;
+    await expect(finishCapture(false,file,{
+      stopFfmpeg:async()=>{throw new Error("encoder stopped unexpectedly");},
+      exists:existsSync,rm:path=>rmSync(path),publish:()=>{published=true;},
+    })).rejects.toThrow(/encoder/);
+    expect(existsSync(file)).toBe(false);
+    expect(published).toBe(false);
   });
 
   it("opens the current experiment by id rather than the first lift a11y label", () => {

@@ -1,0 +1,11 @@
+{
+  "flagName": "lift_edge_s1",
+  "specFile": "runtime/checkout-treatment.json",
+  "specId": "checkout-treatment-v0",
+  "origin": "http://127.0.0.1:4124",
+  "originPort": 4124,
+  "workerPort": 4122,
+  "gatePath": "/checkout/",
+  "treatmentPercent": 50,
+  "evalTimeoutMs": 5000
+}

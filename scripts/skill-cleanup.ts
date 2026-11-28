@@ -12,7 +12,7 @@ import {
 
 const { flags } = parseArgs(process.argv.slice(2));
 const env = loadSelfhostEnv();
-const lift = createLiftSelfhost(env);
+const lift = createLiftSelfhost(env, undefined, "cli");
 const ctx = mutationContext(flags, lift);
 if (ctx.apply) {
   const plan = guardApply(ctx);

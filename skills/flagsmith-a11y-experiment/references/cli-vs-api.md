@@ -1,23 +1,14 @@
-# CLI vs Admin API (load only on failure)
+# Official CLI v2 transport
 
-Current Flagsmith CLI v2 (`flagsmith`, `@flagsmith/cli`): https://github.com/Flagsmith/flagsmith-cli
+[CLI documentation](https://docs.flagsmith.com/integrating-with-flagsmith/CLI), checked 2026-11-28.
 
-**This skill's default is Admin HTTP** (`Authorization: Api-Key`) for:
+`npm ci` installs the official `@flagsmith/cli` v2 binary locally. The wrapper chooses that binary first, then `~/.local/bin/flagsmith`, then PATH. It supplies the host-scoped management credential in the child environment, never argv.
 
-- `POST /projects/{id}/features/` (multivariate flag)
-- `GET/POST .../experiment-metrics/` (lookup by name, then create)
-- `GET/POST .../experiments/` (lookup by feature; resume if running)
-- `POST .../experiments/{id}/start/` (only from `skill-run` after the served gate)
-- `GET .../experiments/{id}/results/`
-- `POST .../experiments/{id}/complete/`
+- Create: `flagsmith feature create <name> --value control --enabled --json --no-input`
+- Key the variant: `flagsmith feature variant add <name> --value treatment --key treatment --weight 0 --json --no-input --yes`
+- Allocate: `flagsmith flag update <name> --weight treatment=<percent> --json --no-input --yes`
+- Experiments have no native verb in v2.0.0. Metric lookup/create, start, results, completion, identity gating and id-based cleanup use `flagsmith api /api/v1/... -X <method> --input - --json --no-input`. The CLI handles authentication and API transport for the whole skill job.
 
-**CLI fallback** (flag/variant/weight only — no experiment command):
+The reusable dashboard/client can still use direct Admin HTTP. Bootstrap must use unauthenticated/session HTTP to create an account and its first organisation credential. SDK evaluation/events use the official SDK, not the management CLI.
 
-- `flagsmith feature create <name> --value control --enabled`
-- `flagsmith feature variant add <name> --value treatment --key treatment --weight 0`
-- `flagsmith flag update <name> --weight treatment=0` (environment default stays 0%; experiment_rollout allocates traffic after `--start`)
-- Feature delete is Admin HTTP `DELETE /projects/{id}/features/{featureId}/` (by id)
-
-`--variants` on `feature create` cannot set keys. Always `variant add --key`.
-
-Never print the key. OSS experiments need warehouse `postgres` / `flagsmith_database` and `EXPERIMENTATION_ENABLED=true`.
+On error, stop and report redacted output. Do not silently fall back from a failed skill CLI mutation to another transport. Self-hosted experimentation needs a connected Postgres warehouse and `EXPERIMENTATION_ENABLED=true`.

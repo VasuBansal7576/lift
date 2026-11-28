@@ -1,15 +1,15 @@
-import { chmodSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { AdminHttp, listResults } from "./http.ts";
 import {
   composeLocalEnv,
+  prefixSecrets,
   envLinesForWrite,
   generateBootstrapPassword,
-  rootEnvHoldsNonLocalApiUrl,
   upsertEnvFile,
   type SelfhostEnv,
 } from "./env.ts";
-import { ENV_FILE, FLAGSMITH_ENV_FILE, FLAGSMITH_JSON, PROOF_LOG, ROOT_ENV_FILE, STATE_FILE } from "./paths.ts";
-import { redactSecrets } from "./redact.ts";
+import { ENV_FILE, FLAGSMITH_JSON, PROOF_LOG, STATE_FILE } from "./paths.ts";
+import { redactSecrets, registerSecrets } from "./redact.ts";
 import { writeSiteConfigForSelfhost } from "./site-config.ts";
 
 const COMPOSE_ORIGIN = "http://127.0.0.1:8000";
@@ -262,14 +262,18 @@ export interface BootstrapOptions {
   envFile?: string;
   persistSharedState?: boolean;
   freshInstance?: boolean;
+  envPrefix?: string;
 }
 
 export async function bootstrapSelfhost(
   cfg: SelfhostEnv = composeLocalEnv(),
   options: BootstrapOptions = {},
 ): Promise<BootstrapResult> {
+  if (options.writeRootEnv) throw new Error("Credentials are stored only in ~/.config/lift/lift.env; --write-root-env is unsupported");
   const origin = options.origin ?? COMPOSE_ORIGIN;
   const envFile = options.envFile ?? ENV_FILE;
+  const prefix = options.envPrefix ?? (envFile === ENV_FILE ? "LIFT_SELFHOST_" : "");
+  const persist = (values: Record<string, string>) => upsertEnvFile(envFile, prefixSecrets(values, prefix));
   const persistSharedState = options.persistSharedState !== false;
   const healthUrl = `${origin}/health/liveness/`;
   let healthRes: Response;
@@ -304,7 +308,8 @@ export async function bootstrapSelfhost(
     cfg = { ...cfg, bootstrapPassword: generateBootstrapPassword() };
     generatedPassword = true;
   }
-  upsertEnvFile(envFile, {
+  registerSecrets([cfg.bootstrapPassword, cfg.adminToken, cfg.serverKey, cfg.environmentKey]);
+  persist({
     FLAGSMITH_BOOTSTRAP_EMAIL: cfg.bootstrapEmail,
     FLAGSMITH_BOOTSTRAP_PASSWORD: cfg.bootstrapPassword,
   });
@@ -357,28 +362,15 @@ export async function bootstrapSelfhost(
   };
 
   const lines = envLinesForWrite(next);
-  upsertEnvFile(envFile, lines);
+  registerSecrets([serverKey, master.token, environment.api_key]);
+  persist(lines);
   const wroteEnv = [envFile];
   if (persistSharedState) {
-    writeFileSync(FLAGSMITH_ENV_FILE, Object.entries(lines).map(([k, v]) => `${k}=${v}`).join("\n") + "\n", {
-      mode: 0o600,
-    });
-    chmodSync(FLAGSMITH_ENV_FILE, 0o600);
     writeFileSync(FLAGSMITH_JSON, `${JSON.stringify(publicIds(next), null, 2)}\n`);
     writeFileSync(STATE_FILE, `${JSON.stringify(publicIds(next), null, 2)}\n`);
     writeSiteConfigForSelfhost(next);
   }
 
-  if (options.writeRootEnv) {
-    if (rootEnvHoldsNonLocalApiUrl()) {
-      process.stderr.write(
-        "Skipping root .env: FLAGSMITH_API_URL is not loopback. Pass a local URL or omit --write-root-env.\n",
-      );
-    } else {
-      upsertEnvFile(ROOT_ENV_FILE, lines);
-      wroteEnv.push(ROOT_ENV_FILE);
-    }
-  }
 
   const proof: BootstrapResult = {
     ok: true,

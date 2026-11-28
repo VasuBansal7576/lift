@@ -1,5 +1,7 @@
 import { randomBytes } from "node:crypto";
-import { chmodSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+import { registerSecrets } from "./redact.ts";
 import { ENV_FILE, ROOT_ENV_FILE } from "./paths.ts";
 import { isLoopbackUrl } from "./safety.ts";
 
@@ -80,10 +82,11 @@ export function loadSelfhostEnv(opts?: {
       merged[key] = value;
     }
   }
-  Object.assign(merged, readEnvFile(ENV_FILE));
+  Object.assign(merged, readSelfhostSecrets());
   const val = (key: string, fallback = "") => merged[key] || fallback;
   const apiUrl = val("FLAGSMITH_API_URL", `${COMPOSE_ORIGIN}/api/v1/`);
   const split = splitApiUrl(apiUrl);
+  registerSecrets([val("FLAGSMITH_ENVIRONMENT_KEY"), val("FLAGSMITH_SERVER_KEY"), val("FLAGSMITH_ADMIN_API_TOKEN"), val("FLAGSMITH_BOOTSTRAP_PASSWORD")]);
   return {
     apiUrl: split.sdk,
     adminApiUrl: val("FLAGSMITH_ADMIN_API_URL", split.sdk),
@@ -146,6 +149,7 @@ export function upsertEnvFile(path: string, patch: Record<string, string>): void
   for (const [key, value] of Object.entries(patch)) {
     next.push(`${key}=${value}`);
   }
+  mkdirSync(dirname(path), { recursive: true, mode: 0o700 });
   writeFileSync(path, `${next.join("\n").trimEnd()}\n`, { mode: 0o600 });
   chmodSync(path, 0o600);
 }
@@ -160,15 +164,15 @@ export function generateComposeSecret(): string {
   return randomBytes(24).toString("base64url");
 }
 
-/** Generate compose secrets into selfhost/.env (0600) if missing. */
+/** Generate compose secrets into ~/.config/lift/lift.env (0600) if missing. */
 export function ensureComposeSecrets(path = ENV_FILE): Record<string, string> {
-  const current = readEnvFile(path);
+  const current = path === ENV_FILE ? readSelfhostSecrets() : readEnvFile(path);
   const patch: Record<string, string> = {};
   for (const key of COMPOSE_SECRET_KEYS) {
     if (!current[key]) patch[key] = generateComposeSecret();
   }
   if (Object.keys(patch).length > 0 || !existsSync(path)) {
-    upsertEnvFile(path, patch);
+    upsertEnvFile(path, path === ENV_FILE ? prefixSecrets(patch) : patch);
   } else {
     chmodSync(path, 0o600);
   }
@@ -203,3 +207,14 @@ export function envLinesForWrite(env: SelfhostEnv): Record<string, string> {
 }
 
 export { URL_KEYS };
+
+/** Namespaces local credentials so shared cloud configuration is never overwritten. */
+export function prefixSecrets(values: Record<string, string>, prefix = "LIFT_SELFHOST_"): Record<string, string> {
+  return Object.fromEntries(Object.entries(values).map(([key, value]) => [`${prefix}${key}`, value]));
+}
+
+export function readSelfhostSecrets(prefix = "LIFT_SELFHOST_"): Record<string, string> {
+  return Object.fromEntries(Object.entries(readEnvFile(ENV_FILE))
+    .filter(([key]) => key.startsWith(prefix))
+    .map(([key, value]) => [key.slice(prefix.length), value]));
+}

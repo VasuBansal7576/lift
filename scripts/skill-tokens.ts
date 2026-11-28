@@ -19,7 +19,7 @@ function walk(dir: string, acc: string[] = []): string[] {
   return acc;
 }
 
-const files = walk(skillRoot).filter((p) => !p.endsWith(".webm") && !p.endsWith(".mp4"));
+const files = walk(skillRoot).filter((p) => !p.endsWith("last-run.json") && !p.endsWith(".webm") && !p.endsWith(".mp4"));
 const rows = files.map((path) => {
   const text = readFileSync(path, "utf8");
   return { file: relative(skillRoot, path), chars: text.length, tokens: tokensOf(text) };

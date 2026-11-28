@@ -60,7 +60,7 @@ export function mutationContext(
   extra: Partial<MutationContext> = {},
 ): MutationContext {
   return {
-    environmentName: flagString(flags, "environment-name", env.environmentName),
+    environmentName: env.environmentName,
     confirmProd: wantConfirmProd({ "confirm-prod": flagBool(flags, "confirm-prod") }),
     apply: wantApply({ apply: flagBool(flags, "apply"), "dry-run": flagBool(flags, "dry-run") }),
     allowRemote: wantAllowRemote({ "allow-remote": flagBool(flags, "allow-remote") }),
@@ -211,13 +211,15 @@ export async function createFlagViaCliOrApi(
   const reuse = canReuseExistingFlag(existing, opts);
   if (reuse.ok === false) return { ...reuse, reused: false };
   if (existing) {
+    const running = await runningExperimentForFeature(lift,name);
+    if (running) return {ok:false,reason:`experiment ${running.id} is running; refusing to reset ${name}`,reused:false};
     await lift.ensureTreatmentKey(existing);
     await lift.setTreatmentWeight(name, 0);
-    return { ok: true, dryRun: false, via: "admin_api", reused: true, name, id: existing.id };
+    return { ok: true, dryRun: false, via: lift.management === "cli" ? "cli" : "admin_api", reused: true, name, id: existing.id };
   }
   const created = await lift.createMultivariateFlag(name, description);
   await lift.setTreatmentWeight(name, 0);
-  return { ok: true, dryRun: false, via: "admin_api", reused: false, name, id: created.id };
+  return { ok: true, dryRun: false, via: lift.management === "cli" ? "cli" : "admin_api", reused: false, name, id: created.id };
 }
 
 export async function createExperimentViaApi(
@@ -257,13 +259,13 @@ export async function createExperimentViaApi(
   });
   try {
     const experiment = await lift.createExperiment(payload);
-    return { ok: true, via: "admin_api", metricId, experiment };
+    return { ok: true, via: lift.management === "cli" ? "cli_api" : "admin_api", metricId, experiment };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     if (message.includes("unicode") || message.includes("string")) {
       payload.experiment_rollout.feature_state_value.type = "unicode";
       const experiment = await lift.createExperiment(payload);
-      return { ok: true, via: "admin_api", metricId, experiment };
+      return { ok: true, via: lift.management === "cli" ? "cli_api" : "admin_api", metricId, experiment };
     }
     return { ok: false, reason: message };
   }
@@ -287,7 +289,7 @@ export async function startExperimentViaApi(
   }
   try {
     const started = await lift.startExperiment(experimentId);
-    return { ok: true, via: "admin_api", experiment: started };
+    return { ok: true, via: lift.management === "cli" ? "cli_api" : "admin_api", experiment: started };
   } catch (err) {
     const current = await lift.getExperiment(experimentId);
     if (experimentIsRunning(current.status ?? "")) {

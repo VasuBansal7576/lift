@@ -1,20 +1,18 @@
-# T3 / T4 proof recordings
+# Fresh macOS T3 / T4 proof
 
-Live screen recordings (real terminal + headed Chrome with the **real, unaltered URL bar**). Green tests are not the proof. Never show server `ser.` keys, the admin token, or passwords. The public client environment key in a Flagsmith URL path is allowed.
+These clips replace the Linux/x11 recordings. They use a fresh incognito browser context and real tab capture, plus a live xterm rendering **actual bytes from an owned POSIX PTY**. They do not capture the captain's desktop. Browser viewports omit native browser chrome; the recording metadata and proof manifest identify the real URLs.
 
-`sanitizeFlagsmithUi` **asserts** on the DOM (inner text, form values, attributes, open shadow roots, same-origin iframes) before capture continues. It does not hide, cover, or rewrite anything on screen. A `ser.` match or secret label aborts the recording. This is not URL-bar masking.
+The terminal types exactly the displayed command at 100 ms per character. The cold-start clip invokes `npm run selfhost:proof-up` on the separate `lift-selfhost-proof` project/8010. Migrations execute; their logs are hidden. Health polling updates in place. Shared `lift-selfhost`/8000 stays up.
 
-Approval in `t4-skill-run.mp4` is sent to the real TTY as automated xdotool keystrokes (`xdotool type --delay 100` into the real terminal; the process reads `/dev/tty` and requires exactly `APPROVE <experimentId>`). The delay makes each character visible rather than a single burst. The harness types that line once and then waits for the `approved` marker; it does not retype blindly.
+The terminal and DOM checks **assert**, rather than hide or rewrite content. A private credential aborts the capture path. Each final clip is OCR/strings scanned at 2 fps plus scene changes, and checked with `freezedetect=n=0.001:d=6` before being committed. See the local proof manifest for counts, hashes and timestamps.
 
-`t3-selfhost-up` cold-starts a **separate** compose project (`lift-selfhost-proof` on `127.0.0.1:8010`). It never stops or downs the shared `lift-selfhost` stack on `127.0.0.1:8000`. The terminal is opened first on an empty prompt; the typed command is exactly `npm run selfhost:proof-up`. Migrations run; their logs are hidden. Health polling is a single in-place `\r` line. After the clip, only that separate project is torn down.
+T4 approval is a **disclosed recording-harness demonstration**, typed at the real `/dev/tty` prompt at 100 ms per character. It is not evidence of human judgment. The skill enforces the same exact-line and fresh-results checks in normal use. SIMULATED conversion events are labelled throughout.
 
-Site-reads (`t3-site-reads-selfhosted-flag.mp4`) pass `lift_no_poll=1`. The Flagsmith JS SDK has `realtime: false` (SSE off; that is also the SDK default) and polling is opt-in via `startListening()`, which the page never calls. There is no fetch/EventSource monkeypatch. The identity value is the real Flagsmith response from `init` and stays frozen until a visible reload.
-
-| File | Claim |
+| Clip | What it proves |
 | --- | --- |
-| `t3-selfhost-up.mp4` | Live cold start of compose project `lift-selfhost-proof` on port 8010: typed `npm run selfhost:proof-up`, compose starting, migrations (logs hidden), health polling with one in-place progress line, liveness HTTP 200 and version, then login to that instance's UI. Shared Flagsmith on :8000 is left running. |
-| `t3-site-reads-selfhosted-flag.mp4` | Demo site `checkout_a11y=control` for identity `t3-control` (real checkout form: Shop control, labels, contrast); change the flag in the Flagsmith UI; visible reload-button click of the same identity shows the treatment form |
-| `t3-dashboard.mp4` | Native Flagsmith UI: Lift project, flags (including skill flag variants/weights), a real `lift-demo-site` segment, the current experiment opened by id, and results. Closing Edit Feature glides onto the X, holds, then clicks; the pointer stays on the X while the panel closes. Recorded after `t4-skill-run` so Results are the T4 experiment. |
-| `t4-skill-run.mp4` | Skill run: printed `guard ok`, axe-gate on a gate-only identity, unique `lift_a11y_stale_<ts>` created then `stale-flag deleted lift_a11y_stale_<ts>` with the API result, experiment start / `experiment_rollout` traffic (variant default allocation stays 0%; the experiment sets its own split), SIMULATED conversions (200 identities, equal base rates, conversion from measured a11y), `chance_to_win`, typed `APPROVE <id>`, rollout visible in the Flagsmith UI (Completed, 100%). "No results" for the stale flag is held at least 3s. Results cards (enrolled, chance to win, uplift) are scrolled into view and held still. |
+| `t3-selfhost-up.mp4` | Fresh separate compose project, executed migrations, live health polling, HTTP 200 and pinned OSS version. |
+| `t3-site-reads-selfhosted-flag.mp4` | Real self-hosted allocation change drives the checkout's control/treatment behavior. |
+| `t4-skill-run.mp4` | CLI-backed gate, experiment, simulated SDK events, result, disclosed TTY approval, rollout, stale-flag deletion and actual Results cards. |
+| `t3-dashboard.mp4` | Lift's reusable flags/results dashboard, recorded after T4, and native Flagsmith experiment results. |
 
-Clips are also copied to `/opt/cursor/artifacts/` and `/cursor/stores/self/recordings/t3-t4/` when those paths exist, and only after a successful capture.
+A separate complete coding-agent run is metered in [TOKENS.md](../../skills/flagsmith-a11y-experiment/TOKENS.md). Per-item Round 13 audit and proof details are in the S1 evidence report. No automatic copies go to Linux-specific artifact paths.

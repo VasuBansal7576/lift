@@ -1,65 +1,24 @@
 import { describe, expect, it } from "vitest";
-import {
-  experimentOpenTarget,
-  glidePointerTo,
-  glideScreenPoints,
-  reloadButtonScreenPoint,
-  xdotoolClick1,
-  type PointerCtl,
-  type ShRunner,
-} from "../../selfhost/src/record-pointer.ts";
+import { clickPointer, glidePointerTo, glideScreenPoints, type PointerCtl } from "../../selfhost/src/record-pointer.ts";
 
-function capturingCtl(): { ctl: PointerCtl; calls: string[][] } {
-  const calls: string[][] = [];
-  const run: ShRunner = async (bin, args) => {
-    calls.push([bin, ...args]);
-    return { code: 0, stdout: "", stderr: "" };
+describe("viewport-local pointer input", () => {
+  const capture = () => {
+    const events: unknown[] = [];
+    const ctl: PointerCtl = { last:{x:0,y:0}, move:async(x,y)=>{events.push([x,y]);}, click:async()=>{events.push("click");}, sleep:async ms=>{events.push(ms);} };
+    return {ctl,events};
   };
-  const ctl: PointerCtl = {
-    run,
-    sleep: async () => undefined,
-    last: { x: 0, y: 0 },
-  };
-  return { ctl, calls };
-}
-
-describe("pointer glides", () => {
-  it("covers at least 8 frames with no single-frame teleport", () => {
-    const pts = glideScreenPoints({ x: 0, y: 0 }, { x: 1900, y: 40 });
-    expect(pts.length).toBeGreaterThanOrEqual(8);
-    expect(pts.at(-1)).toEqual({ x: 1900, y: 40 });
-    for (let i = 1; i < pts.length; i += 1) {
-      const prev = pts[i - 1];
-      const cur = pts[i];
-      expect(Math.hypot(cur.x - prev.x, cur.y - prev.y)).toBeLessThan(900);
-    }
+  it("glides through interpolated points and reaches its target", async () => {
+    const {ctl,events} = capture();
+    await glidePointerTo(ctl,160,80);
+    expect(events.filter(Array.isArray)).toEqual(glideScreenPoints({x:0,y:0},{x:160,y:80}).map(p=>[p.x,p.y]));
+    expect(ctl.last).toEqual({x:160,y:80});
   });
-
-  it("selects an experiment by id href", () => {
-    expect(experimentOpenTarget(9, [{ id: 9, name: "lift a11y 9" }]).href).toBe("/experiments/9");
-  });
-});
-
-describe("injected xdotool runner", () => {
-  it("glidePointerTo moves through every interpolated point", async () => {
-    const { ctl, calls } = capturingCtl();
-    await glidePointerTo(ctl, 160, 80);
-    expect(calls.length).toBeGreaterThanOrEqual(8);
-    expect(calls.every((c) => c[0] === "xdotool" && c[1] === "mousemove")).toBe(true);
-    expect(calls.at(-1)).toEqual(["xdotool", "mousemove", "160", "80"]);
-    expect(ctl.last).toEqual({ x: 160, y: 80 });
-  });
-
-  it("xdotoolClick1 glides, pauses, then clicks", async () => {
-    const sleeps: number[] = [];
-    const { ctl, calls } = capturingCtl();
-    ctl.sleep = async (ms) => {
-      sleeps.push(ms);
-    };
-    await xdotoolClick1(ctl, 108, 56);
-    expect(calls.at(-1)).toEqual(["xdotool", "click", "1"]);
-    expect(calls.slice(0, -1).every((c) => c[1] === "mousemove")).toBe(true);
-    expect(sleeps).toContain(550);
-    expect(reloadButtonScreenPoint(0, 0)).toEqual({ x: 108, y: 56 });
+  it("pauses before clicking and rejects a target still outside the viewport", async () => {
+    const {ctl,events} = capture();
+    await clickPointer(ctl,160,80,{width:1280,height:800});
+    expect(events.slice(-3)).toEqual([550,"click",150]);
+    events.length=0;
+    await expect(clickPointer(ctl,20,900,{width:1280,height:800})).rejects.toThrow(/outside viewport/);
+    expect(events).toEqual([]);
   });
 });

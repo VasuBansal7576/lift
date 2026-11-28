@@ -139,7 +139,7 @@ async function waitUntilEnrolled(opts: {
   throw new Error(redactSecrets(`Identities not enrolled in ${opts.flagName} (${last})`, [opts.environmentKey]));
 }
 
-export function simulatedConversionsLabel(n = 120): string {
+export function simulatedConversionsLabel(n = 200): string {
   return `SIMULATED conversions: ${n} real Flagsmith identities`;
 }
 
@@ -168,7 +168,7 @@ export async function sendSimulatedConversions(opts: {
   outcomes: { control: A11yOutcome; treatment: A11yOutcome };
   hooks?: ConversionHooks;
 }): Promise<TrafficCounts> {
-  const n = opts.n ?? 120;
+  const n = opts.n ?? 200;
   const runId = opts.runId ?? `run-${Date.now()}`;
   const mix = opts.personaMix ?? SKILL_TRAFFIC_MIX;
   const rand = mulberry32(mixSeed(opts.seed ?? 1, runId, 0, "persona"));

@@ -1,8 +1,9 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
-import { chmodSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
+import { parse } from "yaml";
 import { Window } from "happy-dom";
 import {
   LiftSelfhost,
@@ -27,6 +28,13 @@ import {
 } from "../../selfhost/src/approve.ts";
 import { IDENTITY_COOKIE, readQueryIdentity, resolveVisitorId, browserIdentityEnv } from "../../sites/shared/identity.js";
 import { requireDocker } from "../../selfhost/src/docker.ts";
+
+const liveSiteConfig = resolve(ROOT, "sites/checkout/config.selfhost.json");
+const originalSiteConfig = existsSync(liveSiteConfig) ? readFileSync(liveSiteConfig, "utf8") : null;
+afterAll(() => {
+  if (originalSiteConfig === null) { if (existsSync(liveSiteConfig)) unlinkSync(liveSiteConfig); }
+  else writeFileSync(liveSiteConfig, originalSiteConfig);
+});
 
 function env(): SelfhostEnv {
   return {
@@ -86,13 +94,26 @@ describe("LiftSelfhost client", () => {
     expect(flags[0]?.status).toBe("experimenting");
   });
 
+  it("resolves numeric management feature and option ids into dashboard weights", async () => {
+    const lift = new LiftSelfhost({apiUrl:"http://127.0.0.1:8000/api/v1/",environmentKey:"client-key",adminToken:"admin-token",projectId:"2",fetchImpl: async input => {
+      const url=String(input);
+      const body=url.includes("mv-options") ? [{id:45,key:"treatment",string_value:"treatment"}]
+        : url.includes("featurestates") ? {results:[{id:66,feature:50,enabled:true,feature_state_value:"control",multivariate_feature_state_values:[{multivariate_feature_option:45,percentage_allocation:100}]}]}
+        : [{feature:{id:50,name:"lift_a11y_winner",type:"MULTIVARIATE"},enabled:true,feature_state_value:"control"}];
+      return new Response(JSON.stringify(body),{status:200});
+    }});
+    const [flag] = await lift.listFlags();
+    expect(flag.variants).toEqual([{key:"treatment",value:"treatment",weight:100}]);
+    expect(flag.status).toBe("rolled_out");
+  });
+
   it("writes site config pointed at FLAGSMITH_API_URL", () => {
     const cfg = siteConfigFromEnv(env());
     expect(cfg.flagsmithApiUrl).toBe("http://127.0.0.1:8000/api/v1/");
     expect(cfg.allowMock).toBe(false);
     expect(cfg.flagName).toBe("checkout_a11y");
     expect(cfg.metricEvent).toBe("checkout_completed");
-    expect(cfg.simulatedTrafficLabel).toBe("SIMULATED conversions: 120 real Flagsmith identities");
+    expect(cfg.simulatedTrafficLabel).toBe("SIMULATED conversions: 200 real Flagsmith identities");
     expect(siteConfigFromEnv(env(), "checkout", "lift_a11y_skill", "lift_a11y_completed").metricEvent).toBe(
       "lift_a11y_completed",
     );
@@ -108,7 +129,7 @@ describe("LiftSelfhost client", () => {
     };
     expect(written.flagsmithEnvironmentKey).toBe("client-key");
     expect(written.allowMock).toBe(false);
-    expect(written.simulatedTrafficLabel).toBe(simulatedConversionsLabel(120));
+    expect(written.simulatedTrafficLabel).toBe(simulatedConversionsLabel(200));
     expect(path).not.toMatch(/config\.json$/);
   });
 });
@@ -146,26 +167,19 @@ describe("packaging", () => {
 
   it("selfhost compose is the official Flagsmith file with experimentation on", () => {
     const yml = readFileSync(resolve(ROOT, "selfhost/docker-compose.yml"), "utf8");
-    const keys: Record<string, string> = {};
-    const images: string[] = [];
-    const ports: string[] = [];
-    for (const raw of yml.split("\n")) {
-      const line = raw.trim();
-      const img = line.match(/^image:\s+(\S+)/);
-      if (img) images.push(img[1]);
-      const port = line.match(/^-\s+(\S+)/);
-      if (port && port[1].includes("8000")) ports.push(port[1]);
-      const kv = line.match(/^([A-Z][A-Z0-9_]+):\s*(.*)$/);
-      if (kv) keys[kv[1]] = kv[2].replace(/^['"]|['"]$/g, "");
-    }
+    const doc = parse(yml);
+    const services = Object.values(doc.services) as Array<{image: string; ports?: string[]}>;
+    const keys = doc["x-flagsmith-env"];
+    const images = services.map(s => s.image);
+    const ports = services.flatMap(s => s.ports ?? []);
     expect(keys.EXPERIMENTATION_ENABLED).toBe("true");
     expect(images.every((img) => img !== "flagsmith:latest")).toBe(true);
     expect(images.some((img) => img === "docker.flagsmith.com/flagsmith/flagsmith:2.295.2")).toBe(true);
     expect(ports).toContain("127.0.0.1:8000:8000");
     expect(ports.some((p) => p.includes("8001:8000"))).toBe(false);
-    expect(keys.POSTGRES_PASSWORD).toBe("${POSTGRES_PASSWORD:?}");
-    expect(keys.DJANGO_SECRET_KEY).toBe("${DJANGO_SECRET_KEY:?}");
-    expect(keys.WAREHOUSE_CREDENTIALS_SECRET).toBe("${WAREHOUSE_CREDENTIALS_SECRET:?}");
+    expect(doc.services.postgres.environment.POSTGRES_PASSWORD).toBe("${LIFT_SELFHOST_POSTGRES_PASSWORD:?}");
+    expect(keys.DJANGO_SECRET_KEY).toBe("${LIFT_SELFHOST_DJANGO_SECRET_KEY:?}");
+    expect(keys.WAREHOUSE_CREDENTIALS_SECRET).toBe("${LIFT_SELFHOST_WAREHOUSE_CREDENTIALS_SECRET:?}");
     expect(keys.POSTGRES_PASSWORD).not.toBe("password");
     expect(keys.DJANGO_SECRET_KEY).not.toBe("secret");
   });

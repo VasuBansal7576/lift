@@ -41,10 +41,9 @@ function variantKey(row: Record<string, unknown>): { key: string; value: string;
 
 export function flagStatus(enabled: boolean, variants: LiftFlagVariant[]): LiftFlagStatus {
   if (!enabled) return "off";
-  const treatment = variants.find((v) => v.key === "treatment" || v.value === "treatment");
-  if (!treatment) return variants.length ? "experimenting" : "control";
-  if (treatment.weight >= 100) return "rolled_out";
-  if (treatment.weight <= 0) return "control";
+  const active = variants.filter(v=>v.key !== "control" && v.value !== "control");
+  if (active.every(v=>v.weight <= 0)) return "control";
+  if (active.some(v=>v.weight >= 100)) return "rolled_out";
   return "experimenting";
 }
 

@@ -52,6 +52,8 @@
     "eval:evolution": "tsx orchestrator/src/evolution/eval.ts",
     "lift": "tsx fixer/cli.ts",
     "scan:fixture": "tsx agent/src/scan.ts",
+    "reach:demo": "tsx scripts/reach-demo.ts",
+    "eval:reach": "tsx scripts/reach-eval.ts",
     "eval:fixer": "tsx fixer/cli.ts eval",
     "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2",
     "passport:build": "node passport/build.mjs",

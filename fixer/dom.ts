@@ -301,6 +301,9 @@ export function collectDom({
         width: r.width,
         height: r.height,
         clickable,
+        hasClickHandler:
+          el.hasAttribute("onclick") ||
+          typeof (el as HTMLElement).onclick === "function",
         tabIndex: (el as HTMLElement).tabIndex,
       });
     if (

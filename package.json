@@ -8,7 +8,7 @@
     "flagsmith:up": "bash scripts/flagsmith-up.sh",
     "flagsmith:down": "docker compose -f docker-compose.flagsmith.yml down",
     "bootstrap": "tsx agent/src/bootstrap.ts",
-    "scan": "tsx agent/src/scan.ts",
+    "scan": "tsx fixer/scan-cli.ts",
     "traffic": "tsx traffic/src/runner.ts",
     "decide": "tsx agent/src/decide.ts",
     "verify:pull": "tsx agent/src/verify-pull.ts",
@@ -49,7 +49,11 @@
     "test:e2e:l3-v2": "playwright test -c playwright.l3-v2.config.ts --workers=1",
     "selfhost:edge": "tsx scripts/selfhost-edge.ts",
     "skill:measure": "tsx scripts/skill-measure.ts",
-    "eval:evolution": "tsx orchestrator/src/evolution/eval.ts"
+    "eval:evolution": "tsx orchestrator/src/evolution/eval.ts",
+    "lift": "tsx fixer/cli.ts",
+    "scan:fixture": "tsx agent/src/scan.ts",
+    "eval:fixer": "tsx fixer/cli.ts eval",
+    "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2"
   },
   "engines": {
     "node": ">=20"
@@ -57,7 +61,10 @@
   "dependencies": {
     "@flagsmith/nodejs": "^9.1.0",
     "dotenv": "^16.4.7",
-    "happy-dom": "^21.0.4"
+    "happy-dom": "^21.0.4",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "robots-parser": "^3.1.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -70,6 +77,10 @@
     "typescript": "^5.8.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.50.0",
-    "yaml": "^2.9.1"
+    "yaml": "^2.9.1",
+    "@types/pngjs": "^6.0.5"
+  },
+  "bin": {
+    "lift": "lift"
   }
 }

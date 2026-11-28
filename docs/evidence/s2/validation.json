@@ -1,0 +1,17 @@
+{
+  "unit": {
+    "files": 75,
+    "passed": 677,
+    "skipped": 10
+  },
+  "typecheck": "passed",
+  "eval": {
+    "score": 15.408333333333333,
+    "patches": 45,
+    "newViolations": 0,
+    "gateFailures": 0,
+    "taskCompletion": 0.8333333333333334
+  },
+  "limits": "Unit suite and bounded real-site probes; no full checkout or disabled-user validation",
+  "rebaseBase": "62bed50"
+}

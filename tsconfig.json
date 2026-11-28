@@ -11,7 +11,9 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "agent/**/*.ts",
@@ -21,6 +23,7 @@
     "scripts/**/*.ts",
     "edge/**/*.ts",
     "orchestrator/**/*.ts",
-    "selfhost/**/*.ts"
+    "selfhost/**/*.ts",
+    "fixer/**/*.ts"
   ]
 }

@@ -1,0 +1,460 @@
+{
+  "score": 15.408333333333333,
+  "metrics": {
+    "violations_before": [
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "rules": {
+          "color-contrast": 2,
+          "html-has-lang": 1,
+          "image-alt": 33,
+          "landmark-one-main": 1,
+          "link-name": 7,
+          "region": 22,
+          "select-name": 1,
+          "small-target": 47,
+          "keyboard-unreachable": 3
+        }
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/",
+        "rules": {
+          "definition-list": 1,
+          "html-has-lang": 1,
+          "landmark-one-main": 1,
+          "page-has-heading-one": 1,
+          "region": 5,
+          "small-target": 17
+        }
+      },
+      {
+        "url": "https://www.gov.uk/",
+        "rules": {
+          "region": 2,
+          "small-target": 71,
+          "keyboard-unreachable": 4,
+          "keyboard-trap-risk": 1
+        }
+      },
+      {
+        "url": "https://wordpress.org/",
+        "rules": {
+          "small-target": 35,
+          "keyboard-unreachable": 18
+        }
+      },
+      {
+        "url": "https://dawn-theme-default.myshopify.com/",
+        "rules": {
+          "image-redundant-alt": 2,
+          "keyboard-unreachable": 129,
+          "small-target": 1
+        }
+      },
+      {
+        "url": "https://web.mit.edu/",
+        "rules": {
+          "aria-allowed-attr": 1,
+          "heading-order": 1,
+          "small-target": 27,
+          "keyboard-unreachable": 16
+        }
+      }
+    ],
+    "violations_after": [
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "rules": {
+          "image-alt": 23,
+          "landmark-one-main": 1,
+          "region": 22,
+          "small-target": 47,
+          "keyboard-unreachable": 3
+        }
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/",
+        "rules": {
+          "definition-list": 1,
+          "landmark-one-main": 1,
+          "page-has-heading-one": 1,
+          "region": 5,
+          "small-target": 17
+        }
+      },
+      {
+        "url": "https://www.gov.uk/",
+        "rules": {
+          "region": 2,
+          "small-target": 71,
+          "keyboard-unreachable": 4,
+          "keyboard-trap-risk": 1
+        }
+      },
+      {
+        "url": "https://wordpress.org/",
+        "rules": {
+          "small-target": 35,
+          "keyboard-unreachable": 18
+        }
+      },
+      {
+        "url": "https://dawn-theme-default.myshopify.com/",
+        "rules": {
+          "image-redundant-alt": 2,
+          "keyboard-unreachable": 129,
+          "small-target": 1
+        }
+      },
+      {
+        "url": "https://web.mit.edu/",
+        "rules": {
+          "aria-allowed-attr": 1,
+          "heading-order": 1,
+          "small-target": 27,
+          "keyboard-unreachable": 16
+        }
+      }
+    ],
+    "new_violations_introduced": 0,
+    "task_completion": 0.8333333333333334,
+    "patch_count": 45,
+    "worker_cpu_ms_est": 3.2100000000000004,
+    "llm_calls": 1,
+    "alt_quality": [
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "quality": {
+          "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+          "bySource": {
+            "model": {
+              "count": 0,
+              "samples": []
+            },
+            "model (local)": {
+              "count": 10,
+              "samples": [
+                {
+                  "alt": "A digital illustration of a sun and a cloud",
+                  "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1)",
+                  "review": true
+                },
+                {
+                  "alt": "HOME",
+                  "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+                  "review": true
+                },
+                {
+                  "alt": "NEWS",
+                  "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+                  "review": true
+                },
+                {
+                  "alt": "TICKETS",
+                  "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+                  "review": true
+                }
+              ]
+            },
+            "caption": {
+              "count": 0,
+              "samples": []
+            },
+            "context": {
+              "count": 0,
+              "samples": []
+            },
+            "filename": {
+              "count": 0,
+              "samples": []
+            },
+            "decorative": {
+              "count": 0,
+              "samples": []
+            },
+            "functional": {
+              "count": 0,
+              "samples": []
+            }
+          },
+          "needsDescription": 23,
+          "unverifiedDescriptions": 0,
+          "semanticUnfixed": 23
+        }
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/",
+        "quality": {
+          "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+          "bySource": {
+            "model": {
+              "count": 0,
+              "samples": []
+            },
+            "model (local)": {
+              "count": 0,
+              "samples": []
+            },
+            "caption": {
+              "count": 0,
+              "samples": []
+            },
+            "context": {
+              "count": 0,
+              "samples": []
+            },
+            "filename": {
+              "count": 0,
+              "samples": []
+            },
+            "decorative": {
+              "count": 0,
+              "samples": []
+            },
+            "functional": {
+              "count": 0,
+              "samples": []
+            }
+          },
+          "needsDescription": 0,
+          "unverifiedDescriptions": 0,
+          "semanticUnfixed": 0
+        }
+      },
+      {
+        "url": "https://www.gov.uk/",
+        "quality": {
+          "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+          "bySource": {
+            "model": {
+              "count": 0,
+              "samples": []
+            },
+            "model (local)": {
+              "count": 0,
+              "samples": []
+            },
+            "caption": {
+              "count": 0,
+              "samples": []
+            },
+            "context": {
+              "count": 0,
+              "samples": []
+            },
+            "filename": {
+              "count": 0,
+              "samples": []
+            },
+            "decorative": {
+              "count": 0,
+              "samples": []
+            },
+            "functional": {
+              "count": 0,
+              "samples": []
+            }
+          },
+          "needsDescription": 0,
+          "unverifiedDescriptions": 0,
+          "semanticUnfixed": 0
+        }
+      },
+      {
+        "url": "https://wordpress.org/",
+        "quality": {
+          "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+          "bySource": {
+            "model": {
+              "count": 0,
+              "samples": []
+            },
+            "model (local)": {
+              "count": 0,
+              "samples": []
+            },
+            "caption": {
+              "count": 0,
+              "samples": []
+            },
+            "context": {
+              "count": 0,
+              "samples": []
+            },
+            "filename": {
+              "count": 0,
+              "samples": []
+            },
+            "decorative": {
+              "count": 0,
+              "samples": []
+            },
+            "functional": {
+              "count": 0,
+              "samples": []
+            }
+          },
+          "needsDescription": 0,
+          "unverifiedDescriptions": 0,
+          "semanticUnfixed": 0
+        }
+      },
+      {
+        "url": "https://dawn-theme-default.myshopify.com/",
+        "quality": {
+          "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+          "bySource": {
+            "model": {
+              "count": 0,
+              "samples": []
+            },
+            "model (local)": {
+              "count": 0,
+              "samples": []
+            },
+            "caption": {
+              "count": 0,
+              "samples": []
+            },
+            "context": {
+              "count": 0,
+              "samples": []
+            },
+            "filename": {
+              "count": 0,
+              "samples": []
+            },
+            "decorative": {
+              "count": 0,
+              "samples": []
+            },
+            "functional": {
+              "count": 0,
+              "samples": []
+            }
+          },
+          "needsDescription": 0,
+          "unverifiedDescriptions": 0,
+          "semanticUnfixed": 0
+        }
+      },
+      {
+        "url": "https://web.mit.edu/",
+        "quality": {
+          "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+          "bySource": {
+            "model": {
+              "count": 0,
+              "samples": []
+            },
+            "model (local)": {
+              "count": 0,
+              "samples": []
+            },
+            "caption": {
+              "count": 0,
+              "samples": []
+            },
+            "context": {
+              "count": 0,
+              "samples": []
+            },
+            "filename": {
+              "count": 0,
+              "samples": []
+            },
+            "decorative": {
+              "count": 0,
+              "samples": []
+            },
+            "functional": {
+              "count": 0,
+              "samples": []
+            }
+          },
+          "needsDescription": 0,
+          "unverifiedDescriptions": 0,
+          "semanticUnfixed": 0
+        }
+      }
+    ],
+    "visual_change": [
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "ratio": 0
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/",
+        "ratio": 0
+      },
+      {
+        "url": "https://www.gov.uk/",
+        "ratio": 0
+      },
+      {
+        "url": "https://wordpress.org/",
+        "ratio": 0
+      },
+      {
+        "url": "https://dawn-theme-default.myshopify.com/",
+        "ratio": 0
+      },
+      {
+        "url": "https://web.mit.edu/",
+        "ratio": 0
+      }
+    ],
+    "gate_failures": 0,
+    "scan_failures": []
+  },
+  "results": [
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "score": 41.34
+    },
+    {
+      "url": "https://www.berkshirehathaway.com/",
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "score": 16.11
+    },
+    {
+      "url": "https://www.gov.uk/",
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "score": 5
+    },
+    {
+      "url": "https://wordpress.org/",
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "score": 10
+    },
+    {
+      "url": "https://dawn-theme-default.myshopify.com/",
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "score": 10
+    },
+    {
+      "url": "https://web.mit.edu/",
+      "gate": {
+        "passed": true,
+        "reasons": []
+      },
+      "score": 10
+    }
+  ]
+}

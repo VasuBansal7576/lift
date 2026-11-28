@@ -1,0 +1,16 @@
+{
+  "testedAt": "2026-11-28T17:38:51.081Z",
+  "approved": {
+    "message": "Approved · Flagsmith rollout 10% · Live runtime, axe and screenshot gates passed",
+    "rollout": 10
+  },
+  "after": {
+    "rollout": 0,
+    "message": "Automatically rolled back · live safety gate failed · original page"
+  },
+  "flagsmithReadback": {
+    "flag": "lift_s2_0b3b5a2d004f62443310",
+    "rollout": 0
+  },
+  "trigger": "Owned local origin removed the exact input targeted by the approved spec"
+}

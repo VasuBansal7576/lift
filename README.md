@@ -143,3 +143,7 @@ Lift’s barrier catalogue and persona idea follow [curbcut](https://github.com/
 `npm run selfhost:up` starts pinned OSS Flagsmith at `127.0.0.1:8000` and bootstraps its experiment warehouse. Run `npm run selfhost:dashboard -- --port 4121` for Lift's flags/results dashboard, and `npm run selfhost:edge -- --apply` for the configurable local Worker starter with a served-page axe gate. Credentials are generated into the private central Lift env file, never tracked config. See [selfhost/README.md](selfhost/README.md) for ports, reuse and safety.
 
 The [Flagsmith Agent Skill](skills/flagsmith-a11y-experiment/SKILL.md) uses the official CLI for its complete job: dry-run, keyed flag, served gate, experiment, simulated events, real results, exact TTY approval and stale cleanup. [TOKENS.md](skills/flagsmith-a11y-experiment/TOKENS.md) reports measured full-agent usage. [Fresh proof clips](recordings/t3-t4/README.md) disclose automated approval in the recording demonstration.
+
+## Scan a live URL (S2)
+
+`npm run scan -- https://example.org/path` runs the generic Playwright/axe scanner, prepares guarded declarative repairs, and re-scans. Open its local owner report to approve or undo a dedicated Flagsmith rollout, or export approved repairs to source. See [the any-URL guide](docs/fixer.md), [proof ledger](docs/evidence/s2/PROOF.md), and `npm run eval:fixer -- --config fixer/config.json --targets docs/evidence/s2/targets.txt`. No public deployment is needed.

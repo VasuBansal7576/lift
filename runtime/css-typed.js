@@ -1,6 +1,6 @@
 /**
  * Typed injectCSS: specs carry structured rules; this module serializes CSS.
- * No free-text CSS, comments, escapes, !important, or shorthands.
+ * No free-text CSS, comments, escapes, or shorthands. Foreground priority is a typed boolean only.
  */
 
 export const CSS_STATES = [
@@ -178,9 +178,10 @@ function extraKeys(raw, allowed) {
 
 function parseDeclaration(raw) {
   if (!isRecord(raw)) return null;
-  if (extraKeys(raw, new Set(["property", "value"])).length > 0) return null;
+  if (extraKeys(raw, new Set(["property", "value", "important"])).length > 0) return null;
   if (typeof raw.property !== "string") return null;
   const property = raw.property;
+  if (raw.important !== undefined && (typeof raw.important !== "boolean" || property !== "color")) return null;
   const value = raw.value;
   let emitted = null;
   switch (property) {
@@ -236,13 +237,19 @@ function parseDeclaration(raw) {
       return null;
   }
   if (emitted == null) return null;
-  return { property, value: emitted };
+  return { property, value: emitted, ...(raw.important === true ? { important: true } : {}) };
 }
 
 function parseSelector(raw) {
   if (!isRecord(raw)) return null;
-  if (extraKeys(raw, new Set(["tag", "classes", "id", "state"])).length > 0) return null;
+  if (extraKeys(raw, new Set(["tag", "classes", "id", "state", "path"])).length > 0) return null;
   const out = {};
+  if (raw.path !== undefined) {
+    if (!Array.isArray(raw.path) || raw.path.length < 1 || raw.path.length > 64 ||
+      raw.path.some((n) => !Number.isInteger(n) || n < 1 || n > 50000) ||
+      raw.tag !== undefined || raw.id !== undefined || raw.classes !== undefined) return null;
+    out.path = [...raw.path];
+  }
   if (raw.tag !== undefined) {
     if (typeof raw.tag !== "string" || !TAG_RE.test(raw.tag)) return null;
     if (FORBIDDEN_TAGS.has(raw.tag)) return null;
@@ -265,12 +272,12 @@ function parseSelector(raw) {
     if (typeof raw.state !== "string" || !STATE_SET.has(raw.state)) return null;
     out.state = raw.state;
   }
-  if (!out.id && !(out.classes && out.classes.length > 0)) return null;
+  if (!out.path && !out.id && !(out.classes && out.classes.length > 0)) return null;
   return out;
 }
 
 export function serializeSelector(selector) {
-  let css = "";
+  let css = selector.path ? ":root" + selector.path.map((n) => ` > :nth-child(${n})`).join("") : "";
   if (selector.tag) css += cssEscapeIdent(selector.tag);
   if (selector.id) css += `#${cssEscapeIdent(selector.id)}`;
   if (selector.classes) {
@@ -288,7 +295,7 @@ export function serializeSelectorForQuery(selector) {
 export function serializeCss(rules) {
   return rules
     .map((rule) => {
-      const body = rule.declarations.map((d) => `${d.property}: ${d.value}`).join("; ");
+      const body = rule.declarations.map((d) => `${d.property}: ${d.value}${d.important ? " !important" : ""}`).join("; ");
       return `${serializeSelector(rule.selector)} { ${body}; }`;
     })
     .join(" ");

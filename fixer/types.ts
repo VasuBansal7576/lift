@@ -124,6 +124,7 @@ export interface ElementEvidence {
   width: number;
   height: number;
   clickable: boolean;
+  hasClickHandler?: boolean;
   tabIndex: number;
 }
 export interface TaskResult {

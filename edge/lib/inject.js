@@ -25,6 +25,7 @@ function nonceAttr(nonce) {
 export function buildHeadSnippet(cfg) {
   const sdkUrl = cfg.sdkUrl || FLAGSMITH_SDK_URL_DEFAULT;
   const payload = {
+    reach: cfg.reach || null,
     identity: cfg.identity,
     flagName: cfg.flagName,
     apiUrl: cfg.apiUrl,
@@ -46,6 +47,7 @@ export function buildHeadSnippet(cfg) {
     `<script type="module" src="${RUNTIME_PATH_PREFIX}runtime.js"${n}></script>`,
     `<script type="module" src="${BOOTSTRAP_PATH}"${n}></script>`,
   );
+  if (cfg.reach) tags.push(`<script type="module" src="${RUNTIME_PATH_PREFIX}reach-runtime.js"${n}></script>`);
   if (cfg.l3) {
     tags.push(`<script type="application/json" id="lift-l3-config"${n}>${escapeJsonForScript(cfg.l3)}</script>`, `<link rel="stylesheet" href="${RUNTIME_PATH_PREFIX}l3.css">`, `<script type="module" src="${RUNTIME_PATH_PREFIX}l3-v2.js"${n}></script>`);
   }

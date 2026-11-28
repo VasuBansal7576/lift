@@ -20,6 +20,26 @@ export async function main(argv = process.argv.slice(2)) {
   };
   loadSecrets();
   const c = loadConfig(arg("--config"));
+  if (command === "reach-attach") {
+    if (!subject) throw new Error("Usage: lift reach-attach <reach.json> [--base-spec file] [--out directory]");
+    const {attachReach}=await import("./reach/attach.ts");
+    const spec=await attachReach(subject,arg("--out","artifacts/reach-edge")!,arg("--base-spec"));
+    console.log(JSON.stringify({id:spec.id,scope:spec.scope}));return;
+  }
+  if (command === "index") {
+    if (!subject || subject.startsWith("--")) throw new Error("Usage: lift index <urls-file> [--out directory] [--config file]");
+    const {runIndex} = await import("./reach/index.ts");
+    console.log(JSON.stringify(await runIndex(subject, arg("--out", "artifacts/indian-index")!, arg("--config"))));
+    return;
+  }
+  if (command === "reach") {
+    if (!subject) throw new Error("Usage: lift reach <url> [--out directory] [--reach-config file] [--media-file file --media-source URL]");
+    const {prepareReach} = await import("./reach/prepare.ts");
+    const mediaFile=arg("--media-file"), source=arg("--media-source");
+    if (!!mediaFile !== !!source) throw new Error("Both media file and source are required");
+    const r=await prepareReach(subject,arg("--out","artifacts/reach")!,arg("--reach-config"),mediaFile&&source?{file:mediaFile,source,withText:argv.includes("--with-text")}:undefined);
+    console.log(JSON.stringify({dir:r.dir,gate:r.reach.gate,metrics:r.metrics}));return;
+  }
   if (command === "scan") {
     if (!subject || subject.startsWith("--"))
       throw new Error(

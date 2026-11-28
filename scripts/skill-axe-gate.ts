@@ -2,7 +2,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 import { parseArgs, flagString } from "../selfhost/src/args.ts";
 import { compareAxeGate, type AxeViolationSummary } from "../selfhost/src/axe-gate.ts";
-import { printJson } from "../selfhost/src/redact.ts";
+import { printJson } from "../selfhost/src/skill-output.ts";
 
 async function scan(url: string): Promise<AxeViolationSummary[]> {
   const browser = await chromium.launch({ headless: true });

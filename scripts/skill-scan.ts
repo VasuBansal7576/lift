@@ -1,7 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
 import { parseArgs, flagString } from "../selfhost/src/args.ts";
-import { printJson } from "../selfhost/src/redact.ts";
+import { printJson } from "../selfhost/src/skill-output.ts";
 import type { AxeViolationSummary } from "../selfhost/src/axe-gate.ts";
 
 async function scan(url: string): Promise<{ url: string; violations: AxeViolationSummary[]; count: number }> {

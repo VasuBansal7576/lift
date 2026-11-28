@@ -1,0 +1,25 @@
+{
+  "targets": 20,
+  "scans": 16,
+  "passed": 10,
+  "unstable_not_judged": 6,
+  "blocked_combined": 0,
+  "scan_failures": 4,
+  "previously_unstable_now_judged": [
+    "https://www.chumbak.com/"
+  ],
+  "rejected_ops": 17,
+  "rejection_reasons": {
+    "ops[0] target is not allowlisted": 11,
+    "ops[0] contrast is not allowlisted": 3,
+    "ops[0] size change is not allowlisted": 1,
+    "ops[0] name does not contain visible text": 1,
+    "ops[0] background is not allowlisted": 1
+  },
+  "judged_pass_before": 125,
+  "judged_pass_after": 97,
+  "unit_passed": 691,
+  "unit_skipped": 10,
+  "unit_failed": 0,
+  "score": -8.3325
+}

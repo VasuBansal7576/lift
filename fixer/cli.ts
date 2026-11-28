@@ -20,6 +20,47 @@ export async function main(argv = process.argv.slice(2)) {
   };
   loadSecrets();
   const c = loadConfig(arg("--config"));
+  if (command === "guard") {
+    const { guardCommand } = await import("../guard/watch.ts");
+    if (!subject) throw new Error("Guard URL is required");
+    return guardCommand(subject, argv);
+  }
+  if (command === "agent-ready") {
+    const { evaluateAgentTasks } = await import(
+      "../agent-readiness/evaluate.ts"
+    );
+    const { validateTasks } = await import("../agent-readiness/tasks.ts");
+    if (!arg("--tasks"))
+      throw new Error("--tasks task-manifest.json is required");
+    let tasks = validateTasks(
+      JSON.parse(readFileSync(arg("--tasks")!, "utf8")),
+    );
+    const out = resolve(arg("--out", "artifacts/agent-readiness")!);
+    mkdirSync(out, { recursive: true });
+    const resultFile = arg("--result");
+    let report: SiteResult | undefined;
+    if (resultFile) {
+      report = readResult(resultFile);
+      tasks = tasks.filter((t) =>
+        [report!.url, report!.finalUrl].includes(t.url),
+      );
+      if (!tasks.length) throw new Error("No tasks match the owner report URL");
+      const spec = join(out, "measured-spec.json");
+      writeFileSync(spec, JSON.stringify(report.spec));
+      tasks = tasks.map((t) => ({ ...t, specFile: spec }));
+    }
+    const score = await evaluateAgentTasks(tasks, c, out);
+    if (report && resultFile) {
+      report.agentReadiness = { ...score, specDigest: digest(report.spec) };
+      writeFileSync(resultFile, JSON.stringify(report, null, 2));
+      writeFileSync(
+        join(resolve(resultFile, ".."), "report.html"),
+        renderReport(report),
+      );
+    }
+    console.log(JSON.stringify(score));
+    return;
+  }
   if (command === "scan") {
     if (!subject || subject.startsWith("--"))
       throw new Error(

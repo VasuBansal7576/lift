@@ -1,0 +1,150 @@
+[
+  {
+    "name": "Northline demo checkout \u00b7 synthetic order",
+    "url": "http://127.0.0.1:4200/checkout/",
+    "localDemo": true,
+    "specFile": "runtime/checkout-treatment.json",
+    "steps": [
+      {
+        "by": "role",
+        "role": "button",
+        "name": "View cart and check out",
+        "action": "click"
+      },
+      {
+        "by": "label",
+        "name": "Email",
+        "action": "fill",
+        "value": "agent@example.test"
+      },
+      {
+        "by": "label",
+        "name": "Name on card",
+        "action": "fill",
+        "value": "Demo Visitor"
+      },
+      {
+        "by": "label",
+        "name": "Card number",
+        "action": "fill",
+        "value": "4242424242424242"
+      },
+      {
+        "by": "label",
+        "name": "Expiry",
+        "action": "fill",
+        "value": "12/30"
+      },
+      {
+        "by": "label",
+        "name": "CVC",
+        "action": "fill",
+        "value": "123"
+      },
+      {
+        "by": "label",
+        "name": "I agree to the terms of sale and understand this order is final.",
+        "action": "check"
+      },
+      {
+        "by": "role",
+        "role": "button",
+        "name": "Place order",
+        "action": "click"
+      },
+      {
+        "by": "role",
+        "role": "main",
+        "name": "",
+        "action": "text",
+        "value": "Order confirmed. Jacket is on its way."
+      }
+    ]
+  },
+  {
+    "name": "Meadow demo checkout \u00b7 synthetic order, automatic shared repairs",
+    "url": "http://127.0.0.1:4201/",
+    "localDemo": true,
+    "steps": [
+      {
+        "by": "label",
+        "name": "Email address",
+        "action": "fill",
+        "value": "agent@example.test"
+      },
+      {
+        "by": "role",
+        "role": "button",
+        "name": "Confirm demo order",
+        "action": "click"
+      },
+      {
+        "by": "role",
+        "role": "main",
+        "name": "",
+        "action": "text",
+        "value": "Order received. Demo only; no payment taken."
+      }
+    ]
+  },
+  {
+    "name": "Books: find product, open detail, locate add to basket (do not activate)",
+    "url": "https://books.toscrape.com/",
+    "steps": [
+      {
+        "by": "role",
+        "role": "link",
+        "name": "A Light in the Attic",
+        "action": "click"
+      },
+      {
+        "by": "role",
+        "role": "heading",
+        "name": "A Light in the Attic",
+        "action": "visible"
+      },
+      {
+        "by": "role",
+        "role": "button",
+        "name": "Add to basket",
+        "action": "visible"
+      }
+    ]
+  },
+  {
+    "name": "Python: find contact through named navigation",
+    "url": "https://www.python.org/",
+    "steps": [
+      {
+        "by": "role",
+        "role": "link",
+        "name": "Contact Us",
+        "action": "click"
+      },
+      {
+        "by": "role",
+        "role": "heading",
+        "name": "Contact Us",
+        "action": "visible"
+      }
+    ]
+  },
+  {
+    "name": "W3C: find contact page",
+    "url": "https://www.w3.org/",
+    "steps": [
+      {
+        "by": "role",
+        "role": "link",
+        "name": "Contact",
+        "action": "click"
+      },
+      {
+        "by": "role",
+        "role": "heading",
+        "name": "Contact",
+        "action": "visible"
+      }
+    ]
+  }
+]

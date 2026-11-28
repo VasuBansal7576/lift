@@ -24,6 +24,9 @@
     "edge/**/*.ts",
     "orchestrator/**/*.ts",
     "selfhost/**/*.ts",
-    "fixer/**/*.ts"
+    "fixer/**/*.ts",
+    "passport/**/*.ts",
+    "agent-readiness/**/*.ts",
+    "guard/**/*.ts"
   ]
 }

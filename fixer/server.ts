@@ -25,8 +25,8 @@ export async function serveReport(
   pct = 10,
   watchMs = 60000,
 ) {
-  if (port < 4140 || port > 4159)
-    throw new Error("S2 report port must be 4140..4159");
+  if (!((port >= 4140 && port <= 4159) || (port >= 4200 && port <= 4219)))
+    throw new Error("Report port must be 4140..4159 or S5 4200..4219");
   if (pct <= 0 || pct > 100) throw new Error("Rollout must be 1..100");
   if (watchMs < 10000) throw new Error("Watch interval minimum 10s");
   const flag = new OwnerFlag(result.finalUrl, result.spec.id);

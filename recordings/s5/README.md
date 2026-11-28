@@ -1,0 +1,29 @@
+# S5 proof ledger
+
+All timestamps below are UTC. Captures use fresh Playwright profiles; no personal Chrome window, autofill, Gemini or Ollama inference. No public deployment, real purchase, real-site form submission or email sending occurred.
+
+| Claim | File | Timestamp / what to look at |
+| --- | --- | --- |
+| Accessible popup, saved local preferences, keyboard focus | [passport-popup.png](passport-popup.png), [popup-axe.json](popup-axe.json) | Axe: 2026-11-28T19:13:47Z; zero violations. Popup labels and visible focus. |
+| Passport on Books to Scrape | [passport-books.png](passport-books.png), [passport-results.json](passport-results.json) | 2026-11-28T19:13:58.043Z; larger text/reading preferences; actual extension reports 50 guarded ops. |
+| Passport on Python.org | [passport-python.png](passport-python.png), [passport-results.json](passport-results.json) | 2026-11-28T19:14:06.890Z; actual extension reports 8 guarded ops. |
+| Passport on W3C | [passport-w3c.png](passport-w3c.png), [passport-results.json](passport-results.json) | 2026-11-28T19:14:15.191Z; user preferences applied, zero generated repairs needed in the bounded scan. |
+| GitHub CSP fails safely | [passport-csp-popup.png](passport-csp-popup.png), [passport-github-csp.png](passport-github-csp.png) | Popup captured 2026-11-28T19:20:45+00:00; actual runtime message says CSP blocked injection; no repairs applied. |
+| Local plain-language/reading aid and real transient Flagsmith evaluation | [passport-session.png](passport-session.png), [passport-session.json](passport-session.json) | 2026-11-28T19:15:03.232Z; HTTP 200, 7 transient traits, root transient identity, zero matching persistent identities in self-hosted admin API. No external AI. |
+| Agent fails before and completes checkout after Lift, roles/labels only | [agent-side-by-side.webm](agent-side-by-side.webm), [agent-readiness.json](agent-readiness.json) | Captured 2026-11-28T19:18:43+00:00; BEFORE fails step 1; AFTER completes all 9 steps including an accessibility-tree outcome assertion. Synthetic local checkout only. |
+| Measured task score appears in owner report for exact spec | [agent-owner-score.png](agent-owner-score.png) | 2026-11-28T19:17:24+00:00; actual CLI attaches 0/1 → 1/1 for Meadow to the owner report. |
+| Periodic deploy watcher detects, revokes unsafe approval, stages new gated repairs at 0%, alerts | [deploy-guard.webm](deploy-guard.webm), [guard-alert.png](guard-alert.png), [guard-repaired.png](guard-repaired.png), [guard-events.json](guard-events.json) | Deploy 2: 19:19:44.150Z; rollback 19:19:53.786Z; detection 19:19:54.438Z; local KV patch + alert 19:19:59.997Z. Automatic 10-second watcher, **15.847 seconds deploy-to-alert**. Clip shows original deploy, regression, gated candidate preview, then actual report. |
+| Public read-only task paths and retained failures | [public-agent/agent-readiness.json](public-agent/agent-readiness.json), [W3C contact](public-agent/task-3-after.png), [Books detail](public-agent/task-1-after.png), [Python](public-agent/task-2-after.png) | 2026-11-28T19:22:55Z; actual task screenshots; W3C completes, other two failures retained. |
+| Kept media contains no detected keys/tokens/personal emails | [secret-scan.json](secret-scan.json) | SHA256-bound OCR at 2 fps and strings checks; no hits. Only `agent@example.test` is allowlisted synthetic form data. |
+
+The two checkout tasks complete after repairs. The explicit five-task benchmark is 1/5 before and 3/5 after, measured 2026-11-28T19:19:18.091Z. W3C Contact completes both times. Books reaches detail but the named basket-button step fails; Python Contact fails; both failures are retained. Northline uses the existing owner-supplied checkout spec; Meadow uses shared automatic rules. The audit bypasses CSP to measure a repaired tree, so the task score is not an injector-availability claim.
+
+`agent-side-by-side.webm` combines two independent **uncut** runs. The shorter BEFORE run freezes on its real final failure frame while AFTER continues. No failure is removed or replaced. `deploy-guard.webm` is continuous; the scan wait is left in. Recorder captions contain observed actions/status and wall-clock timestamps, not site content or invented outcomes. Screenshots have no captions injected into public pages.
+
+Limits: bounded rule-based repairs, no general compliance claim, no real assistive-technology-user verification; strict CSP/restricted pages may skip; refresh after preference changes or SPA replacement content. The plain-language aid is local excerpt + vocabulary substitution, not an AI rewrite. Session sharing is explicitly opt-in. Guard needs an approved baseline, running process and reachable Flagsmith; remote deployment and automatic rollout are not performed.
+
+Verification: full vitest **688 passed, 10 skipped, 78 files**; S5-specific **11 passed**; typecheck and packaged extension build passed. The local proof directory retains raw attempts, complete logs, candidate specs and gate results: `/Users/vasu/Desktop/lift-ops/proofs/s5/`. Earlier development failures remain in raw recordings / archived attempt reports; only final proof is committed.
+
+Reproduce with `npm run passport:build`, `npm run s5:proof -- passport`, `npm run s5:proof -- agent`, `npm run s5:proof -- guard`, `nice -n 15 npx tsx scripts/s5/session-proof.ts`, and `nice -n 15 npx tsx scripts/s5/report-proof.ts`. Use `nice -n 15`, at most one recording job at once, and close the returned browser/servers (these scripts do so in finally blocks).
+
+Tunables and eval: shared `fixer/config.json`; local rule-only override `scripts/s5/config.json`; task manifest `scripts/s5/tasks.json`; `nice -n 15 npm run eval:s5 -- --tasks your-tasks.json --config your-config.json --out artifacts/agent-eval` prints one JSON score object. Guard `--interval` is milliseconds, minimum 10000. Full operation and safety limits: [docs/s5-ambitious.md](../../docs/s5-ambitious.md).

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "books",
+    "url": "https://books.toscrape.com/",
+    "at": "2026-11-28T19:13:58.043Z",
+    "message": "Passport active: 50 guarded operations; 0 unresolved suggestions. Session sharing off.",
+    "undoVisible": true
+  },
+  {
+    "name": "python",
+    "url": "https://www.python.org/",
+    "at": "2026-11-28T19:14:06.890Z",
+    "message": "Passport active: 8 guarded operations; 0 unresolved suggestions. Session sharing off.",
+    "undoVisible": true
+  },
+  {
+    "name": "w3c",
+    "url": "https://www.w3.org/",
+    "at": "2026-11-28T19:14:15.191Z",
+    "message": "Passport active: 0 guarded operations; 0 unresolved suggestions. Session sharing off.",
+    "undoVisible": true
+  },
+  {
+    "name": "github-csp",
+    "url": "https://github.com/",
+    "at": "2026-11-28T19:14:24.578Z",
+    "message": "Site CSP blocked packaged script injection. No repairs applied; original page retained.",
+    "undoVisible": false
+  }
+]

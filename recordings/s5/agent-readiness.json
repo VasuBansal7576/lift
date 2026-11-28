@@ -1,0 +1,120 @@
+{
+  "measuredAt": "2026-11-28T19:19:18.091Z",
+  "before": 1,
+  "after": 3,
+  "total": 5,
+  "tasks": [
+    {
+      "name": "Northline demo checkout · synthetic order",
+      "url": "http://127.0.0.1:4200/checkout/",
+      "repair": "Existing checkout-treatment.json through shared runtime and axe gates",
+      "before": {
+        "success": false,
+        "stepsCompleted": 0,
+        "evidence": [
+          "Stopped at 1: click button \"View cart and check out\" unavailable or unsafe; no fallback selectors used."
+        ]
+      },
+      "after": {
+        "success": true,
+        "stepsCompleted": 9,
+        "evidence": [
+          "1. click button: View cart and check out",
+          "2. fill label: Email",
+          "3. fill label: Name on card",
+          "4. fill label: Card number",
+          "5. fill label: Expiry",
+          "6. fill label: CVC",
+          "7. check label: I agree to the terms of sale and understand this order is final.",
+          "8. click button: Place order",
+          "9. text main: "
+        ]
+      }
+    },
+    {
+      "name": "Meadow demo checkout · synthetic order, automatic shared repairs",
+      "url": "http://127.0.0.1:4201/",
+      "repair": "Shared deterministic fixer rules; runtime + axe gated",
+      "before": {
+        "success": false,
+        "stepsCompleted": 0,
+        "evidence": [
+          "Stopped at 1: fill label \"Email address\" unavailable or unsafe; no fallback selectors used."
+        ]
+      },
+      "after": {
+        "success": true,
+        "stepsCompleted": 3,
+        "evidence": [
+          "1. fill label: Email address",
+          "2. click button: Confirm demo order",
+          "3. text main: "
+        ]
+      }
+    },
+    {
+      "name": "Books: find product, open detail, locate add to basket (do not activate)",
+      "url": "https://books.toscrape.com/",
+      "repair": "Shared deterministic fixer rules; runtime + axe gated",
+      "before": {
+        "success": false,
+        "stepsCompleted": 2,
+        "evidence": [
+          "1. click link: A Light in the Attic",
+          "2. visible heading: A Light in the Attic",
+          "Stopped at 3: visible button \"Add to basket\" unavailable or unsafe; no fallback selectors used."
+        ]
+      },
+      "after": {
+        "success": false,
+        "stepsCompleted": 2,
+        "evidence": [
+          "1. click link: A Light in the Attic",
+          "2. visible heading: A Light in the Attic",
+          "Stopped at 3: visible button \"Add to basket\" unavailable or unsafe; no fallback selectors used."
+        ]
+      }
+    },
+    {
+      "name": "Python: find contact through named navigation",
+      "url": "https://www.python.org/",
+      "repair": "Shared deterministic fixer rules; runtime + axe gated",
+      "before": {
+        "success": false,
+        "stepsCompleted": 0,
+        "evidence": [
+          "Stopped at 1: click link \"Contact Us\" unavailable or unsafe; no fallback selectors used."
+        ]
+      },
+      "after": {
+        "success": false,
+        "stepsCompleted": 0,
+        "evidence": [
+          "Stopped at 1: click link \"Contact Us\" unavailable or unsafe; no fallback selectors used."
+        ]
+      }
+    },
+    {
+      "name": "W3C: find contact page",
+      "url": "https://www.w3.org/",
+      "repair": "Shared deterministic fixer rules; runtime + axe gated",
+      "before": {
+        "success": true,
+        "stepsCompleted": 2,
+        "evidence": [
+          "1. click link: Contact",
+          "2. visible heading: Contact"
+        ]
+      },
+      "after": {
+        "success": true,
+        "stepsCompleted": 2,
+        "evidence": [
+          "1. click link: Contact",
+          "2. visible heading: Contact"
+        ]
+      }
+    }
+  ],
+  "scope": "Measured named tasks using Playwright accessibility roles/labels only. Public navigation is read-only; loopback checkout uses synthetic data. No claim about all agents, all journeys or compliance."
+}

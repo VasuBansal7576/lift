@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Accessibility Passport</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">LIFT · ON YOUR DEVICE</p>
+      <h1>Accessibility Passport</h1>
+      <p>
+        Choose what helps you. Your saved needs stay in this browser, across
+        sites.
+      </p>
+      <form id="preferences">
+        <fieldset>
+          <legend>Page preferences</legend>
+          <label
+            ><input type="checkbox" name="enabled" />Enable Passport
+            repairs</label
+          >
+          <label
+            ><input type="checkbox" name="reducedMotion" />Reduce motion and
+            pause autoplay</label
+          >
+          <label><input type="checkbox" name="largerText" />Larger text</label>
+          <label
+            ><input type="checkbox" name="largerTargets" />Larger click and
+            touch targets</label
+          >
+          <label for="contrast">Contrast</label
+          ><select name="contrast" id="contrast">
+            <option value="original">Keep site colours</option>
+            <option value="high">High contrast</option>
+            <option value="soft">Soft contrast (still at least 4.5:1)</option>
+          </select>
+          <label
+            ><input type="checkbox" name="plainLanguage" />Plain-language
+            reading aid</label
+          >
+          <p class="hint">
+            Local glossary + extractive summary. No AI or translation; source
+            text remains available.
+          </p>
+          <label
+            ><input type="checkbox" name="readingSupport" />Reading spacing and
+            line focus</label
+          >
+          <label
+            ><input type="checkbox" name="focusBoost" />Strong keyboard
+            focus</label
+          >
+        </fieldset>
+        <fieldset>
+          <legend>Optional session sharing</legend>
+          <label
+            ><input type="checkbox" name="shareSessionTraits" />Share transient
+            preferences with Lift-enabled sites</label
+          >
+          <p class="hint">
+            Off by default. When enabled, only these needs go to that site's
+            Flagsmith proxy for this session, with transient traits and no
+            stored identity. Page text and form entries are never sent.
+          </p>
+        </fieldset>
+        <button type="submit">Save on this device</button
+        ><button id="reset" type="button">Reset preferences</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">Loading preferences…</p>
+      <p id="site-status">
+        Refresh open pages after saving. Restricted pages and CSP may block
+        repairs; original content stays available.
+      </p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

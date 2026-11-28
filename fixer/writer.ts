@@ -224,6 +224,7 @@ export function fallbackOps(
         "Page language missing: no explicit language evidence; model or owner required.",
       );
   }
+  let keyboardRepairs = 0;
   for (const e of scan.elements) {
     // A non-native click target can become a named control only with explicit
     // author intent. The runtime still rejects structural/interactive hosts.
@@ -263,6 +264,12 @@ export function fallbackOps(
           `${e.selector}: no meaningful label context or destination`,
         );
     }
+    if (c.rules.alt && e.redundantAlt)
+      attr(e.selector, "alt", "", "decorative: exact duplicate of visible same-link text");
+    if (c.rules.labels && e.mainCandidate)
+      attr(e.selector, "role", "main", "unique heading and majority of page text in an unlandmarked container");
+    if (c.rules.keyboard && e.hiddenFocusable)
+      attr(e.selector, "aria-hidden", "false", "visible native focusable control hidden from accessibility tree");
     if (e.image && e.alt === null && c.rules.alt) {
       const name = imageName(e, c);
       if (name) attr(e.selector, "alt", name.value, name.source, name.review);
@@ -271,7 +278,8 @@ export function fallbackOps(
           `${e.selector}: needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence`,
         );
     }
-    if (e.css && e.background && e.text && c.rules.contrast) {
+    if (e.css && e.background && e.text && c.rules.contrast &&
+      (!e.failedRules || e.failedRules.includes("color-contrast"))) {
       const color = improveContrast(e.color, e.background, c.contrastRatio);
       if (color)
         ops.push({
@@ -352,15 +360,14 @@ export function fallbackOps(
         ],
       });
     if (
-      c.rules.keyboard &&
+      c.rules.keyboard && e.named && e.activationHandler &&
+      keyboardRepairs < c.keyboardRepairLimit &&
       ["div", "span"].includes(e.tag) &&
-      ["button", "link"].includes(e.role) &&
+      (!e.role || ["button", "link"].includes(e.role)) &&
       e.tabIndex < 0
     )
-      ops.push(
-        { op: "makeFocusable", selector: e.selector },
-        { op: "bindEnterToClick", selector: e.selector },
-      );
+      { ops.push({ op: "promoteToControl", selector: e.selector, as: e.role === "link" ? "link" : "button" });
+        keyboardRepairs++; }
   }
   return { ops, pending, evidence };
 }
@@ -374,6 +381,8 @@ export async function writeSpec(
   loadSecrets();
   const key = process.env.GEMINI_API_KEY;
   const { ops, pending, evidence } = fallbackOps(scan, c);
+  if (scan.findings.some(f => /duplicate-id/.test(f.rule)))
+    pending.push("Duplicate ids need source repair: external CSS, scripts and IDREF consumers cannot be proven safe by a read-only DOM scan.");
   let calls = 0,
     used = 0,
     quotaExhausted = false;
@@ -523,7 +532,7 @@ export async function writeSpec(
         e.alt === null &&
         !imageName(e, c)?.source.startsWith("decorative:") &&
         shouldTry(e, "local"),
-    )) {
+    ).slice(0, c.vision.maxImages)) {
       try {
         const image = await imageBytes(e);
         const ocr =

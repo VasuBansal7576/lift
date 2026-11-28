@@ -3,7 +3,7 @@ import { isIP } from "node:net";
 import robotsParser from "robots-parser";
 import type { BrowserContext } from "@playwright/test";
 import type { FixerConfig } from "./types.ts";
-const AGENT = "LiftAccessibilityAudit";
+export const AGENT = "LiftAccessibilityAudit";
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export function privateAddress(ip: string): boolean {
   if (ip.includes(":")) {
@@ -68,7 +68,9 @@ export class CrawlPolicy {
               current = new URL(res.headers.get("location")!, current);
               continue;
             }
-            if (res.status === 404 || res.status === 410)
+            // RFC 9309 §2.3.1.3: unavailable (4xx) permits crawling.
+            // 429 is conservatively deferred as temporary overload.
+            if (res.status >= 400 && res.status < 500 && res.status !== 429)
               return robotsParser(url.href, "");
             if (!res.ok)
               throw new Error(

@@ -1,0 +1,118 @@
+import type { BrowserContext, Page } from "@playwright/test";
+import { PNG } from "pngjs";
+import pixelmatch from "pixelmatch";
+import { writeFileSync } from "node:fs";
+import { collect } from "./scan.ts";
+import type { Finding, FixerConfig } from "./types.ts";
+import { AGENT } from "./policy.ts";
+
+export const findingKey = (f: Finding) => `${f.source}|${f.rule}|${f.selector}`;
+export function sameAxe(a: Finding[], b: Finding[]) {
+  const keys = (fs: Finding[]) => fs.filter(f => f.source === "axe").map(findingKey).sort().join("\n");
+  return keys(a) === keys(b);
+}
+
+// Capture-only intervention, applied identically to controls and candidates.
+// JS timers stay live: freezing arbitrary application timers could conceal defects.
+export async function installStableCapture(context: BrowserContext) {
+  await context.addInitScript(() => {
+    const freeze = () => {
+      if (!document.documentElement) return;
+      if (!document.getElementById("lift-capture-motion")) {
+        const css = document.createElement("style");
+        css.id = "lift-capture-motion";
+        css.textContent = "*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;caret-color:transparent!important}";
+        document.documentElement.append(css);
+      }
+      document.getAnimations?.().forEach(a => a.pause());
+      document.querySelectorAll<HTMLMediaElement>("video,audio").forEach(m => {
+        m.autoplay = false; m.pause();
+      });
+    };
+    new MutationObserver(freeze).observe(document, { childList: true, subtree: true });
+    document.addEventListener("play", event => (event.target as HTMLMediaElement).pause(), true);
+    document.addEventListener("DOMContentLoaded", freeze, { once: true });
+    freeze();
+  });
+}
+
+export async function navigateHtml(page: Page, url: string, c: FixerConfig) {
+  let response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: c.navigationTimeoutMs });
+  if (!/text\/html/i.test(response?.headers()["content-type"] || "")) {
+    // One read-only retry with a normal browser UA that still identifies the crawler.
+    const ua = await page.evaluate(() => navigator.userAgent);
+    await page.setExtraHTTPHeaders({ "User-Agent": ua.replace("HeadlessChrome", "Chrome") + ` ${AGENT}/0.1` });
+    response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: c.navigationTimeoutMs });
+  }
+  if (!response?.ok() || !/text\/html/i.test(response.headers()["content-type"] || ""))
+    throw new Error("Origin did not return successful HTML after read-only browser-UA retry");
+  await page.waitForTimeout(c.settleMs);
+}
+
+export async function stableAxe(page: Page, c: FixerConfig) {
+  let snapshot = await collect(page, c);
+  for (let attempt = 1; attempt < c.stabilityAttempts; attempt++) {
+    await page.waitForTimeout(Math.min(c.settleMs, 500));
+    const next = await collect(page, c);
+    if (sameAxe(snapshot.findings, next.findings)) return { snapshot: next, stable: true };
+    snapshot = next;
+  }
+  return { snapshot, stable: false };
+}
+
+export interface VisualControl { images: Buffer[]; threshold: number }
+// Pixels that changed in any pair of untreated captures cannot establish causality.
+// Dilate the mask by two pixels for antialiasing/edge movement. Never mask from a candidate.
+export function controlledVisualDiff(control: VisualControl, candidate: Buffer, out?: string) {
+  const images = control.images.map(b => PNG.sync.read(b));
+  const after = PNG.sync.read(candidate), last = images.at(-1)!;
+  const pixels = last.width * last.height;
+  if ([...images, after].some(i => i.width !== last.width || i.height !== last.height))
+    return { change: 1, baselineDrift: 1, maskedPixels: 1 };
+  const mask = new Uint8Array(pixels);
+  let baselineDrift = 0;
+  for (const prior of images.slice(0, -1)) {
+    const diff = new PNG({ width: last.width, height: last.height });
+    const n = pixelmatch(prior.data, last.data, diff.data, last.width, last.height,
+      { threshold: control.threshold, diffMask: true, includeAA: true });
+    baselineDrift = Math.max(baselineDrift, n / pixels);
+    for (let p = 0; p < pixels; p++) if (diff.data[p * 4 + 3]) {
+      const x = p % last.width, y = Math.floor(p / last.width);
+      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+        if (x + dx >= 0 && x + dx < last.width && y + dy >= 0 && y + dy < last.height)
+          mask[(y + dy) * last.width + x + dx] = 1;
+      }
+    }
+  }
+  const diff = new PNG({ width: last.width, height: last.height });
+  pixelmatch(last.data, after.data, diff.data, last.width, last.height,
+    { threshold: control.threshold, diffMask: true, includeAA: true });
+  let changed = 0, masked = 0;
+  for (let p = 0; p < pixels; p++) {
+    if (mask[p]) { masked++; diff.data.fill(0, p * 4, p * 4 + 4); }
+    else if (diff.data[p * 4 + 3]) changed++;
+  }
+  if (out) writeFileSync(out, PNG.sync.write(diff));
+  return { change: changed / Math.max(1, pixels - masked), baselineDrift, maskedPixels: masked / pixels };
+}
+
+// A new node on the patched page that was absent immediately before applying is
+// ambiguous on a live page. It is withheld for re-scan, never automatically excused.
+export async function nodeInventory(page: Page) {
+  await page.evaluate(() => {
+    (window as any).__liftBaselineNodes = new WeakSet(document.querySelectorAll("*"));
+  });
+}
+export async function newFindingOnNewNode(page: Page, findings: Finding[]) {
+  return page.evaluate(fs => fs.some(f => {
+    if (f.selector.includes(" >>> ")) {
+      const frameSelector = f.selector.split(" >>> ")[0];
+      try { const frame = document.querySelector(frameSelector); return !frame || !(window as any).__liftBaselineNodes?.has(frame); }
+      catch { return true; }
+    }
+    try {
+      const node = document.querySelector(f.selector);
+      return !node || !(window as any).__liftBaselineNodes?.has(node);
+    } catch { return true; }
+  }), findings);
+}

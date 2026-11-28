@@ -13,7 +13,7 @@ import { applyPatchSpec, resetRuntimeGuards, validatePatchSpec } from "../../run
 const CHECKOUT_HTML = `
   <header>
     <div class="hover-nav">
-      <span class="hover-trigger" id="shop-trigger" style="cursor:pointer">Shop</span>
+      <span class="hover-trigger" id="shop-trigger" onclick="void 0" style="cursor:pointer">Shop</span>
       <div class="hover-menu" id="shop-menu"><a href="#checkout" id="checkout-link">Checkout</a></div>
     </div>
     <button type="button" id="cart-icon" class="icon-btn"></button>
@@ -78,6 +78,7 @@ describe("validatePatchSpec (runtime)", () => {
 describe("applyPatchSpec ops", () => {
   it("applies the checkout treatment spec idempotently", () => {
     document.body.innerHTML = CHECKOUT_HTML;
+    document.querySelectorAll<HTMLElement>("#shop-trigger,#place-order").forEach(el => { el.onclick = () => {}; });
     const spec = checkoutSpec();
     expect(applyPatchSpec(spec).ok).toBe(true);
     expect(applyPatchSpec(spec).ok).toBe(true);
@@ -209,7 +210,9 @@ describe("applyPatchSpec ops", () => {
   });
 
   it("makeFocusable, bindEnterToClick, and insertHTML at a mount node", async () => {
-    document.body.innerHTML = `<div id="host"><span id="chip">Pay</span></div>`;
+    document.body.innerHTML = `<div id="host"><span id="chip" onclick="void 0">Pay</span></div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const spec = {
       id: "ops-extra",
       version: 0,
@@ -369,7 +372,9 @@ describe("applyPatchSpec ops", () => {
   });
 
   it("promoteToControl is idempotent and keeps the original click handler", () => {
-    document.body.innerHTML = `<div id="x" class="pay" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="x" class="pay" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     let clicks = 0;
     document.getElementById("x")?.addEventListener("click", () => {
       clicks += 1;
@@ -395,7 +400,9 @@ describe("applyPatchSpec ops", () => {
   });
 
   it("is idempotent for promoteToControl on a class selector", () => {
-    document.body.innerHTML = `<span class="chip" style="cursor:pointer">Go</span>`;
+    document.body.innerHTML = `<span class="chip" onclick="void 0" style="cursor:pointer">Go</span>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const spec = {
       id: "class-promote",
       version: 0,
@@ -417,13 +424,13 @@ describe("applyPatchSpec ops", () => {
           op: "injectCSS",
           id: "s1",
           rules: [
-            { selector: { classes: ["a"] }, declarations: [{ property: "color", value: "#111" }] },
+            { selector: { classes: ["a"] }, declarations: [{ property: "color", value: "#333" }] },
           ],
         },
       ],
     });
     expect(first.ok).toBe(true);
-    expect(document.getElementById("lift-patch-css-s1")?.textContent).toContain("#111");
+    expect(document.getElementById("lift-patch-css-s1")?.textContent).toContain("#333");
     const second = applyPatchSpec({
       id: "css-2",
       version: 0,
@@ -432,13 +439,13 @@ describe("applyPatchSpec ops", () => {
           op: "injectCSS",
           id: "s1",
           rules: [
-            { selector: { classes: ["a"] }, declarations: [{ property: "color", value: "#222" }] },
+            { selector: { classes: ["a"] }, declarations: [{ property: "color", value: "#111" }] },
           ],
         },
       ],
     });
     expect(second.ok).toBe(true);
-    expect(document.getElementById("lift-patch-css-s1")?.textContent).toContain("#222");
+    expect(document.getElementById("lift-patch-css-s1")?.textContent).toContain("#111");
     expect(document.querySelectorAll("[data-lift-css]")).toHaveLength(1);
   });
 
@@ -486,7 +493,9 @@ describe("applyPatchSpec ops", () => {
   });
 
   it("does not forward keydown when bindEnterToClick is on the replacement", async () => {
-    document.body.innerHTML = `<div id="pay" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="pay" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     let clicks = 0;
     let keys = 0;
     document.getElementById("pay")?.addEventListener("click", () => {
@@ -867,6 +876,7 @@ describe("applyPatchSpec ops", () => {
 
   it("checkout treatment opens shop via toggleDisclosure", () => {
     document.body.innerHTML = CHECKOUT_HTML;
+    document.querySelectorAll<HTMLElement>("#shop-trigger,#place-order").forEach(el => { el.onclick = () => {}; });
     expect(applyPatchSpec(checkoutSpec()).ok).toBe(true);
     const shop = document.getElementById("shop-trigger");
     shop?.dispatchEvent(new MouseEvent("click", { bubbles: true }));

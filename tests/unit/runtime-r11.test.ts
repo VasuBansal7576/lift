@@ -85,7 +85,9 @@ describe("R11 attribution does not loop", () => {
   });
 
   it("keeps focus on a promoted control while injectCSS plus a page contrast change is attributed", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer;color:#111;background-color:#fff">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer;color:#111;background-color:#fff">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     expect(
       applyPatchSpec({
         id: "focus-keep",
@@ -218,7 +220,9 @@ describe("R11 W3/W4 spec-caused still undoes", () => {
 
 describe("R11 window capture before promote is once", () => {
   it("Enter and Space each fire one click when window capture clicks first", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h");
     let clicks = 0;
     const onWin = (event: Event) => {

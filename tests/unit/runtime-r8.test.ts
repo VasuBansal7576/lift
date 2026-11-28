@@ -262,11 +262,13 @@ describe("R8 promoteToControl hosts", () => {
   it("refuses headings, block children, interactive ancestors, and missing click affordance", () => {
     document.body.innerHTML = `
       <h2 id="h">Title</h2>
-      <div id="blocked" style="cursor:pointer"><p>block</p></div>
+      <div id="blocked" onclick="void 0" style="cursor:pointer"><p>block</p></div>
       <a href="#x"><span id="nested">Go</span></a>
       <div id="plain">Pay</div>
-      <div id="ok" style="cursor:pointer">Pay</div>
+      <div id="ok" onclick="void 0" style="cursor:pointer">Pay</div>
     `;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     expect(
       applyPatchSpec({
         id: "h",
@@ -306,7 +308,9 @@ describe("R8 promoteToControl hosts", () => {
   });
 
   it("Enter and Space call the host click exactly once and keep original handlers", async () => {
-    document.body.innerHTML = `<div id="acc" style="cursor:pointer">Toggle</div>`;
+    document.body.innerHTML = `<div id="acc" onclick="void 0" style="cursor:pointer">Toggle</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("acc");
     let clicks = 0;
     host?.addEventListener("click", () => {

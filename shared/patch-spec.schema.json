@@ -243,7 +243,8 @@
         "aria-controls",
         "aria-required",
         "aria-invalid",
-        "aria-live"
+        "aria-live",
+        "aria-hidden"
       ]
     },
     "replaceAttrName": {
@@ -286,7 +287,8 @@
             "value": { "type": "string" }
           },
           "if": { "properties": { "name": { "const": "href" } } },
-          "then": { "properties": { "value": { "$ref": "#/$defs/safeHref" } } }
+          "then": { "properties": { "value": { "$ref": "#/$defs/safeHref" } } },
+          "allOf": [{ "if": { "properties": { "name": { "const": "aria-hidden" } } }, "then": { "properties": { "value": { "const": "false" } } } }]
         },
         {
           "type": "object",

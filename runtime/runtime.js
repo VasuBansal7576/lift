@@ -23,6 +23,7 @@ import {
   INTERACTIVE_ROLES,
   isFormControl,
   isInteractiveElement,
+  isNativeInteractiveHost,
   isLabelableTextControl,
   isSafeInsertHtml,
   LANDMARK_ROLES,
@@ -297,6 +298,16 @@ function idsResolveToNamedElements(root, value) {
   return true;
 }
 
+function safeMainContainer(el) {
+  const doc = el.ownerDocument;
+  const mains = [...doc.querySelectorAll('main,[role="main"]')];
+  return el.localName === "div" && (!el.hasAttribute("role") || el.getAttribute("role") === "main") &&
+    mains.every(n => n === el) && doc.querySelectorAll("h1").length === 1 &&
+    el.querySelector("h1") && !el.closest("header,footer,nav,aside") &&
+    !el.querySelector("header,footer,nav,aside") &&
+    (el.textContent || "").trim().length > (doc.body.textContent || "").trim().length / 2;
+}
+
 function applySetAttribute(root, op, index) {
   const found = queryOne(root, op.selector);
   if (found.error) return miss(index, op.selector, found.error);
@@ -305,6 +316,7 @@ function applySetAttribute(root, op, index) {
   const attrName = op.name.toLowerCase();
   // Metadata-only exceptions: no structural, scripting or control-state mutation.
   const metadata =
+    (attrName === "role" && op.value === "main" && safeMainContainer(el)) ||
     (el === docOf(root).documentElement &&
       attrName === "lang" &&
       /^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(op.value)) ||
@@ -315,6 +327,18 @@ function applySetAttribute(root, op, index) {
     !metadata
   ) {
     return { status: "miss", error: `ops[${index}] target is not allowlisted` };
+  }
+  if (attrName === "role" && op.value === "main" && !safeMainContainer(el))
+    return { status: "miss", error: `ops[${index}] ambiguous main content` };
+  if (attrName === "aria-hidden" && (op.value !== "false" ||
+      !isNativeInteractiveHost(el) || el.tabIndex < 0 || el.disabled ||
+      el.closest("[hidden],[inert]") || el.parentElement?.closest('[aria-hidden="true"]') ||
+      getComputedStyle(el).visibility === "hidden" || !el.getClientRects().length))
+    return { status: "miss", error: `ops[${index}] visible focusable control required` };
+  if (attrName === "alt" && op.value === "" && el.getAttribute("alt")?.trim()) {
+    const link = el.closest("a[href]");
+    if (link && !(link.textContent || "").trim() && !link.getAttribute("aria-label")?.trim())
+      return { status: "miss", error: `ops[${index}] cannot erase image-only link name` };
   }
   if (attrName.startsWith("data-lift-")) {
     return { status: "miss", error: `ops[${index}] disallowed attribute` };
@@ -329,6 +353,11 @@ function applySetAttribute(root, op, index) {
     if (!idsResolveToNamedElements(root, op.value)) {
       return { status: "miss", error: `ops[${index}] target is not allowlisted` };
     }
+  }
+  if ((attrName === "tabindex" && op.value === "0") ||
+      (attrName === "role" && INTERACTIVE_ROLES.has(op.value))) {
+    if (!isNativeInteractiveHost(el) && !safeKeyboardHost(el))
+      return { status: "miss", error: `ops[${index}] named activation handler required` };
   }
   if (attrName === "role" && !roleAllowedOnElement(el, op.value)) {
     return { status: "miss", error: `ops[${index}] target is not allowlisted` };
@@ -777,11 +806,41 @@ function setSheetDisabled(style, disabled) {
   }
 }
 
+function snapshotPaintContrast(root, op) {
+  const ratios = new Map();
+  const scope = "querySelectorAll" in root ? root : docOf(root);
+  for (const rule of op.rules || []) {
+    if (!rule.declarations?.some(d => d.property === "color" || d.property === "background-color")) continue;
+    for (const el of scope.querySelectorAll(serializeSelectorForQuery(rule.selector))) {
+      for (const node of [el, ...el.querySelectorAll("*")]) {
+        if (!isTextBearing(node) && !isFormControl(node)) continue;
+        const fg = parseComputedRgb(getComputedStyle(node).color);
+        const bg = effectiveBackgroundRgb(node);
+        if (fg) ratios.set(node, fg.alpha >= 0.99 && bg ? contrastRatio(fg.rgb, bg) : null);
+      }
+    }
+  }
+  return ratios;
+}
+
+function paintContrastRegression(before) {
+  for (const [node, ratio] of before) {
+    const fg = parseComputedRgb(getComputedStyle(node).color);
+    const bg = effectiveBackgroundRgb(node);
+    if (ratio === null || !fg || fg.alpha < 0.99 || !bg) return "background is not allowlisted";
+    const after = contrastRatio(fg.rgb, bg);
+    if (after + 0.001 < ratio) return "contrast ratio decreased";
+    if (after < largeTextThreshold(node)) return "contrast is not allowlisted";
+  }
+  return null;
+}
+
 function applyInjectCss(root, op, index) {
   const doc = docOf(root);
   const id = cssKey(op);
   const existing = doc.getElementById(id);
   const beforeRects = snapshotOutOfFlowRects(root, op);
+  const paintBefore = snapshotPaintContrast(root, op);
   let undo;
   let redo;
   if (existing && localTagName(existing) === "style") {
@@ -819,6 +878,12 @@ function applyInjectCss(root, op, index) {
     redo = () => {
       setSheetDisabled(style, false);
     };
+  }
+  const paintError = paintContrastRegression(paintBefore);
+  if (paintError) {
+    undo();
+    if (!existing) doc.getElementById(id)?.remove();
+    return { status: "miss", error: `ops[${index}] ${paintError}` };
   }
   if (!backstopsPaused) {
     const hostErr = cssMatchesViolateHostsOrContrast(root, op, "apply", beforeRects);
@@ -896,6 +961,12 @@ function applyWrapLabel(root, op, index) {
   return applied(undo, redo);
 }
 
+function safeKeyboardHost(el) {
+  return Boolean(accessibleName(el) && hostHasClickAffordance(el) &&
+    !inHiddenOrInertSubtree(el) && !elementHasInteractiveDescendant(el) &&
+    !isContentEditableHost(el));
+}
+
 function applyMakeFocusable(root, op, index) {
   const found = queryOne(root, op.selector);
   if (found.error) return miss(index, op.selector, found.error);
@@ -904,6 +975,8 @@ function applyMakeFocusable(root, op, index) {
   if (elementForbiddenAsTextOrTagHost(el) || elementIsPageContainer(el)) {
     return { status: "miss", error: `ops[${index}] target is not allowlisted` };
   }
+  if (!isNativeInteractiveHost(el) && !safeKeyboardHost(el))
+    return { status: "miss", error: `ops[${index}] named activation handler required` };
   if (el.getAttribute("data-lift-focusable") === "1") return noop();
   const hadTab = el.hasAttribute("tabindex");
   const prevTab = el.getAttribute("tabindex");
@@ -933,6 +1006,8 @@ function applyBindEnterToClick(root, op, index) {
   if (elementHasInteractiveDescendant(el)) {
     return { status: "miss", error: `ops[${index}] target is not allowlisted` };
   }
+  if (!isNativeInteractiveHost(el) && !safeKeyboardHost(el))
+    return { status: "miss", error: `ops[${index}] named activation handler required` };
   if (el.getAttribute("data-lift-enter") === "1") return noop();
   let stop = installActivationBridge(el, { space: false });
   el.setAttribute("data-lift-enter", "1");
@@ -1087,11 +1162,10 @@ function installActivationBridge(el, opts) {
 }
 
 function hostHasClickAffordance(el) {
-  if (el.hasAttribute && el.hasAttribute("onclick")) return true;
+  if (el.getAttribute?.("onclick")?.trim() && typeof el.onclick === "function") return true;
   if (typeof el.onclick === "function") return true;
   if (clickListenerHosts.has(el)) return true;
-  const cursor = String(getComputedStyle(el).cursor || "").toLowerCase();
-  return cursor === "pointer";
+  return false;
 }
 
 function inHiddenOrInertSubtree(el) {
@@ -2016,7 +2090,10 @@ function monotonicityViolation(root, snapshots, opts) {
       const e = take(live, "changed role");
       if (e) return e;
     }
-    if (before.name && !after.name) {
+    const redundantImage = localTagName(live) === "img" && !before.focusable &&
+      live.getAttribute("alt") === "" && live.closest("a[href]") &&
+      normalizeName(live.closest("a[href]").textContent) === normalizeName(before.name);
+    if (before.name && !after.name && !redundantImage) {
       const e = take(live, "lost name");
       if (e) return e;
     }
@@ -2843,6 +2920,15 @@ export function applyPatchSpec(input, root) {
         return { ok: false, error: "URL scope mismatch", ops: opsStatus };
       }
     }
+    const keyboardOps = parsed.spec.ops.filter(o =>
+      ["promoteToControl", "makeFocusable", "bindEnterToClick"].includes(o.op) ||
+      (o.op === "setAttribute" && (o.name === "role" && INTERACTIVE_ROLES.has(o.value) || o.name === "tabindex" && o.value === "0")));
+    const keyboardNodes = new Set(scope.querySelectorAll('[data-lift-promoted],[data-lift-focusable],[data-lift-enter]'));
+    for (const op of keyboardOps) {
+      const found = queryOne(scope, op.selector);
+      if (found.el) keyboardNodes.add(found.el);
+    }
+    if (keyboardNodes.size > 10) return { ok: false, error: "keyboard repair page cap exceeded", ops: [] };
     ensureKeyWatch();
     installClickWatch();
     const collected = collectWatchElements(scope, parsed.spec);

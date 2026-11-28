@@ -3,6 +3,7 @@ export interface FixerConfig {
   vision: {
     order: ("gemini" | "local" | "rules" | "needs_description")[];
     maxAltChars: number;
+    maxImages: number;
     minPixelRange: number;
     minSpecificWords: number;
     genericWords: string[];
@@ -20,6 +21,9 @@ export interface FixerConfig {
       prompt: string;
     };
   };
+  keyboardRepairLimit: number;
+  baselineSamples: number;
+  stabilityAttempts: number;
   navigationTimeoutMs: number;
   settleMs: number;
   requestIntervalMs: number;
@@ -126,6 +130,11 @@ export interface ElementEvidence {
   clickable: boolean;
   hasClickHandler?: boolean;
   tabIndex: number;
+  activationHandler?: boolean;
+  failedRules?: string[];
+  redundantAlt?: boolean;
+  mainCandidate?: boolean;
+  hiddenFocusable?: boolean;
 }
 export interface TaskResult {
   task: string;
@@ -191,7 +200,8 @@ export interface SiteResult {
     llm_calls: number;
     visual_change: number;
   };
-  gate: { passed: boolean; reasons: string[] };
+  gate: { passed: boolean; reasons: string[]; status?: "passed" | "blocked" | "unstable" };
+  stability?: { baselineDrift: number; maskedPixels: number; samples: number; axeStable: boolean };
   score: number;
   artifacts: Record<string, string>;
 }

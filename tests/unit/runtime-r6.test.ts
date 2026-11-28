@@ -47,8 +47,10 @@ describe("R6 #1 replaceTag interactive hosts", () => {
       <a id="link" href="#x">Go</a>
       <input id="in">
       <div id="role" role="button">Go</div>
-      <span id="plain" style="cursor:pointer">Go</span>
+      <span id="plain" onclick="void 0" style="cursor:pointer">Go</span>
     `;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     expect(
       applyPatchSpec({
         id: "rt-btn",
@@ -418,7 +420,9 @@ describe("R6 #8 roles", () => {
 
 describe("R6 #9 replaceTag to button forces type=button", () => {
   it("sets type=button and rejects type in attributes", () => {
-    document.body.innerHTML = `<div id="pay" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="pay" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     expect(
       parsePatchSpec({
         id: "type-attr",

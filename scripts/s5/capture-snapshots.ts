@@ -1,6 +1,7 @@
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 const out = "tests/fixtures/s5-passport";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ headless: true });
@@ -53,12 +54,14 @@ try {
         clone.querySelector("head")!.append(style);
         return "<!doctype html>\n" + clone.outerHTML;
       }, css);
-      writeFileSync(`${out}/${name}.html`, html);
+      writeFileSync(`${out}/${name}.html.gz`, gzipSync(html));
       writeFileSync(
         `${out}/${name}.json`,
         JSON.stringify(
           {
             sourceUrl: url,
+            storage:
+              "Lossless gzip; SHA256 is of the decompressed original HTML.",
             capturedAt: new Date().toISOString(),
             viewport: { width: 1280, height: 900 },
             htmlSha256: createHash("sha256").update(html).digest("hex"),

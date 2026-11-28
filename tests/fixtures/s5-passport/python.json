@@ -6,5 +6,6 @@
     "height": 900
   },
   "htmlSha256": "5cce9962f7e611d564132ef5b487789d69a3943d8dff10d2b13fe8e6ed800a43",
-  "method": "Actual public rendered DOM plus author CSS; scripts/frames removed. Replay blocks network. No Passport or fixture-specific author style changes."
+  "method": "Actual public rendered DOM plus author CSS; scripts/frames removed. Replay blocks network. No Passport or fixture-specific author style changes.",
+  "storage": "Lossless gzip; SHA256 is of the decompressed original HTML."
 }

@@ -1,5 +1,7 @@
 # S5 proof ledger
 
+**Passport review update:** use [measured off → on → off proof](preferences-v2/README.md) and its continuous recording. It supersedes the initial Passport presentation screenshots below. Agent-readiness, guard and CSP evidence remains applicable. Current integrated-main validation: **701 passed, 10 skipped; typecheck/build passed**.
+
 All timestamps below are UTC. Captures use fresh Playwright profiles; no personal Chrome window, autofill, Gemini or Ollama inference. No public deployment, real purchase, real-site form submission or email sending occurred.
 
 | Claim | File | Timestamp / what to look at |

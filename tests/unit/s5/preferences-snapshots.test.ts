@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { contrastRatio, cssColorToRgb } from "../../../runtime/css-typed.js";
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 let context: BrowserContext, server: Server, dir: string, origin: string;
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "passport-snapshots-"));
@@ -31,7 +32,9 @@ beforeAll(async () => {
       return;
     }
     res.setHeader("Content-Type", "text/html");
-    res.end(readFileSync(`tests/fixtures/s5-passport/${name}.html`));
+    res.end(
+      gunzipSync(readFileSync(`tests/fixtures/s5-passport/${name}.html.gz`)),
+    );
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
   origin = `http://127.0.0.1:${(server.address() as any).port}`;
@@ -45,7 +48,12 @@ beforeAll(async () => {
     ],
   });
   await context.addInitScript("globalThis.__name = fn => fn;");
-  await context.route("https://**/*", (route) => route.abort());
+  await context.route("**/*", (route) => {
+    const url = route.request().url();
+    return url.startsWith(origin + "/") || url.startsWith("chrome-extension://")
+      ? route.continue()
+      : route.abort();
+  });
 }, 20000);
 afterAll(async () => {
   await context?.close();
@@ -54,7 +62,9 @@ afterAll(async () => {
 });
 for (const name of ["python", "w3c"])
   it(`measurably enlarges and spaces the actual saved ${name} page, grows targets and restores original`, async () => {
-    const snapshot = readFileSync(`tests/fixtures/s5-passport/${name}.html`);
+    const snapshot = gunzipSync(
+      readFileSync(`tests/fixtures/s5-passport/${name}.html.gz`),
+    );
     const identity = JSON.parse(
       readFileSync(`tests/fixtures/s5-passport/${name}.json`, "utf8"),
     );

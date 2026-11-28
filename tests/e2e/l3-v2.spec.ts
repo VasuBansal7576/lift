@@ -107,3 +107,82 @@ test("client enter, no-flap hold, Undo, persistent page preference, restart and 
     "data-lift-l3-overload",
   );
 });
+
+for (const scenario of [
+  { width: 1280, fontPx: 16 },
+  { width: 320, fontPx: 16 },
+  { width: 320, fontPx: 32 },
+]) {
+  test(`consent never covers keyboard focus at ${scenario.width}px / ${scenario.fontPx}px text`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: scenario.width, height: 640 });
+    await page.addInitScript(() => {
+      window.__LIFT_L3_V2_NO_AUTO__ = true;
+    });
+    await page.goto("/v2.html");
+    await page.evaluate(async ({ fontPx }) => {
+      document.documentElement.style.fontSize = `${fontPx}px`;
+      document.head.querySelectorAll("style").forEach((n) => n.remove());
+      document.body.style.cssText = "margin:0;max-width:100%;font:inherit";
+      document.body.innerHTML =
+        '<main style="padding:12px;max-width:100%;box-sizing:border-box"><h1>Complete your task</h1>' +
+        Array.from(
+          { length: 8 },
+          (_, i) =>
+            `<div style="padding:44px 0"><label style="display:block">Field ${i + 1}<input style="display:block;max-width:100%;box-sizing:border-box;font:inherit;height:44px" aria-label="Field ${i + 1}"></label></div>`,
+        ).join("") +
+        "<button>Finish</button></main>";
+      const { createResponses } = await import(
+        String("/runtime/l3-responses.js")
+      );
+      const responses = createResponses(document);
+      responses.apply({ motor_difficulty: true });
+      window.focus();
+    }, scenario);
+    const banner = page.getByRole("region", { name: "Page adaptations" });
+    await expect(banner).toBeVisible();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+    let fieldsSeen = 0;
+    for (let i = 0; i < 12; i++) {
+      await page.keyboard.press("Tab");
+      const focus = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement;
+        if (!el || el === document.body) return null;
+        const r = el.getBoundingClientRect(),
+          b = document
+            .querySelector("#lift-l3-banner")!
+            .getBoundingClientRect();
+        const owned = !!el.closest("#lift-l3-banner");
+        const intersection =
+          !owned &&
+          r.left < b.right &&
+          r.right > b.left &&
+          r.top < b.bottom &&
+          r.bottom > b.top;
+        const hit = document.elementFromPoint(
+          (r.left + r.right) / 2,
+          (r.top + r.bottom) / 2,
+        );
+        return {
+          label: el.getAttribute("aria-label") || el.textContent,
+          intersection,
+          hit: hit === el || el.contains(hit),
+          owned,
+        };
+      });
+      if (focus && !focus.owned) {
+        expect(focus.intersection, `banner intersects ${focus.label}`).toBe(
+          false,
+        );
+        expect(focus.hit, `focus on ${focus.label} must be visible`).toBe(true);
+        fieldsSeen++;
+      }
+    }
+    expect(fieldsSeen).toBeGreaterThanOrEqual(8);
+  });
+}

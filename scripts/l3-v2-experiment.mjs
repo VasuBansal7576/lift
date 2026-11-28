@@ -1,3 +1,4 @@
+import { exposureFromEvaluation } from "./l3-exposure.mjs";
 /** SIMULATED personas run actual browser tasks; arm names are never an outcome input. */
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -185,11 +186,10 @@ export async function run({
         );
         if (flag.metadata?.experiment?.in_experiment !== true)
           throw new Error("Identity not enrolled in live experiment");
-        sdk.trackExposureEvent("lift_l3_experiment", {
-          identifier: identity,
-          value: flag.feature_state_value,
-          metadata: { simulated: true },
-        });
+        sdk.trackExposureEvent(
+          "lift_l3_experiment",
+          exposureFromEvaluation(flag, identity),
+        );
         const result = await overloadPersona(page, {
           tolerance: i % 4 === 0 ? 2 : 0,
         });
@@ -201,6 +201,7 @@ export async function run({
           identity,
           simulated: true,
           variantValue: flag.feature_state_value,
+          variantKey: flag.variant,
           applied: snapshot.applied,
           ...result,
         });

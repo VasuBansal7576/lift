@@ -17,7 +17,7 @@ export default defineConfig({
     },
     {
       command:
-        "npx wrangler dev --config tests/e2e/l3-v2-wrangler.toml --persist-to /private/tmp/lift-s4-worker-test",
+        "npx wrangler dev --config tests/e2e/l3-v2-wrangler.toml --persist-to node_modules/.cache/lift-s4-worker-test",
       url: "http://127.0.0.1:4182/v2.html",
       reuseExistingServer: false,
       timeout: 45000,

@@ -59,6 +59,7 @@ export function admin(s) {
       error.status = res.status;
       throw error;
     }
-    return res.status === 204 ? null : res.json();
+    const text = await res.text();
+    return text ? JSON.parse(text) : null;
   };
 }

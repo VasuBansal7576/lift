@@ -37,7 +37,8 @@
     "l3:traces": "node scripts/l3-traces.mjs",
     "eval:l3": "node scripts/l3-eval.mjs",
     "l3:v2:bootstrap": "node scripts/l3-v2-bootstrap.mjs",
-    "l3:v2:experiment": "node scripts/l3-v2-experiment.mjs"
+    "l3:v2:experiment": "node scripts/l3-v2-experiment.mjs",
+    "test:e2e:l3-v2": "playwright test -c playwright.l3-v2.config.ts --workers=1"
   },
   "engines": {
     "node": ">=20"

@@ -1,7 +1,10 @@
 /** Transactional, conservative DOM adaptations. No innerHTML from site or network. */
 export const L3_STYLE = `
-[data-lift-l3-ui]{font:16px/1.5 system-ui!important;color:#172638!important;background:#fff!important;border:2px solid #244c62!important;border-radius:12px;padding:14px!important;box-sizing:border-box;z-index:2147483646}
-#lift-l3-banner{position:fixed;bottom:16px;left:16px;max-width:min(600px,calc(100vw - 32px));box-shadow:0 4px 24px #0003}
+[data-lift-l3-ui]{font:1rem/1.5 system-ui!important;color:#172638!important;background:#fff!important;border:2px solid #244c62!important;border-radius:12px;padding:14px!important;box-sizing:border-box;z-index:2147483646}
+#lift-l3-banner{position:static!important;inset:auto!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;width:auto!important;max-width:100%!important;margin:8px!important;overflow-wrap:anywhere;z-index:auto;box-shadow:none}
+#lift-l3-banner[hidden]{display:none!important}
+#lift-l3-banner p{flex:1 1 14rem;margin:0!important;min-width:0}
+#lift-l3-banner button{max-width:100%;white-space:normal;overflow-wrap:anywhere;flex:0 1 auto}
 [data-lift-l3-ui] button{font:inherit!important;color:#fff!important;background:#244c62!important;border:2px solid #244c62!important;border-radius:6px;padding:8px 12px!important;margin:4px;min-height:44px;cursor:pointer}
 [data-lift-l3-ui] button:focus-visible{outline:3px solid #ab4c00!important;outline-offset:3px}
 html[data-lift-l3-overload] *,html[data-lift-l3-overload] *::before,html[data-lift-l3-overload] *::after{animation-play-state:paused!important;scroll-behavior:auto!important;transition-duration:0s!important}
@@ -114,7 +117,7 @@ export function createResponses(doc, { undo, keep, summarize } = {}) {
     button("Undo", () => undo?.()),
     button("Keep always", () => keep?.()),
   );
-  doc.body.append(banner);
+  doc.body.prepend(banner);
   function restore() {
     cleanup.splice(persistentCount).forEach((fn) => fn());
     for (const restore of patches.reverse()) restore();

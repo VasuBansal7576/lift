@@ -1,9 +1,9 @@
 {
   "source": "SIMULATED",
   "tests": {
-    "unitPassed": 550,
+    "unitPassed": 551,
     "unitSkipped": 10,
-    "e2ePassed": 2,
+    "e2ePassed": 5,
     "typecheck": "passed",
     "axeResponseCombinations": 8,
     "axeViolations": 0
@@ -439,23 +439,6 @@
       ]
     }
   ],
-  "observedExperiment": {
-    "source": "SIMULATED",
-    "experiment": 1742,
-    "groups": {
-      "{\"adapt\":false}": {
-        "visits": 11,
-        "completed": 2,
-        "abandoned": 9
-      },
-      "{\"adapt\":true}": {
-        "visits": 13,
-        "completed": 13,
-        "abandoned": 0
-      }
-    },
-    "warning": "24 visits; no statistical conclusion or human validation"
-  },
   "publicSites": {
     "carousel": {
       "adaptedTargetHeight": 64,
@@ -553,6 +536,13 @@
       },
       "summary": "Reading supportExtractive fallback summary \u00b7 Accessibility (often abbreviated to A11y \u2014 as in, \"a\", then 11 characters, and then \"y\") in web development means enabling as many people as possible to use websites, even when those people's abilities are limited in some way. For many people, technology makes things easier. For people with disabilities, technology makes things possible. Accessibility means developing content to be as accessible as possible, no matter an individual's physical and cognitive abilities and how they access the web. The Web is fundamentally designed to work for all people, whatever their hardware, software, language, location, or ability.\nWhen the Web meets this gRead summary aloudStop readingLine focus",
       "title": "Accessibility | MDN"
+    },
+    "visibleMotorTargets": {
+      "magnification": 2,
+      "beforeHeight": 46,
+      "adaptedHeight": 128,
+      "restoredHeight": 46,
+      "video": "targets.mp4"
     }
   },
   "captureDateUTC": "2026-11-28",
@@ -569,5 +559,62 @@
       }
     ],
     "scope": "one free-key request; no retries"
+  },
+  "historicalMalformedExposures": {
+    "source": "SIMULATED",
+    "experiment": 1742,
+    "groups": {
+      "{\"adapt\":false}": {
+        "visits": 11,
+        "completed": 2,
+        "abandoned": 9
+      },
+      "{\"adapt\":true}": {
+        "visits": 13,
+        "completed": 13,
+        "abandoned": 0
+      }
+    },
+    "warning": "Original24 misencoded exposures, retained without inference;90 misencoded rows total after interrupted follow-up batch."
+  },
+  "observedExperiment": {
+    "source": "SIMULATED",
+    "experiment": 1742,
+    "groups": {
+      "control": {
+        "visits": 78,
+        "completed": 19,
+        "abandoned": 59
+      },
+      "calm": {
+        "visits": 82,
+        "completed": 82,
+        "abandoned": 0
+      }
+    },
+    "eventBatches": 41,
+    "allAccepted": true,
+    "chanceToWin": 0.9999172687671012,
+    "relativeLift": 3.1052631578947367,
+    "credibleInterval95": [
+      1.4894433210141995,
+      4.721082994775274
+    ],
+    "abandonmentInference": null,
+    "malformedHistoricalExposures": 90,
+    "uiEnrollmentTotal": 250,
+    "rawResults": "results-valid.json",
+    "warning": "SIMULATED constructed personas only; no human benefit or rollout claim"
+  },
+  "bannerReview": {
+    "position": "static",
+    "viewport": 320,
+    "rootFontPx": 36,
+    "documentWidth": 320,
+    "bannerWidth": 304,
+    "video": "banner.mp4",
+    "screenshot": "banner-320-200.png",
+    "focusTests": 3,
+    "oldBannerFailures": 3
   }
 }

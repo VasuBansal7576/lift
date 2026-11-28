@@ -24,7 +24,9 @@
       main {
         max-width: 1100px;
         margin: 36px auto;
-        padding: 0 28px;
+        padding: 0 16px;
+        width: 100%;
+        box-sizing: border-box;
       }
       h1 {
         font: 500 clamp(38px, 6vw, 64px) / 1.1 Georgia;
@@ -38,13 +40,25 @@
         padding: 10px;
       }
       button {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
         cursor: pointer;
         background: #193d48;
         color: white;
         border: 0;
         border-radius: 6px;
       }
+      input {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      pre {
+        overflow-wrap: anywhere;
+      }
       fieldset {
+        min-inline-size: 0;
         margin: 20px 0;
         border: 1px solid #69767a;
         padding: 22px;
@@ -67,8 +81,11 @@
       }
       .grid {
         display: grid;
-        grid-template-columns: 2fr 1fr;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
         gap: 28px;
+      }
+      .grid > * {
+        min-width: 0;
       }
       details {
         padding: 16px;
@@ -86,7 +103,9 @@
         background: #e5ebdf;
       }
       #lift-l3-demo-tools label {
-        display: inline-block;
+        display: block;
+        max-width: 100%;
+        box-sizing: border-box;
         margin: 8px;
       }
       #confirmation {
@@ -102,7 +121,7 @@
       }
       @media (max-width: 700px) {
         .grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
       }
     </style>

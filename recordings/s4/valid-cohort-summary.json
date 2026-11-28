@@ -1,0 +1,18 @@
+{
+  "source": "SIMULATED",
+  "experiment": 1742,
+  "groups": {
+    "control": {
+      "visits": 78,
+      "completed": 19,
+      "abandoned": 59
+    },
+    "calm": {
+      "visits": 82,
+      "completed": 82,
+      "abandoned": 0
+    }
+  },
+  "eventBatches": 41,
+  "allAccepted": true
+}

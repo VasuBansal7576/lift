@@ -95,6 +95,23 @@ async function specIdFromSdk(cfg, identity) {
   return null;
 }
 
+// Module scripts run while readyState is already interactive. Waiting only for
+// "loading" misses deferred origin modules whose handlers the runtime must observe.
+async function waitForOriginScripts() {
+  const navigation = globalThis.performance?.getEntriesByType?.("navigation")?.[0];
+  if (document.readyState === "complete" || navigation?.domContentLoadedEventStart > 0) return;
+  await new Promise(resolve => {
+    const done = () => {
+      document.removeEventListener("DOMContentLoaded", done);
+      window.removeEventListener("load", done);
+      resolve();
+    };
+    document.addEventListener("DOMContentLoaded", done, { once: true });
+    // Fallback for browsers without navigation timing when DOMContentLoaded has passed.
+    window.addEventListener("load", done, { once: true });
+  });
+}
+
 async function main() {
   try {
     const cfg = readConfig();
@@ -118,6 +135,7 @@ async function main() {
     if (!spec) return;
     if (spec.id) document.documentElement.dataset.liftSpec = spec.id;
     const runtime = await import(RUNTIME_URL);
+    await waitForOriginScripts();
     const result = runtime.applyPatchSpec(spec);
     document.documentElement.dataset.liftApplied = result && result.ok ? "1" : "0";
   } catch {

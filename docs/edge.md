@@ -67,7 +67,7 @@ Any of these returns the **origin HTML unmodified** (no injected scripts). Fail-
 | `strict-dynamic` CSP without a nonce | `csp-strict-dynamic-no-nonce` |
 | HTML larger than 1 MiB | `html-too-large` |
 
-The bootstrap also fail-opens: SDK errors, `applyPatchSpec` failures, and 404 spec fetches leave the DOM as the origin sent it.
+The bootstrap also fail-opens: SDK errors, `applyPatchSpec` failures, and 404 spec fetches leave the DOM as the origin sent it. It waits for `DOMContentLoaded` before applying a spec so deferred origin modules can register their activation handlers first. The passive observer still runs first in head. Asynchronous handlers registered later are never inferred or trusted; guards still reject those targets.
 
 ## Sticky identity
 

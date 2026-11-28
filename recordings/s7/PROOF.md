@@ -117,3 +117,38 @@ runtime-accepted invalid ARIA attribute. No guard was weakened. The complete
 62-case recheck passed; `merge-browser-final.log` retains the initial failure.
 No public-site rescans were required for this merge validation; the earlier
 timestamped training results and unjudged limitations above remain unchanged.
+
+
+## CI e2e follow-up: Worker application ordering and both gate layers
+
+Validated 2026-11-28T20:24:32.393943+00:00. The real Worker reproduction showed the first apply at
+`readyState=interactive`, with the early observer present but no Place order click
+listener yet. Runtime rejected `ops[12] click affordance required`. After the
+origin module executed, the observer saw its handler and the identical spec passed.
+The bootstrap now waits for deferred origin scripts at `DOMContentLoaded` before
+applying; runtime guards and the existing 15-second assertion timeout are unchanged.
+A regression test holds the origin module request and verifies no apply attempt
+until the module is released, then checks successful treatment.
+
+The orchestrator test now proves both layers independently: the rendered contrast
+decrease is runtime-rejected, and a separate runtime-accepted invalid `aria-required`
+on a paragraph is rejected by axe (`aria-allowed-attr`). The self-hosted flow's
+canary expectation and current docs now describe that stronger runtime contract.
+
+| Claim | File | Timestamp / inspection |
+| --- | --- | --- |
+| Worker treatment applies and the repaired checkout is visible | [screenshot](worker-treatment.png) | 2026-11-28T20:18:15Z; unmodified Worker-proxied page, empty labelled fields and Place order button; OCR/secret review in `worker-treatment-review.json` |
+| Actual failure and cause reproduced | `ci-edge-red.log`, `ci-edge-order-red.log`, `ci-fix-diagnosis.json` | 2026-11-28T20:24:32.393943+00:00; initial handler false, later true, identical spec then accepted |
+| Edge file and both-layer gate test pass | `ci-edge-gate-green.log` | 2026-11-28T20:24:32.393943+00:00; 16 passed, site project, one worker |
+| Full e2e passes | `ci-full-e2e-clean.log` | 2026-11-28T20:24:32.393943+00:00; 167 passed, 15 skipped, one worker |
+| Complete L3 v2 suite passes | `ci-l3-v2.log` | 2026-11-28T20:24:32.393943+00:00; 5 passed, one worker |
+| Focused edge/mutator units and typecheck pass | `ci-focused-unit.json`, `ci-fix-validation.json` | 2026-11-28T20:24:32.393943+00:00; 72 passed, maxWorkers 2; typecheck exit 0 |
+
+The first full local run recorded 167 passes, 14 skips and one environment failure:
+this machine's Cloud credentials had activated the optional self-hosted flow, whose
+loopback guard refused the non-loopback URL before any orchestration. The clean full
+run suppressed `FLAGSMITH_ADMIN_API_TOKEN`, `FLAGSMITH_ENVIRONMENT_KEY` and
+`FLAGSMITH_PROJECT_ID` for that process only. No shared env file was changed and no
+guard was bypassed. That optional flow is skipped in the successful run; this is not
+a claim of completing a live self-hosted experiment. The original failure log is
+retained as `ci-full-e2e.log`. All owned test servers were closed afterwards.

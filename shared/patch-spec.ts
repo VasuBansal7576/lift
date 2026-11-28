@@ -82,6 +82,8 @@ export const CSS_PROPERTIES = [
 export type CssProperty = (typeof CSS_PROPERTIES)[number];
 
 export interface CssSelector {
+  /** Positional path from documentElement; integers only, never free CSS. */
+  path?: number[];
   tag?: string;
   classes?: string[];
   id?: string;
@@ -89,6 +91,8 @@ export interface CssSelector {
 }
 
 export interface CssDeclaration {
+  /** Optional priority, allowed only for foreground colour and still guarded in the DOM. */
+  important?: boolean;
   property: CssProperty;
   value: string | number;
 }
@@ -155,6 +159,8 @@ export type PatchOp =
 export interface PatchSpec {
   id: string;
   version: typeof PATCH_SPEC_VERSION;
+  /** URL path/query fence; origin remains configurable for local edge previews. */
+  scope?: { pathname: string; search: string };
   ops: PatchOp[];
 }
 

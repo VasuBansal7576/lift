@@ -1140,6 +1140,62 @@ export const PATCH_SPEC_CORPUS: CorpusCase[] = [
     error: "ops[0] css is not allowlisted",
     schema: "skip",
   },
+  {
+    name: "bounded positional colour repair with typed priority",
+    spec: op([
+      {
+        op: "injectCSS",
+        rules: [
+          {
+            selector: { path: [2, 1, 3] },
+            declarations: [
+              { property: "color", value: "#111111", important: true },
+            ],
+          },
+        ],
+      },
+    ]),
+    ok: true,
+  },
+  {
+    name: "URL scope fence",
+    spec: { ...op([]), scope: { pathname: "/catalog", search: "?view=full" } },
+    ok: true,
+  },
+  {
+    name: "positional path cannot contain CSS",
+    spec: op([
+      {
+        op: "injectCSS",
+        rules: [
+          {
+            selector: { path: ["1;display:none"] },
+            declarations: [{ property: "color", value: "#111111" }],
+          },
+        ],
+      },
+    ]),
+    ok: false,
+    error: "ops[0] css is not allowlisted",
+  },
+  {
+    name: "typed priority cannot force layout",
+    spec: op([
+      {
+        op: "injectCSS",
+        rules: [
+          {
+            selector: { id: "x" },
+            declarations: [
+              { property: "min-height", value: "24px", important: true },
+            ],
+          },
+        ],
+      },
+    ]),
+    ok: false,
+    error: "ops[0] css is not allowlisted",
+  },
 ];
 
 export const CSS_ATTACKS = PATCH_SPEC_CORPUS.filter(

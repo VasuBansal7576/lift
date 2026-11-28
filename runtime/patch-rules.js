@@ -717,7 +717,16 @@ function parseOp(raw, index, doc) {
       if (!isSafeAttributeValue(raw.name, raw.value)) {
         return { error: `ops[${index}] unsafe attribute value` };
       }
-      if (selectorTargetsForbiddenHost(raw.selector)) {
+      const metadata =
+        (raw.selector === "html" &&
+          raw.name.toLowerCase() === "lang" &&
+          /^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(raw.value)) ||
+        (["aria-label", "aria-labelledby"].includes(raw.name.toLowerCase()) &&
+          (/^(input|select|textarea)(?:[.#[:]|$)/.test(raw.selector) ||
+            /(?:^|>\s*)(?:input|select|textarea)(?::nth-(?:of-type|child)\(\d+\))?$/.test(
+              raw.selector,
+            )));
+      if (selectorTargetsForbiddenHost(raw.selector) && !metadata) {
         return { error: `ops[${index}] target is not allowlisted` };
       }
       return { op, selector: raw.selector, name: raw.name, value: raw.value };
@@ -811,7 +820,7 @@ function parseOp(raw, index, doc) {
 export function parsePatchSpec(input, doc) {
   try {
     if (!isRecord(input)) return { ok: false, error: "spec must be an object" };
-    if (extraKeys(input, new Set(["id", "version", "ops"])).length > 0) {
+    if (extraKeys(input, new Set(["id", "version", "ops", "scope"])).length > 0) {
       return { ok: false, error: "unknown key" };
     }
     if (!isNonEmptyString(input.id)) return { ok: false, error: "id required" };
@@ -820,13 +829,30 @@ export function parsePatchSpec(input, doc) {
     }
     if (!Array.isArray(input.ops)) return { ok: false, error: "ops must be an array" };
     if (input.ops.length > PATCH_OP_LIMIT) return { ok: false, error: "too many ops" };
+    let scope;
+    if (input.scope !== undefined) {
+      const raw = input.scope;
+      if (
+        !isRecord(raw) ||
+        extraKeys(raw, new Set(["pathname", "search"])).length ||
+        typeof raw.pathname !== "string" ||
+        !raw.pathname.startsWith("/") ||
+        raw.pathname.startsWith("//") ||
+        typeof raw.search !== "string" ||
+        (raw.search !== "" && !raw.search.startsWith("?")) ||
+        /[\u0000-\u001f\u007f]/.test(raw.pathname + raw.search)
+      ) {
+        return { ok: false, error: "invalid URL scope" };
+      }
+      scope = { pathname: raw.pathname, search: raw.search };
+    }
     const ops = [];
     for (let i = 0; i < input.ops.length; i++) {
       const parsed = parseOp(input.ops[i], i, doc);
       if (parsed.error) return { ok: false, error: parsed.error };
       ops.push(parsed);
     }
-    return { ok: true, spec: { id: input.id, version: PATCH_SPEC_VERSION, ops } };
+    return { ok: true, spec: { id: input.id, version: PATCH_SPEC_VERSION, ...(scope ? { scope } : {}), ops } };
   } catch (err) {
     return { ok: false, error: err instanceof Error ? err.message : String(err) };
   }

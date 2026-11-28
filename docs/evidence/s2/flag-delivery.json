@@ -1,0 +1,32 @@
+{
+  "pollWaitMs": 15000,
+  "note": "Observed initial public control despite admin100%, then treatment after one15-second polling wait; this is not an exact propagation-latency measurement.",
+  "observations": [
+    {
+      "sample": 0,
+      "requestMs": 325,
+      "status": 200,
+      "publicFlag": {
+        "enabled": true,
+        "value": "control"
+      },
+      "admin": {
+        "flag": "lift_s2_4863bd0f18c252a87400",
+        "rollout": 100
+      }
+    },
+    {
+      "sample": 1,
+      "requestMs": 323,
+      "status": 200,
+      "publicFlag": {
+        "enabled": true,
+        "value": "url-eef9fa4d8590f0ca8f82"
+      },
+      "admin": {
+        "flag": "lift_s2_4863bd0f18c252a87400",
+        "rollout": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "recordedAt": "2026-11-28T18:41:46.894Z",
+  "recording": "worker-real-site.mp4",
+  "source": "Actual DOM read-back through the existing Worker in local Wrangler",
+  "control": {
+    "url": "http://127.0.0.1:4143/WAI/demos/bad/before/home.html",
+    "applied": null,
+    "edge": "injected",
+    "lang": "",
+    "missingAlt": 33,
+    "spec": null
+  },
+  "treatment": {
+    "url": "http://127.0.0.1:4143/WAI/demos/bad/before/home.html",
+    "applied": "1",
+    "edge": "injected",
+    "lang": "en",
+    "missingAlt": 23,
+    "spec": "url-eef9fa4d8590f0ca8f82"
+  },
+  "undo": {
+    "url": "http://127.0.0.1:4143/WAI/demos/bad/before/home.html",
+    "applied": null,
+    "edge": "injected",
+    "lang": "",
+    "missingAlt": 33,
+    "spec": null
+  },
+  "approved": {
+    "message": "Approved · Flagsmith allocation 100% · public assignment may take seconds to propagate · Live runtime, axe and screenshot gates passed",
+    "rollout": 100
+  },
+  "undone": {
+    "message": "Undone · Flagsmith control at 100%; original page",
+    "rollout": 0
+  },
+  "propagation": [
+    {
+      "url": "http://127.0.0.1:4143/WAI/demos/bad/before/home.html",
+      "applied": "1",
+      "edge": "injected",
+      "lang": "en",
+      "missingAlt": 23,
+      "spec": "url-eef9fa4d8590f0ca8f82"
+    }
+  ],
+  "undoPropagation": [
+    {
+      "url": "http://127.0.0.1:4143/WAI/demos/bad/before/home.html",
+      "applied": null,
+      "edge": "injected",
+      "lang": "",
+      "missingAlt": 33,
+      "spec": null
+    }
+  ]
+}

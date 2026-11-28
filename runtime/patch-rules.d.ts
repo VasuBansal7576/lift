@@ -54,4 +54,4 @@ export function isSafeInsertHtml(html: string, doc?: Document): boolean;
 export function parsePatchSpec(
   input: unknown,
   doc?: Document,
-): { ok: true; spec: { id: string; version: 0; ops: object[] } } | { ok: false; error: string };
+): { ok: true; spec: { id: string; version: 0; scope?: { pathname: string; search: string }; ops: object[] } } | { ok: false; error: string };

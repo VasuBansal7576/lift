@@ -9,12 +9,14 @@ export function cssColorToRgb(value: string): [number, number, number] | null;
 export function relativeLuminance(r: number, g: number, b: number): number;
 export function contrastRatio(fg: number[], bg: number[]): number;
 export function serializeSelectorForQuery(selector: {
+  path?: number[];
   tag?: string;
   classes?: string[];
   id?: string;
   state?: string;
 }): string;
 export function serializeSelector(selector: {
+  path?: number[];
   tag?: string;
   classes?: string[];
   id?: string;
@@ -22,8 +24,9 @@ export function serializeSelector(selector: {
 }): string;
 export function serializeCss(
   rules: {
-    selector: { tag?: string; classes?: string[]; id?: string; state?: string };
-    declarations: { property: string; value: string }[];
+    selector: { path?: number[];
+  tag?: string; classes?: string[]; id?: string; state?: string };
+    declarations: { property: string; important?: boolean; value: string }[];
   }[],
 ): string;
 export function parseCssRules(
@@ -33,8 +36,9 @@ export function parseCssRules(
   | { error: string }
   | {
       rules: {
-        selector: { tag?: string; classes?: string[]; id?: string; state?: string };
-        declarations: { property: string; value: string }[];
+        selector: { path?: number[];
+  tag?: string; classes?: string[]; id?: string; state?: string };
+        declarations: { property: string; important?: boolean; value: string }[];
       }[];
       css: string;
     };

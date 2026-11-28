@@ -1,0 +1,217 @@
+#!/usr/bin/env -S npx tsx
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { chromium } from "@playwright/test";
+import { loadConfig, loadSecrets } from "./config.ts";
+import { evaluateUrl, readResult } from "./evaluate.ts";
+import { digest } from "./writer.ts";
+import { renderReport } from "./report.ts";
+import { serveReport } from "./server.ts";
+import { exportApproved } from "./export.ts";
+import { prepareEdge } from "./edge.ts";
+import type { SiteResult } from "./types.ts";
+import { sampleLocalVision } from "./vision-samples.ts";
+import { stripSecretsFromText } from "../orchestrator/src/secrets.ts";
+export async function main(argv = process.argv.slice(2)) {
+  const [command, subject] = argv;
+  const arg = (name: string, fallback?: string) => {
+    const i = argv.indexOf(name);
+    return i >= 0 ? argv[i + 1] : fallback;
+  };
+  loadSecrets();
+  const c = loadConfig(arg("--config"));
+  if (command === "scan") {
+    if (!subject || subject.startsWith("--"))
+      throw new Error(
+        "Usage: lift scan <url> [--config config.json] [--out directory]",
+      );
+    const dir = resolve(
+      arg("--out", `artifacts/fixer/${digest(subject).slice(0, 12)}`)!,
+    );
+    const result = await evaluateUrl(subject, c, dir);
+    writeFileSync(join(dir, "report.html"), renderReport(result));
+    writeFileSync(join(dir, "config.json"), JSON.stringify(c, null, 2));
+    console.log(
+      JSON.stringify({
+        url: result.finalUrl,
+        gate: result.gate,
+        metrics: result.metrics,
+        score: result.score,
+        report: join(dir, "report.html"),
+      }),
+    );
+    return;
+  }
+  if (command === "vision-samples") {
+    const file = arg("--targets");
+    if (!file) throw new Error("--targets is required");
+    const urls = readFileSync(file, "utf8")
+      .split(/\r?\n/)
+      .map((x) => x.trim())
+      .filter((x) => x && !x.startsWith("#"));
+    const result = await sampleLocalVision(
+      urls,
+      c,
+      arg("--out", "artifacts/vision-samples")!,
+      Number(arg("--count", "10")),
+      arg("--reuse"),
+    );
+    console.log(JSON.stringify(result));
+    return;
+  }
+  if (command === "eval") {
+    const targets = arg("--targets");
+    if (!targets) throw new Error("--targets file is required");
+    const urls = readFileSync(targets, "utf8")
+      .split(/\r?\n/)
+      .map((x) => x.trim())
+      .filter((x) => x && !x.startsWith("#"));
+    if (!urls.length) throw new Error("No target URLs");
+    const dir = resolve(arg("--out", "artifacts/fixer-eval")!);
+    mkdirSync(dir, { recursive: true });
+    const browser = await chromium.launch({ headless: true });
+    const results: SiteResult[] = [];
+    const failures = [];
+    try {
+      for (const url of urls) {
+        try {
+          const out = join(dir, digest(url).slice(0, 12));
+          const result = await evaluateUrl(url, c, out, browser);
+          writeFileSync(join(out, "report.html"), renderReport(result));
+          writeFileSync(join(out, "config.json"), JSON.stringify(c, null, 2));
+          results.push(result);
+        } catch (error) {
+          failures.push({
+            url,
+            error: stripSecretsFromText(
+              error instanceof Error
+                ? error.message
+                : "Scan failed; no success claimed",
+            ),
+          });
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+    const sum = (
+      key:
+        | "new_violations_introduced"
+        | "patch_count"
+        | "worker_cpu_ms_est"
+        | "llm_calls",
+    ) => results.reduce((n, r) => n + r.metrics[key], 0);
+    const object = {
+      score:
+        (results.reduce((n, r) => n + r.score, 0) - 100 * failures.length) /
+        urls.length,
+      metrics: {
+        violations_before: results.map((r) => ({
+          url: r.url,
+          rules: r.metrics.violations_before,
+        })),
+        violations_after: results.map((r) => ({
+          url: r.url,
+          rules: r.metrics.violations_after,
+        })),
+        new_violations_introduced: sum("new_violations_introduced"),
+        task_completion:
+          results.reduce((n, r) => n + r.metrics.task_completion, 0) /
+          urls.length,
+        patch_count: sum("patch_count"),
+        worker_cpu_ms_est: sum("worker_cpu_ms_est"),
+        llm_calls: sum("llm_calls"),
+        alt_quality: results.map((r) => ({
+          url: r.url,
+          quality: r.altQuality,
+        })),
+        visual_change: results.map((r) => ({
+          url: r.url,
+          ratio: r.metrics.visual_change,
+        })),
+        gate_failures: results.filter((r) => !r.gate.passed).length,
+        scan_failures: failures,
+      },
+      results: results.map((r) => ({
+        url: r.url,
+        gate: r.gate,
+        score: r.score,
+      })),
+    };
+    writeFileSync(join(dir, "eval.json"), JSON.stringify(object, null, 2));
+    console.log(JSON.stringify(object));
+    return;
+  }
+  if (!subject)
+    throw new Error(
+      "Usage: lift scan <url> | eval --targets file | report <result.json> | edge <result.json> | export <result.json>",
+    );
+  const resultFile = resolve(subject),
+    r = readResult(resultFile);
+  if (command === "report") {
+    const savedConfig = arg(
+      "--config",
+      join(resolve(resultFile, ".."), "config.json"),
+    );
+    const config = loadConfig(savedConfig);
+    // Verify the exact recorded config; newly added default-only tunables can still be used by live recheck.
+    const recordedConfig = JSON.parse(readFileSync(savedConfig!, "utf8"));
+    if (digest(recordedConfig) !== r.configDigest)
+      throw new Error("Report config differs from scanned config");
+    const server = await serveReport(
+      r,
+      config,
+      resultFile,
+      Number(arg("--port", "4140")),
+      Number(arg("--rollout", "10")),
+      Number(arg("--watch-ms", "60000")),
+    );
+    console.log(
+      `Owner report ${server.url} · live Flagsmith controls; keep running for rollback watchdog`,
+    );
+    return;
+  }
+  if (command === "edge") {
+    console.log(
+      JSON.stringify(
+        await prepareEdge(
+          r,
+          arg("--out", "artifacts/fixer-edge")!,
+          Number(arg("--port", "4141")),
+        ),
+      ),
+    );
+    return;
+  }
+  if (command === "export") {
+    const receipt = JSON.parse(
+      readFileSync(
+        arg("--approval", join(resolve(resultFile, ".."), "approval.json"))!,
+        "utf8",
+      ),
+    );
+    const repo = arg("--repo");
+    console.log(
+      JSON.stringify(
+        exportApproved(
+          r,
+          receipt,
+          arg("--out", "artifacts/fixer-export")!,
+          repo ? { repo, file: arg("--file", "index.html")! } : undefined,
+        ),
+      ),
+    );
+    return;
+  }
+  throw new Error("Unknown lift command");
+}
+main().catch((error) => {
+  console.error(
+    stripSecretsFromText(
+      error instanceof Error
+        ? error.message
+        : "Lift command failed; no success claimed",
+    ),
+  );
+  process.exitCode = 1;
+});

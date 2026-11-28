@@ -1,0 +1,993 @@
+[
+  {
+    "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+    "before": 67,
+    "after": 46,
+    "rule_counts_before": {
+      "color-contrast": 2,
+      "html-has-lang": 1,
+      "image-alt": 33,
+      "landmark-one-main": 1,
+      "link-name": 7,
+      "region": 22,
+      "select-name": 1,
+      "small-target": 47,
+      "keyboard-unreachable": 3
+    },
+    "rule_counts_after": {
+      "image-alt": 23,
+      "landmark-one-main": 1,
+      "region": 22,
+      "small-target": 47,
+      "keyboard-unreachable": 3
+    },
+    "alt_quality": {
+      "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+      "bySource": {
+        "model": {
+          "count": 0,
+          "samples": []
+        },
+        "model (local)": {
+          "count": 10,
+          "samples": [
+            {
+              "alt": "A digital illustration of a sun and a cloud",
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1)",
+              "review": true
+            },
+            {
+              "alt": "HOME",
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+              "review": true
+            },
+            {
+              "alt": "NEWS",
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+              "review": true
+            },
+            {
+              "alt": "TICKETS",
+              "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+              "review": true
+            }
+          ]
+        },
+        "caption": {
+          "count": 0,
+          "samples": []
+        },
+        "context": {
+          "count": 0,
+          "samples": []
+        },
+        "filename": {
+          "count": 0,
+          "samples": []
+        },
+        "decorative": {
+          "count": 0,
+          "samples": []
+        },
+        "functional": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "needsDescription": 23,
+      "unverifiedDescriptions": 0,
+      "semanticUnfixed": 23
+    },
+    "residuals": [
+      {
+        "rule": "image-alt",
+        "reason": "UNFIXED: generic/unknown filename and insufficient descriptive context; pixels require a description",
+        "count": 22
+      },
+      {
+        "rule": "image-alt",
+        "reason": "Image did not load; no actual pixels to describe",
+        "count": 1
+      },
+      {
+        "rule": "landmark-one-main",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 1
+      },
+      {
+        "rule": "region",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 22
+      }
+    ],
+    "tasks_before": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "13/14 visited controls named",
+          "<a href=\"#page\">Skip to inaccessible demo page</a>",
+          "<a href=\"https://www.w3.org/\" title=\"W3C Home\"><img alt=\"W3C logo\" src=\"../img/w3c.png\" height=\"48\" width=\"72\"></a>",
+          "<a href=\"https://www.w3.org/WAI/\" title=\"WAI Home\"><img alt=\"Web Accessibility Initiative (WAI) logo\" src=\"../img/wai.png\" height=\"48\"></a>",
+          "<a href=\"../Overview.html\">Overview</a>",
+          "<a href=\"./reports/home.html\" class=\"report\"><span class=\"hidden\">Inaccessible Home Page </span> Report</a>",
+          "<a href=\"../after/home.html\" class=\"page\"><span class=\"hidden\">Accessible </span>Home Page</a>",
+          "<a href=\"../after/reports/home.html\" class=\"report\"><span class=\"hidden\">Accessible Home Page </span> Report</a>",
+          "<a href=\"./annotated/home.html\" class=\"annotoggle\">Show <br>Annotations</a>",
+          "<a href=\"news.html\">News</a>",
+          "<a href=\"tickets.html\">Tickets</a>",
+          "<a href=\"survey.html\">Survey</a>",
+          "<a href=\"template.html\">Template</a>",
+          "<a href=\"home.html\"><img src=\"./img/top_logo.gif\" width=\"443px\" height=\"86px\" alt=\"Red dot with a white letter 'C' that symbolizes a moon cr",
+          "<select onchange=\"location.href = this.value;\">\n            <option selected=\"\">QUICKMENU ----&gt;\n            </option><option value=\"../of",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "heading: Inaccessible Home Page - Before and After Demonstration",
+          "48/56 controls named"
+        ]
+      }
+    },
+    "tasks_after": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "14/14 visited controls named",
+          "<a href=\"#page\">Skip to inaccessible demo page</a>",
+          "<a href=\"https://www.w3.org/\" title=\"W3C Home\"><img alt=\"W3C logo\" src=\"../img/w3c.png\" height=\"48\" width=\"72\"></a>",
+          "<a href=\"https://www.w3.org/WAI/\" title=\"WAI Home\"><img alt=\"Web Accessibility Initiative (WAI) logo\" src=\"../img/wai.png\" height=\"48\"></a>",
+          "<a href=\"../Overview.html\">Overview</a>",
+          "<a href=\"./reports/home.html\" class=\"report\"><span class=\"hidden\">Inaccessible Home Page </span> Report</a>",
+          "<a href=\"../after/home.html\" class=\"page\"><span class=\"hidden\">Accessible </span>Home Page</a>",
+          "<a href=\"../after/reports/home.html\" class=\"report\"><span class=\"hidden\">Accessible Home Page </span> Report</a>",
+          "<a href=\"./annotated/home.html\" class=\"annotoggle\">Show <br>Annotations</a>",
+          "<a href=\"news.html\">News</a>",
+          "<a href=\"tickets.html\">Tickets</a>",
+          "<a href=\"survey.html\">Survey</a>",
+          "<a href=\"template.html\">Template</a>",
+          "<a href=\"home.html\"><img src=\"./img/top_logo.gif\" width=\"443px\" height=\"86px\" alt=\"Red dot with a white letter 'C' that symbolizes a moon cr",
+          "<select onchange=\"location.href = this.value;\" aria-label=\"QUICKMENU\">\n            <option selected=\"\">QUICKMENU ----&gt;\n            </opti",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "heading: Inaccessible Home Page - Before and After Demonstration",
+          "56/56 controls named"
+        ]
+      }
+    },
+    "new_violations": 0,
+    "visual_change": 0,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "scannedAt": "2026-11-28T18:32:53.454Z",
+    "proof_dir": "/Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/192694711f30"
+  },
+  {
+    "url": "https://www.berkshirehathaway.com/",
+    "before": 9,
+    "after": 8,
+    "rule_counts_before": {
+      "definition-list": 1,
+      "html-has-lang": 1,
+      "landmark-one-main": 1,
+      "page-has-heading-one": 1,
+      "region": 5,
+      "small-target": 17
+    },
+    "rule_counts_after": {
+      "definition-list": 1,
+      "landmark-one-main": 1,
+      "page-has-heading-one": 1,
+      "region": 5,
+      "small-target": 17
+    },
+    "alt_quality": {
+      "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+      "bySource": {
+        "model": {
+          "count": 0,
+          "samples": []
+        },
+        "model (local)": {
+          "count": 0,
+          "samples": []
+        },
+        "caption": {
+          "count": 0,
+          "samples": []
+        },
+        "context": {
+          "count": 0,
+          "samples": []
+        },
+        "filename": {
+          "count": 0,
+          "samples": []
+        },
+        "decorative": {
+          "count": 0,
+          "samples": []
+        },
+        "functional": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "needsDescription": 0,
+      "unverifiedDescriptions": 0,
+      "semanticUnfixed": 0
+    },
+    "residuals": [
+      {
+        "rule": "definition-list",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 1
+      },
+      {
+        "rule": "landmark-one-main",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 1
+      },
+      {
+        "rule": "page-has-heading-one",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 1
+      },
+      {
+        "rule": "region",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 5
+      }
+    ],
+    "tasks_before": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "23/23 visited controls named",
+          "<a href=\"message.html\">A Message from Warren E. Buffett</a>",
+          "<a href=\"webfraud.pdf\">Fraudulent Claims Regarding Mr. Buffett's Endorsements of Investment Products and Political Candidates</a>",
+          "<a href=\"reports.html\">Annual &amp; Interim Reports</a>",
+          "<a href=\"news/2026news.html\">News Releases from Berkshire Hathaway and from Warren Buffett</a>",
+          "<a href=\"http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC",
+          "<a href=\"sharehold.html\">Annual Meeting Information</a>",
+          "<a href=\"letters/letters.html\">Warren Buffett's Letters to Berkshire \n        Shareholders</a>",
+          "<a href=\"letters/gealetters.html\">Greg Abel's Letters to Berkshire Shareholders</a>",
+          "<a href=\"SpecialLetters/WEBCTMLtr.html\">Special Letters from Warren &amp; Charlie RE:Past, Present and Future</a>",
+          "<a href=\"wesco/WescoHome.html\">Charlie Munger's Letters to Wesco Shareholders</a>",
+          "<a href=\"subs/sublinks.html\">Links to Berkshire Operating Companies</a>",
+          "<a href=\"bhenergy/bhenergypresentations.html\">Berkshire Hathaway Energy Investor Presentations</a>",
+          "<a href=\"govern/govern.html\">Corporate Governance</a>",
+          "<a href=\"brkshareholderinfo/brkshareholderinfo.html\">Common Stock Information</a>",
+          "<a href=\"sustainability/sustainabilityintro.html\">Sustainability</a>",
+          "<a href=\"http://www.geico.com/\"><img border=\"0\" alt=\"GEICO logo\" src=\"geicoimg.gif\" width=\"75\" height=\"15\"><font size=\"1\"><br></font></a>",
+          "<a href=\"http://www.geico.com/\">WWW.GEICO.COM</a>",
+          "<a href=\"disclaimer.html\">Legal Disclaimer</a>",
+          "document",
+          "<a href=\"message.html\">A Message from Warren E. Buffett</a>",
+          "<a href=\"webfraud.pdf\">Fraudulent Claims Regarding Mr. Buffett's Endorsements of Investment Products and Political Candidates</a>",
+          "<a href=\"reports.html\">Annual &amp; Interim Reports</a>",
+          "<a href=\"news/2026news.html\">News Releases from Berkshire Hathaway and from Warren Buffett</a>",
+          "<a href=\"http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "no heading/main",
+          "18/18 controls named"
+        ]
+      }
+    },
+    "tasks_after": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "23/23 visited controls named",
+          "<a href=\"message.html\">A Message from Warren E. Buffett</a>",
+          "<a href=\"webfraud.pdf\">Fraudulent Claims Regarding Mr. Buffett's Endorsements of Investment Products and Political Candidates</a>",
+          "<a href=\"reports.html\">Annual &amp; Interim Reports</a>",
+          "<a href=\"news/2026news.html\">News Releases from Berkshire Hathaway and from Warren Buffett</a>",
+          "<a href=\"http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC",
+          "<a href=\"sharehold.html\">Annual Meeting Information</a>",
+          "<a href=\"letters/letters.html\">Warren Buffett's Letters to Berkshire \n        Shareholders</a>",
+          "<a href=\"letters/gealetters.html\">Greg Abel's Letters to Berkshire Shareholders</a>",
+          "<a href=\"SpecialLetters/WEBCTMLtr.html\">Special Letters from Warren &amp; Charlie RE:Past, Present and Future</a>",
+          "<a href=\"wesco/WescoHome.html\">Charlie Munger's Letters to Wesco Shareholders</a>",
+          "<a href=\"subs/sublinks.html\">Links to Berkshire Operating Companies</a>",
+          "<a href=\"bhenergy/bhenergypresentations.html\">Berkshire Hathaway Energy Investor Presentations</a>",
+          "<a href=\"govern/govern.html\">Corporate Governance</a>",
+          "<a href=\"brkshareholderinfo/brkshareholderinfo.html\">Common Stock Information</a>",
+          "<a href=\"sustainability/sustainabilityintro.html\">Sustainability</a>",
+          "<a href=\"http://www.geico.com/\"><img border=\"0\" alt=\"GEICO logo\" src=\"geicoimg.gif\" width=\"75\" height=\"15\"><font size=\"1\"><br></font></a>",
+          "<a href=\"http://www.geico.com/\">WWW.GEICO.COM</a>",
+          "<a href=\"disclaimer.html\">Legal Disclaimer</a>",
+          "document",
+          "<a href=\"message.html\">A Message from Warren E. Buffett</a>",
+          "<a href=\"webfraud.pdf\">Fraudulent Claims Regarding Mr. Buffett's Endorsements of Investment Products and Political Candidates</a>",
+          "<a href=\"reports.html\">Annual &amp; Interim Reports</a>",
+          "<a href=\"news/2026news.html\">News Releases from Berkshire Hathaway and from Warren Buffett</a>",
+          "<a href=\"http://www.sec.gov/cgi-bin/browse-edgar?company=berkshire+hathaway&amp;match=&amp;CIK=&amp;filenum=&amp;State=&amp;Country=&amp;SIC"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "no heading/main",
+          "18/18 controls named"
+        ]
+      }
+    },
+    "new_violations": 0,
+    "visual_change": 0,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "scannedAt": "2026-11-28T18:33:09.735Z",
+    "proof_dir": "/Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/27254fd8c7d1"
+  },
+  {
+    "url": "https://wordpress.org/",
+    "before": 0,
+    "after": 0,
+    "rule_counts_before": {
+      "small-target": 35,
+      "keyboard-unreachable": 18
+    },
+    "rule_counts_after": {
+      "small-target": 35,
+      "keyboard-unreachable": 18
+    },
+    "alt_quality": {
+      "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+      "bySource": {
+        "model": {
+          "count": 0,
+          "samples": []
+        },
+        "model (local)": {
+          "count": 0,
+          "samples": []
+        },
+        "caption": {
+          "count": 0,
+          "samples": []
+        },
+        "context": {
+          "count": 0,
+          "samples": []
+        },
+        "filename": {
+          "count": 0,
+          "samples": []
+        },
+        "decorative": {
+          "count": 0,
+          "samples": []
+        },
+        "functional": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "needsDescription": 0,
+      "unverifiedDescriptions": 0,
+      "semanticUnfixed": 0
+    },
+    "residuals": [],
+    "tasks_before": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "24/24 visited controls named",
+          "#wp-skip-link",
+          "<a href=\"https://wordpress.org/\">\n\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\">\n\t<title>W",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/showcase/\"><span class=\"wp-block-navigation-item__label\">Showcase</",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/plugins/\"><span class=\"wp-block-navigation-item__label\">Plugins</sp",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/themes/\"><span class=\"wp-block-navigation-item__label\">Themes</span",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/hosting/\"><span class=\"wp-block-navigation-item__label\">Hosting</sp",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/news/\"><span class=\"wp-block-navigation-item__label\">News</span></a",
+          "<button data-wp-bind--aria-expanded=\"state.isSubmenuOpen\" data-wp-on--click=\"actions.toggleMenuOnClick\" aria-label=\"Resources submenu\" class",
+          "<button data-wp-bind--aria-expanded=\"state.isSubmenuOpen\" data-wp-on--click=\"actions.toggleMenuOnClick\" aria-label=\"About submenu\" class=\"wp",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://mercantile.wordpress.org/\"><span class=\"wp-block-navigation-item__label\">Swag <sp",
+          "<button aria-haspopup=\"dialog\" aria-label=\"Open Search\" class=\"wp-block-navigation__responsive-container-open always-shown\" data-wp-on--clic",
+          "<a href=\"https://wordpress.org/download/\" class=\"global-header__desktop-get-wordpress global-header__get-wordpress\">\n\t\tGet WordPress\t</a>",
+          "<a data-id=\"20359\" data-type=\"page\" href=\"https://wordpress.org/blocks/\">blocks</a>",
+          "<a data-id=\"https://wordpress.org/themes/\" data-type=\"link\" href=\"https://wordpress.org/themes/\">theme</a>",
+          "<a href=\"https://wordpress.org/gutenberg/\">Try the Block Editor</a>",
+          "<a data-id=\"https://wordpress.org/plugins/\" data-type=\"link\" href=\"https://wordpress.org/plugins/\">plugins</a>",
+          "<a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/download/releases/7.1/\">Explore WordPress 7.1</a>",
+          "<a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/showcase/\">Explore the Showcase</a>",
+          "<a href=\"https://events.wordpress.org/\">Find an event near you</a>",
+          "<a data-id=\"https://learn.wordpress.org/\" data-type=\"link\" href=\"https://learn.wordpress.org/\">Learn how to use WordPress</a>",
+          "<a data-id=\"https://wordpress.org/playground/\" data-type=\"link\" href=\"https://wordpress.org/playground/\">Test WordPress out in your browser<",
+          "<a data-id=\"https://wordpress.org/documentation/\" data-type=\"link\" href=\"https://wordpress.org/documentation/\">Search documentation</a>",
+          "<a href=\"https://developer.wordpress.org\">Dig into the code</a>",
+          "<a href=\"https://wordpress.org/news/\">More news</a>"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "63/63 controls named"
+        ]
+      }
+    },
+    "tasks_after": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "24/24 visited controls named",
+          "#wp-skip-link",
+          "<a href=\"https://wordpress.org/\">\n\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" width=\"28\" height=\"28\" viewBox=\"0 0 28 28\">\n\t<title>W",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/showcase/\"><span class=\"wp-block-navigation-item__label\">Showcase</",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/plugins/\"><span class=\"wp-block-navigation-item__label\">Plugins</sp",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/themes/\"><span class=\"wp-block-navigation-item__label\">Themes</span",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/hosting/\"><span class=\"wp-block-navigation-item__label\">Hosting</sp",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://wordpress.org/news/\"><span class=\"wp-block-navigation-item__label\">News</span></a",
+          "<button data-wp-bind--aria-expanded=\"state.isSubmenuOpen\" data-wp-on--click=\"actions.toggleMenuOnClick\" aria-label=\"Resources submenu\" class",
+          "<button data-wp-bind--aria-expanded=\"state.isSubmenuOpen\" data-wp-on--click=\"actions.toggleMenuOnClick\" aria-label=\"About submenu\" class=\"wp",
+          "<a class=\"wp-block-navigation-item__content\" href=\"https://mercantile.wordpress.org/\"><span class=\"wp-block-navigation-item__label\">Swag <sp",
+          "<button aria-haspopup=\"dialog\" aria-label=\"Open Search\" class=\"wp-block-navigation__responsive-container-open always-shown\" data-wp-on--clic",
+          "<a href=\"https://wordpress.org/download/\" class=\"global-header__desktop-get-wordpress global-header__get-wordpress\">\n\t\tGet WordPress\t</a>",
+          "<a data-id=\"20359\" data-type=\"page\" href=\"https://wordpress.org/blocks/\">blocks</a>",
+          "<a data-id=\"https://wordpress.org/themes/\" data-type=\"link\" href=\"https://wordpress.org/themes/\">theme</a>",
+          "<a href=\"https://wordpress.org/gutenberg/\">Try the Block Editor</a>",
+          "<a data-id=\"https://wordpress.org/plugins/\" data-type=\"link\" href=\"https://wordpress.org/plugins/\">plugins</a>",
+          "<a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/download/releases/7.1/\">Explore WordPress 7.1</a>",
+          "<a class=\"wp-block-button__link wp-element-button\" href=\"https://wordpress.org/showcase/\">Explore the Showcase</a>",
+          "<a href=\"https://events.wordpress.org/\">Find an event near you</a>",
+          "<a data-id=\"https://learn.wordpress.org/\" data-type=\"link\" href=\"https://learn.wordpress.org/\">Learn how to use WordPress</a>",
+          "<a data-id=\"https://wordpress.org/playground/\" data-type=\"link\" href=\"https://wordpress.org/playground/\">Test WordPress out in your browser<",
+          "<a data-id=\"https://wordpress.org/documentation/\" data-type=\"link\" href=\"https://wordpress.org/documentation/\">Search documentation</a>",
+          "<a href=\"https://developer.wordpress.org\">Dig into the code</a>",
+          "<a href=\"https://wordpress.org/news/\">More news</a>"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "63/63 controls named"
+        ]
+      }
+    },
+    "new_violations": 0,
+    "visual_change": 0,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "scannedAt": "2026-11-28T18:33:46.750Z",
+    "proof_dir": "/Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/39957ed82515"
+  },
+  {
+    "url": "https://www.gov.uk/",
+    "before": 2,
+    "after": 2,
+    "rule_counts_before": {
+      "region": 2,
+      "small-target": 71,
+      "keyboard-unreachable": 4,
+      "keyboard-trap-risk": 1
+    },
+    "rule_counts_after": {
+      "region": 2,
+      "small-target": 71,
+      "keyboard-unreachable": 4,
+      "keyboard-trap-risk": 1
+    },
+    "alt_quality": {
+      "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+      "bySource": {
+        "model": {
+          "count": 0,
+          "samples": []
+        },
+        "model (local)": {
+          "count": 0,
+          "samples": []
+        },
+        "caption": {
+          "count": 0,
+          "samples": []
+        },
+        "context": {
+          "count": 0,
+          "samples": []
+        },
+        "filename": {
+          "count": 0,
+          "samples": []
+        },
+        "decorative": {
+          "count": 0,
+          "samples": []
+        },
+        "functional": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "needsDescription": 0,
+      "unverifiedDescriptions": 0,
+      "semanticUnfixed": 0
+    },
+    "residuals": [
+      {
+        "rule": "region",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 2
+      }
+    ],
+    "tasks_before": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "19/19 visited controls named",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-accept-cookies=\"true\" data-cookie-types=\"all\">Accept additional cookies</button",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-reject-cookies=\"true\">Reject additional cookies</button>",
+          "<a class=\"govuk-link\" href=\"/help/cookies\">View cookies</a>",
+          "<a data-module=\"govuk-skip-link\" class=\"gem-c-skip-link govuk-skip-link govuk-!-display-none-print\" href=\"#content\" data-govuk-skip-link-ini",
+          "#logo",
+          "#super-navigation-menu-toggle",
+          "#super-search-menu-toggle",
+          "#search-main-fb6e256b",
+          "<button class=\"gem-c-search__submit\" type=\"submit\" enterkeyhint=\"search\">\n        Search GOV.UK\n        \n<svg class=\"gem-c-search__icon\" wid",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/log-in-register-hmrc-online-services\">HMRC account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/evisa\">eVisas: access and use your online immigration statu",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-universal-credit\">Universal Credit account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/personal-tax-account\">Personal tax account: sign in or set ",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-childcare-account\">Childcare account: sign in</a>",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/check-state-pension\">Check your State Pension forecast</a>",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "88/88 controls named"
+        ]
+      }
+    },
+    "tasks_after": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "19/19 visited controls named",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-accept-cookies=\"true\" data-cookie-types=\"all\">Accept additional cookies</button",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-reject-cookies=\"true\">Reject additional cookies</button>",
+          "<a class=\"govuk-link\" href=\"/help/cookies\">View cookies</a>",
+          "<a data-module=\"govuk-skip-link\" class=\"gem-c-skip-link govuk-skip-link govuk-!-display-none-print\" href=\"#content\" data-govuk-skip-link-ini",
+          "#logo",
+          "#super-navigation-menu-toggle",
+          "#super-search-menu-toggle",
+          "#search-main-fb6e256b",
+          "<button class=\"gem-c-search__submit\" type=\"submit\" enterkeyhint=\"search\">\n        Search GOV.UK\n        \n<svg class=\"gem-c-search__icon\" wid",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/log-in-register-hmrc-online-services\">HMRC account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/evisa\">eVisas: access and use your online immigration statu",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-universal-credit\">Universal Credit account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/personal-tax-account\">Personal tax account: sign in or set ",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-childcare-account\">Childcare account: sign in</a>",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/check-state-pension\">Check your State Pension forecast</a>",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "88/88 controls named"
+        ]
+      }
+    },
+    "new_violations": 0,
+    "visual_change": 0,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "scannedAt": "2026-11-28T18:33:24.595Z",
+    "proof_dir": "/Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/5e18f117bd48"
+  },
+  {
+    "url": "https://web.mit.edu/",
+    "before": 2,
+    "after": 2,
+    "rule_counts_before": {
+      "aria-allowed-attr": 1,
+      "heading-order": 1,
+      "small-target": 27,
+      "keyboard-unreachable": 16
+    },
+    "rule_counts_after": {
+      "aria-allowed-attr": 1,
+      "heading-order": 1,
+      "small-target": 27,
+      "keyboard-unreachable": 16
+    },
+    "alt_quality": {
+      "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+      "bySource": {
+        "model": {
+          "count": 0,
+          "samples": []
+        },
+        "model (local)": {
+          "count": 0,
+          "samples": []
+        },
+        "caption": {
+          "count": 0,
+          "samples": []
+        },
+        "context": {
+          "count": 0,
+          "samples": []
+        },
+        "filename": {
+          "count": 0,
+          "samples": []
+        },
+        "decorative": {
+          "count": 0,
+          "samples": []
+        },
+        "functional": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "needsDescription": 0,
+      "unverifiedDescriptions": 0,
+      "semanticUnfixed": 0
+    },
+    "residuals": [
+      {
+        "rule": "aria-allowed-attr",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 1
+      },
+      {
+        "rule": "heading-order",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 1
+      }
+    ],
+    "tasks_before": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "24/24 visited controls named",
+          "<a href=\"#main\" class=\"skip-to-content\">Skip to content \u2193</a>",
+          "<a class=\"site-nav__logo-link\" href=\"/\">\n      \n<svg class=\"mit-logo\" xmlns=\"http://www.w3.org/2000/svg\" width=\"867.217\" height=\"200\" viewBo",
+          "<a href=\"/education\" class=\"site-nav__link js-nav-item menu-item--collapsed\" data-drupal-link-system-path=\"node/11\">Education</a>",
+          "<a href=\"/research\" class=\"site-nav__link js-nav-item menu-item--collapsed\" data-drupal-link-system-path=\"node/12\">Research</a>",
+          "<a href=\"/innovation\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/13\">Innovation</a>",
+          "<a href=\"/admissions-aid\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/14\">Admissions + Aid</a>",
+          "<a href=\"/campus-life\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/15\">Campus Life</a>",
+          "<a href=\"https://news.mit.edu/\" target=\"_blank\" class=\"site-nav__link js-nav-item\">News<span class=\"tool-tip\" style=\"\n    left: 776.75px;\n  ",
+          "<a href=\"/alumni\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/17\">Alumni</a>",
+          "<a href=\"/about\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/16\">About MIT</a>",
+          "<a href=\"https://learn.mit.edu\" class=\"site-nav__link js-nav-item\">Lifelong Learning<span class=\"tool-tip\" style=\"\n    left: 979.15625px;\n  ",
+          "<a href=\"/building-a-better-world\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/486\">Give</a>",
+          "<a class=\"site-nav__search-trigger js-mobile-search js-search-trigger\" aria-expanded=\"false\" aria-label=\"open search\" href=\"/search\">\n      ",
+          "#es-search-form-input",
+          "<a href=\"/resources/#prospective-students\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16",
+          "<a href=\"/resources/#current-students\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" he",
+          "<a href=\"/resources/#faculty-and-staff\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" h",
+          "<a href=\"/resources/#alumni\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" ",
+          "<a href=\"/parents\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0",
+          "<a href=\"/resources\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=",
+          "<a href=\"/response-government-activity\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" h",
+          "#main",
+          "<a class=\"spotlight__figure-link\" target=\"_blank\" href=\"http://news.mit.edu/2026/electric-seaglider-from-mit-alumni-takes-flight-1125\">\n    ",
+          "<a target=\"_blank\" href=\"https://www.regentcraft.com/\">Regent Craft<span class=\"tool-tip\" style=\"\n    left: 1070.203125px;\n    top: 529.7968"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "56/56 controls named"
+        ]
+      }
+    },
+    "tasks_after": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "24/24 visited controls named",
+          "<a href=\"#main\" class=\"skip-to-content\">Skip to content \u2193</a>",
+          "<a class=\"site-nav__logo-link\" href=\"/\">\n      \n<svg class=\"mit-logo\" xmlns=\"http://www.w3.org/2000/svg\" width=\"867.217\" height=\"200\" viewBo",
+          "<a href=\"/education\" class=\"site-nav__link js-nav-item menu-item--collapsed\" data-drupal-link-system-path=\"node/11\">Education</a>",
+          "<a href=\"/research\" class=\"site-nav__link js-nav-item menu-item--collapsed\" data-drupal-link-system-path=\"node/12\">Research</a>",
+          "<a href=\"/innovation\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/13\">Innovation</a>",
+          "<a href=\"/admissions-aid\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/14\">Admissions + Aid</a>",
+          "<a href=\"/campus-life\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/15\">Campus Life</a>",
+          "<a href=\"https://news.mit.edu/\" target=\"_blank\" class=\"site-nav__link js-nav-item\">News<span class=\"tool-tip\" style=\"\n    left: 776.75px;\n  ",
+          "<a href=\"/alumni\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/17\">Alumni</a>",
+          "<a href=\"/about\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/16\">About MIT</a>",
+          "<a href=\"https://learn.mit.edu\" class=\"site-nav__link js-nav-item\">Lifelong Learning<span class=\"tool-tip\" style=\"\n    left: 979.15625px;\n  ",
+          "<a href=\"/building-a-better-world\" class=\"site-nav__link js-nav-item\" data-drupal-link-system-path=\"node/486\">Give</a>",
+          "<a class=\"site-nav__search-trigger js-mobile-search js-search-trigger\" aria-expanded=\"false\" aria-label=\"open search\" href=\"/search\">\n      ",
+          "#es-search-form-input",
+          "<a href=\"/resources/#prospective-students\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16",
+          "<a href=\"/resources/#current-students\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" he",
+          "<a href=\"/resources/#faculty-and-staff\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" h",
+          "<a href=\"/resources/#alumni\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" ",
+          "<a href=\"/parents\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0",
+          "<a href=\"/resources\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=",
+          "<a href=\"/response-government-activity\" target=\"\"><span class=\"es-search__result__icon\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" h",
+          "#main",
+          "<a class=\"spotlight__figure-link\" target=\"_blank\" href=\"http://news.mit.edu/2026/electric-seaglider-from-mit-alumni-takes-flight-1125\">\n    ",
+          "<a target=\"_blank\" href=\"https://www.regentcraft.com/\">Regent Craft<span class=\"tool-tip\" style=\"\n    left: 1070.203125px;\n    top: 529.7968"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "56/56 controls named"
+        ]
+      }
+    },
+    "new_violations": 0,
+    "visual_change": 0,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "scannedAt": "2026-11-28T18:34:21.421Z",
+    "proof_dir": "/Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/e20cb5e42828"
+  },
+  {
+    "url": "https://dawn-theme-default.myshopify.com/",
+    "before": 2,
+    "after": 2,
+    "rule_counts_before": {
+      "image-redundant-alt": 2,
+      "keyboard-unreachable": 129,
+      "small-target": 1
+    },
+    "rule_counts_after": {
+      "image-redundant-alt": 2,
+      "keyboard-unreachable": 129,
+      "small-target": 1
+    },
+    "alt_quality": {
+      "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+      "bySource": {
+        "model": {
+          "count": 0,
+          "samples": []
+        },
+        "model (local)": {
+          "count": 0,
+          "samples": []
+        },
+        "caption": {
+          "count": 0,
+          "samples": []
+        },
+        "context": {
+          "count": 0,
+          "samples": []
+        },
+        "filename": {
+          "count": 0,
+          "samples": []
+        },
+        "decorative": {
+          "count": 0,
+          "samples": []
+        },
+        "functional": {
+          "count": 0,
+          "samples": []
+        }
+      },
+      "needsDescription": 0,
+      "unverifiedDescriptions": 0,
+      "semanticUnfixed": 0
+    },
+    "residuals": [
+      {
+        "rule": "image-redundant-alt",
+        "reason": "Rule requires a human/source repair outside the allowlisted operations",
+        "count": 2
+      }
+    ],
+    "tasks_before": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "24/24 visited controls named",
+          "<a class=\"skip-to-content-link button visually-hidden\" href=\"#MainContent\">\n      Skip to content\n    </a>",
+          "<a href=\"/\" class=\"header__heading-link link link--text focus-inset\"><img srcset=\"//dawn-theme-default.myshopify.com/cdn/shop/files/DAWN-log",
+          "<summary class=\"header__menu-item list-menu__item link focus-inset\">\n                      <span>Bags</span>\n                      <svg aria",
+          "<summary class=\"header__menu-item list-menu__item link focus-inset\">\n                      <span>Shoes</span>\n                      <svg ari",
+          "<a href=\"/pages/lookbook-summer\" class=\"header__menu-item header__menu-item list-menu__item link link--text focus-inset\">\n                  ",
+          "<summary class=\"header__icon header__icon--search header__icon--summary link link--text focus-inset modal__toggle\" aria-haspopup=\"dialog\" ar",
+          "<a href=\"/account/login\" class=\"header__icon header__icon--account link link--text focus-inset small-hide\">\n          <svg xmlns=\"http://www",
+          "#cart-icon-bubble",
+          "<a href=\"/collections/all\" class=\"button button--secondary\">Shop now</a>",
+          "<a href=\"/products/small-convertible-flex-bag-cappuccino\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Small Convertible Fl",
+          "<a href=\"/products/studio-denim\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Studio Bag</span>\n\n    <div class=\"card card-",
+          "<a href=\"/products/louise-slide-sandal\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Louise Slide Sandal</span>\n\n    <div c",
+          "<a href=\"/products/mini-naomi-bag-harvest\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Mini Naomi Bag</span>\n\n    <div cla",
+          "<a href=\"/products/helix-denim\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Helix</span>\n\n    <div class=\"card card--produ",
+          "<a href=\"/products/bo-ivy-black\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Bo Ivy</span>\n\n    <div class=\"card card--pro",
+          "<a href=\"/products/pleated-heel-mule\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Pleated Heel Mule</span>\n\n    <div class",
+          "<a href=\"/products/brick-apple\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Brick</span>\n\n    <div class=\"card card--produ",
+          "<a href=\"/collections/bags\" class=\"card animate-arrow\">\n                  <div class=\"collage-content card-colored color-background-2\"><div ",
+          "<a href=\"/products/mini-eddy-cappuccino\" class=\"collage-content full-unstyled-link card card-colored color-background-1 collage-card-spacing",
+          "<a href=\"/collections/shoes\" class=\"card animate-arrow\">\n                  <div class=\"collage-content card-colored color-background-2\"><div",
+          "#Deferred-Poster-Modal-yXWXFzjVnt8",
+          "<a href=\"/collections/bags\" class=\"link link--text list-menu__item list-menu__item--link\">\n                            Bags\n                ",
+          "<a href=\"/collections/shoes\" class=\"link link--text list-menu__item list-menu__item--link\">\n                            Shoes\n              ",
+          "<a href=\"/pages/lookbook\" class=\"link link--text list-menu__item list-menu__item--link\">\n                            Lookbook \n             "
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "37/37 controls named"
+        ]
+      }
+    },
+    "tasks_after": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "24/24 visited controls named",
+          "<a class=\"skip-to-content-link button visually-hidden\" href=\"#MainContent\">\n      Skip to content\n    </a>",
+          "<a href=\"/\" class=\"header__heading-link link link--text focus-inset\"><img srcset=\"//dawn-theme-default.myshopify.com/cdn/shop/files/DAWN-log",
+          "<summary class=\"header__menu-item list-menu__item link focus-inset\">\n                      <span>Bags</span>\n                      <svg aria",
+          "<summary class=\"header__menu-item list-menu__item link focus-inset\">\n                      <span>Shoes</span>\n                      <svg ari",
+          "<a href=\"/pages/lookbook-summer\" class=\"header__menu-item header__menu-item list-menu__item link link--text focus-inset\">\n                  ",
+          "<summary class=\"header__icon header__icon--search header__icon--summary link link--text focus-inset modal__toggle\" aria-haspopup=\"dialog\" ar",
+          "<a href=\"/account/login\" class=\"header__icon header__icon--account link link--text focus-inset small-hide\">\n          <svg xmlns=\"http://www",
+          "#cart-icon-bubble",
+          "<a href=\"/collections/all\" class=\"button button--secondary\">Shop now</a>",
+          "<a href=\"/products/small-convertible-flex-bag-cappuccino\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Small Convertible Fl",
+          "<a href=\"/products/studio-denim\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Studio Bag</span>\n\n    <div class=\"card card-",
+          "<a href=\"/products/louise-slide-sandal\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Louise Slide Sandal</span>\n\n    <div c",
+          "<a href=\"/products/mini-naomi-bag-harvest\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Mini Naomi Bag</span>\n\n    <div cla",
+          "<a href=\"/products/helix-denim\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Helix</span>\n\n    <div class=\"card card--produ",
+          "<a href=\"/products/bo-ivy-black\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Bo Ivy</span>\n\n    <div class=\"card card--pro",
+          "<a href=\"/products/pleated-heel-mule\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Pleated Heel Mule</span>\n\n    <div class",
+          "<a href=\"/products/brick-apple\" class=\"full-unstyled-link\">\n    <span class=\"visually-hidden\">Brick</span>\n\n    <div class=\"card card--produ",
+          "<a href=\"/collections/bags\" class=\"card animate-arrow\">\n                  <div class=\"collage-content card-colored color-background-2\"><div ",
+          "<a href=\"/products/mini-eddy-cappuccino\" class=\"collage-content full-unstyled-link card card-colored color-background-1 collage-card-spacing",
+          "<a href=\"/collections/shoes\" class=\"card animate-arrow\">\n                  <div class=\"collage-content card-colored color-background-2\"><div",
+          "#Deferred-Poster-Modal-yXWXFzjVnt8",
+          "<a href=\"/collections/bags\" class=\"link link--text list-menu__item list-menu__item--link\">\n                            Bags\n                ",
+          "<a href=\"/collections/shoes\" class=\"link link--text list-menu__item list-menu__item--link\">\n                            Shoes\n              ",
+          "<a href=\"/pages/lookbook\" class=\"link link--text list-menu__item list-menu__item--link\">\n                            Lookbook \n             "
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "37/37 controls named"
+        ]
+      }
+    },
+    "new_violations": 0,
+    "visual_change": 0,
+    "gate": {
+      "passed": true,
+      "reasons": []
+    },
+    "scannedAt": "2026-11-28T18:34:03.418Z",
+    "proof_dir": "/Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/ee11317b85ea"
+  }
+]

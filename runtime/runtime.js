@@ -302,10 +302,20 @@ function applySetAttribute(root, op, index) {
   if (found.error) return miss(index, op.selector, found.error);
   const el = found.el;
   if (!(el instanceof Element)) return miss(index, op.selector);
-  if (elementForbiddenAsTextOrTagHost(el) || elementIsPageContainer(el)) {
+  const attrName = op.name.toLowerCase();
+  // Metadata-only exceptions: no structural, scripting or control-state mutation.
+  const metadata =
+    (el === docOf(root).documentElement &&
+      attrName === "lang" &&
+      /^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(op.value)) ||
+    (["input", "select", "textarea"].includes(localTagName(el)) &&
+      ["aria-label", "aria-labelledby"].includes(attrName));
+  if (
+    (elementForbiddenAsTextOrTagHost(el) || elementIsPageContainer(el)) &&
+    !metadata
+  ) {
     return { status: "miss", error: `ops[${index}] target is not allowlisted` };
   }
-  const attrName = op.name.toLowerCase();
   if (attrName.startsWith("data-lift-")) {
     return { status: "miss", error: `ops[${index}] disallowed attribute` };
   }
@@ -1509,6 +1519,14 @@ function normalizeName(value) {
 
 function visibleText(el) {
   if (!el) return "";
+  // Form values/options are not visible labels (WCAG label-in-name). Preserve actual
+  // associated labels and input-button value text, without requiring every option in a select's name.
+  const tag = localTagName(el);
+  if (["input", "select", "textarea"].includes(tag)) {
+    const type = String(el.getAttribute("type") || "").toLowerCase();
+    if (tag === "input" && ["button", "submit", "reset"].includes(type)) return normalizeName(el.value || "");
+    return normalizeName(Array.from(el.labels || []).map((label) => label.textContent || "").join(" "));
+  }
   const clone = el.cloneNode(true);
   if (clone.querySelectorAll) {
     for (const hidden of clone.querySelectorAll("[aria-hidden='true']")) hidden.remove();
@@ -2815,6 +2833,16 @@ export function applyPatchSpec(input, root) {
     if (!parsed.ok) return { ok: false, error: parsed.error, ops: opsStatus };
     const scope = root ?? (typeof document === "undefined" ? null : document);
     if (!scope) return { ok: false, error: "no document", ops: opsStatus };
+    if (parsed.spec.scope) {
+      const loc = docOf(scope)?.location;
+      if (
+        !loc ||
+        loc.pathname !== parsed.spec.scope.pathname ||
+        loc.search !== parsed.spec.scope.search
+      ) {
+        return { ok: false, error: "URL scope mismatch", ops: opsStatus };
+      }
+    }
     ensureKeyWatch();
     installClickWatch();
     const collected = collectWatchElements(scope, parsed.spec);

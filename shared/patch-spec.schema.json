@@ -7,6 +7,7 @@
   "additionalProperties": false,
   "required": ["id", "version", "ops"],
   "properties": {
+    "scope": {"type": "object", "additionalProperties": false, "required": ["pathname", "search"], "properties": {"pathname": {"type": "string", "pattern": "^/(?!/)[^\\u0000-\\u001f\\u007f]*$"}, "search": {"type": "string", "pattern": "^(?:\\?[^\\u0000-\\u001f\\u007f]*)?$"}}},
     "id": { "type": "string", "minLength": 1 },
     "version": { "const": 0 },
     "ops": {
@@ -66,6 +67,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "path": {"type":"array","minItems":1,"maxItems":64,"items":{"type":"integer","minimum":1,"maximum":50000}},
         "tag": { "$ref": "#/$defs/cssTag" },
         "classes": {
           "type": "array",
@@ -75,7 +77,8 @@
         "id": { "$ref": "#/$defs/cssIdent" },
         "state": { "$ref": "#/$defs/cssState" }
       },
-      "anyOf": [{ "required": ["classes"] }, { "required": ["id"] }]
+      "anyOf": [{ "required": ["classes"] }, { "required": ["id"] }, {"required":["path"]}],
+      "allOf": [{"if":{"required":["path"]},"then":{"not":{"anyOf":[{"required":["tag"]},{"required":["id"]},{"required":["classes"]}]}}}]
     },
     "cssDeclaration": {
       "oneOf": [
@@ -85,8 +88,10 @@
           "required": ["property", "value"],
           "properties": {
             "property": { "enum": ["color", "background-color", "outline-color", "border-color"] },
-            "value": { "$ref": "#/$defs/cssColor" }
-          }
+            "value": { "$ref": "#/$defs/cssColor" },
+            "important": {"type":"boolean"}
+          },
+          "allOf":[{"if":{"required":["important"]},"then":{"properties":{"property":{"const":"color"}}}}]
         },
         {
           "type": "object",

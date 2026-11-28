@@ -1,0 +1,23 @@
+{
+  "approved": {
+    "message": "Approved · Flagsmith allocation 10% · public assignment may take seconds to propagate · Live runtime, axe and screenshot gates passed",
+    "rollout": 10
+  },
+  "receipt": {
+    "specDigest": "919aa4849303e5ce6c392c8c82c23c9a78c0051bf81d2b0a49190f8253ca8803",
+    "url": "http://127.0.0.1:4142/",
+    "approvedAt": "2026-11-28T18:44:03.936Z",
+    "rollout": 10,
+    "flag": "lift_s2_509ed4eda6ab0d390f3d",
+    "revoked": false
+  },
+  "export": {
+    "out": "/Users/vasu/Desktop/lift-ops/proofs/s2/source-export-current",
+    "spec": "url-ddf44222e16343353ac6",
+    "manual": []
+  },
+  "undone": {
+    "message": "Undone · Flagsmith control at 100%; original page",
+    "rollout": 0
+  }
+}

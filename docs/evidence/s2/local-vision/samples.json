@@ -1,0 +1,218 @@
+{
+  "sampledAt": "2026-11-28T18:21:32.730Z",
+  "provider": "moondream",
+  "scope": "Quality probes of actual image crops, including already-labelled images. These sample captions are NOT applied to existing alts.",
+  "samples": [
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "image": "sample-59f8008c102016b54984.png",
+      "caption": "Citylights home",
+      "beforeCaption": "home: The image features a gray banner with the words \"Citylights\" written in bold red letters",
+      "rawCaption": "\nThe image features a gray banner with the words \"Citylights\" written in bold red letters",
+      "chosenSource": "model (local): moondream",
+      "ocr": "",
+      "context": {
+        "purpose": "Home",
+        "purposeSource": "cleaned destination title",
+        "linkText": "",
+        "productName": "",
+        "isLogo": true,
+        "brand": "",
+        "home": true,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "image": "sample-2af65c6ea12337b28664.png",
+      "caption": "A single white flower with a yellow center",
+      "beforeCaption": "The image shows a close-up view of a single white flower with a yellow center",
+      "rawCaption": "\nThe image shows a close-up view of a single white flower with a yellow center",
+      "chosenSource": "model (local): moondream",
+      "ocr": "",
+      "context": {
+        "purposeSource": "cleaned destination title",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "image": "sample-5b17907d587d91390c6f.png",
+      "caption": "A person is standing on a stage, holding a microphone and singing into it",
+      "beforeCaption": "In the image, a person is standing on a stage, holding a microphone and singing into it",
+      "rawCaption": "\nIn the image, a person is standing on a stage, holding a microphone and singing into it",
+      "chosenSource": "model (local): moondream",
+      "ocr": "",
+      "context": {
+        "purposeSource": "cleaned destination title",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://dawn-theme-default.myshopify.com/",
+      "image": "sample-4381974be0f619958f6e.png",
+      "caption": "A brown purse and a brown chair",
+      "beforeCaption": "The image presents a scene with a brown purse and a brown chair",
+      "rawCaption": "\nThe image presents a scene with a brown purse and a brown chair",
+      "chosenSource": "model (local): moondream",
+      "ocr": "",
+      "context": {
+        "purposeSource": "cleaned destination title",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://dawn-theme-default.myshopify.com/",
+      "image": "sample-82c388b4399772eb61ef.png",
+      "caption": "Bags",
+      "beforeCaption": "\nThe image features a woman crouched down on the floor, wearing a white dress and white heels",
+      "rawCaption": "\nThe image features a woman crouched down on the floor, wearing a white dress and white heels",
+      "chosenSource": "functional image link destination: visible link/headline text",
+      "ocr": "DAWN",
+      "context": {
+        "purpose": "Bags",
+        "purposeSource": "visible link/headline text",
+        "linkText": "Bags",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": "DAWN"
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://dawn-theme-default.myshopify.com/",
+      "image": "sample-4f1f1c06e8a9822fa8a3.png",
+      "caption": "A woman sitting on the ground, wearing blue jeans and a black top",
+      "beforeCaption": "\nThe image features a woman sitting on the ground, wearing blue jeans and a black top",
+      "rawCaption": "\nThe image features a woman sitting on the ground, wearing blue jeans and a black top",
+      "chosenSource": "model (local): moondream",
+      "ocr": "meets f Atypical Shop",
+      "context": {
+        "purposeSource": "cleaned destination title",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": "meets f Atypical Shop"
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://web.mit.edu/",
+      "image": "sample-7e076e06ef87ded23841.png",
+      "caption": "Electric seaglider from mit alumni takes flight",
+      "beforeCaption": "\nThe image shows a white airplane with blue and orange accents, labeled \"Regent,\" flying over a body of water",
+      "rawCaption": "\nThe image shows a white airplane with blue and orange accents, labeled \"Regent,\" flying over a body of water",
+      "chosenSource": "functional image link destination: cleaned destination title",
+      "ocr": "",
+      "context": {
+        "purpose": "Electric seaglider from mit alumni takes flight",
+        "purposeSource": "cleaned destination title",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://web.mit.edu/",
+      "image": "sample-1b99b811896ba5b8589c.png",
+      "caption": "Ultrasound without the gel",
+      "beforeCaption": "ultrasound imaging without gel 1119: The image shows a close-up view of a gold-colored object resting on a gray surface",
+      "rawCaption": "\nThe image shows a close-up view of a gold-colored object resting on a gray surface",
+      "chosenSource": "functional image link destination: visible link/headline text",
+      "ocr": "",
+      "context": {
+        "purpose": "Ultrasound without the gel",
+        "purposeSource": "visible link/headline text",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://web.mit.edu/",
+      "image": "sample-ad1afa7d71972e7ce3b0.png",
+      "caption": "New Rhodes Scholar",
+      "beforeCaption": "arianna doss named 2027 rhodes scholar 1114: In the image, a young woman with black hair is the main subject",
+      "rawCaption": "\nIn the image, a young woman with black hair is the main subject",
+      "chosenSource": "functional image link destination: visible link/headline text",
+      "ocr": "",
+      "context": {
+        "purpose": "New Rhodes Scholar",
+        "purposeSource": "visible link/headline text",
+        "linkText": "",
+        "productName": "",
+        "isLogo": false,
+        "brand": "",
+        "home": false,
+        "ocr": ""
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    },
+    {
+      "url": "https://books.toscrape.com/",
+      "image": "sample-95204afb804c1dbf14dc.png",
+      "caption": "A Light in the Attic — black and white illustration of a person's head with a house on top of it",
+      "beforeCaption": "\nThe image features a black and white illustration of a person's head with a house on top of it",
+      "rawCaption": "\nThe image features a black and white illustration of a person's head with a house on top of it",
+      "chosenSource": "model (local): moondream",
+      "ocr": "A Light in Attic",
+      "context": {
+        "purpose": "A Light in the Attic",
+        "purposeSource": "visible link/headline text",
+        "linkText": "",
+        "productName": "A Light in the ...",
+        "isLogo": false,
+        "brand": "",
+        "home": true,
+        "ocr": "A Light in Attic"
+      },
+      "source": "model (local): moondream",
+      "accepted": true
+    }
+  ],
+  "failures": [],
+  "localCalls": 0,
+  "cacheHits": 10,
+  "composedAt": "2026-11-28T18:22:31.994Z",
+  "method": "Actual stored crops and captured DOM context, composed through production gateModelAlt; no additional inference"
+}

@@ -1,67 +1,76 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.834
+00:00:00.000 --> 00:00:00.399
+Lift.
+
+00:00:03.000 --> 00:00:08.834
 Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a
 
-00:00:05.834 --> 00:00:06.564
+00:00:08.834 --> 00:00:09.564
 way back.
 
-00:00:08.000 --> 00:00:09.557
+00:00:11.000 --> 00:00:12.462
 Give Lift a URL.
 
-00:00:09.557 --> 00:00:14.228
-It scans the real page, proposes guarded fixes, and checks the result.
+00:00:12.462 --> 00:00:14.655
+Compare the task before and after.
 
-00:00:14.228 --> 00:00:18.509
-This owner report plays a failing task beside the repaired version.
+00:00:14.655 --> 00:00:16.848
+Review guarded repairs before sending traffic.
 
-00:00:18.509 --> 00:00:22.402
-These are browser accessibility-tree and keyboard probes, not disabled-user testing.
+00:00:16.848 --> 00:00:19.406
+Approve makes the fix live through Flagsmith.
 
-00:00:22.402 --> 00:00:24.348
-Repairs start at zero traffic.
+00:00:19.406 --> 00:00:20.868
+Undo restores the original.
 
-00:00:24.348 --> 00:00:27.073
-The owner approves; Flagsmith confirms the rollout.
+00:00:20.868 --> 00:00:24.158
+Approved repairs can move into the site's own code.
 
-00:00:27.073 --> 00:00:29.797
-One Undo returns visitors to the original.
+00:00:30.000 --> 00:00:32.495
+Before: the audit shows unnamed images.
 
-00:00:29.797 --> 00:00:34.858
-Approved repairs can also be exported for review in the site's own code.
+00:00:32.495 --> 00:00:33.743
+After: Citylights home.
 
-00:00:35.567 --> 00:00:39.264
+00:00:33.743 --> 00:00:37.070
+A single white flower with a yellow center.
+
+00:00:37.070 --> 00:00:40.813
+These are real caption probes, presented in screen-reader style.
+
+00:00:44.000 --> 00:00:47.698
 Ten real Gemini drafts: one passes, nine fail closed.
 
-00:00:39.264 --> 00:00:42.962
+00:00:47.698 --> 00:00:51.395
 The main evolution run uses a labelled template fallback.
 
-00:00:43.667 --> 00:00:46.414
-Three generations cross and mutate measured parents.
-
-00:00:46.414 --> 00:00:49.554
-Later generations did not prove a better winner.
-
-00:00:49.554 --> 00:00:51.516
-Lift keeps the established champion.
-
-00:00:52.233 --> 00:00:56.737
+00:00:52.100 --> 00:00:56.604
 The agent waits for exact terminal approval and checks fresh results before rollout.
 
-00:00:56.737 --> 00:01:01.241
+00:00:56.604 --> 00:01:01.108
 This recording uses a disclosed approval harness; it is not a human review.
 
-00:01:02.233 --> 00:01:06.980
+00:01:02.100 --> 00:01:06.847
 The actual Flagsmith allocation confirms the winning version is at one hundred percent.
 
-00:01:07.700 --> 00:01:09.026
+00:01:07.567 --> 00:01:08.892
 Traffic is simulated.
 
-00:01:09.026 --> 00:01:10.351
+00:01:08.892 --> 00:01:10.218
 Hindi stays off.
 
-00:01:10.351 --> 00:01:12.561
+00:01:10.218 --> 00:01:12.427
 Site policies can block repairs.
 
-00:01:12.561 --> 00:01:15.212
+00:01:12.427 --> 00:01:15.079
 Real disabled-user testing is still needed.
+
+00:01:15.800 --> 00:01:16.407
+Lift.
+
+00:01:16.407 --> 00:01:17.621
+Clearer paths.
+
+00:01:17.621 --> 00:01:18.835
+Reversible changes.

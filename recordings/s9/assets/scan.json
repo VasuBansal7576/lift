@@ -1,0 +1,7 @@
+{
+  "file": "recordings/s9/assets/easy-original-frame.png",
+  "sha256": "a88e8ff1a1649b97a69d406218bf2a9e48880b36338f47011f39c2f26c1da6b0",
+  "ocrPatternHits": 0,
+  "passed": true,
+  "source": "recordings/s6/easy-read-captions.webm at 2s; original source clip already scanned by S6"
+}

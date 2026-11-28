@@ -1,28 +1,19 @@
 {
-  "clip": "/Users/vasu/Desktop/lift-ops/final/lift-explainer-review.mp4",
-  "sha256": "6524bb5a3c8dbbd4f5b27313f49a34881695546891bf4e99064c33467ae88445",
-  "md5": "2972537a7ca307018cc6273c4be08892",
-  "duration": "239.000000",
+  "clip": "/Users/vasu/Desktop/lift-ops/final/revision-2/lift-explainer-review.mp4",
+  "sha256": "1da5aa9eb75b54a0d9113069a521eee5550b65102cd5b19b4866d3c7e6388bec",
+  "md5": "d32c8eab8421f3ac5c94640ee5cff943",
+  "duration": "239.066667",
   "coverage": "2fps-plus-scene-changes",
-  "sampled_frames": 507,
-  "expected_frames": "7170",
-  "unique_pngs_ocr": 387,
+  "sampled_frames": 490,
+  "expected_frames": "7172",
+  "unique_pngs_ocr": 298,
   "all_frames_covered": false,
-  "ocr_hits": [
-    {
-      "sample_index": 304,
-      "seconds": 143.1
-    },
-    {
-      "sample_index": 305,
-      "seconds": 143.6
-    }
-  ],
+  "ocr_hits": [],
   "strings_hit": false,
   "freezes": [
-    "[Parsed_freezedetect_0 @ 0x7d4c38d80] lavfi.freezedetect.freeze_start: 209.733333",
-    "[Parsed_freezedetect_0 @ 0x7d4c38d80] lavfi.freezedetect.freeze_duration: 6.6",
-    "[Parsed_freezedetect_0 @ 0x7d4c38d80] lavfi.freezedetect.freeze_end: 216.333333"
+    "[Parsed_freezedetect_0 @ 0xbdd028e40] lavfi.freezedetect.freeze_start: 213.433333",
+    "[Parsed_freezedetect_0 @ 0xbdd028e40] lavfi.freezedetect.freeze_duration: 6.6",
+    "[Parsed_freezedetect_0 @ 0xbdd028e40] lavfi.freezedetect.freeze_end: 220.033333"
   ],
   "ok": false
 }

@@ -1,46 +1,58 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.834
+00:00:00.000 --> 00:00:00.399
+Lift.
+
+00:00:03.000 --> 00:00:08.834
 Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a
 
-00:00:05.834 --> 00:00:06.564
+00:00:08.834 --> 00:00:09.564
 way back.
 
-00:00:08.000 --> 00:00:10.281
+00:00:11.000 --> 00:00:13.281
 Layer two creates candidate designs.
 
-00:00:10.281 --> 00:00:15.755
+00:00:13.281 --> 00:00:18.755
 This deliberately bad test variant fails the accessibility gate before any traffic.
 
-00:00:15.755 --> 00:00:18.035
+00:00:18.755 --> 00:00:21.035
 Automated checks cannot certify accessibility.
 
-00:00:18.767 --> 00:00:24.456
+00:00:21.767 --> 00:00:27.456
 Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty.
 
-00:00:24.456 --> 00:00:27.775
+00:00:27.456 --> 00:00:30.775
 This completed experiment has a template-fallback winner.
 
-00:00:27.775 --> 00:00:30.146
+00:00:30.775 --> 00:00:33.146
 Every conversion here is simulated.
 
-00:00:30.867 --> 00:00:35.371
+00:00:33.867 --> 00:00:38.371
 The agent waits for exact terminal approval and checks fresh results before rollout.
 
-00:00:35.371 --> 00:00:39.875
+00:00:38.371 --> 00:00:42.875
 This recording uses a disclosed approval harness; it is not a human review.
 
-00:00:40.867 --> 00:00:45.614
+00:00:43.867 --> 00:00:48.614
 The actual Flagsmith allocation confirms the winning version is at one hundred percent.
 
-00:00:46.333 --> 00:00:47.659
+00:00:49.333 --> 00:00:50.659
 Traffic is simulated.
 
-00:00:47.659 --> 00:00:48.985
+00:00:50.659 --> 00:00:51.985
 Hindi stays off.
 
-00:00:48.985 --> 00:00:51.194
+00:00:51.985 --> 00:00:54.194
 Site policies can block repairs.
 
-00:00:51.194 --> 00:00:53.845
+00:00:54.194 --> 00:00:56.845
 Real disabled-user testing is still needed.
+
+00:00:57.567 --> 00:00:58.174
+Lift.
+
+00:00:58.174 --> 00:00:59.387
+Clearer paths.
+
+00:00:59.387 --> 00:01:00.601
+Reversible changes.

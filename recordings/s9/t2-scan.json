@@ -1,15 +1,15 @@
 {
-  "clip": "/Users/vasu/Desktop/lift-ops/final/t2.mp4",
-  "sha256": "808a749942c386be0cf00823210b3d7c5bce6e03fd960195a33b833922ba5aa4",
-  "md5": "730a2575fd70b2d873a9b75fe37ffe91",
-  "duration": "75.933333",
+  "clip": "/Users/vasu/Desktop/lift-ops/final/revision-2/t2.mp4",
+  "sha256": "4a8dea5b0a04e7b3e7baf4ddb14b884c7563e9982475093c6bed8ebb29458672",
+  "md5": "b106a7118ee73d41873a41679b47bf09",
+  "duration": "79.800000",
   "coverage": "2fps-plus-scene-changes",
-  "sampled_frames": 161,
-  "expected_frames": "2278",
-  "unique_pngs_ocr": 132,
+  "sampled_frames": 162,
+  "expected_frames": "2394",
+  "unique_pngs_ocr": 129,
   "all_frames_covered": false,
   "ocr_hits": [],
-  "strings_hit": true,
+  "strings_hit": false,
   "freezes": [],
-  "ok": false
+  "ok": true
 }

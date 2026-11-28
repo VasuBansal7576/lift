@@ -1,7 +1,15 @@
-[00:00:00.000] Lift: repair barriers, test carefully, keep people in control
-Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
-Visual disclosure: Real local Worker · public W3C demonstration page · recorded proof
+[00:00:00.000] Lift
+Lift.
+Visual disclosure:
 
-[00:00:08.000] T4 · A whole Flagsmith CLI job, with safety stops
+[00:00:03.000] Lift: repair barriers, test carefully, keep people in control
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
+Visual disclosure: Actual owner report · recorded task-evidence status
+
+[00:00:11.000] T4 · A whole Flagsmith CLI job, with safety stops
 This is Lift's packaged Flagsmith Agent Skill, completing the whole job through the official CLI. The command begins a real local run. First, a deliberately bad candidate is rejected. The served repair must pass before traffic can start. The skill creates a keyed flag and an experiment. The visitors are simulated, but their task events go to real self-hosted Flagsmith. It waits for the actual results and checks the sample floors. A winner is a proposal, not permission. Rollout requires exact terminal approval, with fresh results checked again. This demonstration uses an explicitly disclosed recording harness to type approval, not a human reviewer. The workflow completes the experiment, verifies the winning allocation, and deletes only its own recorded stale flag. The native Flagsmith results remain visible at the end. The skill defaults to dry run. Remote mutation and production changes need explicit guards. Its scripts require the Lift repository. File footprint improved eighteen point eight percent; full agent usage is measured separately.
-Visual disclosure: 1.6× continuous playback · SIMULATED events · disclosed approval harness; no human review claimed
+Visual disclosure: Edited, enlarged key steps from a real complete job · SIMULATED events · approval harness, not human review
+
+[00:01:25.100] Lift · remove a barrier, prove the path, keep an Undo
+Lift. Clearer paths. Reversible changes.
+Visual disclosure: github.com/VasuBansal7576/lift · MIT · all four Toggle Wars tracks

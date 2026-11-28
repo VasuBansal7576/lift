@@ -1,23 +1,31 @@
-[00:00:00.000] Lift: repair barriers, test carefully, keep people in control
-Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
-Visual disclosure: Real local Worker · public W3C demonstration page · recorded proof
+[00:00:00.000] Lift
+Lift.
+Visual disclosure:
 
-[00:00:08.000] Run it yourself with open-source Flagsmith
+[00:00:03.000] Lift: repair barriers, test carefully, keep people in control
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
+Visual disclosure: Actual owner report · recorded task-evidence status
+
+[00:00:11.000] Run it yourself with open-source Flagsmith
 One command starts self-hosted Flagsmith and bootstraps the local experiment setup. Lift adds a reusable client, dashboard and Worker integration.
 Visual disclosure: Real cold-start command output · excerpt · pinned Docker setup + Postgres evaluation warehouse
 
-[00:00:18.000] Change a real local flag; the same visitor gets the repair
+[00:00:21.000] Change a real local flag; the same visitor gets the repair
 This is the actual local Flagsmith interface. Changing the allocation changes the repaired page for the same visitor.
 Visual disclosure: Continuous real local SDK proof · excerpt · actual Flagsmith UI allocation change
 
-[00:00:27.400] Easy read and generated captions
-Easy read simplifies wording. Local speech recognition produces labelled captions. Both need review for accuracy.
-Visual disclosure: Real self-hosted flags · AI output may be wrong · generated captions require review
+[00:00:30.400] Easy read and generated captions
+Before: one dense paragraph. After: plainer wording, labelled AI-simplified. Local speech recognition adds generated captions to this real W3C video. Both need review for accuracy.
+Visual disclosure: Real saved before/after · AI-generated wording and captions may contain errors
 
-[00:00:35.133] “We simplified this page” · Undo · Keep always
+[00:00:44.400] “We simplified this page” · Undo · Keep always
 The visible banner offers Undo or Keep always. A failed Flagsmith connection leaves the original page in place.
 Visual disclosure: Current in-flow consent layout · original page retained if Flagsmith is unavailable
 
-[00:00:43.467] Honest limits · SIMULATED traffic · Hindi off · human review needed
+[00:00:52.733] Honest limits · SIMULATED traffic · Hindi off · human review needed
 Traffic is simulated. Hindi stays off. Site policies can block repairs. Real disabled-user testing is still needed.
-Visual disclosure: No compliance claim · strict CSP / dynamic pages can block repairs · no physical microphone verification
+Visual disclosure: No compliance claim · site policies can block repairs · microphone unverified
+
+[00:01:00.967] Lift · remove a barrier, prove the path, keep an Undo
+Lift. Clearer paths. Reversible changes.
+Visual disclosure: github.com/VasuBansal7576/lift · MIT · all four Toggle Wars tracks

@@ -1,18 +1,22 @@
-# S9 local film assembly
+# S9 readable real-footage edit
 
-The edit uses only committed real product footage and screenshots. `story.json` records every shot, source in/out, playback speed, narration and disclosure. `render.py` adds editorial title/caption bands outside the intact footage; it does not synthesize or replace product UI. No browser, cloud narration, music service or model is called by this renderer.
+`story.json` records narration, source timestamps, crop rectangles, highlights and hold weights. `render.py` extracts the **actual recorded frame** at each source timestamp, crops the relevant detail, and adds an outline. It does not redraw product UI or alter application text. These selected frames are deliberately held for reading; continuous source clips remain linked as proof.
 
-Requirements: macOS `say` with Samantha, Python + Pillow, ffmpeg/ffprobe with libx264. Use a private virtual environment for Pillow if needed. No dependencies are added to the app. The full output stays outside Git:
+Every normal detail fills 1920×830 (76.85% of the 1080p frame). Split details use actual regions of the same saved screenshot, with their geometry recorded. Editorial opening/end/limit cards are plain text, not product UI. The Layer 1 Aha uses a recorded unnamed-image accessibility-tree excerpt plus real saved image/caption probes; the proposed captions were not applied by that quality-probe artifact, and no real screen reader is claimed.
+
+The camera starts 2.5% closer, eases to the exact reviewed crop in 1 second using cubic-bezier(0.77,0,0.175,1), then stays still. Every UI detail holds for at least 4 seconds, leaving at least 3 seconds after the move. The 3 second title and the Aha excerpt are static. No flashing effects. Static source holds are intentional, not lost video frames.
+
+Requirements: macOS `say`/Samantha, Python with Pillow, ffmpeg/ffprobe with libx264. Free local narration remains Samantha at 165 words/minute, with no masking music. Captions remain 43px white on opaque black (21:1). No browser, AI model or network call is made by the renderer.
 
 ```sh
-uptime # wait if the 1-minute load exceeds 8
-nice -n 15 python3 scripts/s9/render.py --out /absolute/private/output-directory
+uptime # wait when 1-minute load >8
+nice -n 15 python3 scripts/s9/render.py --out /absolute/private/fresh-directory --prepare-only
+# Inspect every preview-*.jpg and the total durations, then encode:
+nice -n 15 python3 scripts/s9/render.py --out /absolute/private/fresh-directory
 ```
 
-Use an **empty output directory for a revised story**. Existing per-scene audio and encodes are cached for resuming the same edit; the renderer does not automatically invalidate changed inputs. `--prepare-only` creates narration, cue images and the manifest without encoding. Track-only footage is excluded from the main cut.
+Use `--scene <id>` for a local encode check; a subsequent whole render restores the complete manifest. Cache keys bind scene data, voice/rate and renderer source; an empty directory is recommended for a delivery revision. `--prepare-only` writes full-size previews before encoding, so framing errors can be caught before the expensive scans.
 
-Encoding: 1920×1080, 30fps, H.264/AAC, fast-start MP4. Narration: free local Samantha at 165 words/minute. Captions: white 43px on opaque black (21:1); title/disclosure text: white on #111827 (about 17.7:1). No flashing effects or transitions are added. Screenshot and end-frame holds are intentional, not missing captures. Every result gets a WebVTT, text transcript and source-timed chapter map.
+Outputs: 1920×1080/30fps H.264+AAC MP4, WebVTT, text transcripts and source-timed chapter maps. Only the small main 720p review copy and sub-90-second 1080p track cuts go into Git. The 1080p main master stays under `/Users/vasu/Desktop/lift-ops/final/`.
 
-The assembly writes the main cut and four track cuts. Make a small review copy of the main cut at 1280×720/CRF25; keep the 1080p master outside Git. Scan **each final encoded file**, including the review copy, before committing. `scripts/proof-scan.py` samples 2fps plus scene changes with at most two OCR processes. Its broad `strings` regex can match random bytes in compressed media, and its freeze detector flags intentional screenshots. Keep that raw report; review matches by packet position and verify actual metadata/private-value scans separately instead of silently suppressing them. A raw failure must be explained in the delivery manifest.
-
-Source clips remain linked as continuous proof. The explainer is an edited presentation; its excerpts are not a claim that every feature ran in one uninterrupted session. The private sixteen-site evaluation is supplied by the orchestrator; the image behind that summary is an illustrative committed training-site capture, not private evaluation footage.
+Each final encode receives its own 2fps-plus-scene-change OCR/private-value/metadata scan, at most two OCR workers, sequentially. Keep raw reports and explicit assessments: the generic strings regex can match compressed bytes, and the freeze detector correctly finds deliberate still holds. Do not silently suppress raw flags or call them zero. Any documented synthetic fixture address must be reviewed exactly, never by allowing arbitrary emails.

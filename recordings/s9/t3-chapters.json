@@ -1,62 +1,581 @@
 [
   {
-    "id": "idea",
+    "id": "title",
     "start": 0,
-    "end": 8.0,
-    "source": "recordings/s2/worker-real-site.mp4",
-    "sourceStart": 12,
-    "sourceSpan": 8,
-    "playbackSpeed": 1,
-    "heldFrame": false
+    "end": 3,
+    "shots": [],
+    "kind": "title",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "idea",
+    "start": 3,
+    "end": 11.0,
+    "shots": [
+      {
+        "source": "recordings/s2/owner-approve-undo.mp4",
+        "at": 0,
+        "roi": [
+          240,
+          870,
+          1400
+        ],
+        "weight": 1,
+        "focus": [
+          0.01,
+          0.51,
+          0.82,
+          0.24
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              240,
+              870,
+              1400,
+              605.2083333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
   },
   {
     "id": "selfhost",
-    "start": 8.0,
-    "end": 18.0,
-    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
-    "sourceStart": 44,
-    "sourceSpan": 16,
-    "playbackSpeed": 1.6,
-    "heldFrame": false
+    "start": 11.0,
+    "end": 21.0,
+    "shots": [
+      {
+        "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+        "at": 10,
+        "roi": [
+          70,
+          315,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.08,
+          0.7,
+          0.09
+        ],
+        "label": "One local command",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              315,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+        "at": 59,
+        "roi": [
+          70,
+          1120,
+          1100
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.67,
+          0.95,
+          0.15
+        ],
+        "label": "Actual local stack ready",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              1120,
+              1100,
+              475.5208333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
   },
   {
     "id": "selfhostflag",
-    "start": 18.0,
-    "end": 27.4,
-    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
-    "sourceStart": 25,
-    "sourceSpan": 14,
-    "playbackSpeed": 1.5,
-    "heldFrame": true
+    "start": 21.0,
+    "end": 30.4,
+    "shots": [
+      {
+        "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+        "at": 31,
+        "roi": [
+          1000,
+          780,
+          1500
+        ],
+        "weight": 1,
+        "focus": [
+          0.03,
+          0.3,
+          0.95,
+          0.3
+        ],
+        "label": "Native Flagsmith allocation",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              1000,
+              780,
+              1500,
+              648.4375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+        "at": 38,
+        "roi": [
+          660,
+          0,
+          1280
+        ],
+        "weight": 1,
+        "focus": [
+          0.03,
+          0.01,
+          0.95,
+          0.7
+        ],
+        "label": "Same visitor · repaired checkout",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              660,
+              0,
+              1280,
+              553.3333333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
   },
   {
     "id": "easy",
-    "start": 27.4,
-    "end": 35.13333333333333,
-    "source": "recordings/s6/easy-read-captions.webm",
-    "sourceStart": 0,
-    "sourceSpan": 9,
-    "playbackSpeed": 1.2,
-    "heldFrame": true
+    "start": 30.4,
+    "end": 44.4,
+    "shots": [
+      {
+        "source": "recordings/s9/assets/easy-original-frame.png",
+        "at": 0,
+        "roi": [
+          130,
+          185,
+          1020
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.1,
+          0.99,
+          0.29
+        ],
+        "label": "Before · original dense paragraph",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              130,
+              185,
+              1020,
+              440.9375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "a88e8ff1a1649b97a69d406218bf2a9e48880b36338f47011f39c2f26c1da6b0",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s6/edge-easy.png",
+        "tiles": [
+          {
+            "roi": [
+              130,
+              200,
+              1020,
+              215
+            ],
+            "dest": [
+              0,
+              0,
+              1920,
+              400
+            ],
+            "focus": [
+              0,
+              0.28,
+              1,
+              0.47
+            ]
+          },
+          {
+            "roi": [
+              150,
+              1150,
+              1000,
+              208
+            ],
+            "dest": [
+              0,
+              430,
+              1920,
+              400
+            ],
+            "focus": [
+              0.01,
+              0.43,
+              0.98,
+              0.33
+            ]
+          }
+        ],
+        "weight": 1.5,
+        "label": "After · actual paragraph + AI-simplified label detail",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              130,
+              200,
+              1020,
+              215
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              400
+            ]
+          },
+          {
+            "sourceRoi": [
+              150,
+              1150,
+              1000,
+              208
+            ],
+            "destination": [
+              0,
+              430,
+              1920,
+              400
+            ]
+          }
+        ],
+        "sourceSha256": "a2c53aeb0322b1d8987de0f547bb4c01440afee38a65700241ec91251f82a5a2",
+        "footageAreaFraction": 0.7407407407407407
+      },
+      {
+        "source": "recordings/s6/public-captions.png",
+        "at": 0,
+        "roi": [
+          8,
+          325,
+          860
+        ],
+        "weight": 1,
+        "focus": [
+          0.18,
+          0.63,
+          0.68,
+          0.14
+        ],
+        "label": "Actual W3C/Sintel frame · generated captions",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              8,
+              325,
+              860,
+              371.7708333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "d8d9e67e235c47459452a0a8c32404ac5e0b2285a32bb76bc71a851b1fca0b1e",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
   },
   {
     "id": "consent",
-    "start": 35.13333333333333,
-    "end": 43.46666666666667,
-    "source": "recordings/s4/banner.mp4",
-    "sourceStart": 0,
-    "sourceSpan": 8.266667,
-    "playbackSpeed": 1,
-    "heldFrame": true
+    "start": 44.4,
+    "end": 52.733333333333334,
+    "shots": [
+      {
+        "source": "recordings/s4/banner-320-200.png",
+        "roi": [
+          10,
+          0,
+          620
+        ],
+        "focus": [
+          0.03,
+          0.03,
+          0.94,
+          0.94
+        ],
+        "weight": 1,
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              10,
+              0,
+              620,
+              268.0208333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "5edffaec4071a65cedb71331a3c9e30a8e7a39c48407a089c6b46155259fe9d6",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s4/banner.mp4",
+        "at": 4,
+        "roi": [
+          990,
+          0,
+          280
+        ],
+        "focus": [
+          0.1,
+          0.08,
+          0.8,
+          0.6
+        ],
+        "weight": 1,
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              990,
+              0,
+              280,
+              121.04166666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "9389952d70463be1ba5eb8a09503f7781cc15a2833efee7423ad0acd1675d4a3",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
   },
   {
     "id": "limits2",
-    "start": 43.46666666666667,
-    "end": 51.7,
-    "source": "recordings/s8/passport-dark-100.png",
-    "sourceStart": 0,
-    "sourceSpan": null,
-    "playbackSpeed": 1,
-    "heldFrame": false
+    "start": 52.733333333333334,
+    "end": 60.96666666666667,
+    "shots": [],
+    "kind": "summary",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "close",
+    "start": 60.96666666666667,
+    "end": 64.96666666666667,
+    "shots": [],
+    "kind": "end",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
   }
 ]

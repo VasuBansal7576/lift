@@ -1,91 +1,101 @@
-[00:00:00.000] Blind and keyboard-only visitors get locked out
+[00:00:00.000] Lift
+Lift.
+Visual disclosure:
+
+[00:00:03.000] Blind and keyboard-only visitors get locked out
 Blind and keyboard-only visitors hit barriers. WebAIM found detectable accessibility failures on 95.9 percent of a million homepages.
 Visual disclosure: WebAIM Million 2026 · webaim.org/projects/million/ · automated homepage study
 
-[00:00:10.000] Lift: repair barriers, test carefully, keep people in control
+[00:00:13.000] Lift: repair barriers, test carefully, keep people in control
 Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
-Visual disclosure: Real local Worker · public W3C demonstration page · recorded proof
+Visual disclosure: Actual owner report · recorded task-evidence status
 
-[00:00:18.000] Layer 1 · Watch the customer fail, then review the repair
-Give Lift a URL. It scans the real page, proposes guarded fixes, and checks the result. This owner report plays a failing task beside the repaired version. These are browser accessibility-tree and keyboard probes, not disabled-user testing. Repairs start at zero traffic. The owner approves; Flagsmith confirms the rollout. One Undo returns visitors to the original. Approved repairs can also be exported for review in the site's own code.
-Visual disclosure: 2× playback · SIMULATED keyboard / accessibility-tree probes and business scenario · not a real screen reader
+[00:00:21.000] Layer 1 · Watch the customer fail, then review the repair
+Give Lift a URL. Compare the task before and after. Review guarded repairs before sending traffic. Approve makes the fix live through Flagsmith. Undo restores the original. Approved repairs can move into the site's own code.
+Visual disclosure: SIMULATED task probes / business illustration · real recorded owner states · not a real screen reader
 
-[00:00:45.567] Layer 2 · A failed accessibility check gets no traffic
+[00:00:40.000] From “image” to a useful description
+Before: the audit shows unnamed images. After: Citylights home. A single white flower with a yellow center. These are real caption probes, presented in screen-reader style.
+Visual disclosure: Accessibility-tree / screen-reader-style presentation · caption probes, not a real screen reader
+
+On-screen proposed captions: Citylights home; A single white flower with a yellow center; Electric seaglider from mit alumni takes flight
+
+[00:00:54.000] Layer 2 · A failed accessibility check gets no traffic
 Layer two creates candidate designs. This deliberately bad test variant fails the accessibility gate before any traffic. Automated checks cannot certify accessibility.
 Visual disclosure: Recorded gate self-test · deliberately bad canary · never an eligible experiment arm
 
-[00:00:56.333] Real model drafts, with rejected outputs kept visible
+[00:01:04.767] Real model drafts, with rejected outputs kept visible
 Ten real Gemini drafts: one passes, nine fail closed. The main evolution run uses a labelled template fallback.
 Visual disclosure: Saved-state review · 10 Gemini drafts: 1 passes, 9 rejected · main run uses labelled fallback
 
-[00:01:04.433] Cross and mutate measured parents, then test again
+[00:01:12.867] Cross and mutate measured parents, then test again
 Three generations cross and mutate measured parents. Later generations did not prove a better winner. Lift keeps the established champion.
 Visual disclosure: Saved-state review · 3 generations · 2,400 SIMULATED attempts · later generations inconclusive
 
-[00:01:13.000] Flagsmith runs the experiment and reports the evidence
+[00:01:21.433] Flagsmith runs the experiment and reports the evidence
 Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty. This completed experiment has a template-fallback winner. Every conversion here is simulated.
 Visual disclosure: SIMULATED conversions · experiment 1739 · template-fallback winner · real Cloud results
 
-[00:01:25.100] An agent proposes; a person must approve rollout
+[00:01:33.533] An agent proposes; a person must approve rollout
 The agent waits for exact terminal approval and checks fresh results before rollout. This recording uses a disclosed approval harness; it is not a human review.
 Visual disclosure: SIMULATED traffic · recorded approval uses an explicitly disclosed harness stand-in
 
-[00:01:35.100] Winner at 100%; control at 0%
+[00:01:43.533] Winner at 100%; control at 0%
 The actual Flagsmith allocation confirms the winning version is at one hundred percent.
 Visual disclosure: SIMULATED outcome · actual Flagsmith allocation read-back · not customer revenue evidence
 
-[00:01:40.567] Layer 3 · Make room for the task
+[00:01:49.000] Layer 3 · Make room for the task
 Layer three responds to signs of overload, without diagnosing anyone. Signals stay in the browser. Flagsmith evaluates the session's need state, and the page becomes calmer.
 Visual disclosure: SIMULATED raw-event replay · real Flagsmith evaluation · signals processed in-browser
 
-[00:01:51.933] Bigger targets; a visible way to undo
+[00:02:00.367] Bigger targets; a visible way to undo
 On this real public page, small controls grow after a simulated motor-difficulty signal. Undo restores them. Reading support, form help, recaps and reduced urgency address other barriers.
 Visual disclosure: SIMULATED pointer-jitter replay · real public Bootstrap page · actual enlargement and Undo
 
-[00:02:04.733] “We simplified this page” · Undo · Keep always
+[00:02:13.167] “We simplified this page” · Undo · Keep always
 The visible banner offers Undo or Keep always. A failed Flagsmith connection leaves the original page in place.
 Visual disclosure: Current in-flow consent layout · original page retained if Flagsmith is unavailable
 
-[00:02:13.067] Passport · state your preferences once
-The browser passport carries saved reading and target preferences across sites, including sites without Lift.
-Visual disclosure: Real extension on public pages · excerpt of measured off → on → off recording
+[00:02:21.500] Passport · state your preferences once
+Save your reading preferences once.
+Visual disclosure: Actual extension popup · saved locally in this browser
 
-[00:02:20.067] Accessible controls help software agents too
-A role-and-label shopping probe fails before repair and finishes afterwards. This is a bounded local checkout task.
-Visual disclosure: SIMULATED local checkout · roles and names only · not an autonomous shopping claim
+[00:02:25.500] Accessible controls help software agents too
+Repaired controls help agents finish.
+Visual disclosure: SIMULATED local checkout · bounded task, not general shopping ability
 
-[00:02:28.067] Deploy guard · detect a regression and stage a repair
-Deploy guard detects a changed page, revokes unsafe approval, and stages a gated repair at zero percent.
-Visual disclosure: Real local deployment change · new candidate held at 0% pending approval
+[00:02:29.500] Deploy guard · detect a regression and stage a repair
+Regressions are held for review.
+Visual disclosure: Actual local deploy alert · candidate held at 0%, no public rollout
 
-[00:02:36.067] Easy read and generated captions
-Easy read simplifies wording. Local speech recognition produces labelled captions. Both need review for accuracy.
-Visual disclosure: Real self-hosted flags · AI output may be wrong · generated captions require review
+[00:02:33.500] Easy read and generated captions
+Before: one dense paragraph. After: plainer wording, labelled AI-simplified. Local speech recognition adds generated captions to this real W3C video. Both need review for accuracy.
+Visual disclosure: Real saved before/after · AI-generated wording and captions may contain errors
 
-[00:02:43.800] Talk to buy · confirm before completing
+[00:02:47.500] Talk to buy · confirm before completing
 Talk to buy navigates the repaired accessibility tree and asks for confirmation. This proof uses typed commands.
 Visual disclosure: Typed commands through the shared speech / typed path · SIMULATED shop · microphone unverified
 
-[00:02:51.800] Run it yourself with open-source Flagsmith
+[00:02:55.500] Run it yourself with open-source Flagsmith
 One command starts self-hosted Flagsmith and bootstraps the local experiment setup. Lift adds a reusable client, dashboard and Worker integration.
 Visual disclosure: Real cold-start command output · excerpt · pinned Docker setup + Postgres evaluation warehouse
 
-[00:03:01.800] Change a real local flag; the same visitor gets the repair
+[00:03:05.500] Change a real local flag; the same visitor gets the repair
 This is the actual local Flagsmith interface. Changing the allocation changes the repaired page for the same visitor.
 Visual disclosure: Continuous real local SDK proof · excerpt · actual Flagsmith UI allocation change
 
-[00:03:11.200] Agent Skill · gate → experiment → approve → rollout → cleanup
+[00:03:14.900] Agent Skill · gate → experiment → approve → rollout → cleanup
 The packaged Agent Skill completes a Flagsmith job: dry run, gate, experiment, results, exact approval, rollout and stale-flag cleanup. Remote and production changes have explicit guards. Skill-file footprint fell eighteen point eight percent, separate from full agent usage.
 Visual disclosure: SIMULATED events · official Flagsmith CLI · approval harness disclosed in source recording
 
-[00:03:29.700] Safe by default on unfamiliar sites; modest gains are normal
+[00:03:33.400] Safe by default on unfamiliar sites; modest gains are normal
 On sixteen unseen sites, generalisation fixes reduced new violations from twenty four to zero. Ordinary sites gained little; unjudgeable pages got no fixes. Basic-error pages benefit most.
-Visual disclosure: Illustrative training-site capture · independent 16-site private evaluation supplied by orchestrator
+Visual disclosure: Independent private evaluation supplied by orchestrator · not a public benchmark
 
-[00:03:43.133] Honest limits · SIMULATED traffic · Hindi off · human review needed
+[00:03:46.833] Honest limits · SIMULATED traffic · Hindi off · human review needed
 Traffic is simulated. Hindi stays off. Site policies can block repairs. Real disabled-user testing is still needed.
-Visual disclosure: No compliance claim · strict CSP / dynamic pages can block repairs · no physical microphone verification
+Visual disclosure: No compliance claim · site policies can block repairs · microphone unverified
 
-[00:03:51.367] Lift · remove a barrier, prove the path, keep an Undo
-Lift gives visitors a clearer path and owners a reversible first step. Try it, inspect the proof, and help improve it.
+[00:03:55.067] Lift · remove a barrier, prove the path, keep an Undo
+Lift. Clearer paths. Reversible changes.
 Visual disclosure: github.com/VasuBansal7576/lift · MIT · all four Toggle Wars tracks

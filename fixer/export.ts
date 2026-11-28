@@ -120,7 +120,7 @@ export function exportApproved(
   ]) {
     const dir = join(out, folder);
     mkdirSync(dir, { recursive: true });
-    for (const file of ["runtime.js", "patch-rules.js", "css-typed.js"])
+    for (const file of ["runtime.js", "patch-rules.js", "css-typed.js", "activation-observer.js"])
       copyFileSync(join(ROOT, "runtime", file), join(dir, file));
     writeFileSync(
       join(dir, "approved.js"),

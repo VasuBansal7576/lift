@@ -1,3 +1,4 @@
+import {plainSummary} from "./l3-summary.mjs";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readFile } from "node:fs/promises";
 import { basename, extname, resolve, sep } from "node:path";
@@ -74,6 +75,12 @@ export function resolveL3PublicPath(urlPath: string): { status: number; filePath
 
 export async function handleL3Request(req: IncomingMessage, res: ServerResponse): Promise<void> {
   const url = new URL(req.url ?? "/", `http://127.0.0.1:${port}`);
+  if (url.pathname === "/__lift/l3-summary" && req.method === "POST") {
+    if (req.headers.origin && req.headers.origin !== `http://127.0.0.1:${port}`) {res.writeHead(403);res.end();return;}
+    let body="";
+    for await (const chunk of req) {body+=String(chunk);if(body.length>8192){res.writeHead(413);res.end();return;}}
+    try {const {text}=JSON.parse(body);if(typeof text!=="string")throw new Error();const result=await plainSummary(text);res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(result));}catch{res.writeHead(400);res.end();}return;
+  }
   const resolved = resolveL3PublicPath(url.pathname);
   if (resolved.status !== 200 || !resolved.filePath) {
     res.writeHead(resolved.status === 200 ? 403 : resolved.status);

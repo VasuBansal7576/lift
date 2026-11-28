@@ -1,0 +1,3369 @@
+{
+  "source": "SIMULATED",
+  "gate": [
+    {
+      "need": "original",
+      "violations": []
+    },
+    {
+      "need": "overload",
+      "violations": []
+    },
+    {
+      "need": "reading_difficulty",
+      "violations": []
+    },
+    {
+      "need": "motor_difficulty",
+      "violations": []
+    },
+    {
+      "need": "time_pressure",
+      "violations": []
+    },
+    {
+      "need": "lost_memory",
+      "violations": []
+    },
+    {
+      "need": "form_struggle",
+      "violations": []
+    },
+    {
+      "need": "all",
+      "violations": []
+    }
+  ],
+  "visits": [
+    {
+      "identity": "lift-l3-e0501a3a-140f-4718-9ff6-5c62ed36a337",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-3b815130-3d4c-4f65-a92a-3b147b8c08bf",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-5086a06e-94b0-4f04-b352-7ccea10d7826",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-0f347d0d-aefb-41fb-bc23-15f82748354c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-35c88db0-bd67-4031-b0fb-bdd42faf9ac2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-28b3d1ae-dcc0-4a0a-9c6e-ef6463c1a0da",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-3f8b0355-0704-4130-8c85-04998a546578",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-42131f35-0fb4-48dc-a445-f2fa8d4f510c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-52eade8a-90aa-426a-9353-fef516a5533f",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-10fccf36-dba8-4be3-bf14-81db253faf94",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-65a5d86a-150f-4479-a5aa-737dfca86735",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-d3e0547c-d117-4272-aaa2-0ed631d717b3",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-f85f3633-e40b-41d4-9f10-89dea0611c98",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-d7a49636-525a-4d8d-97aa-4c397a7c7c1f",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-ad779794-e304-4128-bc1e-3c1a4ab28499",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-329a6b1e-a2e4-42ad-8a82-9f40c650cd19",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-b177466f-1861-43f4-9d17-0e2aa98479da",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-d00508d8-7773-4a69-9bb5-72000607c634",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-5c1c1bb9-b248-43ff-8e52-998ea6f4a4b2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-f836dd04-838e-4425-b622-062a1315c1e4",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-5abeffb2-f281-469f-bea5-7956798ca110",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-6e3d873f-7458-4870-bf8d-9707e4161b30",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-f6ea90d2-4756-4462-a044-65d870f43dbb",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-dbf0dbb2-e9c0-4d6e-9feb-258185f32795",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-23d160b4-30ef-4e90-8a4f-03f0ccf9f823",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-29e7af47-78fd-4fa6-93ee-9a07f387b13a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-ca1d330d-9825-41d1-8cff-6123666685d1",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-94c2e3f1-3e80-497f-bd9b-9e418ac66efa",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-9afc40a6-ffb9-4eb7-9414-e5c199bf1598",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-7a96313e-62a3-4d45-9b0f-7747c9a44b9f",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-aaf52ac3-7ef7-4946-83ac-6d6be4a4daa2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-e4bf05a4-7249-45bd-ba5c-98921699541c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-016bb4c6-1e0f-4b7d-8935-3489da2c6a85",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-0430b2ef-c31b-4238-a441-73603377115f",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-57363ee4-bb6d-42c9-8e75-941703caf386",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-2f0c19af-ff38-4e20-9fa6-fa2b669fbd29",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-a27f4c60-8d9b-42bb-977d-dc1d7cf530ec",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-3c5ad1c3-3bd7-4bdb-8b09-919af8aa1099",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-a1ffb36b-85b1-42af-a215-c61bd44e84a5",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7f2c304b-21d7-4055-a29c-146eaeb8c2d8",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-c2100794-aff6-4a5d-839d-59080385fcc5",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-0aaa1c67-93ea-4efa-abbc-959805f02c87",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-bd25a11f-3f8e-477d-bbe3-07958be9ae1c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7dafb305-f2f8-45f8-abfa-6effe89935be",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-72822fe2-9f46-4293-8d73-e06c482b7999",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-52160185-844a-4fe6-bc9f-afa501631d8a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-a603497c-5d86-4ad2-9510-a5b75adb6854",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-acefaa7f-d3c4-4d81-b76d-de1e010b6419",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-a754d81c-48c9-41db-bfe8-b2302587250a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7c70119e-eb91-49c2-9b94-79191a57c963",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-9f4bb0f6-96da-4b49-8a41-aa8166fb03da",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-1e4ff200-6572-4501-9dba-9f2f56223e50",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-a19771a4-15eb-4c28-9f03-cc1b73296809",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-fee6eb22-d1a9-4938-96fa-60c70f8efed7",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-1b448872-af37-4abd-8b3a-8f7c9b003d83",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-b7fd6813-778c-4f3b-9ba3-d49b265aab63",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-c0222447-0273-4f64-bfc5-ec2de2b3a2f5",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-7985fb72-4271-4e13-bbe4-c463b06b5be4",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-47db38e5-9893-440e-96d0-b7700ecc523a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-ed4f6759-bbfb-4cf9-b176-b752eae864d0",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-6c63c9c5-41dd-4af4-828b-f4f5851de1bc",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-023331f6-1943-44c0-b3ff-ad5d5bb38f0d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-90f3afb9-c49f-4404-a354-8b8e95c8fb6b",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-1e9f66fd-73e8-4daa-80e2-b9774234a840",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-8cda4bb1-052f-41b7-8408-3ab9e4870d62",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-e131b96a-e8ee-4f39-93f9-bbee21121042",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-c03064d3-1403-4ddc-9e49-3033516ea981",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-36fb2cce-b681-4907-8288-1aa95090c689",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-e085edca-d98d-4199-9e60-4122fbbb68c5",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-c31ce724-0b34-45c5-ba1c-b0b6dd0566c6",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-61b6b534-a587-48d5-af2f-59942873dc68",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-d8e5a664-fb05-4709-bf9d-3e53f1aff202",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-9631b3f6-bbdb-4515-b4ea-02161c32d286",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-59c61731-e0e9-49ef-88b4-fe2b5f7149a2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-b62a7c19-a94e-4bdf-a032-c1556468315d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-694dcbaa-fc6c-4c9a-8e3b-2375a09a6bbc",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-2d720f7a-87d3-4c1e-95e3-1366ce2634f4",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-57bdf2c2-b3b4-416a-a2cf-9396517f2105",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-84fe8a54-2e4e-4a07-a0d5-6acb82bd45b6",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-499280b7-4fa0-4c06-b478-0949bd052093",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-23716dd1-b055-4d5b-927b-bf3e8af4bbfd",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-68a3ca5c-fe09-41f8-8a0f-5b6565ed624d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-4beb1afd-0f6d-421e-98e9-5b7971af155c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-089d2fc4-6924-4152-bafc-8c452bda6a26",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-587a85d2-a9d1-4f3b-9915-a163740512d2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-3dea93c2-b3d0-4ae8-ac4f-9ff38686dac4",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-2690d359-f065-44a8-8ac8-9b08400cf523",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-632ef030-9424-4bdd-a031-929184c2a4b2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-651f10cc-c127-4929-ae54-d0091e88f861",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7265c0c9-d40c-43ba-af78-92aa3445ccaf",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-8a520005-ea2c-4a28-accc-2237f3a6edfb",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-5eaaf784-4529-4959-8821-6276be316169",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-527d4549-ec31-4dca-9cdc-5025ca1253f9",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7151e73c-3604-42d0-93b6-fc3cc2d7d1ab",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-acd70cbc-9464-4acb-8996-b6b403f44eb8",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-fac4d30e-0849-46f7-9714-02bd14308377",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-3e1d9765-3869-4607-a9f9-a00a18e0a1af",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-fb775984-cdfd-4c49-bdcd-d098bf53e455",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-8f81cbb8-ee03-4529-bbe5-69ef234580f2",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-fdb2c418-b897-4ee2-a5b9-46fd2bfb485d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-ba927622-eecd-442b-af02-1c7922cc329e",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-eddea4af-7b38-4251-9f0e-f5173726d756",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-d7a4cb32-96b9-45d9-ad86-7b7227c6a581",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-32329912-b8c5-444e-b4e1-353a48116d1d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-5778418f-5995-4452-a584-b1197b792d4a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-c886b83a-ec32-4555-8611-3c515cf1749c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-4eb5c07c-6a2a-46a1-a5b2-149c42466e9b",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-38a8a6ee-8034-4a71-9539-33166897c4ab",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-162a1156-9b71-4c26-bb19-c597975bb47a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-45c5a97b-06dd-42cc-ac7d-8c34269d56fd",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-1e7ff2ed-1a66-4881-be1c-ce3d3b709e7a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-706c50de-c828-4510-9e2f-b1bc83b5568a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-3a5ed1ab-96f3-4d55-8431-46f82e94e045",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-3e4231bd-29fb-4cd8-8c4e-1b7539fce1d5",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-992aa2a6-d5d0-4ba7-ba74-745d22e556c6",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-30641633-de74-4fc8-b00f-6e400e8c46e6",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-930d83ef-19a5-4e78-825d-2fb7da170269",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-904e5019-dc3c-4d3c-a6f7-9d250fed71f5",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-35da1aaa-e8d2-41e8-b798-e31cceabda9b",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-26bfab53-fad1-4c94-99e9-0f90784f19da",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-b883f63b-fbc1-4de9-b537-4b186f74e65e",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-e82165b9-f7cb-4340-8327-7901cde110be",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-9d2830e0-d621-4a26-b80b-3f5b31d98316",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-83d46ca1-e142-4685-937b-6396085edcd1",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-e4117e84-4b95-4c22-9889-a9d07ff42527",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-64a6cb2e-3f7d-4777-a712-21654f15ca24",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-00e7552c-61b0-44bb-bbff-da01ab6a474b",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-e68b3530-5e28-4f36-bef0-fc760bb66406",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-2c4fe2a6-1d7e-48d0-886f-32b5d318353a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-d53ca10b-96ae-491c-95be-8fc83ca40bdf",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-f168792e-34c1-44a9-9230-17b4cd5d8f11",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-5e0d196b-46e8-4f51-ba4c-6653a7da620f",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-21826d01-8e58-4012-a171-9c30b7324aa1",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-fc2a14b5-7a34-4cb1-bc86-6493f70ae945",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-21ceea58-7579-4ae1-8ad7-bbd4cd5d034c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-d8aee150-6d87-413d-8536-c6c59dc18371",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-e1e47adc-0100-49e8-adf0-30a904a71c3c",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-c29661f9-4fb5-4415-a8d3-95e20e2e321d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-e990af61-0d10-4961-8c5e-c0951928064f",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-1383c3cb-ac5d-4684-855b-cd9f596a0495",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-081c4224-7ff2-4ca3-a614-a00693beb558",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-2900b9de-43ce-4a40-b1f7-63c01a83443d",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-ee102f36-c4a6-47bc-b16c-5f0e8b07fbd6",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-38cc3a5a-01be-43fb-9ca2-d1c083cdc61b",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-982bbae5-4fcc-40dd-b4a5-f3a78f49a147",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-a90f8b2e-c37b-4670-bd7d-6732b133a491",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7fd3ed70-e3e0-4615-8253-5220282160be",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-2294d0ba-4b0e-48f6-92c2-2eb22e566f29",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-b90a84bb-f9d6-4463-bc95-a404d87861f9",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-7a411ddf-85f5-4c0c-ac21-60f3b73006dc",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-912da330-7e95-4cc9-b45d-d56a333034ce",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-e603a1da-21c6-4634-9b1f-24b7c1be64f6",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-4f1bf548-2531-42c8-b754-4bea914f929a",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-8877699c-d315-4ad1-93f5-824ad389891e",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-b089c81f-eac7-4d72-952f-debf9e382cf4",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-6aadff4d-77b5-4708-bd92-468c510ad190",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-508c40a6-a821-4020-b2d9-178043e5f509",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    },
+    {
+      "identity": "lift-l3-0338673e-ea55-44e3-80bd-d3ff27759ea8",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-1ad895a9-4033-4f2d-9155-a118fcfd5afd",
+      "simulated": true,
+      "variantValue": "{\"adapt\":false}",
+      "variantKey": "control",
+      "applied": {
+        "overload": false,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": false,
+      "reason": "SIMULATED overload persona left after observing competing motion/content",
+      "barriers": {
+        "motion": 1,
+        "distractions": 1
+      }
+    },
+    {
+      "identity": "lift-l3-5e9b3beb-6134-4404-bf0a-990c830a5131",
+      "simulated": true,
+      "variantValue": "{\"adapt\":true}",
+      "variantKey": "calm",
+      "applied": {
+        "overload": true,
+        "reading_difficulty": false,
+        "motor_difficulty": false,
+        "time_pressure": false,
+        "lost_memory": false,
+        "form_struggle": false
+      },
+      "completed": true,
+      "reason": "Observed completion confirmation",
+      "barriers": {
+        "motion": 0,
+        "distractions": 0
+      }
+    }
+  ],
+  "eventBatches": [
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    },
+    {
+      "status": 202
+    }
+  ],
+  "summary": {
+    "visits": 160,
+    "completed": 101,
+    "abandoned": 59
+  }
+}

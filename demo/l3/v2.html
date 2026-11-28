@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lift · A page that makes room</title>
+    <style>
+      :root {
+        font: 18px/1.6 system-ui;
+        color: #182a31;
+        background: #f5f0e5;
+      }
+      body {
+        margin: 0;
+      }
+      header {
+        background: #193d48;
+        color: #fff;
+        padding: 28px 7vw;
+      }
+      header p {
+        max-width: 60ch;
+      }
+      main {
+        max-width: 1100px;
+        margin: 36px auto;
+        padding: 0 16px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      h1 {
+        font: 500 clamp(38px, 6vw, 64px) / 1.1 Georgia;
+      }
+      h2 {
+        font: 500 30px Georgia;
+      }
+      button,
+      input {
+        font: inherit;
+        padding: 10px;
+      }
+      button {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        box-sizing: border-box;
+        cursor: pointer;
+        background: #193d48;
+        color: white;
+        border: 0;
+        border-radius: 6px;
+      }
+      input {
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+      pre {
+        overflow-wrap: anywhere;
+      }
+      fieldset {
+        min-inline-size: 0;
+        margin: 20px 0;
+        border: 1px solid #69767a;
+        padding: 22px;
+      }
+      label {
+        display: block;
+      }
+      aside {
+        background: #ffe4a1;
+        padding: 24px;
+      }
+      .pulse {
+        display: inline-block;
+        animation: pulse 0.6s infinite alternate;
+      }
+      @keyframes pulse {
+        to {
+          transform: scale(1.15);
+        }
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 28px;
+      }
+      .grid > * {
+        min-width: 0;
+      }
+      details {
+        padding: 16px;
+      }
+      #diagnostics,
+      #decision {
+        background: #10272d;
+        color: #d6f9e8;
+        padding: 18px;
+        white-space: pre-wrap;
+        font: 14px/1.6 ui-monospace;
+      }
+      #lift-l3-demo-tools {
+        padding: 20px;
+        background: #e5ebdf;
+      }
+      #lift-l3-demo-tools label {
+        display: block;
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 8px;
+      }
+      #confirmation {
+        border: 3px solid #246448;
+        padding: 20px;
+      }
+      .small-target {
+        font-size: 12px;
+        padding: 3px;
+      }
+      audio {
+        max-width: 100%;
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <script type="module" src="/runtime/l3-v2.js"></script>
+  </head>
+  <body>
+    <header>
+      <p>LIFT / LAYER THREE</p>
+      <h1>A page that makes room.</h1>
+      <p>
+        Six separate, session-only needs. The page notices patterns on your
+        device; Flagsmith decides which support to offer.
+      </p>
+    </header>
+    <main>
+      <div class="grid">
+        <article>
+          <h2>Reserve a free workshop</h2>
+          <p>
+            Choose a place at the community studio. You can review every detail
+            before reserving. This is a <strong>SIMULATED</strong> task; no
+            reservation is sent.
+          </p>
+          <p>
+            The workshop covers
+            <abbr title="A way to make a page usable with assistive technology"
+              >accessibility</abbr
+            >, the
+            <abbr title="Web Content Accessibility Guidelines">WCAG</abbr>, and
+            usable forms. You do not need prior experience.
+          </p>
+          <p>
+            Your choices stay in this page. There is no cost, and the timer is a
+            demonstration of pressure that websites sometimes create.
+          </p>
+          <div class="countdown" role="timer" aria-label="Demo countdown">
+            Demo countdown: <span id="count">90</span> seconds
+          </div>
+          <form id="booking">
+            <fieldset>
+              <legend>Your workshop</legend>
+              <label
+                >Workshop name
+                <input name="workshop" required autocomplete="off"
+              /></label>
+              <p>Enter any workshop title.</p>
+            </fieldset>
+            <fieldset>
+              <legend>Your place</legend>
+              <label
+                >First name <input name="name" required autocomplete="off"
+              /></label>
+              <p>Use a made-up first name. This is a demo.</p>
+            </fieldset>
+            <button type="submit">Reserve my place</button>
+          </form>
+          <p id="confirmation" role="status" hidden>
+            SIMULATED task complete · Your place is reserved.
+          </p>
+        </article>
+        <aside>
+          <h2>More to explore</h2>
+          <p class="pulse">New sessions every week</p>
+          <div class="carousel" aria-roledescription="carousel">
+            <p id="slide">Pottery · Drawing · Printing</p>
+          </div>
+          <p class="urgency" data-urgency>
+            Hurry — offer ends soon! (demo urgency)
+          </p>
+          <details open>
+            <summary>Other workshops</summary>
+            <p>Read about painting, weaving and sculpture.</p>
+          </details>
+          <button
+            class="small-target"
+            aria-expanded="false"
+            aria-controls="extra"
+          >
+            More
+          </button>
+          <p id="extra" hidden>All skill levels welcome.</p>
+        </aside>
+      </div>
+      <section id="lift-l3-demo-tools">
+        <h2>Try the signals</h2>
+        <p>
+          DEMO ONLY · SIMULATED biometric slider. It is not a sensor, diagnosis,
+          or medical measurement.
+        </p>
+        <label
+          >Demo biometric input
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            data-lift-demo-biometric
+        /></label>
+        <p>
+          Try repeated invalid submits, backspaces, scroll back to reread, or
+          change your OS accessibility preferences. Each state has its own entry
+          hold and exit delay. Nothing is sent until it becomes a boolean
+          session state.
+        </p>
+        <div id="trace-controls">
+          <p>
+            SIMULATED trace replays · synthetic events enter the same detectors;
+            no state or flag is forced.
+          </p>
+          <button data-replay="motor">Replay pointer jitter</button>
+          <button data-replay="time">Replay rapid scrolling</button>
+          <button data-replay="lost">Replay tab returns and rereading</button>
+          <button data-replay="form">Try two failed submits</button>
+        </div>
+        <button id="restart">Allow adaptations again</button>
+      </section>
+      <details open>
+        <summary>On-device diagnostics (SIMULATED demo)</summary>
+        <pre id="diagnostics"></pre>
+        <pre id="decision"></pre>
+      </details>
+    </main>
+    <script>
+      document.querySelectorAll("[data-replay]").forEach((button) =>
+        button.addEventListener("click", () => {
+          const kind = button.dataset.replay;
+          const b = window.LiftL3V2;
+          if (!b) return;
+          if (kind === "form") {
+            document.querySelector("form").requestSubmit();
+            setTimeout(
+              () => document.querySelector("form").requestSubmit(),
+              700,
+            );
+            return;
+          }
+          let i = 0;
+          const timer = setInterval(() => {
+            const t = Date.now();
+            if (kind === "motor") {
+              for (let k = 0; k < 8; k++)
+                b.ingest("pointer", {
+                  t: t - 160 + k * 20,
+                  x: k % 2 ? 303 : 297,
+                  y: 250,
+                });
+            }
+            if (kind === "time") b.ingest("scroll", { y: i * 1800 });
+            if (kind === "lost") {
+              if (i % 3 === 0) b.ingest("tabReturn");
+              b.ingest("scroll", { y: i % 2 ? 800 : 100 });
+            }
+            if (++i > 22) clearInterval(timer);
+          }, 300);
+        }),
+      );
+      let count = 90,
+        deadline = Date.now() + 90000;
+      setInterval(() => {
+        count = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        document.querySelector("#count").textContent = count;
+      }, 1000);
+      document.addEventListener("lift:extend-timeout", () => {
+        deadline = Math.max(deadline, Date.now() + 270000);
+      });
+      document.querySelector("#booking").addEventListener("submit", (e) => {
+        e.preventDefault();
+        document.querySelector("#confirmation").hidden = false;
+        document.dispatchEvent(new CustomEvent("lift:task-complete"));
+      });
+      document
+        .querySelector("[aria-controls=extra]")
+        .addEventListener("click", (e) => {
+          const on = e.target.getAttribute("aria-expanded") !== "true";
+          e.target.setAttribute("aria-expanded", String(on));
+          document.querySelector("#extra").hidden = !on;
+        });
+      document.querySelector("#restart").addEventListener("click", () => {
+        sessionStorage.removeItem("lift-l3-undo-v2");
+        location.reload();
+      });
+      document.addEventListener("lift:l3-evaluated", (e) => {
+        document.querySelector("#decision").textContent =
+          "Flagsmith evaluation · transient session " +
+          e.detail.identity +
+          "\n" +
+          e.detail.traits
+            .map((t) => {
+              const f = e.detail.flags.find(
+                (f) =>
+                  f.feature.name ===
+                  t.trait_key.replace("lift_state_", "lift_l3_"),
+              );
+              return (
+                t.trait_key +
+                "=" +
+                t.trait_value +
+                " → " +
+                f.feature.name +
+                " " +
+                (f.enabled ? "ON" : "off") +
+                " (" +
+                f.reason +
+                ")"
+              );
+            })
+            .join("\n") +
+          "\nExperiment: " +
+          e.detail.flags.find((f) => f.feature.name === "lift_l3_experiment")
+            .feature_state_value;
+      });
+      document.addEventListener("lift:l3-state", (e) => {
+        document.querySelector("#diagnostics").textContent = JSON.stringify(
+          e.detail,
+          null,
+          2,
+        );
+      });
+    </script>
+  </body>
+</html>

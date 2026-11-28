@@ -1,0 +1,621 @@
+{
+  "source": "SIMULATED",
+  "tests": {
+    "unitPassed": 638,
+    "unitSkipped": 10,
+    "e2ePassed": 5,
+    "typecheck": "passed",
+    "axeResponseCombinations": 8,
+    "axeViolations": 0,
+    "integration": "S1/main f688894 included; dedicated suite also passes with default edge test .dev.vars present"
+  },
+  "eval": {
+    "score": 89.90311677461413,
+    "metrics": {
+      "detectionRecallPerNeedState": {
+        "overload": 0.9388794567062818,
+        "reading_difficulty": 0.943217665615142,
+        "motor_difficulty": 0.9152249134948097,
+        "time_pressure": 0.9290780141843972,
+        "lost_memory": 0.8196856906534326,
+        "form_struggle": 0.8481012658227848
+      },
+      "falsePositiveRate": 0,
+      "flapCount": 0,
+      "timeToEnterMs": 2614.0694444444443,
+      "timeToExitMs": 14419.277777777777,
+      "entriesMeasured": 72,
+      "exitsMeasured": 72,
+      "traces": 84,
+      "calmTicks": 3607
+    },
+    "source": "SIMULATED labelled corpus; tuning evidence only, not clinical validation"
+  },
+  "cloudObjects": {
+    "segments": [
+      {
+        "id": 1208157,
+        "name": "lift_l3_need_overload",
+        "need": "overload",
+        "trait": "lift_state_overload",
+        "flag": "lift_l3_overload"
+      },
+      {
+        "id": 1208158,
+        "name": "lift_l3_need_reading_difficulty",
+        "need": "reading_difficulty",
+        "trait": "lift_state_reading_difficulty",
+        "flag": "lift_l3_reading_difficulty"
+      },
+      {
+        "id": 1208159,
+        "name": "lift_l3_need_motor_difficulty",
+        "need": "motor_difficulty",
+        "trait": "lift_state_motor_difficulty",
+        "flag": "lift_l3_motor_difficulty"
+      },
+      {
+        "id": 1208160,
+        "name": "lift_l3_need_time_pressure",
+        "need": "time_pressure",
+        "trait": "lift_state_time_pressure",
+        "flag": "lift_l3_time_pressure"
+      },
+      {
+        "id": 1208161,
+        "name": "lift_l3_need_lost_memory",
+        "need": "lost_memory",
+        "trait": "lift_state_lost_memory",
+        "flag": "lift_l3_lost_memory"
+      },
+      {
+        "id": 1208162,
+        "name": "lift_l3_need_form_struggle",
+        "need": "form_struggle",
+        "trait": "lift_state_form_struggle",
+        "flag": "lift_l3_form_struggle"
+      }
+    ],
+    "flags": [
+      {
+        "id": 308318,
+        "name": "lift_l3_overload"
+      },
+      {
+        "id": 308319,
+        "name": "lift_l3_reading_difficulty"
+      },
+      {
+        "id": 308320,
+        "name": "lift_l3_motor_difficulty"
+      },
+      {
+        "id": 308321,
+        "name": "lift_l3_time_pressure"
+      },
+      {
+        "id": 308322,
+        "name": "lift_l3_lost_memory"
+      },
+      {
+        "id": 308323,
+        "name": "lift_l3_form_struggle"
+      },
+      {
+        "id": 308324,
+        "name": "lift_l3_experiment"
+      }
+    ],
+    "experiment": {
+      "id": 1742,
+      "flagId": 308324,
+      "flagName": "lift_l3_experiment",
+      "status": "running"
+    },
+    "metrics": [
+      {
+        "id": 1785,
+        "name": "SIMULATED task completion"
+      },
+      {
+        "id": 1786,
+        "name": "SIMULATED abandonment"
+      }
+    ],
+    "project": "56470",
+    "environment": "120798",
+    "environmentUuid": "b19d257a-add0-4d4f-b016-d5a1b0b641ec",
+    "dashboard": "https://app.flagsmith.com",
+    "source": "SIMULATED"
+  },
+  "transientPrivacy": [
+    {
+      "selfhost": false,
+      "identity": "lift-l3-73fee4c8-6711-45af-ab48-7cb9ee5d99b7",
+      "status": 200,
+      "persistedRows": 0,
+      "flags": [
+        {
+          "feature": {
+            "id": 308318,
+            "name": "lift_l3_overload",
+            "type": "STANDARD"
+          },
+          "enabled": true,
+          "feature_state_value": "true",
+          "reason": "TARGETING_MATCH; segment=lift_l3_need_overload",
+          "variant": null
+        },
+        {
+          "feature": {
+            "id": 308319,
+            "name": "lift_l3_reading_difficulty",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "feature_state_value": "true",
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "feature": {
+            "id": 308320,
+            "name": "lift_l3_motor_difficulty",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "feature_state_value": "true",
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "feature": {
+            "id": 308321,
+            "name": "lift_l3_time_pressure",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "feature_state_value": "true",
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "feature": {
+            "id": 308322,
+            "name": "lift_l3_lost_memory",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "feature_state_value": "true",
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "feature": {
+            "id": 308323,
+            "name": "lift_l3_form_struggle",
+            "type": "STANDARD"
+          },
+          "enabled": false,
+          "feature_state_value": "true",
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "feature": {
+            "id": 308324,
+            "name": "lift_l3_experiment",
+            "type": "MULTIVARIATE"
+          },
+          "enabled": true,
+          "feature_state_value": "{\"adapt\":true}",
+          "reason": "SPLIT; weight=50.0",
+          "variant": "calm",
+          "metadata": {
+            "experiment": {
+              "id": 1742,
+              "in_experiment": true,
+              "name": "L3 v2 calm mode \u00b7 SIMULATED overload personas \u00b7 native control"
+            }
+          }
+        }
+      ],
+      "traits": [
+        {
+          "trait_key": "lift_state_overload",
+          "trait_value": true,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_state_reading_difficulty",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_state_motor_difficulty",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_state_time_pressure",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_state_lost_memory",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_state_form_struggle",
+          "trait_value": false,
+          "transient": true
+        }
+      ]
+    },
+    {
+      "selfhost": true,
+      "identity": "lift-l3-d66c6157-bc20-43b3-a7af-d04d9f08921a",
+      "status": 200,
+      "persistedRows": 0,
+      "flags": [
+        {
+          "id": 47,
+          "feature": {
+            "id": 39,
+            "name": "lift_l3_overload",
+            "created_date": "2026-11-28T17:14:24.474743Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "true",
+            "default_enabled": false,
+            "type": "STANDARD"
+          },
+          "feature_state_value": "true",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": 3,
+          "enabled": true,
+          "reason": "TARGETING_MATCH; segment=lift_l3_need_overload",
+          "variant": null
+        },
+        {
+          "id": 48,
+          "feature": {
+            "id": 40,
+            "name": "lift_l3_reading_difficulty",
+            "created_date": "2026-11-28T17:14:25.380993Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "true",
+            "default_enabled": false,
+            "type": "STANDARD"
+          },
+          "feature_state_value": "true",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": null,
+          "enabled": false,
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "id": 50,
+          "feature": {
+            "id": 41,
+            "name": "lift_l3_motor_difficulty",
+            "created_date": "2026-11-28T17:14:27.128993Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "true",
+            "default_enabled": false,
+            "type": "STANDARD"
+          },
+          "feature_state_value": "true",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": null,
+          "enabled": false,
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "id": 52,
+          "feature": {
+            "id": 42,
+            "name": "lift_l3_time_pressure",
+            "created_date": "2026-11-28T17:14:29.173004Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "true",
+            "default_enabled": false,
+            "type": "STANDARD"
+          },
+          "feature_state_value": "true",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": null,
+          "enabled": false,
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "id": 54,
+          "feature": {
+            "id": 43,
+            "name": "lift_l3_lost_memory",
+            "created_date": "2026-11-28T17:14:30.079549Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "true",
+            "default_enabled": false,
+            "type": "STANDARD"
+          },
+          "feature_state_value": "true",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": null,
+          "enabled": false,
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "id": 56,
+          "feature": {
+            "id": 44,
+            "name": "lift_l3_form_struggle",
+            "created_date": "2026-11-28T17:14:31.100857Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "true",
+            "default_enabled": false,
+            "type": "STANDARD"
+          },
+          "feature_state_value": "true",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": null,
+          "enabled": false,
+          "reason": "DEFAULT",
+          "variant": null
+        },
+        {
+          "id": 73,
+          "feature": {
+            "id": 45,
+            "name": "lift_l3_experiment",
+            "created_date": "2026-11-28T17:14:31.922990Z",
+            "description": "Lift L3 v2 \u00b7 SIMULATED evaluation",
+            "initial_value": "catalog",
+            "default_enabled": true,
+            "type": "MULTIVARIATE"
+          },
+          "feature_state_value": "{\"adapt\":false}",
+          "environment": 1,
+          "identity": null,
+          "feature_segment": 13,
+          "enabled": true,
+          "reason": "TARGETING_MATCH; segment=experiment-9-rollout",
+          "variant": "control",
+          "metadata": {
+            "experiment": {
+              "id": 9,
+              "name": "L3 v2 calm mode \u00b7 SIMULATED overload personas \u00b7 native control",
+              "in_experiment": true
+            }
+          }
+        }
+      ],
+      "traits": [
+        {
+          "id": null,
+          "trait_key": "lift_state_overload",
+          "trait_value": true,
+          "transient": true
+        },
+        {
+          "id": null,
+          "trait_key": "lift_state_reading_difficulty",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "id": null,
+          "trait_key": "lift_state_motor_difficulty",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "id": null,
+          "trait_key": "lift_state_time_pressure",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "id": null,
+          "trait_key": "lift_state_lost_memory",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "id": null,
+          "trait_key": "lift_state_form_struggle",
+          "trait_value": false,
+          "transient": true
+        }
+      ]
+    }
+  ],
+  "publicSites": {
+    "carousel": {
+      "adaptedTargetHeight": 64,
+      "after": "PlaceholderFirst slide",
+      "before": "PlaceholderSecond slide",
+      "beforeLater": "PlaceholderThird slide",
+      "beforeTargetHeight": 23,
+      "during": "PlaceholderFirst slide",
+      "duringLater": "PlaceholderFirst slide",
+      "restoredTargetHeight": 23
+    },
+    "mdn": {
+      "state": {
+        "applied": {
+          "form_struggle": false,
+          "lost_memory": false,
+          "motor_difficulty": false,
+          "overload": false,
+          "reading_difficulty": true,
+          "time_pressure": false
+        },
+        "evaluatedAt": 1795887461033,
+        "evaluatedStates": {
+          "form_struggle": false,
+          "lost_memory": false,
+          "motor_difficulty": false,
+          "overload": false,
+          "reading_difficulty": true,
+          "time_pressure": false
+        },
+        "identity": "lift-l3-173bff11-ee39-4f74-8c43-57720c3188e3",
+        "machines": {
+          "form_struggle": {
+            "cooldownUntil": 0,
+            "enterStartedAt": null,
+            "exitStartedAt": null,
+            "lastChangeAt": null,
+            "overstimulated": false
+          },
+          "lost_memory": {
+            "cooldownUntil": 0,
+            "enterStartedAt": null,
+            "exitStartedAt": null,
+            "lastChangeAt": null,
+            "overstimulated": false
+          },
+          "motor_difficulty": {
+            "cooldownUntil": 0,
+            "enterStartedAt": null,
+            "exitStartedAt": null,
+            "lastChangeAt": null,
+            "overstimulated": false
+          },
+          "overload": {
+            "cooldownUntil": 0,
+            "enterStartedAt": null,
+            "exitStartedAt": null,
+            "lastChangeAt": null,
+            "overstimulated": false
+          },
+          "reading_difficulty": {
+            "cooldownUntil": 1795887470826,
+            "enterStartedAt": null,
+            "exitStartedAt": null,
+            "lastChangeAt": 1795887460826,
+            "overstimulated": true
+          },
+          "time_pressure": {
+            "cooldownUntil": 0,
+            "enterStartedAt": null,
+            "exitStartedAt": null,
+            "lastChangeAt": null,
+            "overstimulated": false
+          }
+        },
+        "offline": false,
+        "running": true,
+        "sampleCount": 88,
+        "scores": {
+          "form_struggle": 0,
+          "lost_memory": 0,
+          "motor_difficulty": 0,
+          "overload": 0.5,
+          "reading_difficulty": 0.75,
+          "time_pressure": 0.4
+        },
+        "states": {
+          "form_struggle": false,
+          "lost_memory": false,
+          "motor_difficulty": false,
+          "overload": false,
+          "reading_difficulty": true,
+          "time_pressure": false
+        }
+      },
+      "summary": "Reading supportExtractive fallback summary \u00b7 Accessibility (often abbreviated to A11y \u2014 as in, \"a\", then 11 characters, and then \"y\") in web development means enabling as many people as possible to use websites, even when those people's abilities are limited in some way. For many people, technology makes things easier. For people with disabilities, technology makes things possible. Accessibility means developing content to be as accessible as possible, no matter an individual's physical and cognitive abilities and how they access the web. The Web is fundamentally designed to work for all people, whatever their hardware, software, language, location, or ability.\nWhen the Web meets this gRead summary aloudStop readingLine focus",
+      "title": "Accessibility | MDN"
+    },
+    "visibleMotorTargets": {
+      "magnification": 2,
+      "beforeHeight": 46,
+      "adaptedHeight": 128,
+      "restoredHeight": 46,
+      "video": "targets.mp4"
+    }
+  },
+  "captureDateUTC": "2026-11-28",
+  "summaryProvider": {
+    "model": "gemma-4-26b-a4b-it",
+    "result": {
+      "source": "Extractive fallback summary (not AI)",
+      "text": "Choose a free workshop at the local community studio. Review the workshop title and your first name before reserving. This is a simulated reservation and nothing is submitted."
+    },
+    "statuses": [
+      {
+        "status": 503,
+        "rateLimitHeaders": {}
+      }
+    ],
+    "scope": "one free-key request; no retries"
+  },
+  "historicalMalformedExposures": {
+    "source": "SIMULATED",
+    "experiment": 1742,
+    "groups": {
+      "{\"adapt\":false}": {
+        "visits": 11,
+        "completed": 2,
+        "abandoned": 9
+      },
+      "{\"adapt\":true}": {
+        "visits": 13,
+        "completed": 13,
+        "abandoned": 0
+      }
+    },
+    "warning": "Original24 misencoded exposures, retained without inference;90 misencoded rows total after interrupted follow-up batch."
+  },
+  "observedExperiment": {
+    "source": "SIMULATED",
+    "experiment": 1742,
+    "groups": {
+      "control": {
+        "visits": 78,
+        "completed": 19,
+        "abandoned": 59
+      },
+      "calm": {
+        "visits": 82,
+        "completed": 82,
+        "abandoned": 0
+      }
+    },
+    "eventBatches": 41,
+    "allAccepted": true,
+    "chanceToWin": 0.9999172687671012,
+    "relativeLift": 3.1052631578947367,
+    "credibleInterval95": [
+      1.4894433210141995,
+      4.721082994775274
+    ],
+    "abandonmentInference": null,
+    "malformedHistoricalExposures": 90,
+    "uiEnrollmentTotal": 250,
+    "rawResults": "results-valid.json",
+    "warning": "SIMULATED constructed personas only; no human benefit or rollout claim"
+  },
+  "bannerReview": {
+    "position": "static",
+    "viewport": 320,
+    "rootFontPx": 36,
+    "documentWidth": 320,
+    "bannerWidth": 304,
+    "video": "banner.mp4",
+    "screenshot": "banner-320-200.png",
+    "focusTests": 3,
+    "oldBannerFailures": 3
+  }
+}

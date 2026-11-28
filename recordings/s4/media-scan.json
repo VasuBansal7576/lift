@@ -1,0 +1,123 @@
+{
+  "videos": [
+    {
+      "name": "reading",
+      "file": "reading.mp4",
+      "duration": 44.133333,
+      "framesScanned": 85,
+      "sha256": "4da1a2eca2aff03c939080b5e9e26399a2a93920396282176ebf8d68dbd8defd"
+    },
+    {
+      "name": "motor-difficulty",
+      "file": "motor-difficulty.mp4",
+      "duration": 25.333333,
+      "framesScanned": 49,
+      "sha256": "98fac59c6d97118eca5f0da9b0702871cca3171f8d6b8d10f6dcfc8d7e8e62da"
+    },
+    {
+      "name": "time-pressure",
+      "file": "time-pressure.mp4",
+      "duration": 12.933333,
+      "framesScanned": 25,
+      "sha256": "847bfdf13129a615beb8c8c30bf494668d35484a1b47b779c256fa8da7d56932"
+    },
+    {
+      "name": "lost-memory",
+      "file": "lost-memory.mp4",
+      "duration": 9.533333,
+      "framesScanned": 19,
+      "sha256": "90785e6575742426a3ae3ad9178d31ff3222e4f8f345df0fccaeee13587eded8"
+    },
+    {
+      "name": "form-struggle",
+      "file": "form-struggle.mp4",
+      "duration": 10.4,
+      "framesScanned": 22,
+      "sha256": "55daae5b2b73616207a188fd8aa5a6487b50acf154d6aae35687e349e9e06959"
+    },
+    {
+      "name": "public",
+      "file": "public.mp4",
+      "duration": 5.933333,
+      "framesScanned": 12,
+      "sha256": "1a1bfbbbb4a387e7293283d88b1770a8396639115d7fa4346b8500521e115be4"
+    },
+    {
+      "name": "offline",
+      "file": "offline.mp4",
+      "duration": 4.666667,
+      "framesScanned": 9,
+      "sha256": "b5d18926068de242ac55e0bc47c0eb3027f568c92c79576ebfd97fe0328fe76a"
+    },
+    {
+      "name": "carousel",
+      "file": "carousel.mp4",
+      "duration": 24.2,
+      "framesScanned": 46,
+      "sha256": "5a66f72afb6d69ce99a1c723df382c37e14bae4b61b7b02970dc79d699e5baff"
+    },
+    {
+      "name": "overload",
+      "file": "overload.mp4",
+      "duration": 23.6,
+      "framesScanned": 45,
+      "sha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed"
+    },
+    {
+      "name": "mdn",
+      "file": "mdn.mp4",
+      "duration": 5.6,
+      "framesScanned": 12,
+      "sha256": "9145c1725b0f5754bfe382cacc93702f321115ef0eab6565fb48dbfb6ea3713a"
+    },
+    {
+      "name": "targets",
+      "file": "targets.mp4",
+      "duration": 11.866667,
+      "framesScanned": 23,
+      "sha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0"
+    },
+    {
+      "name": "banner",
+      "file": "banner.mp4",
+      "duration": 8.266667,
+      "framesScanned": 17,
+      "sha256": "9389952d70463be1ba5eb8a09503f7781cc15a2833efee7423ad0acd1675d4a3"
+    }
+  ],
+  "images": [
+    {
+      "file": "cloud-experiment.png",
+      "sha256": "1e33e6213541f0cf808329adfab659e50077ad5f2db69258802a6d64ac7d3ccc"
+    },
+    {
+      "file": "cloud-flag-override.png",
+      "sha256": "b87e3309281650fdbcdb8e5ae747073faa7d3419f62c98c13365705b250af1a6"
+    },
+    {
+      "file": "cloud-segment.png",
+      "sha256": "8d921d7d25d5377797372646dd1f5b3dc6496319369ba1505feaea85f135a955"
+    },
+    {
+      "file": "cloud-results.png",
+      "sha256": "97bb6d5260b33ff44b74070e6b517ac69772d17eaeb6aacaa8eeea38c03b8ae9"
+    },
+    {
+      "file": "cloud-inference.png",
+      "sha256": "58818ace602ca44e9dd807ad1ead8346282d96435245762ec69e6c5582fc5dc5",
+      "matches": []
+    },
+    {
+      "file": "cloud-inference-overview.png",
+      "sha256": "dec80c4daca70c24c83b22e16e0b40c0d523bdfdc931607ede66e736421a957b",
+      "matches": []
+    },
+    {
+      "file": "banner-320-200.png",
+      "sha256": "5edffaec4071a65cedb71331a3c9e30a8e7a39c48407a089c6b46155259fe9d6",
+      "matches": []
+    }
+  ],
+  "matches": [],
+  "samplePolicy": "2fps plus scene changes >0.35, one ffmpeg and one OCR process sequentially; OMP_THREAD_LIMIT=1"
+}

@@ -94,7 +94,7 @@ export function adjustCsp(header, opts) {
   const sdkOrigin = opts?.sdkOrigin || originOf(FLAGSMITH_SDK_URL_DEFAULT);
   const flagsmithOrigin = opts?.flagsmithOrigin || null;
   const scriptExtras = ["'self'", sdkOrigin].filter(Boolean);
-  const connectExtras = ["'self'", flagsmithOrigin].filter(Boolean);
+  const connectExtras = ["'self'", flagsmithOrigin, ...(opts?.additionalConnectOrigins || [])].filter(Boolean);
   const nonce = opts?.scriptNonce ? `'nonce-${opts.scriptNonce}'` : null;
   if (nonce) scriptExtras.push(nonce);
 

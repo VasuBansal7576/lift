@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "windowMs": 12000,
+  "sampleLimit": 1600,
+  "tickMs": 250,
+  "requestTimeoutMs": 3000,
+  "refreshMs": 60000,
+  "cookieTtlMs": 120000,
+  "hysteresis": {
+    "enterThreshold": 0.62,
+    "exitThreshold": 0.38,
+    "enterHoldMs": 1500,
+    "exitHoldMs": 8000,
+    "cooldownMs": 10000
+  },
+  "signals": {
+    "backspaces": 7,
+    "formFailures": 2,
+    "tabSwitches": 3,
+    "hesitationMs": 25000,
+    "hesitationFullMs": 45000,
+    "scrollBacks": 3,
+    "rapidScrollPxPerSec": 2000,
+    "jitterMaxStepPx": 16,
+    "jitterMaxIntervalMs": 55,
+    "jitterTurns": 18,
+    "nearMisses": 3,
+    "nearTargetPx": 22,
+    "rageCount": 3,
+    "rageMs": 700,
+    "rageRadiusPx": 30,
+    "zoomStart": 1.25,
+    "zoomFull": 2,
+    "fontStartPx": 18,
+    "fontFullPx": 28
+  },
+  "weights": {
+    "overload": {
+      "reducedMotion": 0.7,
+      "reducedTransparency": 0.7,
+      "rage": 0.55,
+      "rapidScroll": 0.5,
+      "biometric": 0.8
+    },
+    "reading_difficulty": {
+      "contrast": 0.75,
+      "forcedColors": 0.8,
+      "zoom": 0.75,
+      "largeFont": 0.75,
+      "rereading": 0.75
+    },
+    "motor_difficulty": {
+      "jitter": 0.8,
+      "nearMiss": 0.75
+    },
+    "time_pressure": {
+      "deadline": 0.25,
+      "rapidScroll": 0.4,
+      "rage": 0.4
+    },
+    "lost_memory": {
+      "hesitation": 0.45,
+      "tabSwitch": 0.45,
+      "rereading": 0.25
+    },
+    "form_struggle": {
+      "formError": 0.85,
+      "backspace": 0.7
+    }
+  },
+  "summary": {
+    "model": "gemma-4-26b-a4b-it",
+    "maxInputChars": 2000,
+    "maxOutputTokens": 350,
+    "timeoutMs": 8000,
+    "fallbackCacheMs": 3600000
+  }
+}

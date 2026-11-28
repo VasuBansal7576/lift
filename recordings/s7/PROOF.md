@@ -85,3 +85,35 @@ An additional five-site integration check passed Smashing Magazine (22→9), Pla
 Logs: `unit-rebased-final.json`, `unit-rebased-final.log`, `browser-final.log`, `integration/eval.json`. The exact pre-rebase evaluation source is retained as `evaluation-source.tar` and `final-source-manifest.json`. `artifact-validation.json` verifies empty unjudged specs, zero gain, full-denominator scoring, and no newly failing axe nodes on passed candidates.
 
 Contrast rejection strings describe the rendered ratio backstop. A standalone `contrast` operation is never emitted; repairs use typed `injectCSS` from the shared operation vocabulary.
+
+
+## S5 merge and runtime distribution validation
+
+Validated 2026-11-28T20:09:54.728990+00:00. Merged main `51902b3401801445a24cdbf6d2026312ccdf3030` into
+`lift/s7-generalise`, retaining the orchestrator's export/evolution fixes at `7844800`.
+The extracted `fixer/rules.ts` and `fixer/dom.ts` now carry the S7 guards for all
+consumers; S5 agent-readiness hooks and owner report scores remain intact.
+
+Runtime distribution uses a shared module manifest for explicit copies/routes.
+The import-closure test checks actual plain/Shopify/WordPress exports, passport
+esbuild inputs, audit/evolution routes, Worker assets and selfhost runtime serving.
+Local/skill serving uses the shared runtime path resolver/whole directory.
+The built passport loads its separate passive observer in MAIN world at
+document_start; Chromium proves it runs before the first origin script.
+Its isolated repair engine conservatively skips unobserved page-world handlers.
+Owner export recipes also load the observer early; a theme's earlier hardcoded
+scripts or late installation still limit observation.
+
+| Claim | Evidence | Timestamp / inspection |
+| --- | --- | --- |
+| Full units: 719 passed, 10 existing skips, zero failures | `merge-unit-final.json`, `merge-unit-final.log` | 2026-11-28T20:09:54.728990+00:00; includes all 17 S5 passport/agent-readiness tests and the runtime distribution test |
+| Runtime/checkout and evolution: 62 passed, one worker | `merge-browser-recheck.log` | 2026-11-28T20:09:54.728990+00:00; 59 runtime/checkout plus 3 evolution cases |
+| Typecheck and production extension build pass | `merge-validation.json` | 2026-11-28T20:09:54.728990+00:00; `npm run typecheck`, `npm run passport:build` |
+
+The first Chromium run had 61 passes and one obsolete evolution assertion: it
+expected raw checkbox-role promotion to be runtime-valid. Updated that test to
+assert the stronger runtime rejection and separately prove axe rejects a
+runtime-accepted invalid ARIA attribute. No guard was weakened. The complete
+62-case recheck passed; `merge-browser-final.log` retains the initial failure.
+No public-site rescans were required for this merge validation; the earlier
+timestamped training results and unjudged limitations above remain unchanged.

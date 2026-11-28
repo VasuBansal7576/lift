@@ -1,3 +1,4 @@
+import { RUNTIME_MODULES } from "../shared/runtime-modules.ts";
 import { readFileSync } from "node:fs";
 import type { BrowserContext, Page } from "@playwright/test";
 import type { PatchSpec } from "../shared/patch-spec.ts";
@@ -9,7 +10,7 @@ export async function installRuntime(context: BrowserContext) {
   await context.addInitScript({ path: new URL("../runtime/activation-observer.js", import.meta.url).pathname });
   await context.route("**" + prefix + "*", async (route) => {
     const file = new URL(route.request().url()).pathname.slice(prefix.length);
-    if (!["runtime.js", "patch-rules.js", "css-typed.js", "activation-observer.js"].includes(file))
+    if (!RUNTIME_MODULES.includes(file))
       return route.abort();
     await route.fulfill({
       status: 200,
@@ -24,12 +25,19 @@ export async function installRuntime(context: BrowserContext) {
 export async function applyRuntime(
   page: Page,
   spec: PatchSpec,
+  options: { trial?: boolean } = {},
 ): Promise<{ ok: boolean; error?: string; ops: unknown[] }> {
   // Playwright's audit context may bypass CSP; the Worker separately honours CSP and fails open.
-  const payload = JSON.stringify({ spec, prefix });
+  const payload = JSON.stringify({
+    spec,
+    prefix,
+    trial: options.trial === true,
+  });
   return page.evaluate(`(async () => {
-    const {spec,prefix} = ${payload};
+    const {spec,prefix,trial} = ${payload};
     const mod = await import(new URL(prefix+'runtime.js',location.origin).href);
-    return mod.applyPatchSpec(spec);
+    const result = mod.applyPatchSpec(spec);
+    if (trial) result.undo?.();
+    return result;
   })()`);
 }

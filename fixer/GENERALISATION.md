@@ -116,8 +116,34 @@ perform network requests. Aborted, removed, once-only and ambiguous registration
 not authorize a reusable keyboard control. Option getters are not invoked again by
 the observer. Late loading records future registrations, but cannot infer past ones;
 those nodes fail open unless an actual `onclick` property is directly observable.
-Load this file at document_start in the S5 extension later; an isolated extension
-world cannot observe page-world EventTarget registrations.
+The passport packages this file as a separate manifest content script with
+`run_at: "document_start"` and `world: "MAIN"`. Its Chromium test verifies that
+the observer is installed before the first origin script and records its listener.
+The repair engine remains in the isolated extension world: it cannot read the
+page-world WeakMaps. Unobserved page handlers remain ineligible there; no untrusted
+cross-world messages authorize a repair. Directly observable native `onclick`
+properties still require all runtime guards.
+
+## Runtime distribution
+
+`runtime/module-files.json` is the shared distribution manifest for the fixer,
+evolution gate and owner exports. `shared/runtime-modules.ts` exposes it to those
+consumers. `tests/unit/runtime-distribution.test.ts` walks the actual transitive
+imports and verifies the built/served artifacts, so adding a module without
+shipping it fails the test. Passport is bundled with esbuild and checked against
+its input graph, including its separate early observer entry.
+
+| Distribution path | How dependencies are shipped |
+| --- | --- |
+| Fixer audit / evolution gate | Manifest-backed request routes; early init observer |
+| Plain JS / Shopify / WordPress exports | Manifest-backed copies; early classic observer in integration recipes |
+| Passport | Bundled content engine plus MAIN-world document_start observer |
+| Worker | `edge/runtime-assets` points at the entire runtime directory |
+| Local demo / selfhost / skill | Shared runtime-path resolver or whole-directory static serving |
+
+Exported integration snippets must be placed before application scripts and follow
+the owner's CSP policy. WordPress head enqueueing cannot precede scripts a theme
+prints before `wp_head`; late observers keep the fail-open behaviour above.
 
 Reference API contracts: [Swiper](https://swiperjs.com/swiper-api#autoplay-methods),
 [Bootstrap](https://getbootstrap.com/docs/5.3/components/carousel/#methods).

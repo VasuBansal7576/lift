@@ -37,7 +37,10 @@ export function extractSummary(doc) {
     "No article text found. Follow the headings and the main task on this page."
   );
 }
-export function createResponses(doc, { undo, keep, summarize } = {}) {
+/** @param {any} doc
+ * @param {{undo?:Function, keep?:Function, summarize?:Function, uiPlacement?:string, uiHost?:Element, allowContentHiding?:boolean}} [options]
+ */
+export function createResponses(doc, { undo, keep, summarize, uiPlacement = "prepend", uiHost, allowContentHiding = true } = {}) {
   const win = doc.defaultView;
   let patches = [],
     media = [],
@@ -117,7 +120,8 @@ export function createResponses(doc, { undo, keep, summarize } = {}) {
     button("Undo", () => undo?.()),
     button("Keep always", () => keep?.()),
   );
-  doc.body.prepend(banner);
+  if (uiPlacement === "append") doc.body.append(banner);
+  else doc.body.prepend(banner);
   function restore() {
     cleanup.splice(persistentCount).forEach((fn) => fn());
     for (const restore of patches.reverse()) restore();
@@ -192,10 +196,10 @@ export function createResponses(doc, { undo, keep, summarize } = {}) {
       for (const el of doc.querySelectorAll(
         "aside, [data-lift-promo], [data-lift-marketing], [role=complementary]",
       ))
-        if (!protectedNode(el) && !el.contains(doc.activeElement))
+        if (allowContentHiding && !protectedNode(el) && !el.contains(doc.activeElement))
           attr(el, "hidden", "");
       for (const el of doc.querySelectorAll("details[open]"))
-        if (!el.contains(doc.activeElement) && !protectedNode(el))
+        if (allowContentHiding && !el.contains(doc.activeElement) && !protectedNode(el))
           attr(el, "open", null);
     }
     if (states.reading_difficulty) {
@@ -258,8 +262,9 @@ export function createResponses(doc, { undo, keep, summarize } = {}) {
         for (const term of terms)
           support.append(make("p", `${term.textContent}: ${term.title}`));
       }
-      const host = doc.querySelector("main,article,[role=main]") || doc.body;
-      host.prepend(support);
+      const host = uiHost || doc.querySelector("main,article,[role=main]") || doc.body;
+      if (uiPlacement === "append") host.append(support);
+      else host.prepend(support);
     }
     if (states.motor_difficulty) {
       let selected = null;

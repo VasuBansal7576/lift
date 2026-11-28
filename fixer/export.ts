@@ -1,3 +1,4 @@
+import { RUNTIME_MODULES } from "../shared/runtime-modules.ts";
 import {
   mkdirSync,
   readFileSync,
@@ -120,7 +121,7 @@ export function exportApproved(
   ]) {
     const dir = join(out, folder);
     mkdirSync(dir, { recursive: true });
-    for (const file of ["runtime.js", "patch-rules.js", "css-typed.js", "activation-observer.js"])
+    for (const file of RUNTIME_MODULES)
       copyFileSync(join(ROOT, "runtime", file), join(dir, file));
     writeFileSync(
       join(dir, "approved.js"),
@@ -129,11 +130,11 @@ export function exportApproved(
   }
   writeFileSync(
     join(out, "shopify-theme.liquid"),
-    `{% comment %} Upload shopify-assets/* to theme assets, review, then include near </body>. {% endcomment %}\n<script type="module" src="{{ 'approved.js' | asset_url }}"></script>\n`,
+    `{% comment %} Upload shopify-assets/* to theme assets, review, then include FIRST in <head>, before application scripts. Preserve your CSP nonce policy. {% endcomment %}\n<script src="{{ 'activation-observer.js' | asset_url }}"></script>\n<script type="module" src="{{ 'approved.js' | asset_url }}"></script>\n`,
   );
   writeFileSync(
     join(out, "wordpress/lift-approved/lift-approved.php"),
-    `<?php\n/**\n * Plugin Name: Lift Owner-Approved Accessibility Repairs\n * Description: Reviewed declarative repairs. Test in staging; this does not certify compliance.\n * Version: 0.1.0\n */\nif (!defined('ABSPATH')) { exit; }\nadd_action('wp_enqueue_scripts', function () { wp_enqueue_script('lift-approved', plugins_url('assets/approved.js', __FILE__), array(), '0.1.0', true); });\nadd_filter('script_loader_tag', function ($tag, $handle, $src) { if ($handle !== 'lift-approved') { return $tag; } return '<script type="module" src="' . esc_url($src) . '"></script>'; }, 10, 3);\n`,
+    `<?php\n/**\n * Plugin Name: Lift Owner-Approved Accessibility Repairs\n * Description: Reviewed declarative repairs. Test in staging; this does not certify compliance.\n * Version: 0.1.0\n */\nif (!defined('ABSPATH')) { exit; }\nadd_action('wp_enqueue_scripts', function () { wp_enqueue_script('lift-activation-observer', plugins_url('assets/activation-observer.js', __FILE__), array(), '0.1.0', false); wp_enqueue_script('lift-approved', plugins_url('assets/approved.js', __FILE__), array('lift-activation-observer'), '0.1.0', true); }, 0);\nadd_filter('script_loader_tag', function ($tag, $handle, $src) { if ($handle !== 'lift-approved') { return $tag; } return '<script type="module" src="' . esc_url($src) . '"></script>'; }, 10, 3);\n`,
   );
   let manual: string[] = [];
   if (source) {
@@ -172,7 +173,7 @@ export function exportApproved(
     );
     writeFileSync(
       join(out, "plain-html.diff"),
-      '--- a/index.html\n+++ b/index.html\n@@ -1 +1,2 @@\n </body>\n+<script type="module" src="/lift/approved.js"></script>\n',
+      '--- a/index.html\n+++ b/index.html\n@@ -1 +1,2 @@\n <head>\n+<script src="/lift/activation-observer.js"></script>\n@@ -2 +3,2 @@\n </body>\n+<script type="module" src="/lift/approved.js"></script>\n',
     );
   }
   writeFileSync(

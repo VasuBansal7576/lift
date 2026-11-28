@@ -835,9 +835,19 @@ function applyInjectCss(root, op, index) {
   if (existing && localTagName(existing) === "style") {
     const prev = existing.textContent ?? "";
     if (prev === op.css) {
+      // A revoked transaction leaves a disabled sheet. Reapplying must actually
+      // restore it before checking contrast; an identical disabled sheet is not a noop.
+      const wasDisabled = existing.disabled || existing.sheet?.disabled;
+      if (wasDisabled) setSheetDisabled(existing, false);
       if (!backstopsPaused) {
-        const hostErr = cssMatchesViolateHostsOrContrast(root, op, "apply", beforeRects);
-        if (hostErr) return { status: "miss", error: `ops[${index}] ${hostErr}` };
+        const hostErr = paintContrastRegression(paintBefore) || cssMatchesViolateHostsOrContrast(root, op, "apply", beforeRects);
+        if (hostErr) {
+          if (wasDisabled) setSheetDisabled(existing, true);
+          return { status: "miss", error: `ops[${index}] ${hostErr}` };
+        }
+      }
+      if (wasDisabled) {
+        return applied(() => setSheetDisabled(existing, true), () => setSheetDisabled(existing, false));
       }
       return noop();
     }
@@ -2869,7 +2879,17 @@ function finishApply(scope, spec, snapshots, undos, opsStatus) {
   const stopGuard = installMutationGuard(scope, spec, snapshots, merged);
   activeGuards.push(stopGuard);
   guardsBySpecId.set(spec.id, { stop: stopGuard, undos: merged });
-  return { ok: true, ops: opsStatus };
+  return {
+    ok: true,
+    ops: opsStatus,
+    undo() {
+      // Revoke exactly this transaction; never undo a newer transaction with the same id.
+      if (guardsBySpecId.get(spec.id)?.stop !== stopGuard) return;
+      stopGuard();
+      guardsBySpecId.delete(spec.id);
+      hardUndoAll(scope, spec, merged);
+    },
+  };
 }
 
 function flushPendingBackstops() {

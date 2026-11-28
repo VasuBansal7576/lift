@@ -1,0 +1,42 @@
+[
+  {
+    "at": "2026-11-28T19:19:39.386Z",
+    "type": "watching",
+    "message": "Watching the exact approved baseline; no baseline replacement without a new receipt."
+  },
+  {
+    "at": "2026-11-28T19:19:42.011Z",
+    "type": "checked",
+    "message": "No new measured violations, removed labels or threshold contrast drops."
+  },
+  {
+    "at": "2026-11-28T19:19:53.786Z",
+    "type": "rollback",
+    "message": "Existing watchdog rejected approved fix: Runtime rejected approved spec. Control restored and verified at 0%."
+  },
+  {
+    "at": "2026-11-28T19:19:54.438Z",
+    "type": "detected",
+    "message": "color-contrast: #price; label: #email; Contrast drop 9.19 → 1.92: #price; Removed accessible label: #email"
+  },
+  {
+    "at": "2026-11-28T19:19:54.729Z",
+    "type": "held",
+    "message": "Existing flag verified at 0%; generating a candidate, with no new traffic."
+  },
+  {
+    "at": "2026-11-28T19:19:59.996Z",
+    "type": "staged-local",
+    "message": "Guarded candidate replaced the same spec key in LOCAL Worker KV, behind the existing flag at 0%. No public deployment."
+  },
+  {
+    "at": "2026-11-28T19:19:59.997Z",
+    "type": "patch-prepared",
+    "message": "2 shared-fixer repairs tested in an isolated page; gate passed. Existing flag remains at 0%. Candidate at candidate/report.html; review the exact new digest before any rollout; remote Worker changes need explicit deployment approval."
+  },
+  {
+    "at": "2026-11-28T19:19:59.997Z",
+    "type": "alert",
+    "message": "Local report + email-ready alert.txt updated. No email sent. No public deployment performed."
+  }
+]

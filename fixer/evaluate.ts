@@ -63,6 +63,7 @@ export async function evaluateUrl(
   c: FixerConfig,
   outDir: string,
   browser?: Browser,
+  options: { record?: boolean } = {},
 ): Promise<SiteResult> {
   mkdirSync(outDir, { recursive: true });
   const output = resolve(outDir);
@@ -74,7 +75,9 @@ export async function evaluateUrl(
     bypassCSP: true,
     serviceWorkers: "block",
     reducedMotion: "reduce",
-    recordVideo: { dir: output, size: { width: 1280, height: 800 } },
+    ...(options.record === false
+      ? {}
+      : { recordVideo: { dir: output, size: { width: 1280, height: 800 } } }),
   });
   const artifacts: Record<string, string> = {};
   try {

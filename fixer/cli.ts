@@ -21,24 +21,99 @@ export async function main(argv = process.argv.slice(2)) {
   loadSecrets();
   const c = loadConfig(arg("--config"));
   if (command === "reach-attach") {
-    if (!subject) throw new Error("Usage: lift reach-attach <reach.json> [--base-spec file] [--out directory]");
-    const {attachReach}=await import("./reach/attach.ts");
-    const spec=await attachReach(subject,arg("--out","artifacts/reach-edge")!,arg("--base-spec"));
-    console.log(JSON.stringify({id:spec.id,scope:spec.scope}));return;
+    if (!subject)
+      throw new Error(
+        "Usage: lift reach-attach <reach.json> [--base-spec file] [--out directory]",
+      );
+    const { attachReach } = await import("./reach/attach.ts");
+    const spec = await attachReach(
+      subject,
+      arg("--out", "artifacts/reach-edge")!,
+      arg("--base-spec"),
+    );
+    console.log(JSON.stringify({ id: spec.id, scope: spec.scope }));
+    return;
   }
   if (command === "index") {
-    if (!subject || subject.startsWith("--")) throw new Error("Usage: lift index <urls-file> [--out directory] [--config file]");
-    const {runIndex} = await import("./reach/index.ts");
-    console.log(JSON.stringify(await runIndex(subject, arg("--out", "artifacts/indian-index")!, arg("--config"))));
+    if (!subject || subject.startsWith("--"))
+      throw new Error(
+        "Usage: lift index <urls-file> [--out directory] [--config file]",
+      );
+    const { runIndex } = await import("./reach/index.ts");
+    console.log(
+      JSON.stringify(
+        await runIndex(
+          subject,
+          arg("--out", "artifacts/indian-index")!,
+          arg("--config"),
+        ),
+      ),
+    );
     return;
   }
   if (command === "reach") {
-    if (!subject) throw new Error("Usage: lift reach <url> [--out directory] [--reach-config file] [--media-file file --media-source URL]");
-    const {prepareReach} = await import("./reach/prepare.ts");
-    const mediaFile=arg("--media-file"), source=arg("--media-source");
-    if (!!mediaFile !== !!source) throw new Error("Both media file and source are required");
-    const r=await prepareReach(subject,arg("--out","artifacts/reach")!,arg("--reach-config"),mediaFile&&source?{file:mediaFile,source,withText:argv.includes("--with-text")}:undefined);
-    console.log(JSON.stringify({dir:r.dir,gate:r.reach.gate,metrics:r.metrics}));return;
+    if (!subject)
+      throw new Error(
+        "Usage: lift reach <url> [--out directory] [--reach-config file] [--media-file file --media-source URL]",
+      );
+    const { prepareReach } = await import("./reach/prepare.ts");
+    const mediaFile = arg("--media-file"),
+      source = arg("--media-source");
+    if (!!mediaFile !== !!source)
+      throw new Error("Both media file and source are required");
+    const r = await prepareReach(
+      subject,
+      arg("--out", "artifacts/reach")!,
+      arg("--reach-config"),
+      mediaFile && source
+        ? { file: mediaFile, source, withText: argv.includes("--with-text") }
+        : undefined,
+    );
+    console.log(
+      JSON.stringify({ dir: r.dir, gate: r.reach.gate, metrics: r.metrics }),
+    );
+    return;
+  }
+  if (command === "guard") {
+    const { guardCommand } = await import("../guard/watch.ts");
+    if (!subject) throw new Error("Guard URL is required");
+    return guardCommand(subject, argv);
+  }
+  if (command === "agent-ready") {
+    const { evaluateAgentTasks } = await import(
+      "../agent-readiness/evaluate.ts"
+    );
+    const { validateTasks } = await import("../agent-readiness/tasks.ts");
+    if (!arg("--tasks"))
+      throw new Error("--tasks task-manifest.json is required");
+    let tasks = validateTasks(
+      JSON.parse(readFileSync(arg("--tasks")!, "utf8")),
+    );
+    const out = resolve(arg("--out", "artifacts/agent-readiness")!);
+    mkdirSync(out, { recursive: true });
+    const resultFile = arg("--result");
+    let report: SiteResult | undefined;
+    if (resultFile) {
+      report = readResult(resultFile);
+      tasks = tasks.filter((t) =>
+        [report!.url, report!.finalUrl].includes(t.url),
+      );
+      if (!tasks.length) throw new Error("No tasks match the owner report URL");
+      const spec = join(out, "measured-spec.json");
+      writeFileSync(spec, JSON.stringify(report.spec));
+      tasks = tasks.map((t) => ({ ...t, specFile: spec }));
+    }
+    const score = await evaluateAgentTasks(tasks, c, out);
+    if (report && resultFile) {
+      report.agentReadiness = { ...score, specDigest: digest(report.spec) };
+      writeFileSync(resultFile, JSON.stringify(report, null, 2));
+      writeFileSync(
+        join(resolve(resultFile, ".."), "report.html"),
+        renderReport(report),
+      );
+    }
+    console.log(JSON.stringify(score));
+    return;
   }
   if (command === "scan") {
     if (!subject || subject.startsWith("--"))

@@ -5,6 +5,7 @@ import { startSelfhostEdge, type EdgeStarterConfig } from "../../scripts/selfhos
 import { readFileSync } from "node:fs";
 
 test("real self-hosted flag controls the Worker and served repair", async ({page}) => {
+  test.skip(Boolean(process.env.CI) && process.env.LIFT_SELFHOST_LIVE !== "1", "needs a running self-hosted Flagsmith (npm run selfhost:up); set LIFT_SELFHOST_LIVE=1");
   test.setTimeout(120_000);
   const config=JSON.parse(readFileSync("selfhost/edge.example.json","utf8")) as EdgeStarterConfig;
   config.flagName=`lift_edge_e2e_${Date.now()}`;config.workerPort=4125;config.originPort=4126;config.origin="http://127.0.0.1:4126";

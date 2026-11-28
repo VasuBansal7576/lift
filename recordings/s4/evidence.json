@@ -1,12 +1,13 @@
 {
   "source": "SIMULATED",
   "tests": {
-    "unitPassed": 551,
+    "unitPassed": 638,
     "unitSkipped": 10,
     "e2ePassed": 5,
     "typecheck": "passed",
     "axeResponseCombinations": 8,
-    "axeViolations": 0
+    "axeViolations": 0,
+    "integration": "S1/main f688894 included; dedicated suite also passes with default edge test .dev.vars present"
   },
   "eval": {
     "score": 89.90311677461413,

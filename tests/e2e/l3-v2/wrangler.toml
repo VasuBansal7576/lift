@@ -1,5 +1,7 @@
 name = "lift-l3-test"
-main = "../../edge/worker.js"
+# Keep this directory separate: Wrangler's adjacent .dev.vars overrides [vars].
+# The default edge suite writes tests/e2e/.dev.vars with a different origin.
+main = "../../../edge/worker.js"
 compatibility_date = "2025-11-27"
 workers_dev = false
 [dev]
@@ -12,7 +14,7 @@ FLAGSMITH_ENVIRONMENT_KEY = "l3-test-public"
 FLAGSMITH_EVAL_TIMEOUT_MS = "1500"
 LIFT_L3_ENABLED = "true"
 [assets]
-directory = "../../runtime"
+directory = "../../../runtime"
 binding = "ASSETS"
 run_worker_first = true
 html_handling = "none"

@@ -31,7 +31,7 @@ A fresh160-attempt SIMULATED cohort completed sequentially at nice15: control19/
 
 All12 kept clips and7 page screenshots passed OCR for emails, ser., Api-Key and Google-key patterns:2fps plus scene changes>0.35, one OCR process, one ffmpeg process, OMP threads1. [media-scan.json](media-scan.json) contains hashes and frame counts. Cloud shots used an authorized new Chrome window under the screen lock; it was closed and the lock released. No account menus, SDK-key pages, personal tab strip or profile avatar are in retained shots.
 
-Review verification:551 unit tests pass,10 skipped;5 dedicated E2Es pass; typecheck passes. The dedicated E2E command is now included in the PR's CI e2e job. Full logs and the original red keyboard run are in the ops proof folder.
+Review verification after integrating S1/main:638 unit tests pass,10 skipped;5 dedicated E2Es pass; typecheck passes. The dedicated E2E command is now included in the PR's CI e2e job. Its initial CI startup failure was reproduced with the default edge suite's adjacent test .dev.vars (404/not ready); isolating the L3 Wrangler config directory made the same command pass with that file still present. The45s timeout was not increased. Full logs, the red/green environment repro and the original red keyboard run are in the ops proof folder.
 
 
 Public-site limits: direct browser injection on IANA/MDN was blocked by their CSP and correctly failed open; the configured Worker path worked. Gutenberg served a maintenance page. Example Domain is retained only as a smoke-test clip and does not count as response proof. No public deployment, external form submission, post or merge was performed.

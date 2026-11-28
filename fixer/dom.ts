@@ -87,7 +87,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
     const input = el.matches('input:not([type="hidden"]),select,textarea'),
       image = tag === "img";
     const control = image
-      ? (el.closest('a[href],button,[role="button"]') as HTMLElement | null)
+      ? (el.closest('a[href],button,[role="button"],[role="link"]') as HTMLElement | null)
       : null;
     const link = image
       ? (el.closest("a[href]") as HTMLAnchorElement | null)
@@ -313,8 +313,8 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
         width: r.width,
         height: r.height,
         activationHandler,
-        redundantAlt: image && !!el.getAttribute("alt")?.trim() &&
-          !!linkText && linkText.toLocaleLowerCase() === el.getAttribute("alt")!.trim().toLocaleLowerCase(),
+        redundantAlt: image && (el as HTMLElement).tabIndex < 0 && !!el.getAttribute("alt")?.trim() &&
+          !!linkText && linkText.toLocaleLowerCase() === el.getAttribute("alt")!.trim().replace(/\s+/g, " ").toLocaleLowerCase(),
         hiddenFocusable: el.getAttribute("aria-hidden") === "true" &&
           el.matches('a[href],button,input:not([type="hidden"]),select,textarea') &&
           !(el as HTMLInputElement).disabled,

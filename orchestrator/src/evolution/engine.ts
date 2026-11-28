@@ -23,7 +23,7 @@ import { dataDir, statePath } from "../paths.ts";
 import { writePassedSpecs } from "../specs.ts";
 import { measureEvolutionTimeSaved } from "../time-saved.ts";
 import { startUiServer } from "../ui-server.ts";
-import type { FlagSetup, GenerationRecord } from "../types.ts";
+import type { FlagSetup, GenerationRecord, OrchEvent } from "../types.ts";
 import type { EvolutionConfig, EvolutionTarget } from "./config.ts";
 import { gatePopulation } from "./gate.ts";
 import {
@@ -54,6 +54,7 @@ export async function runEvolution(
         siteUrl: string;
         flagName: string;
         generations: GenerationRecord[];
+        events?: OrchEvent[];
         evolution: { config: EvolutionConfig; counters: MutatorCounters };
       })
     : null;
@@ -86,7 +87,7 @@ export async function runEvolution(
     }
   }
   const started = resume ? Date.parse(resume.startedAt) : Date.now();
-  const log = new EventLog();
+  const log = new EventLog(true, resume?.events ?? []);
   const opts = {
     ...parseArgv([]),
     siteUrl: target.url,
@@ -302,12 +303,14 @@ export async function runEvolution(
       const context = await browser.newContext();
       const page = await context.newPage();
       await installRuntime(page);
+      log.setPhase("scanning");
       const url = new URL(target.url);
       url.searchParams.set("lift_variant", "control");
       await page.goto(url.href, { waitUntil: "networkidle" });
       const before = await observeSurface(page, target.task);
       await openTask(page, target.task);
       const after = await observeSurface(page, target.task);
+      log.emit("scanner", "done", `Generation ${generation}: observed ${before.length} initial and ${after.length} task-open surface nodes`);
       await context.close();
       log.setPhase("mutating");
       const candidates = await generatePopulation({

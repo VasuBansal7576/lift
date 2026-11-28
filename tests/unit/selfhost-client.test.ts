@@ -378,7 +378,8 @@ exit 0
     window.eval(script);
     await window.happyDOM.waitUntilComplete();
     const rows = window.document.getElementById("rows");
-    expect(rows?.textContent).toContain("checkout_a11y");
+    expect(window.document.getElementById("archive-rows")?.textContent).toContain("checkout_a11y");
+    expect(window.document.getElementById("archive")?.hasAttribute("open")).toBe(false);
     expect(window.document.querySelector("img")).toBeNull();
   });
 
@@ -409,7 +410,7 @@ exit 0
     window.eval(script);
     await window.happyDOM.waitUntilComplete();
     expect(window.document.getElementById("xss")).toBeNull();
-    expect(window.document.getElementById("rows")?.textContent).toContain("<img id=xss>");
+    expect(window.document.getElementById("archive-rows")?.textContent).toContain("<img id=xss>");
   });
 
   it("checkout Flagsmith options stay realtime:false and stop listening on lift_no_poll", async () => {

@@ -3,6 +3,7 @@ import { createLiftSelfhost } from "../selfhost/src/client.ts";
 import { loadSelfhostEnv, publicEnvSummary } from "../selfhost/src/env.ts";
 import { DASHBOARD_DIR } from "../selfhost/src/paths.ts";
 import { serveDir } from "../selfhost/src/static-server.ts";
+import { flagGroup } from "../selfhost/src/tidy.ts";
 
 const portArg = process.argv.indexOf("--port");
 const port = Number(portArg >= 0 ? process.argv[portArg + 1] : 4175);
@@ -19,7 +20,7 @@ async function flagsJson(): Promise<string> {
   }
   return JSON.stringify({
     ...publicEnvSummary(env),
-    flags,
+    flags: flags.map(flag => ({...flag, group: flagGroup(flag.description)})),
     experiments,
   });
 }

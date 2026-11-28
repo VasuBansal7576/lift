@@ -135,9 +135,10 @@ export function startUiServer(
 
   return new Promise((resolveServer, reject) => {
     server.listen(port, "127.0.0.1", () => {
+      const boundPort = (server.address() as { port: number }).port;
       resolveServer({
-        port,
-        url: `http://127.0.0.1:${port}/`,
+        port: boundPort,
+        url: `http://127.0.0.1:${boundPort}/`,
         close: () =>
           new Promise((resClose, rejClose) => {
             for (const client of clients) {

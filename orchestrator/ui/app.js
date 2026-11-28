@@ -28,7 +28,7 @@ function setText(el, value) {
 function renderAgents(state) {
   agentsEl.replaceChildren();
   for (const name of AGENTS) {
-    const event = lastEvent(state.events || [], name);
+    const event = state.roleEvents?.[name] || lastEvent(state.events || [], name);
     const kind = event?.kind || "idle";
     const card = document.createElement("div");
     card.className = `agent ${kind}`;

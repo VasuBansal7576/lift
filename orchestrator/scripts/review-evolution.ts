@@ -13,7 +13,7 @@ async function main() {
   const state = JSON.parse(readFileSync(arg("--state"), "utf8"));
   const out = resolve(arg("--out"));
   mkdirSync(out, { recursive: true });
-  const log = new EventLog(false);
+  const log = new EventLog(false, state.events ?? []);
   log.phase = state.phase;
   log.snapshot = { ...state, review: true };
   const ui = await startUiServer(log, 4167, {

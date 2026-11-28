@@ -1,7 +1,9 @@
 :root {
+  --lift-ink:#172638; --lift-paper:#f5f8f7; --lift-surface:#fff; --lift-accent:#244c62; --lift-muted:#435965; --lift-line:#8a9b97;
+  color-scheme:light;
   font: 16px/1.5 system-ui;
-  color: #172638;
-  background: #f5f8f7;
+  color: var(--lift-ink);
+  background: var(--lift-paper);
 }
 * {
   box-sizing: border-box;
@@ -9,7 +11,7 @@
 body {
   margin: 0;
   width: 380px;
-  max-width: 100vw;
+  max-width: 100%;
 }
 main {
   padding: 20px;
@@ -56,23 +58,23 @@ button {
   min-height: 44px;
   padding: 8px 12px;
   max-width: 100%;
-  border: 2px solid #244c62;
+  border: 2px solid var(--lift-accent);
   border-radius: 7px;
 }
 select {
   width: 100%;
-  background: #fff;
-  color: #172638;
+  background: var(--lift-surface);
+  color: var(--lift-ink);
 }
 button {
-  background: #244c62;
+  background: var(--lift-accent);
   color: white;
   margin: 6px 0;
   cursor: pointer;
 }
 button + button {
-  background: white;
-  color: #244c62;
+  background: var(--lift-surface);
+  color: var(--lift-accent);
 }
 button:focus-visible,
 input:focus-visible,
@@ -82,7 +84,7 @@ select:focus-visible {
 }
 .hint {
   font-size: 14px;
-  color: #435965;
+  color: var(--lift-muted);
 }
 #status {
   font-weight: 600;
@@ -90,3 +92,7 @@ select:focus-visible {
 button {
   touch-action: manipulation;
 }
+
+body,fieldset { min-width:0; overflow-wrap:anywhere; }
+label { min-width:0; }
+@media(prefers-color-scheme:dark){:root{--lift-ink:#eef5f3;--lift-paper:#111e25;--lift-surface:#192c35;--lift-accent:#b3dcf2;--lift-muted:#bbcfc8;--lift-line:#78968e;color-scheme:dark}button{color:#172638}.eyebrow{color:#9ee0bc}button:focus-visible,input:focus-visible,select:focus-visible{outline-color:#ffbf75}}

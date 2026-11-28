@@ -32,7 +32,7 @@ export async function collect(
       groups: groupsFor(v.id),
     })),
   );
-  const dom = await page.evaluate(collectDom, c);
+  const dom = await page.evaluate(collectDom, { ...c, findings });
   findings.push(
     ...dom.extra.map((f) => ({
       ...f,

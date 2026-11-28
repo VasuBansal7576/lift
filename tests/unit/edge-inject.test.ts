@@ -162,3 +162,14 @@ describe("Worker HTML injection", () => {
     }
   });
 });
+
+
+describe("early passive activation observer", () => {
+  it("places a nonce-bearing blocking observer before every origin head script", () => {
+    const snippet = buildHeadSnippet({ identity: "test", flagName: "test", apiUrl: "https://api.flagsmith.com/api/v1/", environmentKey: "public-test", scriptNonce: "test-nonce" });
+    const html = injectHead('<html><head><script src="/origin.js"></script><title>Page</title></head><body></body></html>', snippet);
+    expect(html).toContain('<head><script src="/__lift/runtime/activation-observer.js" nonce="test-nonce"></script>');
+    expect(html.indexOf("activation-observer.js")).toBeLessThan(html.indexOf("/origin.js"));
+    expect(html.indexOf("/origin.js")).toBeLessThan(html.indexOf('id="lift-config"') < 0 ? html.indexOf('type="application/json"') : html.indexOf('id="lift-config"'));
+  });
+});

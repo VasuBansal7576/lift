@@ -1,5 +1,5 @@
 import { collectDom } from "../fixer/dom.ts";
-import { fallbackOps } from "../fixer/rules.ts";
+import { fallbackOps, limitRepairOps } from "../fixer/rules.ts";
 import config from "../fixer/config.json" with { type: "json" };
 import { applyPatchSpec } from "../runtime/runtime.js";
 import { applyPresentation } from "./presentation.ts";
@@ -56,17 +56,18 @@ async function start() {
     elementRef: true,
     runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] },
   });
-  const dom = collectDom(config as FixerConfig);
+  const findings = before.violations.flatMap(v => v.nodes.map(n => ({ rule: v.id, selector: n.target.map(String).join(" >>> "), source: "axe" as const, help: v.help, groups: [] })));
+  const dom = collectDom({ ...config, findings });
   const scan = {
     ...dom,
-    findings: [],
+    findings,
     tasks: {},
     tree: "",
     axeIncomplete: before.incomplete.length,
   } as unknown as ScanSnapshot;
   const generated = fallbackOps(scan, config as FixerConfig);
   const ops: typeof generated.ops = [];
-  for (const op of generated.ops.slice(0, config.maxPatches)) {
+  for (const op of limitRepairOps(generated.ops, config.maxPatches, generated.pending)) {
     const trial = applyPatchSpec({
       id: "passport-trial",
       version: 0,

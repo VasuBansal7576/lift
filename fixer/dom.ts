@@ -1,9 +1,11 @@
-import type { ElementEvidence, FixerConfig } from "./types.ts";
-/** Shared browser-only evidence collector: no network or page-specific branches. */
-export function collectDom({
-  maxElements,
-  targetSize,
-}: Pick<FixerConfig, "maxElements" | "targetSize">) {
+import type { ElementEvidence, Finding, FixerConfig } from "./types.ts";
+/** Browser-only evidence shared by the fixer, passport and agent-readiness. */
+export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConfig, "maxElements" | "targetSize"> & { findings?: Finding[] }) {
+  const failed = new Map<Element, string[]>();
+  for (const f of findings || []) {
+    if (f.selector.includes(" >>> ")) continue;
+    try { for (const el of document.querySelectorAll(f.selector)) failed.set(el, [...(failed.get(el) || []), f.rule]); } catch {}
+  }
   const selector = (el: Element): string => {
     if (
       el.id &&
@@ -74,7 +76,7 @@ export function collectDom({
         ) &&
         el.getClientRects().length &&
         getComputedStyle(el).visibility !== "hidden" &&
-        !el.closest('[hidden],[inert],[aria-hidden="true"]')
+        !el.closest('[hidden],[inert]')
       )
     )
       continue;
@@ -109,7 +111,8 @@ export function collectDom({
       link &&
       [...document.querySelectorAll<HTMLAnchorElement>("a[href]")]
         .filter(
-          (a) => a !== link && a.href === link.href && usefulLabel(labelOf(a)),
+          (a) =>
+            a !== link && a.href === link.href && usefulLabel(labelOf(a)),
         )
         .sort(
           (a, b) =>
@@ -154,9 +157,11 @@ export function collectDom({
         [el.id, el.className, (el as HTMLImageElement).src].join(" "),
       );
     const logoBrand = isLogo
-      ? document.querySelector<HTMLMetaElement>('meta[property="og:site_name"]')
-          ?.content || ""
+      ? document.querySelector<HTMLMetaElement>(
+          'meta[property="og:site_name"]',
+        )?.content || ""
       : "";
+    const activationHandler = typeof (el as HTMLElement).onclick === "function" || Boolean((window as any).__liftActivation?.has(el, "click"));
     const clickable =
       el.matches('[onclick],[role="button"],[role="link"]') ||
       (s.cursor === "pointer" && ["div", "span"].includes(tag));
@@ -230,7 +235,8 @@ export function collectDom({
       image ||
       el.matches("a,button,[tabindex]") ||
       clickable ||
-      ownText
+      ownText ||
+      (tag === "div" && el.querySelector("h1"))
     )
       elements.push({
         selector: sel,
@@ -239,6 +245,8 @@ export function collectDom({
         css,
         text: (el.textContent || "").trim().slice(0, 160),
         context: (
+          (input && el.parentElement?.querySelectorAll("input,select,textarea").length === 1
+            ? el.parentElement.querySelector("label:not([for])")?.textContent : "") ||
           el.closest("figure")?.textContent ||
           el.previousElementSibling?.textContent ||
           ""
@@ -258,7 +266,8 @@ export function collectDom({
         title: el.getAttribute("title") || "",
         lang: el.closest("[lang]")?.getAttribute("lang") || "",
         src: image
-          ? (el as HTMLImageElement).currentSrc || (el as HTMLImageElement).src
+          ? (el as HTMLImageElement).currentSrc ||
+            (el as HTMLImageElement).src
           : undefined,
         href: (el.closest("a[href]") as HTMLAnchorElement | null)?.href,
         linkText,
@@ -269,7 +278,9 @@ export function collectDom({
         anchorSelector: el.closest("a[href]")
           ? selector(el.closest("a[href]")!)
           : undefined,
-        naturalWidth: image ? (el as HTMLImageElement).naturalWidth : undefined,
+        naturalWidth: image
+          ? (el as HTMLImageElement).naturalWidth
+          : undefined,
         naturalHeight: image
           ? (el as HTMLImageElement).naturalHeight
           : undefined,
@@ -291,7 +302,8 @@ export function collectDom({
           ((el as HTMLImageElement).complete &&
             (el as HTMLImageElement).naturalWidth > 0),
         input,
-        named: named(el),
+        named: named(el) && !(failed.get(el) || []).some(rule => ["link-name", "button-name", "label", "select-name"].includes(rule)),
+        failedRules: findings ? failed.get(el) || [] : undefined,
         role: el.getAttribute("role") || "",
         color: s.color,
         background,
@@ -300,10 +312,21 @@ export function collectDom({
         weight: parseInt(s.fontWeight) || 400,
         width: r.width,
         height: r.height,
+        activationHandler,
+        redundantAlt: image && !!el.getAttribute("alt")?.trim() &&
+          !!linkText && linkText.toLocaleLowerCase() === el.getAttribute("alt")!.trim().toLocaleLowerCase(),
+        hiddenFocusable: el.getAttribute("aria-hidden") === "true" &&
+          el.matches('a[href],button,input:not([type="hidden"]),select,textarea') &&
+          !(el as HTMLInputElement).disabled,
+        mainCandidate: tag === "div" && !el.hasAttribute("role") &&
+          !document.querySelector('main,[role="main"]') &&
+          document.querySelectorAll("h1").length === 1 && !!el.querySelector("h1") &&
+          !el.closest("header,footer,nav,aside") && !el.querySelector("header,footer,nav,aside") &&
+          (el.textContent || "").trim().length > (document.body.textContent || "").trim().length / 2 &&
+          ![...el.children].some(child => child.querySelector("h1") &&
+            (child.textContent || "").trim().length > (document.body.textContent || "").trim().length / 2),
         clickable,
-        hasClickHandler:
-          el.hasAttribute("onclick") ||
-          typeof (el as HTMLElement).onclick === "function",
+        hasClickHandler: activationHandler,
         tabIndex: (el as HTMLElement).tabIndex,
       });
     if (
@@ -358,4 +381,5 @@ export function collectDom({
         ?.getAttribute("content") || "",
     title: document.title,
   };
+
 }

@@ -196,9 +196,10 @@ export async function main(argv = process.argv.slice(2)) {
         | "worker_cpu_ms_est"
         | "llm_calls",
     ) => results.reduce((n, r) => n + r.metrics[key], 0);
+    const judged = results.filter(r => r.gate.status !== "unstable");
     const object = {
       score:
-        (results.reduce((n, r) => n + r.score, 0) - 100 * failures.length) /
+        (judged.reduce((n, r) => n + r.score, 0) - 100 * failures.length) /
         urls.length,
       metrics: {
         violations_before: results.map((r) => ({
@@ -224,7 +225,8 @@ export async function main(argv = process.argv.slice(2)) {
           url: r.url,
           ratio: r.metrics.visual_change,
         })),
-        gate_failures: results.filter((r) => !r.gate.passed).length,
+        gate_failures: results.filter((r) => r.gate.status !== "unstable" && !r.gate.passed).length,
+        unstable_not_judged: results.filter(r => r.gate.status === "unstable").length,
         scan_failures: failures,
       },
       results: results.map((r) => ({

@@ -103,6 +103,34 @@ test("control visitor completes checkout with the mouse", async ({ page }) => {
   await expect(page.locator("#confirmation")).toBeVisible();
 });
 
+test("Worker waits for deferred origin handlers before attempting guarded treatment", async ({ page }) => {
+  let release!: () => void, requested!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  const appRequested = new Promise<void>(resolve => { requested = resolve; });
+  await page.route("**/checkout/app.js", async route => {
+    requested();
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.context().addCookies([{ name: "lift_vid", value: TREATMENT_ID, url: EDGE_ORIGIN }]);
+    await page.goto(`${EDGE_ORIGIN}/checkout/`, { waitUntil: "commit" });
+    await appRequested;
+    await waitInjected(page);
+    // Drain the bootstrap's runtime import while the origin module remains held.
+    await page.evaluate(async () => {
+      const href = new URL("/__lift/runtime/runtime.js", location.origin).href;
+      await import(href);
+      await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    });
+    expect(await page.locator("html").getAttribute("data-lift-applied")).toBeNull();
+    release();
+    await waitApplied(page);
+    await waitEdgeOrigin(page);
+    expect(await page.evaluate(() => (window as any).__liftActivation.has(document.getElementById("place-order"), "click"))).toBe(true);
+  } finally { release(); }
+});
+
 test("treatment visitor gets the spec applied and axe gate drops", async ({ page }) => {
   await openAs(page, TREATMENT_ID);
   await waitApplied(page);
@@ -128,6 +156,7 @@ test("treatment visitor gets the spec applied and axe gate drops", async ({ page
       rule,
     );
   }
+  await page.screenshot({ path: test.info().outputPath("edge-treatment.png") });
 });
 
 test("treatment visitor completes checkout with the mouse", async ({ page }) => {

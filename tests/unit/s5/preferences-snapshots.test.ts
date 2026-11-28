@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { chromium, type BrowserContext } from "@playwright/test";
-import { build } from "esbuild";
+import { buildPassport } from "../../../passport/build.mjs";
 import { createServer, type Server } from "node:http";
-import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { contrastRatio, cssColorToRgb } from "../../../runtime/css-typed.js";
@@ -11,19 +11,7 @@ import { gunzipSync } from "node:zlib";
 let context: BrowserContext, server: Server, dir: string, origin: string;
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "passport-snapshots-"));
-  cpSync("passport", join(dir, "extension"), { recursive: true });
-  await build({
-    entryPoints: [
-      "passport/content.ts",
-      "passport/popup.ts",
-      "passport/bridge.ts",
-    ],
-    outdir: join(dir, "extension"),
-    bundle: true,
-    platform: "browser",
-    format: "iife",
-    logLevel: "silent",
-  });
+  await buildPassport(join(dir, "extension"));
   server = createServer((req, res) => {
     const name = req.url?.slice(1);
     if (!["python", "w3c"].includes(name || "")) {

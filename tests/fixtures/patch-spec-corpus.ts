@@ -773,14 +773,14 @@ export const PATCH_SPEC_CORPUS: CorpusCase[] = [
     name: "aria-hidden padded true",
     spec: op([{ op: "setAttribute", selector: "#x", name: "aria-hidden", value: " true" }]),
     ok: false,
-    error: "ops[0] disallowed attribute",
+    error: "ops[0] unsafe attribute value",
     schema: "skip",
   },
   {
     name: "aria-hidden trailing true",
     spec: op([{ op: "setAttribute", selector: "#x", name: "aria-hidden", value: "true " }]),
     ok: false,
-    error: "ops[0] disallowed attribute",
+    error: "ops[0] unsafe attribute value",
     schema: "skip",
   },
   {
@@ -1021,7 +1021,7 @@ export const PATCH_SPEC_CORPUS: CorpusCase[] = [
     name: "setAttribute aria-hidden forbidden",
     spec: op([{ op: "setAttribute", selector: "#x", name: "aria-hidden", value: "true" }]),
     ok: false,
-    error: "ops[0] disallowed attribute",
+    error: "ops[0] unsafe attribute value",
   },
   {
     name: "setText empty",

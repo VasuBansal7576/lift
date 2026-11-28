@@ -24,8 +24,9 @@ export {
   imageName,
   detectedLanguage,
   fallbackOps,
+  limitRepairOps,
 } from "./rules.ts";
-import { fallbackOps, imageName, destinationName } from "./rules.ts";
+import { fallbackOps, imageName, destinationName, limitRepairOps } from "./rules.ts";
 export async function writeSpec(
   page: Page,
   scan: ScanSnapshot,
@@ -36,6 +37,8 @@ export async function writeSpec(
   loadSecrets();
   const key = process.env.GEMINI_API_KEY;
   const { ops, pending, evidence } = fallbackOps(scan, c);
+  if (scan.findings.some(f => /duplicate-id/.test(f.rule)))
+    pending.push("Duplicate ids need source repair: external CSS, scripts and IDREF consumers cannot be proven safe by a read-only DOM scan.");
   let calls = 0,
     used = 0,
     quotaExhausted = false;
@@ -185,7 +188,7 @@ export async function writeSpec(
         e.alt === null &&
         !imageName(e, c)?.source.startsWith("decorative:") &&
         shouldTry(e, "local"),
-    )) {
+    ).slice(0, c.vision.maxImages)) {
       try {
         const image = await imageBytes(e);
         const ocr =
@@ -475,8 +478,9 @@ export async function writeSpec(
     pending.push(
       `${unique.length - c.maxPatches} candidate operations exceed configured/runtime patch budget`,
     );
+  const budgeted = limitRepairOps(unique, c.maxPatches, pending);
   const spec: PatchSpec = {
-    id: `url-${digest({ url: page.url(), ops: unique.slice(0, c.maxPatches) }).slice(0, 20)}`,
+    id: `url-${digest({ url: page.url(), ops: budgeted }).slice(0, 20)}`,
     version: 0,
     scope: {
       pathname: new URL(page.url()).pathname,
@@ -485,7 +489,7 @@ export async function writeSpec(
     ops: [],
   };
   const rejected: string[] = [];
-  for (const op of unique.slice(0, c.maxPatches)) {
+  for (const op of budgeted) {
     const p = parsePatchSpec({ ...spec, ops: [op] });
     if (p.ok) {
       const clean = p.spec.ops[0];

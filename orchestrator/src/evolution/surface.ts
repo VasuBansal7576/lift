@@ -1,3 +1,4 @@
+import { RUNTIME_MODULES } from "../../../shared/runtime-modules.ts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Page } from "@playwright/test";
@@ -7,9 +8,10 @@ import type { TaskContract } from "./config.ts";
 
 /** Serve only the existing allowlisted runtime modules, even on a foreign origin. */
 export async function installRuntime(page: Page): Promise<void> {
+  await page.addInitScript({ path: resolve(REPO_ROOT, "runtime/activation-observer.js") });
   await page.route("**/__lift-evolution-runtime/*.js", async (route) => {
     const name = new URL(route.request().url()).pathname.split("/").pop()!;
-    if (!["runtime.js", "patch-rules.js", "css-typed.js"].includes(name))
+    if (!RUNTIME_MODULES.includes(name))
       return route.abort();
     await route.fulfill({
       contentType: "text/javascript",

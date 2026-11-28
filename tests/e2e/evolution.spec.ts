@@ -70,7 +70,7 @@ test("measured keyboard success follows the served barrier when arm names move",
   expect(await visit("/blocked?arm=alpha")).toBe(false);
   expect(await visit("/open?arm=beta")).toBe(true);
 });
-test("gate kills a runtime-valid semantic regression before traffic and preserves an accessible candidate", async ({
+test("gate rejects runtime-invalid and axe-invalid candidates before traffic and preserves an accessible candidate", async ({
   browser,
 }) => {
   const candidate = (id: string, bad: boolean): EvolutionCandidate => ({
@@ -82,8 +82,8 @@ test("gate kills a runtime-valid semantic regression before traffic and preserve
             {
               op: "setAttribute",
               selector: "#copy",
-              name: "role",
-              value: "checkbox",
+              name: "aria-required",
+              value: "true",
             },
           ]
         : [{ op: "setText", selector: "#copy", text: "Send your request" }],
@@ -97,12 +97,20 @@ test("gate kills a runtime-valid semantic regression before traffic and preserve
     browser,
     { url: origin, task },
     config,
-    [candidate("safe", false), candidate("regressed", true)],
+    [candidate("safe", false), candidate("regressed", true), {
+      ...candidate("unobserved-control", false),
+      spec: { id: "unobserved-control", version: 0, ops: [
+        { op: "setAttribute", selector: "#copy", name: "role", value: "checkbox" },
+      ] },
+    }],
     null,
     new EventLog(false),
   );
   expect(rows[0].passed, rows[0].reason).toBe(true);
   expect(rows[1].apply.ok).toBe(true);
   expect(rows[1].passed).toBe(false);
-  expect(rows[1].reason).toContain("aria-required-attr");
+  expect(rows[1].reason).toContain("aria-allowed-attr");
+  expect(rows[2].apply.ok).toBe(false);
+  expect(rows[2].passed).toBe(false);
+  expect(rows[2].reason).toContain("use atomic named activation promotion");
 });

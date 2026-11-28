@@ -21,7 +21,7 @@ function nonceAttr(nonce) {
   return ` nonce="${escapeAttr(nonce)}"`;
 }
 
-/** Snippet HTMLRewriter appends to <head>. No inline JS (CSP-safe). */
+/** External observer is first in head; config/module scripts remain at head end. */
 export function buildHeadSnippet(cfg) {
   const sdkUrl = cfg.sdkUrl || FLAGSMITH_SDK_URL_DEFAULT;
   const payload = {
@@ -38,6 +38,7 @@ export function buildHeadSnippet(cfg) {
   };
   const n = nonceAttr(cfg.scriptNonce);
   const tags = [
+    `<script src="${RUNTIME_PATH_PREFIX}activation-observer.js"${n}></script>`,
     `<script type="application/json" id="${CONFIG_SCRIPT_ID}"${n}>${escapeJsonForScript(payload)}</script>`,
   ];
   if (cfg.evaluated === false) {
@@ -54,11 +55,24 @@ export function buildHeadSnippet(cfg) {
   return tags.join("");
 }
 
+function splitObserver(snippet) {
+  const prefix = `<script src="${RUNTIME_PATH_PREFIX}activation-observer.js"`;
+  if (!snippet.startsWith(prefix)) return { early: "", rest: snippet };
+  const end = snippet.indexOf("</script>") + "</script>".length;
+  return { early: snippet.slice(0, end), rest: snippet.slice(end) };
+}
+
 export function injectHead(html, snippet) {
   if (typeof html !== "string") return html;
   const lower = html.toLowerCase();
+  const { early, rest } = splitObserver(snippet);
+  const headOpen = /<head\b[^>]*>/i.exec(html);
   const headClose = lower.lastIndexOf("</head>");
   if (headClose !== -1) {
+    if (headOpen) {
+      const at = headOpen.index + headOpen[0].length;
+      return html.slice(0, at) + early + html.slice(at, headClose) + rest + html.slice(headClose);
+    }
     return html.slice(0, headClose) + snippet + html.slice(headClose);
   }
   const htmlOpen = lower.indexOf("<html");
@@ -71,9 +85,9 @@ export function injectHead(html, snippet) {
   const bodyOpen = lower.search(/<body\b/);
   if (bodyOpen !== -1) {
     const gt = html.indexOf(">", bodyOpen);
-    if (gt !== -1) return html.slice(0, gt + 1) + snippet + html.slice(gt + 1);
+    if (gt !== -1) return html.slice(0, bodyOpen) + `<head>${snippet}</head>` + html.slice(bodyOpen);
   }
-  return snippet + html;
+  return `<head>${snippet}</head>` + html;
 }
 
 export function stripValidators(headers) {
@@ -110,6 +124,7 @@ export async function injectHtmlResponse(response, snippet, extraHeaders, inject
     }
     if (typeof HTMLRewriter === "function") {
       let injected = false;
+      const { early, rest } = splitObserver(snippet);
       const rewritten = new HTMLRewriter()
         .on("html", {element(el) {
           if (injectOpts?.l3Rules) {
@@ -119,7 +134,8 @@ export async function injectHtmlResponse(response, snippet, extraHeaders, inject
         }})
         .on("head", {
           element(el) {
-            el.append(snippet, { html: true });
+            if (early) el.prepend(early, { html: true });
+            el.append(rest, { html: true });
             injected = true;
           },
         })
@@ -132,15 +148,11 @@ export async function injectHtmlResponse(response, snippet, extraHeaders, inject
             el.setAttribute("content", adjustCsp(content, cspOpts));
           },
         })
-        .onDocument({
-          end(end) {
-            if (!injected) end.append(snippet, { html: true });
-          },
-        })
         .transform(response);
       // Drain inside the try so a mid-stream HTMLRewriter error cannot
       // escape and truncate the response. Caller fail-opens on null.
-      const out = await rewritten.arrayBuffer();
+      const buffer = await rewritten.arrayBuffer();
+      const out = injected ? buffer : injectHead(new TextDecoder().decode(buffer), snippet);
       const headers = new Headers(rewritten.headers);
       applyExtraHeaders(headers, extraHeaders);
       return new Response(out, { status: rewritten.status, statusText: rewritten.statusText, headers });

@@ -1,3 +1,4 @@
+import { RUNTIME_MODULES } from "../shared/runtime-modules.ts";
 import { readFileSync } from "node:fs";
 import type { BrowserContext, Page } from "@playwright/test";
 import type { PatchSpec } from "../shared/patch-spec.ts";
@@ -6,9 +7,10 @@ export async function installRuntime(context: BrowserContext) {
   // tsx/esbuild preserves function names with this helper inside serialized callbacks.
   // The helper is audit transport only, never part of a generated spec or Worker injection.
   await context.addInitScript("globalThis.__name = (fn) => fn;");
+  await context.addInitScript({ path: new URL("../runtime/activation-observer.js", import.meta.url).pathname });
   await context.route("**" + prefix + "*", async (route) => {
     const file = new URL(route.request().url()).pathname.slice(prefix.length);
-    if (!["runtime.js", "patch-rules.js", "css-typed.js"].includes(file))
+    if (!RUNTIME_MODULES.includes(file))
       return route.abort();
     await route.fulfill({
       status: 200,

@@ -53,8 +53,10 @@ describe("R7 E1 replaceTag hosts and submit buttons", () => {
       <label id="lab">L</label>
       <a id="link" href="#x">Go</a>
       <input id="in">
-      <span id="ok" style="cursor:pointer">Go</span>
+      <span id="ok" onclick="void 0" style="cursor:pointer">Go</span>
     `;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     for (const id of ["h", "list", "item", "lab", "link", "in"]) {
       expect(
         applyPatchSpec({
@@ -77,7 +79,9 @@ describe("R7 E1 replaceTag hosts and submit buttons", () => {
   });
 
   it("promotes a div in place without swapping the node", () => {
-    document.body.innerHTML = `<div id="pay" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="pay" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const original = document.getElementById("pay");
     expect(
       applyPatchSpec({

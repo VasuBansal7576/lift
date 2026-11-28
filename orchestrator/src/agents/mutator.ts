@@ -56,9 +56,9 @@ export function fullTreatmentSpec(id = "full-v1"): PatchSpec {
 }
 
 /**
- * Hostile canary the CSS allowlist and runtime accept: `#767676` on white
- * `.lede` (4.54:1, the parse floor) plus `role=checkbox` without `aria-checked`.
- * Axe then rejects with `added axe rules: aria-required-attr`.
+ * Parseable hostile canary: the paint backstop rejects the contrast decrease
+ * to `#767676` on white even though it clears the absolute ratio floor.
+ * Raw checkbox promotion is also guarded; axe coverage uses a separate ARIA canary.
  */
 export function badContrastSpec(id = "bad-contrast-v1"): PatchSpec {
   return spec(id, [

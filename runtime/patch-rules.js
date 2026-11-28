@@ -92,6 +92,7 @@ const SET_ATTR_NAMES = new Set([
   "aria-required",
   "aria-invalid",
   "aria-live",
+  "aria-hidden",
 ]);
 const REPLACE_EXTRA_ATTRS = new Set(["href", "for"]);
 
@@ -358,7 +359,7 @@ export function isSafeAttributeValue(name, value) {
   if (attr === "tabindex") {
     return value === "0" || value === "-1";
   }
-  if (attr === "aria-hidden") return false;
+  if (attr === "aria-hidden") return value === "false";
   if (attr === "aria-live") return value === "polite";
   if (attr === "aria-required" || attr === "aria-invalid") {
     return value === "true" || value === "false";

@@ -6,6 +6,7 @@ import pixelmatch from "pixelmatch";
 import { collect, taskProbe, hoverProbe } from "./scan.ts";
 import { CrawlPolicy } from "./policy.ts";
 import { installRuntime, applyRuntime } from "./runtime.ts";
+import { installStableCapture, navigateHtml, stableAxe, sameAxe, findingKey, controlledVisualDiff, nodeInventory, newFindingOnNewNode } from "./stability.ts";
 import { altQuality } from "./alt-quality.ts";
 import { residualReasons } from "./residuals.ts";
 import { digest, writeSpec } from "./writer.ts";
@@ -73,6 +74,7 @@ export async function evaluateUrl(
     viewport: { width: 1280, height: 800 },
     bypassCSP: true,
     serviceWorkers: "block",
+    reducedMotion: "reduce",
     ...(options.record === false
       ? {}
       : { recordVideo: { dir: output, size: { width: 1280, height: 800 } } }),
@@ -83,16 +85,8 @@ export async function evaluateUrl(
     await installRuntime(context);
     const page = await context.newPage();
     page.setDefaultTimeout(4000);
-    const navigation = await page.goto(url, {
-      waitUntil: "domcontentloaded",
-      timeout: c.navigationTimeoutMs,
-    });
-    if (
-      !navigation?.ok() ||
-      !/text\/html/i.test(navigation.headers()["content-type"] || "")
-    )
-      throw new Error("Origin did not return successful HTML");
-    await page.waitForTimeout(c.settleMs);
+    await installStableCapture(context);
+    await navigateHtml(page, url, c);
     if (!(await page.locator("body").innerText()).trim())
       throw new Error("Empty page; not a successful audit");
     if (
@@ -101,7 +95,8 @@ export async function evaluateUrl(
       )
     )
       throw new Error("Origin challenge page; no successful audit claimed");
-    const response = await collect(page, c);
+    const initial = await stableAxe(page, c);
+    const response = initial.snapshot;
     response.findings.push(...(await hoverProbe(page, c)));
     artifacts.before = "before.png";
     const beforePng = await page.screenshot({
@@ -134,41 +129,70 @@ export async function evaluateUrl(
       ...beforeProbe,
       findings: [...response.findings, ...beforeProbe.findings],
     };
-    const writer = await writeSpec(
+    const baselines = [beforePng];
+    let freshBefore = response;
+    let axeStable = initial.stable;
+    for (let i = 1; i < c.baselineSamples; i++) {
+      await navigateHtml(page, url, c);
+      const stable = await stableAxe(page, c);
+      axeStable = axeStable && stable.stable;
+      freshBefore = stable.snapshot;
+      baselines.push(await page.screenshot({ path: join(output, `baseline-${i + 1}.png`), animations: "disabled" }));
+    }
+    // Repeated-load changes get one further untreated sample; a moving axe target is
+    // not evidence of a patch regression, but cannot approve traffic either.
+    if (!sameAxe(response.findings, freshBefore.findings)) {
+      const previous = freshBefore;
+      await navigateHtml(page, url, c);
+      const stable = await stableAxe(page, c);
+      freshBefore = stable.snapshot;
+      axeStable = axeStable && stable.stable && sameAxe(previous.findings, freshBefore.findings);
+      baselines.push(await page.screenshot({ path: join(output, "baseline-repeat.png"), animations: "disabled" }));
+    }
+    const untreatedVisual = controlledVisualDiff({ images: baselines, threshold: c.visualDiffThreshold }, baselines.at(-1)!);
+    const canGenerate = axeStable && untreatedVisual.maskedPixels <= c.maxVisualChange;
+    const writer = canGenerate ? await writeSpec(
       page,
-      before,
+      { ...before, ...freshBefore, findings: [...freshBefore.findings, ...beforeProbe.findings] },
       c,
       process.env.LIFT_S2_LLM_CACHE ||
         join(process.env.HOME || output, "Desktop/lift-ops/llm-cache/s2"),
       output,
-    );
+    ) : {
+      spec: { id: `unstable-${digest(url).slice(0, 20)}`, version: 0 as const, ops: [] as import("../shared/patch-spec.ts").PatchOp[] },
+      pending: ["No candidate generated: untreated controls remained unstable"], rejected: [] as string[],
+      evidence: [], visionSamples: [], llmCalls: 0, writer: "not generated: untreated page unstable",
+    };
+    // Runtime checks each node atomically. Keyboard candidates additionally run axe
+    // on the rendered node before/after; discard candidates that add a finding.
     const accepted: typeof writer.spec.ops = [];
-    // Every candidate passes the shared parser and real runtime backstops on the actual DOM.
     for (const op of writer.spec.ops) {
-      const attempt = await applyRuntime(page, { ...writer.spec, ops: [op] });
-      if (attempt.ok) accepted.push(op);
-      else writer.rejected.push(`${JSON.stringify(op)}: ${attempt.error}`);
+      const attempt = await applyRuntime(page, { ...writer.spec, id: writer.spec.id + "-probe-" + accepted.length, ops: [op] });
+      if (attempt.ok) {
+        if (["promoteToControl", "makeFocusable", "bindEnterToClick"].includes(op.op)) {
+          const checked = await collect(page, c);
+          if (newViolations(freshBefore.findings, checked.findings)) {
+            writer.rejected.push(`${JSON.stringify(op)}: rendered keyboard verification added axe findings`);
+            await navigateHtml(page, url, c);
+            continue;
+          }
+        }
+        accepted.push(op);
+      } else writer.rejected.push(`${JSON.stringify(op)}: ${attempt.error}`);
     }
     writer.spec.ops = accepted;
-    // Recreate the original document, then validate the entire deliverable atomically.
-    await page.goto(url, {
-      waitUntil: "domcontentloaded",
-      timeout: c.navigationTimeoutMs,
-    });
-    await page.waitForTimeout(c.settleMs);
-    const freshBefore = await collect(page, c);
-    const freshBaseline = await page.screenshot({
-      path: join(output, "fresh-baseline.png"),
-      animations: "disabled",
-    });
-    const baselineDrift = visualDiff(
-      beforePng,
-      freshBaseline,
-      c.visualDiffThreshold,
-    );
+    // Deliver and verify the exact combined spec on a clean, untreated document.
+    await navigateHtml(page, url, c);
+    const finalControl = await stableAxe(page, c);
+    axeStable = axeStable && finalControl.stable && sameAxe(freshBefore.findings, finalControl.snapshot.findings);
+    freshBefore = finalControl.snapshot;
+    baselines.push(await page.screenshot({ path: join(output, "fresh-baseline.png"), animations: "disabled" }));
+    await nodeInventory(page);
     const applied = await applyRuntime(page, writer.spec);
     await page.waitForTimeout(350);
-    const afterResponse = await collect(page, c);
+    const stableAfter = await stableAxe(page, c);
+    const afterResponse = stableAfter.snapshot;
+    axeStable = axeStable && stableAfter.stable;
     afterResponse.findings.push(...(await hoverProbe(page, c)));
     artifacts.after = "after.png";
     const afterPng = await page.screenshot({
@@ -191,16 +215,13 @@ export async function evaluateUrl(
       ...afterProbe,
       findings: [...afterResponse.findings, ...afterProbe.findings],
     };
-    const change = visualDiff(
-      freshBaseline,
-      afterPng,
-      c.visualDiffThreshold,
-      join(output, "visual-diff.png"),
-    );
-    const newCount = Math.max(
-      newViolations(before.findings, after.findings),
-      newViolations(freshBefore.findings, after.findings),
-    );
+    const visual = controlledVisualDiff({ images: baselines, threshold: c.visualDiffThreshold }, afterPng, join(output, "visual-diff.png"));
+    const change = visual.change;
+    const baselineKeys = new Set(freshBefore.findings.map(findingKey));
+    const newFindings = afterResponse.findings.filter(f => f.source === "axe" && !baselineKeys.has(findingKey(f)));
+    const dynamicNodes = await newFindingOnNewNode(page, newFindings);
+    const unstable = !axeStable || dynamicNodes || visual.maskedPixels > c.maxVisualChange;
+    const newCount = unstable ? 0 : newViolations(freshBefore.findings, after.findings);
     const eligible = Object.values(after.tasks).filter(
       (t) => t.status !== "not_applicable",
     );
@@ -221,14 +242,7 @@ export async function evaluateUrl(
     if (newCount) reasons.push(`${newCount} new axe node/rule violations`);
     if (change > c.maxVisualChange)
       reasons.push("Screenshot change exceeds configured visual gate");
-    if (baselineDrift > c.maxVisualChange)
-      reasons.push(
-        "Page unstable across loads: baseline screenshot drift exceeds visual gate",
-      );
-    if (newViolations(before.findings, freshBefore.findings) > 0)
-      reasons.push(
-        "Page axe results changed across loads; repeat scan required",
-      );
+    if (unstable) reasons.push("Page unstable, not judged: untreated variability or newly inserted live nodes; repeat scan required");
     const beforeN = before.findings.filter((f) => f.source === "axe").length,
       afterN = after.findings.filter((f) => f.source === "axe").length;
     const acceptedEvidence = (applied.ok ? writer.evidence : []).filter((e) =>
@@ -241,7 +255,7 @@ export async function evaluateUrl(
       ),
     );
     const quality = altQuality(before, after, acceptedEvidence);
-    const score =
+    const score = unstable ? 0 :
       Math.round(
         ((100 * (beforeN - afterN - quality.unverifiedDescriptions)) /
           Math.max(1, beforeN) -
@@ -250,6 +264,13 @@ export async function evaluateUrl(
           c.taskWeight * taskCompletion) *
           100,
       ) / 100;
+    const candidatePatchCount = writer.spec.ops.length;
+    if (unstable || reasons.length) {
+      writeFileSync(join(output, "candidate-spec.json"), JSON.stringify(writer.spec, null, 2));
+      artifacts.candidateSpec = "candidate-spec.json";
+      writer.spec = { ...writer.spec, ops: [] };
+      acceptedEvidence.length = 0;
+    }
     const result: SiteResult = {
       url,
       finalUrl: page.url(),
@@ -264,6 +285,7 @@ export async function evaluateUrl(
       visionSamples: writer.visionSamples,
       altQuality: quality,
       patchEvidence: acceptedEvidence,
+      candidatePatchCount,
       residuals: await residualReasons(
         page,
         after,
@@ -291,7 +313,8 @@ export async function evaluateUrl(
         llm_calls: writer.llmCalls,
         visual_change: change,
       },
-      gate: { passed: reasons.length === 0, reasons },
+      gate: { passed: reasons.length === 0, reasons, status: unstable ? "unstable" : reasons.length ? "blocked" : "passed" },
+      stability: { baselineDrift: visual.baselineDrift, maskedPixels: visual.maskedPixels, samples: baselines.length, axeStable },
       score,
       artifacts,
     };
@@ -300,6 +323,11 @@ export async function evaluateUrl(
       Math.round(
         (0.5 + Buffer.byteLength(JSON.stringify(result.spec)) / 50000) * 100,
       ) / 100;
+    if (unstable && candidatePatchCount) {
+      // Candidate preview was confined to this isolated audit context. Restore the
+      // original document before closing; no approved/servable op survives.
+      await navigateHtml(page, url, c);
+    }
     await page.close();
     const video = await page.video()?.path();
     await context.close();

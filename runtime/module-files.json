@@ -1,0 +1,6 @@
+[
+  "runtime.js",
+  "patch-rules.js",
+  "css-typed.js",
+  "activation-observer.js"
+]

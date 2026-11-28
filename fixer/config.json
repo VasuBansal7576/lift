@@ -309,7 +309,12 @@
     "timeoutMs": 3000
   },
   "vision": {
-    "order": ["gemini", "local", "rules", "needs_description"],
+    "order": [
+      "gemini",
+      "local",
+      "rules",
+      "needs_description"
+    ],
     "maxAltChars": 125,
     "minSpecificWords": 2,
     "genericWords": [
@@ -343,7 +348,9 @@
       "keepAlive": "2m",
       "prompt": "Describe this image.",
       "maxSystemLoad": 8,
-      "stop": [". "]
+      "stop": [
+        ". "
+      ]
     },
     "minPixelRange": 8,
     "nonDescriptiveWords": [
@@ -429,7 +436,11 @@
       "frame",
       "corner",
       "corners"
-    ]
+    ],
+    "maxImages": 8
   },
-  "focusMinContrast": 3
+  "focusMinContrast": 3,
+  "keyboardRepairLimit": 5,
+  "baselineSamples": 2,
+  "stabilityAttempts": 3
 }

@@ -43,10 +43,12 @@ function minWidthSpec(id: string, selector: object, extraOps: object[] = []) {
 describe("R12 W5 attribution actually runs", () => {
   it("keeps focus and an open disclosure while injectCSS plus a page contrast change is attributed", async () => {
     document.body.innerHTML = `
-      <div id="h" style="cursor:pointer;color:#111;background-color:#fff">Pay</div>
+      <div id="h" onclick="void 0" style="cursor:pointer;color:#111;background-color:#fff">Pay</div>
       <button type="button" id="tr">More</button>
       <div id="panel">Hidden</div>
     `;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     expect(
       applyPatchSpec({
         id: "attr-state",
@@ -82,7 +84,9 @@ describe("R12 W5 attribution actually runs", () => {
 
 describe("R12 W2 own-property click is chained and restored", () => {
   it("chains to the page's own el.click and restores that descriptor on undo", () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h") as HTMLElement;
     let pageClicks = 0;
     const original = function pageClick(this: HTMLElement) {
@@ -112,7 +116,9 @@ describe("R12 W2 own-property click is chained and restored", () => {
   });
 
   it("calls the previous own-property click while the spec is applied", () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h") as HTMLElement;
     let pageClicks = 0;
     Object.defineProperty(host, "click", {
@@ -138,7 +144,9 @@ describe("R12 W2 own-property click is chained and restored", () => {
 
 describe("R12 P4 Enter is once", () => {
   it("P4a window capture synthetic click yields one Enter activation", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h");
     let clicks = 0;
     const onWin = (event: Event) => {
@@ -163,7 +171,9 @@ describe("R12 P4 Enter is once", () => {
   });
 
   it("P4b host keydown added after promote yields one Enter activation", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h");
     let clicks = 0;
     host?.addEventListener("click", () => {
@@ -185,7 +195,9 @@ describe("R12 P4 Enter is once", () => {
   });
 
   it("P4d window capture synthetic click yields one Space activation", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h");
     let clicks = 0;
     const onWin = (event: Event) => {
@@ -238,7 +250,9 @@ describe("R12 P4 Enter is once", () => {
 
 describe("R14 timer click after Enter does not swallow the next Enter", () => {
   it("counts Enter, delayed host.click, Enter as three clicks", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h") as HTMLElement;
     let clicks = 0;
     host.addEventListener("click", () => {
@@ -265,7 +279,9 @@ describe("R14 timer click after Enter does not swallow the next Enter", () => {
 
 describe("R13 document-level keydown click is once", () => {
   it("defers Lift's click until after a document handler calls target.click", async () => {
-    document.body.innerHTML = `<div id="h" style="cursor:pointer">Pay</div>`;
+    document.body.innerHTML = `<div id="h" onclick="void 0" style="cursor:pointer">Pay</div>`;
+    // The repair requires an observed activation handler, not cursor styling.
+    document.querySelectorAll<HTMLElement>('[onclick="void 0"]').forEach(el => { el.onclick = () => {}; });
     const host = document.getElementById("h");
     let clicks = 0;
     const onDoc = (event: Event) => {

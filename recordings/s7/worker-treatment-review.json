@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-28T20:18:15.456578+00:00",
+  "file": "worker-treatment.png",
+  "sha256": "6a49258218a881d29751249966131adff475d7fb2aceacac60134b0effde7592",
+  "ocr": "tesseract",
+  "secretMatches": [],
+  "visualReview": "Unmodified Worker-proxied checkout, labelled empty fields and Place order button; no personal data."
+}

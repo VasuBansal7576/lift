@@ -4,26 +4,13 @@ import { createServer, type Server } from "node:http";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
-import { build } from "esbuild";
-import { cpSync } from "node:fs";
+import { buildPassport } from "../../../passport/build.mjs";
 let context: BrowserContext, server: Server, origin: string, dir: string;
 const requests: string[] = [];
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), "lift-passport-test-"));
   const extension = join(dir, "extension");
-  cpSync("passport", extension, { recursive: true });
-  await build({
-    entryPoints: [
-      "passport/content.ts",
-      "passport/popup.ts",
-      "passport/bridge.ts",
-    ],
-    outdir: extension,
-    bundle: true,
-    platform: "browser",
-    format: "iife",
-    logLevel: "silent",
-  });
+  await buildPassport(extension);
   server = createServer((req, res) => {
     requests.push(req.method + " " + req.url);
     if (req.url === "/strict")
@@ -33,7 +20,7 @@ beforeAll(async () => {
       );
     res.setHeader("Content-Type", "text/html");
     res.end(
-      '<!doctype html><html lang="en"><head><title>Article</title></head><body><main><h1>Instructions</h1><p>Purchase supplies prior to your journey. Assistance is available.</p><p>Email address</p><input type="email" id="field"><button title="Open details"></button></main></body></html>',
+      '<!doctype html><html lang="en"><head><title>Article</title><script>window.__observerAtOrigin=window.__liftActivation?.early===true;window.addEventListener("click",()=>{});</script></head><body><main><h1>Instructions</h1><p>Purchase supplies prior to your journey. Assistance is available.</p><p>Email address</p><input type="email" id="field"><button title="Open details"></button></main></body></html>',
     );
   });
   await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
@@ -93,6 +80,13 @@ describe("packaged MV3 extension", () => {
     ).toBe(0);
     await page.close();
   }, 15000);
+  it("observes origin handlers in MAIN world before the first origin script", async () => {
+    const page = await context.newPage();
+    try {
+      await page.goto(origin);
+      expect(await page.evaluate(() => ({ early: (window as any).__observerAtOrigin, click: (window as any).__liftActivation?.has(window, "click") }))).toEqual({ early: true, click: true });
+    } finally { await page.close(); }
+  });
   it("honours a real restrictive page CSP and leaves the missing field label untouched", async () => {
     const page = await context.newPage();
     await page.goto(origin + "/strict");

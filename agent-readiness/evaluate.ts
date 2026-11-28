@@ -2,7 +2,7 @@ import { chromium, type Page } from "@playwright/test";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { collect } from "../fixer/scan.ts";
-import { fallbackOps } from "../fixer/rules.ts";
+import { fallbackOps, limitRepairOps } from "../fixer/rules.ts";
 import { newViolations } from "../fixer/evaluate.ts";
 import { installRuntime, applyRuntime } from "../fixer/runtime.ts";
 import { CrawlPolicy } from "../fixer/policy.ts";
@@ -25,10 +25,10 @@ export async function repairForAgent(
     : {
         id: "agent-local-rules",
         version: 0,
-        ops: fallbackOps(
+        ops: limitRepairOps(fallbackOps(
           { ...before, tasks: {}, tree: "" } as ScanSnapshot,
           c,
-        ).ops.slice(0, c.maxPatches),
+        ).ops, c.maxPatches),
       };
   const parsed = parsePatchSpec(spec);
   if (!parsed.ok) throw new Error("Agent spec rejected: " + parsed.error);

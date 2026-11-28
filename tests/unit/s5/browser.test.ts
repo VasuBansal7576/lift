@@ -32,7 +32,7 @@ describe("shared browser rules and runtime", () => {
       const page = await context.newPage();
       await page.goto(url);
       const a = await collect(page, config),
-        b = await page.evaluate(collectDom, config);
+        b = await page.evaluate(collectDom, { ...config, findings: a.findings.filter(f => f.source === "axe") });
       expect(b.elements).toEqual(a.elements);
       const task = {
         name: "Open basket",
@@ -111,4 +111,22 @@ describe("shared browser rules and runtime", () => {
       await context.close();
     }
   });
+});
+
+it("rejects re-enabling a revoked colour sheet when the author has since improved contrast", async () => {
+  const context = await browser.newContext({ bypassCSP: true });
+  await installRuntime(context);
+  try {
+    const page = await context.newPage(); await page.goto(url);
+    const result = await page.evaluate<{ first: boolean; again: boolean; error?: string; color: string }>(`(async()=>{
+      const m=await import('/__lift_audit_runtime/runtime.js');
+      const spec={id:'reapply-ratio',version:0,ops:[{op:'injectCSS',rules:[{selector:{id:'contrast'},declarations:[{property:'color',value:'#555555',important:true}]}]}]};
+      const first=m.applyPatchSpec(spec); first.undo();
+      document.getElementById('contrast').style.color='#000000';
+      const again=m.applyPatchSpec(spec);
+      return {first:first.ok,again:again.ok,error:again.error,color:getComputedStyle(document.getElementById('contrast')).color};
+    })()`);
+    expect(result.first).toBe(true); expect(result.again).toBe(false);
+    expect(result.error).toContain("contrast ratio decreased"); expect(result.color).toBe("rgb(0, 0, 0)");
+  } finally { await context.close(); }
 });

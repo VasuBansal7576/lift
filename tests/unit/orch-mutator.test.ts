@@ -45,7 +45,7 @@ describe("mutator templates", () => {
     }
   });
 
-  it("hostile contrast spec is allowlisted (axe, not parse, must reject it)", () => {
+  it("hostile contrast spec is parseable so rendered runtime guards can reject it", () => {
     const parsed = parsePatchSpec(badContrastSpec());
     expect(parsed.ok).toBe(true);
   });

@@ -197,7 +197,7 @@ test("promoteToControl on a class selector is idempotent", async ({ page }) => {
     };
     document.body.insertAdjacentHTML(
       "beforeend",
-      `<span class="lift-chip-test" style="cursor:pointer">Go</span>`,
+      `<span class="lift-chip-test" onclick="void 0" style="cursor:pointer">Go</span>`,
     );
     const spec = {
       id: "class-promote",
@@ -230,6 +230,7 @@ test("injectCSS with the same id updates css and undo restores the previous text
     const runtime = (await import(href)) as {
       applyPatchSpec: (input: unknown) => { ok: boolean };
     };
+    document.head.insertAdjacentHTML("beforeend", `<style>.a{color:#777;background:#fff}</style>`);
     document.body.insertAdjacentHTML("beforeend", `<span class="a">a</span>`);
     const rule = (color: string) => ({
       op: "injectCSS",
@@ -244,19 +245,19 @@ test("injectCSS with the same id updates css and undo restores the previous text
     runtime.applyPatchSpec({
       id: "css-1",
       version: 0,
-      ops: [rule("#111")],
+      ops: [rule("#333")],
     });
     const afterFirst = document.getElementById("lift-patch-css-s1")?.textContent ?? "";
     runtime.applyPatchSpec({
       id: "css-2",
       version: 0,
-      ops: [rule("#222")],
+      ops: [rule("#111")],
     });
     const afterSecond = document.getElementById("lift-patch-css-s1")?.textContent ?? "";
     const rolled = runtime.applyPatchSpec({
       id: "css-3",
       version: 0,
-      ops: [rule("#333"), { op: "setText", selector: "#missing", text: "nope" }],
+      ops: [rule("#000"), { op: "setText", selector: "#missing", text: "nope" }],
     });
     return {
       afterFirst,
@@ -266,10 +267,10 @@ test("injectCSS with the same id updates css and undo restores the previous text
       styleCount: document.querySelectorAll("[data-lift-css]").length,
     };
   });
-  expect(result.afterFirst).toContain("#111");
-  expect(result.afterSecond).toContain("#222");
+  expect(result.afterFirst).toContain("#333");
+  expect(result.afterSecond).toContain("#111");
   expect(result.rolledOk).toBe(false);
-  expect(result.afterRollback).toContain("#222");
+  expect(result.afterRollback).toContain("#111");
   expect(result.styleCount).toBe(1);
 });
 
@@ -443,6 +444,9 @@ test("Chromium computed styles of accepted typed CSS stay in bounds", async ({ p
       if (item.probe.attr === "id") el.id = item.probe.value;
       else el.className = item.probe.value;
       host.append(el);
+      // Grammar-accepted colours still need a nondecreasing rendered baseline.
+      const color = (item.rules as { declarations: { property: string; value: string | number }[] }[]).flatMap(rule => rule.declarations).find(d => d.property === "color");
+      if (color) el.style.color = String(color.value);
       const applied = runtime.applyPatchSpec({
         id: `css-${item.name}`,
         version: 0,
@@ -1331,8 +1335,8 @@ test("R9 W2 Chromium promote gates reject hidden/inert/empty/contenteditable", a
        <div inert><div id="inert" style="cursor:pointer">Go</div></div>
        <div id="ce" contenteditable="true" style="cursor:pointer">Go</div>
        <div id="empty" style="cursor:pointer"></div>
-       <div id="ok" style="cursor:pointer">Go</div>
-       <div id="neg" tabindex="-1" style="cursor:pointer">Go</div>`,
+       <div id="ok" onclick="void 0" style="cursor:pointer">Go</div>
+       <div id="neg" tabindex="-1" onclick="void 0" style="cursor:pointer">Go</div>`,
     );
     const hid = runtime.applyPatchSpec({
       id: "hid",
@@ -2272,6 +2276,7 @@ test("R12 W5 Chromium attribution keeps focus, disclosure, and scroll", async ({
     host.style.cssText =
       "cursor:pointer;color:#111;background:#fff;padding:12px;outline:3px solid #38bdf8";
     host.textContent = "Pay now";
+    host.addEventListener("click", () => {});
     const tr = document.createElement("button");
     tr.id = "tr";
     tr.type = "button";
@@ -2680,12 +2685,12 @@ test("R14 smooth scroll to top is not cancelled by colour-fight attribution", as
       a.className = "r14-link";
       a.href = `#x${i}`;
       a.textContent = `Link ${i + 1}`;
-      a.style.cssText = "display:block;color:#111;background:#fff";
+      a.style.cssText = "display:block;color:#111;background:#fff;min-height:44px";
       wrap.append(a);
     }
     document.body.append(wrap);
     document.documentElement.style.scrollBehavior = "smooth";
-    runtime.applyPatchSpec({
+    const applied = runtime.applyPatchSpec({
       id: "r14-smooth",
       version: 0,
       ops: [
@@ -2700,6 +2705,7 @@ test("R14 smooth scroll to top is not cancelled by colour-fight attribution", as
         },
       ],
     });
+    if (!applied.ok) throw new Error(JSON.stringify(applied));
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
     return runtime.getRuntimeStats().undos;
   });

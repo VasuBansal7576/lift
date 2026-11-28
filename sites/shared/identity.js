@@ -1,3 +1,5 @@
+import "../../runtime/activation-observer.js";
+
 /** First-party visitor id. Bot override requires lift_bot=1 and is not persisted. */
 
 export const IDENTITY_COOKIE = "lift_vid";

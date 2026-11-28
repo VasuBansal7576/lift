@@ -208,33 +208,19 @@ export function fallbackOps(
         "Page language missing: no explicit language evidence; model or owner required.",
       );
   }
+  let keyboardRepairs = 0;
   for (const e of scan.elements) {
     // A non-native click target can become a named control only with explicit
     // author intent. The runtime still rejects structural/interactive hosts.
-    if (
-      c.rules.keyboard &&
-      e.hasClickHandler &&
-      ["span", "div"].includes(e.tag) &&
-      !e.role &&
-      e.title.trim() &&
-      e.title.length <= 100 &&
-      e.text.length <= 25
-    ) {
+    if (c.rules.keyboard && e.named && e.activationHandler &&
+        keyboardRepairs < c.keyboardRepairLimit && ["span", "div"].includes(e.tag) &&
+        !e.role && e.title.trim() && e.title.length <= 100 && e.text.length <= 25) {
       const title = e.title.trim();
-      const name =
-        e.text.trim() && !title.includes(e.text.trim())
-          ? title + " " + e.text.trim()
-          : title;
-      attr(
-        e.selector,
-        "aria-label",
-        name,
-        "author title and visible text",
-        false,
-      );
+      const name = e.text.trim() && !title.includes(e.text.trim()) ? title + " " + e.text.trim() : title;
+      attr(e.selector, "aria-label", name, "author title and visible text", false);
       ops.push({ op: "promoteToControl", selector: e.selector, as: "button" });
+      keyboardRepairs++;
     }
-
     if (
       !e.named &&
       (e.input || ["button", "a"].includes(e.tag)) &&
@@ -264,6 +250,12 @@ export function fallbackOps(
           `${e.selector}: no meaningful label context or destination`,
         );
     }
+    if (c.rules.alt && e.redundantAlt)
+      attr(e.selector, "alt", "", "decorative: exact duplicate of visible same-link text");
+    if (c.rules.labels && e.mainCandidate)
+      attr(e.selector, "role", "main", "unique heading and majority of page text in an unlandmarked container");
+    if (c.rules.keyboard && e.hiddenFocusable)
+      attr(e.selector, "aria-hidden", "false", "visible native focusable control hidden from accessibility tree");
     if (e.image && e.alt === null && c.rules.alt) {
       const name = imageName(e, c);
       if (name) attr(e.selector, "alt", name.value, name.source, name.review);
@@ -272,7 +264,8 @@ export function fallbackOps(
           `${e.selector}: needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence`,
         );
     }
-    if (e.css && e.background && e.text && c.rules.contrast) {
+    if (e.css && e.background && e.text && c.rules.contrast &&
+      (!e.failedRules || e.failedRules.includes("color-contrast"))) {
       const color = improveContrast(e.color, e.background, c.contrastRatio);
       if (color)
         ops.push({
@@ -353,15 +346,27 @@ export function fallbackOps(
         ],
       });
     if (
-      c.rules.keyboard &&
+      c.rules.keyboard && e.named && e.activationHandler &&
+      !ops.some(o => o.op === "promoteToControl" && o.selector === e.selector) &&
+      keyboardRepairs < c.keyboardRepairLimit &&
       ["div", "span"].includes(e.tag) &&
-      ["button", "link"].includes(e.role) &&
+      (!e.role || ["button", "link"].includes(e.role)) &&
       e.tabIndex < 0
     )
-      ops.push(
-        { op: "makeFocusable", selector: e.selector },
-        { op: "bindEnterToClick", selector: e.selector },
-      );
+      { ops.push({ op: "promoteToControl", selector: e.selector, as: e.role === "link" ? "link" : "button" });
+        keyboardRepairs++; }
   }
   return { ops, pending, evidence };
+}
+
+/** Keep synthesized names coupled to their promotion at every consumer's budget boundary. */
+export function limitRepairOps(ops: PatchOp[], limit: number, pending: string[] = []): PatchOp[] {
+  const selected = ops.slice(0, limit);
+  return selected.filter(op => {
+    if (op.op !== "setAttribute" || !["aria-label", "aria-labelledby"].includes(op.name)) return true;
+    const paired = ops.some(other => other.op === "promoteToControl" && other.selector === op.selector);
+    const retained = selected.some(other => other.op === "promoteToControl" && other.selector === op.selector);
+    if (paired && !retained) pending.push(`${op.selector}: name/promotion pair exceeds patch budget; both withheld`);
+    return !paired || retained;
+  });
 }

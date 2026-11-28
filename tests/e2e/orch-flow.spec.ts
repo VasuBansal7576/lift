@@ -46,7 +46,8 @@ test("full orchestrator flow against self-hosted Flagsmith", async () => {
     const gen = state.generations[0];
     expect(gen.rejected.some((item) => item.specId.includes("bad-contrast"))).toBe(true);
     const hostile = gen.rejected.find((item) => item.specId.includes("bad-contrast"));
-    expect(hostile?.reason).toMatch(/added axe rules|nodes increased/i);
+    expect(hostile?.apply.ok).toBe(false);
+    expect(hostile?.reason).toMatch(/runtime backstop:.*contrast/i);
     expect(gen.passed.length).toBeGreaterThan(0);
     expect(gen.flag?.flagName.startsWith("lift_orch_")).toBe(true);
     expect(gen.flag?.flagId).toBeGreaterThan(0);

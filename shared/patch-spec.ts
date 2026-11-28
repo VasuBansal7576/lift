@@ -10,19 +10,9 @@ import {
 
 export const PATCH_SPEC_VERSION = 0 as const;
 
-export const PATCH_OPS = [
-  "setAttribute",
-  "setText",
-  "injectCSS",
-  "wrapLabel",
-  "makeFocusable",
-  "bindEnterToClick",
-  "promoteToControl",
-  "insertHTML",
-  "toggleDisclosure",
-] as const;
+export { PATCH_OPS } from "../runtime/patch-rules.js";
 
-export type PatchOpName = (typeof PATCH_OPS)[number];
+export type PatchOpName = PatchOp["op"];
 
 export const AXE_GATE_RULES = ["label", "button-name", "color-contrast"] as const;
 export type AxeGateRule = (typeof AXE_GATE_RULES)[number];

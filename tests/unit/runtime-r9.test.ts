@@ -169,13 +169,14 @@ describe("R9 W2 promoteToControl gates", () => {
     expect(parsed.ok).toBe(false);
   });
 
-  it("accepts cursor:pointer, onclick, or a click listener, and rejects a bare host", () => {
+  it("requires onclick or an observed click listener, and rejects cursor-only and bare hosts", () => {
     document.body.innerHTML = `
       <div id="cursor" style="cursor:pointer">Go</div>
       <div id="onclick" onclick="void 0">Go</div>
       <div id="listen">Go</div>
       <div id="bare">Go</div>
     `;
+    document.getElementById("onclick")!.onclick = () => {};
     document.getElementById("listen")?.addEventListener("click", () => {});
     expect(
       applyPatchSpec({
@@ -183,7 +184,7 @@ describe("R9 W2 promoteToControl gates", () => {
         version: 0,
         ops: [{ op: "promoteToControl", selector: "#cursor", as: "button" }],
       }).ok,
-    ).toBe(true);
+    ).toBe(false);
     expect(
       applyPatchSpec({
         id: "o",

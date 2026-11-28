@@ -51,7 +51,10 @@ function renderLog(events) {
     const agent = document.createElement("span");
     agent.className = "agent";
     setText(agent, event.agent);
-    li.append(agent, document.createTextNode(` ${event.kind} — ${event.message}`));
+    li.append(
+      agent,
+      document.createTextNode(` ${event.kind} — ${event.message}`),
+    );
     logEl.append(li);
   }
   logEl.scrollTop = logEl.scrollHeight;
@@ -69,7 +72,9 @@ function renderVariants(state) {
   for (const row of rows) {
     const tr = document.createElement("tr");
     const spec = document.createElement("td");
-    const specId = SPEC_ID_RE.test(row.specId || "") ? row.specId : "(invalid spec id)";
+    const specId = SPEC_ID_RE.test(row.specId || "")
+      ? row.specId
+      : "(invalid spec id)";
     setText(spec, specId);
     const gate = document.createElement("td");
     const pill = document.createElement("span");
@@ -90,17 +95,32 @@ function renderVariants(state) {
 function renderResults(state) {
   const rec = state.recommendation || lastGeneration(state)?.recommendation;
   const flag = state.flag || lastGeneration(state)?.flag;
-  setText(document.getElementById("flag-id"), flag ? `${flag.flagName} (#${flag.flagId})` : "—");
-  setText(document.getElementById("exp-id"), flag ? String(flag.experimentId) : "—");
-  setText(document.getElementById("metric-id"), flag ? String(flag.metricId) : "—");
+  setText(
+    document.getElementById("flag-id"),
+    flag ? `${flag.flagName} (#${flag.flagId})` : "—",
+  );
+  setText(
+    document.getElementById("exp-id"),
+    flag ? String(flag.experimentId) : "—",
+  );
+  setText(
+    document.getElementById("metric-id"),
+    flag ? String(flag.metricId) : "—",
+  );
   if (state.timeSaved) {
     const minutes = (state.timeSaved.savedMs / 60000).toFixed(1);
     setText(
       document.getElementById("time-saved"),
-      `${minutes} min vs est. manual 115 min (itemised estimate)`,
+      `${minutes} min vs est. manual ${state.timeSaved.manualEstimateMinutes} min (itemised estimate)`,
     );
   }
   resultsEl.replaceChildren();
+  if (state.phase === "WAITING_FOR_HUMAN_APPROVAL" && flag?.experimentId) {
+    const link = document.createElement("a");
+    link.href = `/approve/${flag.experimentId}`;
+    setText(link, "Review and approve rollout (TTY required)");
+    resultsEl.append(link);
+  }
   if (!rec) {
     setText(resultsEl, "Waiting for experiment results…");
     return;
@@ -109,7 +129,7 @@ function renderResults(state) {
   if (rec.kind === "winner") {
     setText(
       summary,
-      `Winner ${rec.arm} at ${((rec.chanceToWin || 0) * 100).toFixed(1)}% (threshold ${((rec.threshold || 0) * 100).toFixed(0)}%).`,
+      `Winner ${rec.arm} at ${((rec.chanceToWin || 0) * 100).toFixed(1)}% (threshold ${((rec.threshold || 0) * 100).toFixed(1)}%).`,
     );
   } else {
     setText(summary, rec.reason || "Keep collecting");
@@ -117,8 +137,11 @@ function renderResults(state) {
   resultsEl.append(summary);
   for (const arm of rec.arms || []) {
     const line = document.createElement("p");
-    const pct = Math.round((arm.chanceToWin || 0) * 100);
-    setText(line, `${arm.key} n=${arm.n ?? "—"} sum=${arm.sum ?? "—"} chance_to_win=${pct}%`);
+    const pct = ((arm.chanceToWin || 0) * 100).toFixed(1);
+    setText(
+      line,
+      `${arm.key} n=${arm.n ?? "—"} sum=${arm.sum ?? "—"} chance_to_win=${pct}% · lift=${arm.lift == null ? "—" : (arm.lift * 100).toFixed(1) + "%"} · CI=${arm.ciLow == null || arm.ciHigh == null ? "unreported" : `[${(arm.ciLow * 100).toFixed(1)}%, ${(arm.ciHigh * 100).toFixed(1)}%]`}`,
+    );
     const bar = document.createElement("div");
     bar.className = "bar";
     const span = document.createElement("span");
@@ -128,6 +151,56 @@ function renderResults(state) {
   }
 }
 
+function renderEvolution(state) {
+  setText(
+    document.getElementById("evolution-prompt"),
+    `${state.review ? "Evidence review of recorded run · " : ""}${state.prompt || state.evolution?.config?.prompt || ""}`,
+  );
+  const grid = document.getElementById("population-grid");
+  grid.replaceChildren();
+  const gen = lastGeneration(state);
+  for (const row of gen?.gated || []) {
+    const figure = document.createElement("figure");
+    figure.className = row.passed ? "candidate pass" : "candidate reject";
+    const image = document.createElement("img");
+    image.src = `/screenshots/g${gen.generation}/${row.specId}.png`;
+    image.alt = `Served ${row.specId}`;
+    image.loading = "lazy";
+    image.onerror = () => {
+      image.hidden = true;
+    };
+    const caption = document.createElement("figcaption");
+    setText(
+      caption,
+      `${row.specId} · ${row.passed ? "PASS" : "KILLED"} · ${row.lineage?.source || row.kind} — ${row.title}${row.apply?.ok === false ? " · original retained (runtime rejected patch)" : ""}`,
+    );
+    figure.append(image, caption);
+    grid.append(figure);
+  }
+  const lineage = document.getElementById("lineage");
+  lineage.replaceChildren();
+  for (const generation of state.generations || []) {
+    const section = document.createElement("article");
+    const title = document.createElement("h3");
+    setText(
+      title,
+      `Generation ${generation.generation} · control ${generation.controlSpec?.id || "original page"}`,
+    );
+    section.append(title);
+    const list = document.createElement("ul");
+    for (const candidate of generation.candidates || []) {
+      const item = document.createElement("li");
+      const parents = candidate.lineage?.parents || [];
+      setText(
+        item,
+        `${parents.join(" + ") || "prompt"} → ${candidate.spec.id} · ${candidate.lineage?.source || candidate.kind}${candidate.lineage?.crossover ? " · crossover" : ""}${candidate.lineage?.mutated ? " · mutation" : ""}`,
+      );
+      list.append(item);
+    }
+    section.append(list);
+    lineage.append(section);
+  }
+}
 function render(state) {
   const phase = state.phase || "idle";
   setText(phaseEl, `phase: ${phase}`);
@@ -136,6 +209,7 @@ function render(state) {
   renderLog(state.events || []);
   renderVariants(state);
   renderResults(state);
+  renderEvolution(state);
 }
 
 async function poll() {

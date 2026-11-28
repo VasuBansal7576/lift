@@ -1,12 +1,14 @@
 # Lift orchestrator (Track 2)
 
+For the configurable Gemini population, six measured personas and multi-generation crossover loop, see [Accessibility-gated evolution](evolution.md). `npm run eval:evolution -- --config <json> --targets <json>` is the hill-climbing entry point. The commands below describe the original compatible orchestrator.
+
 The Lift bot is the conductor. It coordinates typed agents with a terminal event log and a local timeline at `http://127.0.0.1:4177/`.
 
 The **Flag agent** is the only role that creates Flagsmith resources (multivariate flag, conversion metric, experiment) and later completes/pauses them. The mutator is a **deterministic template mutator; LLM path available with a key**.
 
 Dry-run is the default. `--apply` mutates self-hosted Flagsmith. Rollout happens only on a second invocation with `--approve <experimentId>` **and** a TTY prompt where someone types `APPROVE <id>`. There is no non-interactive production bypass. At approve time the conductor re-fetches Flagsmith `/results` and re-checks `chance_to_win`; it does not trust `run-state.json`. Proof recordings type that phrase with the recording harness standing in for the human approver (disclosed on screen and in `recordings/t1-t2/README.md`).
 
-Flag names must use the `lift_orch_` prefix. Features carry the description marker `Lift orchestrator gated accessibility variants`. Foreign flags are refused. `--cleanup` deletes only prefix+marker flags.
+Flag names must use the `lift_orch_` prefix. Features carry the description marker `Lift orchestrator gated accessibility variants`. Foreign flags are refused. `--cleanup` archives only prefix+marker flags; unsupported archive endpoints leave history intact.
 
 ## Agents
 
@@ -26,7 +28,7 @@ npm run orch                 # dry-run: scan, mutate, gate, pause
 npm run orch -- --apply      # also create flag/metric/experiment and send traffic
 npm run orch -- --approve 12 # TTY: type APPROVE 12 to roll out
 npm run orch -- --results 12 # print live analyst decision for experiment 12
-npm run orch -- --cleanup    # delete lift_orch_ flags with the orch marker
+npm run orch -- --cleanup    # archive lift_orch_ flags with the orch marker
 npm run orch -- --generations 2 --apply   # L2: pause gen-1, champion becomes control
 npm run orch -- --from-generation 2 --generations 2 --apply  # resume gen-2 from run-state.json
 npm run orch:selfhost        # official compose in a scratch dir, image 2.295.2

@@ -1,0 +1,24 @@
+{
+  "score": 0.722984562607204,
+  "metrics": {
+    "bestArmLiftVsControl": 0.722984562607204,
+    "liftReferenceExperimentId": 1739,
+    "acceptedChampionLift": 0.722984562607204,
+    "gateKillRate": 0.38461538461538464,
+    "generationsToPlateau": 3,
+    "llmCalls": 5,
+    "llmCacheHits": 0,
+    "flagsmithRequestsScope": "resume invocation only",
+    "flagsmithRequests": 4,
+    "stopReason": "plateau-no-demonstrated-improvement",
+    "simulated": true,
+    "mutatorSources": [
+      "template-fallback",
+      "gate-self-test",
+      "gemini",
+      "inherited"
+    ],
+    "phase": "WAITING_FOR_HUMAN_APPROVAL",
+    "experimentId": 1739
+  }
+}

@@ -1,5 +1,10 @@
 import type { EventLog } from "../log.ts";
-import type { AnalystRecommendation, FlagSetup, FlagVariantRecord, OrchOptions } from "../types.ts";
+import type {
+  AnalystRecommendation,
+  FlagSetup,
+  FlagVariantRecord,
+  OrchOptions,
+} from "../types.ts";
 import { FlagsmithHttp } from "../flagsmith/http.ts";
 import { listResults } from "../flagsmith/http.ts";
 
@@ -25,19 +30,23 @@ export function completeBody(
   return { rollout_decision: "variant", rollout_variant: option.optionId };
 }
 
-export function pickEnvDefaultFeatureState<T extends { identity?: unknown; feature_segment?: unknown }>(
-  states: T[],
-): T {
-  const found = states.find((state) => state.identity == null && state.feature_segment == null);
+export function pickEnvDefaultFeatureState<
+  T extends { identity?: unknown; feature_segment?: unknown },
+>(states: T[]): T {
+  const found = states.find(
+    (state) => state.identity == null && state.feature_segment == null,
+  );
   if (!found) {
-    throw new Error("No environment-default featurestate (identity==null && feature_segment==null)");
+    throw new Error(
+      "No environment-default featurestate (identity==null && feature_segment==null)",
+    );
   }
   return found;
 }
 
-export function optionIdOf(
-  row: { multivariate_feature_option: number | { id: number } },
-): number {
+export function optionIdOf(row: {
+  multivariate_feature_option: number | { id: number };
+}): number {
   return typeof row.multivariate_feature_option === "number"
     ? row.multivariate_feature_option
     : row.multivariate_feature_option.id;
@@ -50,10 +59,15 @@ export function winnerAllocations(
     percentage_allocation: number;
   }>,
   winnerOptionId: number | undefined,
-): Array<{ id?: number; multivariate_feature_option: number; percentage_allocation: number }> {
+): Array<{
+  id?: number;
+  multivariate_feature_option: number;
+  percentage_allocation: number;
+}> {
   return rows.map((row) => {
     const optionId = optionIdOf(row);
-    const isWinner = winnerOptionId !== undefined && optionId === winnerOptionId;
+    const isWinner =
+      winnerOptionId !== undefined && optionId === winnerOptionId;
     return {
       id: row.id,
       multivariate_feature_option: optionId,
@@ -71,10 +85,13 @@ export function allocationsAreWinner(
   winnerOptionId: number | undefined,
 ): boolean {
   if (winnerOptionId === undefined || rows.length === 0) return false;
-  return rows.every((row) => {
-    const want = optionIdOf(row) === winnerOptionId ? 100 : 0;
-    return Math.abs(row.percentage_allocation - want) < 0.51;
-  });
+  return (
+    rows.some((row) => optionIdOf(row) === winnerOptionId) &&
+    rows.every((row) => {
+      const want = optionIdOf(row) === winnerOptionId ? 100 : 0;
+      return Math.abs(row.percentage_allocation - want) < 1e-6;
+    })
+  );
 }
 
 /** Control win: every multivariate option is at 0% (environment default is the control value). */
@@ -84,7 +101,7 @@ export function allocationsAreControl(
   }>,
 ): boolean {
   if (rows.length === 0) return true;
-  return rows.every((row) => Math.abs(row.percentage_allocation) < 0.51);
+  return rows.every((row) => Math.abs(row.percentage_allocation) < 1e-6);
 }
 
 export function isControlWinner(arm: string, controlKey: string): boolean {
@@ -101,18 +118,29 @@ export async function runRollout(
     token: opts.adminToken,
   }),
 ): Promise<RolloutResult> {
-  log.emit("rollout", "start", "Complete experiment and roll the winning arm to 100%");
+  log.emit(
+    "rollout",
+    "start",
+    "Complete experiment and roll the winning arm to 100%",
+  );
   if (recommendation.kind !== "winner") {
     throw new Error("Refusing to roll out without a winner (keep collecting).");
   }
   if (!opts.environmentKey) {
-    throw new Error("FLAGSMITH_ENVIRONMENT_KEY is required to complete the experiment");
+    throw new Error(
+      "FLAGSMITH_ENVIRONMENT_KEY is required to complete the experiment",
+    );
   }
   const body = completeBody(recommendation.arm, flag.controlKey, flag.variants);
-  await http.post(`/environments/${opts.environmentKey}/experiments/${flag.experimentId}/complete/`, body);
+  await http.post(
+    `/environments/${opts.environmentKey}/experiments/${flag.experimentId}/complete/`,
+    body,
+  );
 
   const cleaned: string[] = [];
-  const winnerOption = flag.variants.find((item) => item.key === recommendation.arm);
+  const winnerOption = flag.variants.find(
+    (item) => item.key === recommendation.arm,
+  );
   const { data: states } = await http.get<unknown>(
     `/environments/${opts.environmentKey}/featurestates/?feature=${flag.flagId}`,
   );
@@ -137,7 +165,10 @@ export async function runRollout(
     : allocationsAreWinner(current, winnerOptionId);
 
   if (!allocationsMatch) {
-    const mv = winnerAllocations(current, controlWon ? undefined : winnerOptionId);
+    const mv = winnerAllocations(
+      current,
+      controlWon ? undefined : winnerOptionId,
+    );
     // Do not send feature_state_value: Flagsmith 2.295.2 complete() already
     // rolls the winner, and a typed/string value 500s the env-default PATCH.
     try {
@@ -161,14 +192,28 @@ export async function runRollout(
         ? allocationsAreControl(current)
         : allocationsAreWinner(current, winnerOptionId);
       if (!recovered) {
-        throw err instanceof Error ? err : new Error("Failed to set environment-default winner allocations");
+        throw err instanceof Error
+          ? err
+          : new Error("Failed to set environment-default winner allocations");
       }
-      log.emit("rollout", "warn", "PATCH skipped after complete(): allocations already match the winner");
+      log.emit(
+        "rollout",
+        "warn",
+        "PATCH skipped after complete(): allocations already match the winner",
+      );
     }
   } else if (controlWon) {
-    log.emit("rollout", "info", "Control won; all variant allocations are 0%; skipping featurestate PATCH");
+    log.emit(
+      "rollout",
+      "info",
+      "Control won; all variant allocations are 0%; skipping featurestate PATCH",
+    );
   } else {
-    log.emit("rollout", "info", "complete() already set winner to 100/0; skipping featurestate PATCH");
+    log.emit(
+      "rollout",
+      "info",
+      "complete() already set winner to 100/0; skipping featurestate PATCH",
+    );
   }
 
   const { data: verifiedRaw } = await http.get<unknown>(
@@ -184,20 +229,30 @@ export async function runRollout(
   const verifiedRows = verified.multivariate_feature_state_values ?? [];
   if (controlWon) {
     if (!allocationsAreControl(verifiedRows)) {
-      throw new Error(`Control won but variant allocations are not all 0% on the environment-default featurestate`);
+      throw new Error(
+        `Control won but variant allocations are not all 0% on the environment-default featurestate`,
+      );
     }
   } else if (!allocationsAreWinner(verifiedRows, winnerOptionId)) {
-    throw new Error(`Winner ${recommendation.arm} is not at 100% on the environment-default featurestate`);
+    throw new Error(
+      `Winner ${recommendation.arm} is not at 100% on the environment-default featurestate`,
+    );
   }
 
   if (opts.projectId) {
     for (const variant of flag.variants) {
       if (variant.key === recommendation.arm) continue;
       try {
-        await http.delete(`/projects/${opts.projectId}/features/${flag.flagId}/mv-options/${variant.optionId}/`);
+        await http.delete(
+          `/projects/${opts.projectId}/features/${flag.flagId}/mv-options/${variant.optionId}/`,
+        );
         cleaned.push(variant.key);
       } catch {
-        log.emit("rollout", "warn", `Could not delete losing variant ${variant.key}; left at 0%`);
+        log.emit(
+          "rollout",
+          "warn",
+          `Could not delete losing variant ${variant.key}; left at 0%`,
+        );
       }
     }
   }
@@ -218,4 +273,43 @@ export async function runRollout(
     experimentId: flag.experimentId,
     cleaned,
   };
+}
+
+/** Read the actual environment allocation, independently of statistical leaders. */
+export async function readRolledOutArm(
+  opts: OrchOptions,
+  flag: FlagSetup,
+  http: FlagsmithHttp,
+): Promise<string | null> {
+  const { data } = await http.get<unknown>(
+    `/environments/${opts.environmentKey}/featurestates/?feature=${flag.flagId}`,
+  );
+  const state = pickEnvDefaultFeatureState(
+    listResults<{
+      identity?: unknown;
+      feature_segment?: unknown;
+      feature_state_value?: unknown;
+      multivariate_feature_state_values?: Array<{
+        multivariate_feature_option: number | { id: number };
+        percentage_allocation: number;
+      }>;
+    }>(data),
+  );
+  const rows = state.multivariate_feature_state_values ?? [];
+  if (allocationsAreControl(rows)) {
+    const value =
+      typeof state.feature_state_value === "object" &&
+      state.feature_state_value &&
+      "value" in state.feature_state_value
+        ? (state.feature_state_value as { value: unknown }).value
+        : state.feature_state_value;
+    if (value === flag.controlKey) return flag.controlKey;
+    if (typeof value === "string" && flag.variants.some((v) => v.key === value))
+      return value;
+    return null;
+  }
+  const winner = flag.variants.find((v) =>
+    allocationsAreWinner(rows, v.optionId),
+  );
+  return winner?.key ?? null;
 }

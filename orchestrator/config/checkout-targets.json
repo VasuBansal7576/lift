@@ -1,0 +1,37 @@
+[
+  {
+    "url": "http://127.0.0.1:4160/checkout/",
+    "task": {
+      "entry": ["#cart-icon"],
+      "fields": [
+        {
+          "selector": "#email",
+          "value": "ada@example.test"
+        },
+        {
+          "selector": "#card-name",
+          "value": "Ada"
+        },
+        {
+          "selector": "#card-number",
+          "value": "4242424242424242"
+        },
+        {
+          "selector": "#card-exp",
+          "value": "12/28"
+        },
+        {
+          "selector": "#card-cvc",
+          "value": "123"
+        },
+        {
+          "selector": "#terms",
+          "value": "",
+          "check": true
+        }
+      ],
+      "submit": "#place-order",
+      "success": "#confirmation"
+    }
+  }
+]

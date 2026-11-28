@@ -77,7 +77,8 @@ export interface ScanResult {
   axe: AxeSummary;
 }
 
-export type CandidateKind = "template" | "llm" | "canary-reject" | "generation-2";
+export type CandidateKind =
+  "template" | "llm" | "canary-reject" | "generation-2";
 
 export interface CandidateSpec {
   spec: PatchSpec;
@@ -126,7 +127,7 @@ export interface FlagSetup {
 
 export interface TrafficVisit {
   identity: string;
-  persona: Persona;
+  persona: Persona | import("./evolution/config.ts").EvolutionPersona;
   variant: string;
   converted: boolean;
   reason: string;
@@ -140,6 +141,8 @@ export interface ArmChance {
   n: number | null;
   sum: number | null;
   lift: number | null;
+  ciLow?: number | null;
+  ciHigh?: number | null;
 }
 
 export type AnalystRecommendation =
@@ -172,6 +175,13 @@ export interface GenerationRecord {
   flag?: FlagSetup;
   visits?: TrafficVisit[];
   recommendation?: AnalystRecommendation;
+  selection?: {
+    parents: string[];
+    killed: string[];
+    unselected: string[];
+    arms: ArmChance[];
+    improvement: number | null;
+  };
 }
 
 export interface TimeSaved {
@@ -223,6 +233,10 @@ export interface OrchOptions {
   serverKey: string;
   adminToken: string;
   projectId: string;
+  evolutionGeneration?: number;
+  evolution?: import("./evolution/config.ts").EvolutionConfig;
+  task?: import("./evolution/config.ts").TaskContract;
+  requestCounter?: { count: number };
   organisationId: string;
   environmentId: string;
 }

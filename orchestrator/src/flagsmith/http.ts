@@ -22,6 +22,7 @@ export type FetchLike = (
 ) => Promise<{ status: number; text: () => Promise<string> }>;
 
 export class FlagsmithHttp {
+  static requestCount = 0;
   constructor(
     private readonly opts: {
       baseUrl: string;
@@ -36,7 +37,12 @@ export class FlagsmithHttp {
     return `${base}${suffix}`;
   }
 
-  async request<T>(method: string, path: string, body?: unknown): Promise<{ status: number; data: T }> {
+  async request<T>(
+    method: string,
+    path: string,
+    body?: unknown,
+  ): Promise<{ status: number; data: T }> {
+    FlagsmithHttp.requestCount += 1;
     const fetchImpl = this.opts.fetch ?? (globalThis.fetch as FetchLike);
     const res = await fetchImpl(this.url(path), {
       method,

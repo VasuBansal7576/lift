@@ -7,15 +7,30 @@ import {
   genFlagName,
   isOrchDescription,
 } from "../names.ts";
-import type { FlagSetup, FlagVariantRecord, GateResult, OrchOptions } from "../types.ts";
-import { FlagsmithHttp, FlagsmithHttpError, listResults } from "../flagsmith/http.ts";
-import { flagsmithEnv, tryCliJson, type RunCli, runFlagsmithCli } from "../flagsmith/cli.ts";
+import type {
+  FlagSetup,
+  FlagVariantRecord,
+  GateResult,
+  OrchOptions,
+} from "../types.ts";
+import {
+  FlagsmithHttp,
+  FlagsmithHttpError,
+  listResults,
+} from "../flagsmith/http.ts";
+import {
+  flagsmithEnv,
+  tryCliJson,
+  type RunCli,
+  runFlagsmithCli,
+} from "../flagsmith/cli.ts";
 
 export interface FeatureRecord {
   id: number;
   name: string;
   type?: string;
   description?: string | null;
+  is_archived?: boolean;
   multivariate_options?: Array<{
     id: number;
     string_value?: string | null;
@@ -35,6 +50,7 @@ export interface ExperimentRecord {
   name: string;
   status: string;
   feature?: number | { id: number };
+  metrics?: Array<{ metric: number | { id: number } }>;
 }
 
 function equalWeights(variantCount: number): number {
@@ -46,16 +62,23 @@ function featureIdOf(exp: ExperimentRecord): number | undefined {
 }
 
 function orchDescription(championId?: string): string {
-  const extra = championId ? ` Control = gen-1 champion ${championId}.` : "";
+  const extra = championId ? ` Current champion ${championId}.` : "";
   return `${DESCRIPTION_MARKER}.${extra} Payloads are axe-gated spec ids.`;
 }
 
-export function controlArmLabel(generation: number, championId?: string): string {
-  if (generation >= 2 && championId) return `Control = gen-1 champion ${championId}`;
+export function controlArmLabel(
+  generation: number,
+  championId?: string,
+): string {
+  if (generation >= 2 && championId)
+    return `Control = gen-${generation - 1} champion ${championId}`;
   return "Control";
 }
 
-function dashboardExperimentUrl(opts: OrchOptions, experimentId: number): string {
+function dashboardExperimentUrl(
+  opts: OrchOptions,
+  experimentId: number,
+): string {
   const envSlug = opts.environmentKey || opts.environmentId || opts.projectId;
   return `${opts.dashboardUrl}/project/${opts.projectId}/environment/${envSlug}/experiments/${experimentId}`;
 }
@@ -70,9 +93,13 @@ async function createFeatureHttp(
   const { data: existing } = await http.get<unknown>(
     `/projects/${projectId}/features/?search=${encodeURIComponent(name)}`,
   );
-  const found = listResults<FeatureRecord>(existing).find((item) => item.name === name);
+  const found = listResults<FeatureRecord>(existing).find(
+    (item) => item.name === name,
+  );
   if (found) {
-    const { data: full } = await http.get<FeatureRecord>(`/projects/${projectId}/features/${found.id}/`);
+    const { data: full } = await http.get<FeatureRecord>(
+      `/projects/${projectId}/features/${found.id}/`,
+    );
     if (!isOrchDescription(full.description ?? found.description)) {
       throw new Error(
         `Refusing foreign flag ${name}. Orchestrator only manages ${FLAG_PREFIX}* flags marked "${DESCRIPTION_MARKER}".`,
@@ -82,14 +109,17 @@ async function createFeatureHttp(
       `Stale flag ${name} already exists (id=${found.id}). Use a unique --flag-name or --cleanup.`,
     );
   }
-  const created = await http.post<FeatureRecord>(`/projects/${projectId}/features/`, {
-    name,
-    default_enabled: true,
-    initial_value: controlValue,
-    description,
-    type: "MULTIVARIATE",
-    multivariate_options: [],
-  });
+  const created = await http.post<FeatureRecord>(
+    `/projects/${projectId}/features/`,
+    {
+      name,
+      default_enabled: true,
+      initial_value: controlValue,
+      description,
+      type: "MULTIVARIATE",
+      multivariate_options: [],
+    },
+  );
   return created.data;
 }
 
@@ -100,9 +130,17 @@ async function addVariantHttp(
   key: string,
 ): Promise<{ id: number; key: string }> {
   assertSpecId(key);
-  const { data } = await http.get<unknown>(`/projects/${projectId}/features/${feature.id}/mv-options/`);
-  const options = listResults<{ id: number; string_value?: string | null; key?: string | null }>(data);
-  const existing = options.find((item) => item.key === key || item.string_value === key);
+  const { data } = await http.get<unknown>(
+    `/projects/${projectId}/features/${feature.id}/mv-options/`,
+  );
+  const options = listResults<{
+    id: number;
+    string_value?: string | null;
+    key?: string | null;
+  }>(data);
+  const existing = options.find(
+    (item) => item.key === key || item.string_value === key,
+  );
   if (existing) return { id: existing.id, key };
   const created = await http.post<{ id: number; key?: string }>(
     `/projects/${projectId}/features/${feature.id}/mv-options/`,
@@ -122,16 +160,24 @@ async function ensureMetric(
   envKey: string,
   event: string,
 ): Promise<MetricRecord> {
-  const { data } = await http.get<unknown>(`/environments/${envKey}/experiment-metrics/`);
-  const existing = listResults<MetricRecord>(data).find((item) => item.definition?.event === event);
+  const { data } = await http.get<unknown>(
+    `/environments/${envKey}/experiment-metrics/`,
+  );
+  const existing = listResults<MetricRecord>(data).find(
+    (item) => item.definition?.event === event,
+  );
   if (existing) return existing;
-  const created = await http.post<MetricRecord>(`/environments/${envKey}/experiment-metrics/`, {
-    name: "Checkout completed",
-    description: "Visitor submitted a completed checkout. Simulated traffic is labelled in identity traits.",
-    aggregation: "occurrence",
-    direction: "up",
-    definition: { version: 1, event },
-  });
+  const created = await http.post<MetricRecord>(
+    `/environments/${envKey}/experiment-metrics/`,
+    {
+      name: "Checkout completed",
+      description:
+        "Visitor submitted a completed checkout. Simulated traffic is labelled in identity traits.",
+      aggregation: "occurrence",
+      direction: "up",
+      definition: { version: 1, event },
+    },
+  );
   return created.data;
 }
 
@@ -145,9 +191,15 @@ async function createExperiment(
   hypothesis: string,
   controlValue: string,
 ): Promise<ExperimentRecord> {
-  const { data } = await http.get<unknown>(`/environments/${envKey}/experiments/?q=${encodeURIComponent(flag.name)}`);
+  const { data } = await http.get<unknown>(
+    `/environments/${envKey}/experiments/?q=${encodeURIComponent(flag.name)}`,
+  );
   const existing = listResults<ExperimentRecord>(data).find((exp) => {
-    return featureIdOf(exp) === flag.id && exp.status !== "completed" && exp.status !== "paused";
+    return (
+      featureIdOf(exp) === flag.id &&
+      exp.status !== "completed" &&
+      exp.status !== "paused"
+    );
   });
   if (existing) {
     throw new Error(
@@ -172,15 +224,24 @@ async function createExperiment(
     },
   };
   try {
-    const created = await http.post<ExperimentRecord>(`/environments/${envKey}/experiments/`, payload);
+    const created = await http.post<ExperimentRecord>(
+      `/environments/${envKey}/experiments/`,
+      payload,
+    );
     return created.data;
   } catch (err) {
-    if (err instanceof FlagsmithHttpError && (err.body.includes("unicode") || err.body.includes("string"))) {
+    if (
+      err instanceof FlagsmithHttpError &&
+      (err.body.includes("unicode") || err.body.includes("string"))
+    ) {
       payload.experiment_rollout.feature_state_value = {
         type: "unicode" as unknown as "string",
         value: controlValue,
       };
-      const created = await http.post<ExperimentRecord>(`/environments/${envKey}/experiments/`, payload);
+      const created = await http.post<ExperimentRecord>(
+        `/environments/${envKey}/experiments/`,
+        payload,
+      );
       return created.data;
     }
     throw err;
@@ -192,6 +253,10 @@ export async function startExperiment(
   envKey: string,
   experiment: ExperimentRecord,
 ): Promise<ExperimentRecord> {
+  if (experiment.status === "completed")
+    throw new Error(
+      "Completed experiments cannot restart; create a new generation.",
+    );
   if (experiment.status === "running") return experiment;
   const started = await http.post<ExperimentRecord>(
     `/environments/${envKey}/experiments/${experiment.id}/start/`,
@@ -246,7 +311,11 @@ async function createViaCli(
     env,
   );
   if (!created.ok) {
-    log.emit("flag", "warn", `CLI feature create unavailable; using Admin API (${created.error.slice(0, 160)})`);
+    log.emit(
+      "flag",
+      "warn",
+      `CLI feature create unavailable; using Admin API (${created.error.slice(0, 160)})`,
+    );
     return { usedCli: false };
   }
   let cliVariantMisses = 0;
@@ -274,9 +343,17 @@ async function createViaCli(
     if (!added.ok) cliVariantMisses += 1;
   }
   if (cliVariantMisses > 0) {
-    log.emit("flag", "info", `CLI variant add skipped for ${cliVariantMisses} keys; Admin API filled in`);
+    log.emit(
+      "flag",
+      "info",
+      `CLI variant add skipped for ${cliVariantMisses} keys; Admin API filled in`,
+    );
   }
-  log.emit("flag", "info", `CLI created feature ${flagName} with ${variantKeys.length} keyed variants`);
+  log.emit(
+    "flag",
+    "info",
+    `CLI created feature ${flagName} with ${variantKeys.length} keyed variants`,
+  );
   return { usedCli: true, feature: created.data };
 }
 
@@ -286,7 +363,9 @@ export async function loadFlagSetupFromExperiment(
   http: FlagsmithHttp,
 ): Promise<FlagSetup> {
   if (!opts.environmentKey || !opts.projectId) {
-    throw new Error("FLAGSMITH_ENVIRONMENT_KEY and FLAGSMITH_PROJECT_ID are required to approve");
+    throw new Error(
+      "FLAGSMITH_ENVIRONMENT_KEY and FLAGSMITH_PROJECT_ID are required to approve",
+    );
   }
   const { data: experiment } = await http.get<ExperimentRecord>(
     `/environments/${opts.environmentKey}/experiments/${experimentId}/`,
@@ -295,14 +374,23 @@ export async function loadFlagSetupFromExperiment(
   if (!featureId) {
     throw new Error(`Experiment ${experimentId} has no feature`);
   }
-  const { data: feature } = await http.get<FeatureRecord>(`/projects/${opts.projectId}/features/${featureId}/`);
-  if (!feature.name.startsWith(FLAG_PREFIX) || !isOrchDescription(feature.description)) {
+  const { data: feature } = await http.get<FeatureRecord>(
+    `/projects/${opts.projectId}/features/${featureId}/`,
+  );
+  if (
+    !feature.name.startsWith(FLAG_PREFIX) ||
+    !isOrchDescription(feature.description)
+  ) {
     throw new Error(`Experiment ${experimentId} is not an orchestrator flag`);
   }
   const { data: optionPayload } = await http.get<unknown>(
     `/projects/${opts.projectId}/features/${feature.id}/mv-options/`,
   );
-  const options = listResults<{ id: number; string_value?: string | null; key?: string | null }>(optionPayload);
+  const options = listResults<{
+    id: number;
+    string_value?: string | null;
+    key?: string | null;
+  }>(optionPayload);
   const variants: FlagVariantRecord[] = options.map((option) => {
     const key = option.key || option.string_value || "";
     return { key, specId: key, optionId: option.id, title: key };
@@ -311,7 +399,10 @@ export async function loadFlagSetupFromExperiment(
     dryRun: false,
     flagName: feature.name,
     flagId: feature.id,
-    metricId: 0,
+    metricId:
+      typeof experiment.metrics?.[0]?.metric === "number"
+        ? experiment.metrics[0].metric
+        : (experiment.metrics?.[0]?.metric?.id ?? 0),
     metricEvent: opts.metricEvent,
     experimentId: experiment.id,
     experimentName: experiment.name,
@@ -328,7 +419,9 @@ export async function cleanupOrchFlags(
   http?: FlagsmithHttp,
 ): Promise<string[]> {
   if (!opts.adminToken || !opts.projectId || !opts.environmentKey) {
-    throw new Error("FLAGSMITH_ADMIN_API_TOKEN, FLAGSMITH_PROJECT_ID, and FLAGSMITH_ENVIRONMENT_KEY are required for --cleanup");
+    throw new Error(
+      "FLAGSMITH_ADMIN_API_TOKEN, FLAGSMITH_PROJECT_ID, and FLAGSMITH_ENVIRONMENT_KEY are required for --cleanup",
+    );
   }
   const client =
     http ??
@@ -336,13 +429,23 @@ export async function cleanupOrchFlags(
       baseUrl: opts.adminApiUrl || opts.apiUrl,
       token: opts.adminToken,
     });
-  const { data } = await client.get<unknown>(`/projects/${opts.projectId}/features/`);
-  const features = listResults<FeatureRecord>(data).filter((item) => item.name.startsWith(FLAG_PREFIX));
+  const { data } = await client.get<unknown>(
+    `/projects/${opts.projectId}/features/`,
+  );
+  const features = listResults<FeatureRecord>(data).filter((item) =>
+    item.name.startsWith(FLAG_PREFIX),
+  );
   const removed: string[] = [];
   for (const feature of features) {
-    const { data: full } = await client.get<FeatureRecord>(`/projects/${opts.projectId}/features/${feature.id}/`);
+    const { data: full } = await client.get<FeatureRecord>(
+      `/projects/${opts.projectId}/features/${feature.id}/`,
+    );
     if (!isOrchDescription(full.description ?? feature.description)) {
-      log.emit("flag", "warn", `Skipping ${feature.name} (no orch description marker)`);
+      log.emit(
+        "flag",
+        "warn",
+        `Skipping ${feature.name} (no orch description marker)`,
+      );
       continue;
     }
     try {
@@ -355,16 +458,51 @@ export async function cleanupOrchFlags(
           try {
             await pauseExperiment(client, opts.environmentKey, exp.id, log);
           } catch {
-            log.emit("flag", "warn", `Could not pause experiment ${exp.id} before cleanup`);
+            log.emit(
+              "flag",
+              "warn",
+              `Could not pause experiment ${exp.id} before cleanup`,
+            );
           }
         }
       }
     } catch {
-      log.emit("flag", "warn", `Could not list experiments for ${feature.name}`);
+      log.emit(
+        "flag",
+        "warn",
+        `Could not list experiments for ${feature.name}`,
+      );
     }
-    await client.delete(`/projects/${opts.projectId}/features/${feature.id}/`);
-    removed.push(feature.name);
-    log.emit("flag", "info", `Deleted ${feature.name}`);
+    // Preserve experiment history; unsupported archive APIs are left untouched. No delete fallback.
+    try {
+      if (typeof full.is_archived === "boolean") {
+        await client.patch(
+          `/projects/${opts.projectId}/features/${feature.id}/`,
+          { is_archived: true },
+        );
+        const { data: verified } = await client.get<FeatureRecord>(
+          `/projects/${opts.projectId}/features/${feature.id}/`,
+        );
+        if (verified.is_archived !== true)
+          throw new Error(`Archive was not verified for ${feature.name}`);
+      } else
+        await client.post(
+          `/projects/${opts.projectId}/features/${feature.id}/archive/`,
+        );
+      removed.push(feature.name);
+      log.emit("flag", "info", `Archived ${feature.name}`);
+    } catch (err) {
+      if (
+        !(err instanceof FlagsmithHttpError) ||
+        ![404, 405].includes(err.status)
+      )
+        throw err;
+      log.emit(
+        "flag",
+        "warn",
+        `Archive unsupported for ${feature.name}; retained (not deleted)`,
+      );
+    }
   }
   return removed;
 }
@@ -381,7 +519,11 @@ export async function runFlagAgent(
   assertOrchFlagName(flagName);
   for (const item of passed) assertSpecId(item.specId);
   const variantsPreview = passed.map((item) => item.specId);
-  log.emit("flag", "start", `Multivariate flag ${flagName} variants=${variantsPreview.join(",") || "(none)"}`);
+  log.emit(
+    "flag",
+    "start",
+    `Multivariate flag ${flagName} variants=${variantsPreview.join(",") || "(none)"}`,
+  );
 
   if (!opts.apply) {
     const dry: FlagSetup = {
@@ -402,13 +544,23 @@ export async function runFlagAgent(
       dashboardUrl: opts.dashboardUrl,
       usedCli: false,
     };
-    log.emit("flag", "info", "Dry-run: not mutating Flagsmith. Pass --apply to create the flag, metric, and experiment.");
-    log.emit("flag", "done", `Would create ${flagName} + metric ${opts.metricEvent} + experiment`);
+    log.emit(
+      "flag",
+      "info",
+      "Dry-run: not mutating Flagsmith. Pass --apply to create the flag, metric, and experiment.",
+    );
+    log.emit(
+      "flag",
+      "done",
+      `Would create ${flagName} + metric ${opts.metricEvent} + experiment`,
+    );
     return dry;
   }
 
   if (!opts.adminToken || !opts.projectId || !opts.environmentKey) {
-    throw new Error("FLAGSMITH_ADMIN_API_TOKEN, FLAGSMITH_PROJECT_ID, and FLAGSMITH_ENVIRONMENT_KEY are required for --apply");
+    throw new Error(
+      "FLAGSMITH_ADMIN_API_TOKEN, FLAGSMITH_PROJECT_ID, and FLAGSMITH_ENVIRONMENT_KEY are required for --apply",
+    );
   }
 
   const http =
@@ -446,7 +598,12 @@ export async function runFlagAgent(
 
   const variants: FlagVariantRecord[] = [];
   for (const item of passed) {
-    const option = await addVariantHttp(http, opts.projectId, feature, item.specId);
+    const option = await addVariantHttp(
+      http,
+      opts.projectId,
+      feature,
+      item.specId,
+    );
     variants.push({
       key: item.specId,
       specId: item.specId,
@@ -455,7 +612,11 @@ export async function runFlagAgent(
     });
   }
 
-  const metric = await ensureMetric(http, opts.environmentKey, opts.metricEvent);
+  const metric = await ensureMetric(
+    http,
+    opts.environmentKey,
+    opts.metricEvent,
+  );
   const experimentName =
     generation >= 2
       ? `Lift orch g${generation} ${flagName} (${controlLabel})`
@@ -465,11 +626,7 @@ export async function runFlagAgent(
       ? `${controlLabel}. Challengers compete against that champion. Traffic is simulated.`
       : "Axe-gated accessibility patch specs compete on checkout_completed. Traffic is simulated.";
   if (generation >= 2) {
-    log.emit(
-      "flag",
-      "info",
-      `${controlLabel} (payload key remains "control")`,
-    );
+    log.emit("flag", "info", `${controlLabel} (payload key remains "control")`);
   }
   const experiment = await createExperiment(
     http,
@@ -496,12 +653,17 @@ export async function runFlagAgent(
     dashboardUrl,
     usedCli: cli.usedCli,
   };
-  log.emit("flag", "done", `flag id=${setup.flagId} metric id=${setup.metricId} experiment id=${setup.experimentId}`, {
-    flagId: setup.flagId,
-    metricId: setup.metricId,
-    experimentId: setup.experimentId,
-    usedCli: setup.usedCli,
-    dashboardUrl: setup.dashboardUrl,
-  });
+  log.emit(
+    "flag",
+    "done",
+    `flag id=${setup.flagId} metric id=${setup.metricId} experiment id=${setup.experimentId}`,
+    {
+      flagId: setup.flagId,
+      metricId: setup.metricId,
+      experimentId: setup.experimentId,
+      usedCli: setup.usedCli,
+      dashboardUrl: setup.dashboardUrl,
+    },
+  );
   return setup;
 }

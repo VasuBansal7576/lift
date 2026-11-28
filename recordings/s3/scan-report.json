@@ -1,0 +1,313 @@
+{
+  "at": "2026-11-28T23:35:05.313424+05:30",
+  "sampleFps": 2,
+  "maxOcrProcesses": 2,
+  "frameCount": 72,
+  "results": [
+    {
+      "file": "cloud-completed.png",
+      "hits": []
+    },
+    {
+      "file": "cloud-running.png",
+      "hits": []
+    },
+    {
+      "file": "cloud-allocation.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-gate.png",
+      "hits": []
+    },
+    {
+      "file": "approve.png",
+      "hits": []
+    },
+    {
+      "file": "cloud-analysis.png",
+      "hits": []
+    },
+    {
+      "file": "three-generations.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-ten-drafts.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0006.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0012.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0013.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0007.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0011.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0005.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0039.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0038.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0004.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0010.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0028.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0014.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0001.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0015.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0029.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0003.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0017.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0016.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0002.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0027.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0033.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0032.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0026.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0030.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0024.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0018.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0019.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0025.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0031.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0009.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0035.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0021.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0020.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0034.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0008.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0022.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0036.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0037.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0023.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0044.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0045.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0046.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0042.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0043.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0041.png",
+      "hits": []
+    },
+    {
+      "file": "approve/0040.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0006.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0007.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0005.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0004.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0001.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0003.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0002.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0009.png",
+      "hits": []
+    },
+    {
+      "file": "three-generation-review/0008.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0006.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0007.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0005.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0004.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0001.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0003.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0002.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0009.png",
+      "hits": []
+    },
+    {
+      "file": "gemini-review/0008.png",
+      "hits": []
+    }
+  ],
+  "passed": true,
+  "sha256": {
+    "cloud-completed.png": "04cf9a25df62f9a7c595d2a0676ba264689b708ca75f9111927a39549e753499",
+    "three-generation-review.webm": "d3ef599f1c50a1d63b02a8d9dda8baa1dfd995cfcf43a4f383e4938b9bff90c8",
+    "gemini-review.webm": "d7d06e19585bc6b3c86bffd71c8c8f9e54b2c04f19939ee0932d40f433c1c0ea",
+    "cloud-running.png": "777e663afa53f749649f276bd3e64fa2d9ef1c0aa671b85a3a86d758664b1bee",
+    "cloud-allocation.png": "0c64485baf333c64bb9be1b96f81e21ecb282884e3910e20203b40e295808c5b",
+    "gemini-gate.png": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+    "approve.png": "467c39865ff710619b1dcba587ae617ba39d423bc978a57504b75a995159728e",
+    "score.json": "a7cf213b851b4271385dcbef54f2fe6b58c0f7ac4ca37fb52db8718b2a4ebe2f",
+    "inference-audit.json": "73a98482c8075801a518e790969917d1a3acd32e0186915b9573d26b4de04291",
+    "cloud-analysis.png": "c9245f2662ddc3923fb68c2dc08f5686b4756cee11dbefc1a195e82e240a3c4a",
+    "rollout-api.json": "db3df80208b38037856e1e59fafbc4cd2f9e04523c387cb2cfe55c6c1c7d5a80",
+    "three-generations.png": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+    "gemini-ten-drafts.png": "06c81b09279f55051db01f3d9e685e51e4f34f4db3e0ff174a6c18d01e1c6810",
+    "approve.mp4": "e21f4a01d570aed1c5938a4be41097b83977a7cc5bee818156b0564de199983a"
+  }
+}

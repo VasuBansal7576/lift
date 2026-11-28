@@ -9,7 +9,10 @@ import {
   recommendWinner,
   withheldSmallArms,
 } from "../../orchestrator/src/agents/analyst.ts";
-import { resultsAreReady, resultsIdentityCount } from "../../orchestrator/src/flagsmith/results.ts";
+import {
+  resultsAreReady,
+  resultsIdentityCount,
+} from "../../orchestrator/src/flagsmith/results.ts";
 
 const envelope = {
   results: {
@@ -69,7 +72,7 @@ describe("analyst threshold", () => {
       0.95,
     );
     expect(formatDecisionLine(rec)).toBe(
-      "Flagsmith: 91% | Agent threshold: 95% | Decision: KEEP COLLECTING",
+      "Flagsmith: 91.0% | Agent threshold: 95.0% | Decision: KEEP COLLECTING",
     );
   });
 
@@ -115,7 +118,9 @@ describe("analyst threshold", () => {
       },
     };
     expect(withheldSmallArms(small)).toEqual(["g2-type"]);
-    expect(formatWithheldArms(["g2-type"])).toBe("results withheld (<50/arm): g2-type");
+    expect(formatWithheldArms(["g2-type"])).toBe(
+      "results withheld (<50/arm): g2-type",
+    );
   });
 
   it("reports a completed experiment as rolled out instead of waiting for approval", () => {
@@ -123,17 +128,32 @@ describe("analyst threshold", () => {
       [{ key: "full-v1", chanceToWin: 0.99, n: 200, sum: 180, lift: 0.3 }],
       0.95,
     );
-    expect(describeResultsStatus("completed", rec)).toEqual({
+    expect(describeResultsStatus("completed", rec, "full-v1")).toEqual({
       phase: "complete",
       line: "completed; rolled out full-v1",
     });
-    expect(describeResultsStatus("running", rec).phase).toBe("WAITING_FOR_HUMAN_APPROVAL");
+    expect(describeResultsStatus("completed", rec, "control").line).toBe(
+      "completed; rolled out control",
+    );
+    expect(describeResultsStatus("completed", rec).line).toBe(
+      "completed; rollout allocation unverified",
+    );
+    expect(describeResultsStatus("running", rec).phase).toBe(
+      "WAITING_FOR_HUMAN_APPROVAL",
+    );
   });
 
   it("does not treat stale /results as ready when identity counts have not grown", () => {
     expect(resultsIdentityCount(envelope)).toBe(160);
     expect(resultsAreReady(envelope, 160)).toBe(true);
     expect(resultsAreReady(envelope, 161)).toBe(false);
-    expect(resultsAreReady({ results: { payload: { metrics: [{ variants: {}, inference: {} }] } } }, 0)).toBe(false);
+    expect(
+      resultsAreReady(
+        {
+          results: { payload: { metrics: [{ variants: {}, inference: {} }] } },
+        },
+        0,
+      ),
+    ).toBe(false);
   });
 });

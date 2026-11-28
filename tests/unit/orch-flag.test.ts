@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { DESCRIPTION_MARKER } from "../../orchestrator/src/names.ts";
-import { cleanupOrchFlags, runFlagAgent } from "../../orchestrator/src/agents/flag.ts";
+import {
+  cleanupOrchFlags,
+  runFlagAgent,
+} from "../../orchestrator/src/agents/flag.ts";
 import { EventLog } from "../../orchestrator/src/log.ts";
 import { FlagsmithHttp } from "../../orchestrator/src/flagsmith/http.ts";
 import type { GateResult } from "../../orchestrator/src/types.ts";
@@ -40,7 +43,9 @@ const passed: GateResult[] = [
 function mockFetch() {
   const calls: string[] = [];
   const bodies: string[] = [];
-  const fetchImpl: ConstructorParameters<typeof FlagsmithHttp>[0]["fetch"] = async (url, init) => {
+  const fetchImpl: ConstructorParameters<
+    typeof FlagsmithHttp
+  >[0]["fetch"] = async (url, init) => {
     calls.push(`${init.method} ${url}`);
     if (init.body) bodies.push(init.body);
     expect(init.headers.Authorization).toMatch(/^Api-Key /);
@@ -50,7 +55,10 @@ function mockFetch() {
     });
     if (url.includes("/features/?search=")) return body({ results: [] });
     if (url.endsWith("/features/") && init.method === "POST") {
-      const payload = JSON.parse(init.body ?? "{}") as { name: string; description: string };
+      const payload = JSON.parse(init.body ?? "{}") as {
+        name: string;
+        description: string;
+      };
       expect(payload.name.startsWith("lift_orch_")).toBe(true);
       expect(payload.description).toContain(DESCRIPTION_MARKER);
       return body({
@@ -60,13 +68,19 @@ function mockFetch() {
         multivariate_options: [],
       });
     }
-    if (url.includes("/mv-options/") && init.method === "GET") return body({ results: [] });
+    if (url.includes("/mv-options/") && init.method === "GET")
+      return body({ results: [] });
     if (url.includes("/mv-options/") && init.method === "POST") {
       return body({ id: 22, key: "labels-v1" });
     }
-    if (url.includes("/experiment-metrics/") && init.method === "GET") return body({ results: [] });
+    if (url.includes("/experiment-metrics/") && init.method === "GET")
+      return body({ results: [] });
     if (url.includes("/experiment-metrics/") && init.method === "POST") {
-      return body({ id: 33, name: "Checkout completed", definition: { event: "checkout_completed" } });
+      return body({
+        id: 33,
+        name: "Checkout completed",
+        definition: { event: "checkout_completed" },
+      });
     }
     if (url.includes("/experiments/") && url.includes("start")) {
       return body({ id: 44, name: "exp", status: "running" });
@@ -117,7 +131,9 @@ describe("flag agent", () => {
     expect(setup.experimentId).toBe(44);
     expect(setup.variants[0]?.optionId).toBe(22);
     expect(setup.dashboardUrl).toContain("/environment/envkey/experiments/44");
-    expect(calls.some((line) => line.includes("experiment-metrics"))).toBe(true);
+    expect(calls.some((line) => line.includes("experiment-metrics"))).toBe(
+      true,
+    );
     expect(calls.some((line) => line.includes("/experiments/"))).toBe(true);
     expect(JSON.stringify(calls)).not.toMatch(/admin-token/);
   });
@@ -136,7 +152,11 @@ describe("flag agent", () => {
       championId: "full-v1",
     });
     expect(bodies.join("\n")).toMatch(/Control = gen-1 champion full-v1/);
-    expect(log.events.some((event) => /Control = gen-1 champion full-v1/.test(event.message))).toBe(true);
+    expect(
+      log.events.some((event) =>
+        /Control = gen-1 champion full-v1/.test(event.message),
+      ),
+    ).toBe(true);
   });
 
   it("refuses a foreign flag that lacks the orch description marker", async () => {
@@ -149,13 +169,26 @@ describe("flag agent", () => {
           return {
             status: 200,
             text: async () =>
-              JSON.stringify({ results: [{ id: 9, name: "lift_orch_checkout", description: "not ours" }] }),
+              JSON.stringify({
+                results: [
+                  {
+                    id: 9,
+                    name: "lift_orch_checkout",
+                    description: "not ours",
+                  },
+                ],
+              }),
           };
         }
         if (url.includes("/features/9/") && init.method === "GET") {
           return {
             status: 200,
-            text: async () => JSON.stringify({ id: 9, name: "lift_orch_checkout", description: "not ours" }),
+            text: async () =>
+              JSON.stringify({
+                id: 9,
+                name: "lift_orch_checkout",
+                description: "not ours",
+              }),
           };
         }
         return { status: 404, text: async () => "{}" };
@@ -180,7 +213,13 @@ describe("flag agent", () => {
             status: 200,
             text: async () =>
               JSON.stringify({
-                results: [{ id: 9, name: "lift_orch_checkout", description: DESCRIPTION_MARKER }],
+                results: [
+                  {
+                    id: 9,
+                    name: "lift_orch_checkout",
+                    description: DESCRIPTION_MARKER,
+                  },
+                ],
               }),
           };
         }
@@ -188,7 +227,11 @@ describe("flag agent", () => {
           return {
             status: 200,
             text: async () =>
-              JSON.stringify({ id: 9, name: "lift_orch_checkout", description: DESCRIPTION_MARKER }),
+              JSON.stringify({
+                id: 9,
+                name: "lift_orch_checkout",
+                description: DESCRIPTION_MARKER,
+              }),
           };
         }
         return { status: 404, text: async () => "{}" };
@@ -202,7 +245,7 @@ describe("flag agent", () => {
     ).rejects.toThrow(/stale flag/i);
   });
 
-  it("cleanup only deletes lift_orch_ flags with the orch marker", async () => {
+  it("cleanup only archives lift_orch_ flags with the orch marker", async () => {
     const deleted: string[] = [];
     const http = new FlagsmithHttp({
       baseUrl: "http://127.0.0.1:8000/api/v1/",
@@ -215,7 +258,11 @@ describe("flag agent", () => {
               JSON.stringify({
                 results: [
                   { id: 1, name: "checkout_a11y", description: "prod" },
-                  { id: 2, name: "lift_orch_tmp", description: DESCRIPTION_MARKER },
+                  {
+                    id: 2,
+                    name: "lift_orch_tmp",
+                    description: DESCRIPTION_MARKER,
+                  },
                   { id: 3, name: "lift_orch_foreign", description: "nope" },
                 ],
               }),
@@ -224,21 +271,34 @@ describe("flag agent", () => {
         if (url.includes("/features/2/") && init.method === "GET") {
           return {
             status: 200,
-            text: async () => JSON.stringify({ id: 2, name: "lift_orch_tmp", description: DESCRIPTION_MARKER }),
+            text: async () =>
+              JSON.stringify({
+                id: 2,
+                name: "lift_orch_tmp",
+                description: DESCRIPTION_MARKER,
+              }),
           };
         }
         if (url.includes("/features/3/") && init.method === "GET") {
           return {
             status: 200,
-            text: async () => JSON.stringify({ id: 3, name: "lift_orch_foreign", description: "nope" }),
+            text: async () =>
+              JSON.stringify({
+                id: 3,
+                name: "lift_orch_foreign",
+                description: "nope",
+              }),
           };
         }
-        if (url.includes("/features/2/") && init.method === "DELETE") {
+        if (url.includes("/features/2/archive/") && init.method === "POST") {
           deleted.push("lift_orch_tmp");
           return { status: 204, text: async () => "" };
         }
         if (url.includes("/experiments/")) {
-          return { status: 200, text: async () => JSON.stringify({ results: [] }) };
+          return {
+            status: 200,
+            text: async () => JSON.stringify({ results: [] }),
+          };
         }
         return { status: 404, text: async () => "{}" };
       },
@@ -248,4 +308,39 @@ describe("flag agent", () => {
     expect(removed).toEqual(["lift_orch_tmp"]);
     expect(deleted).toEqual(["lift_orch_tmp"]);
   });
+});
+
+it("archives the modern is_archived field and verifies it without deleting history", async () => {
+  let archived = false;
+  const mutations: string[] = [];
+  const http = new FlagsmithHttp({
+    baseUrl: "http://localhost/api/v1",
+    token: "test",
+    fetch: async (url, init) => {
+      const feature = {
+        id: 2,
+        name: "lift_orch_stale",
+        description: DESCRIPTION_MARKER,
+        is_archived: archived,
+      };
+      const reply = (value: unknown) => ({
+        status: 200,
+        text: async () => JSON.stringify(value),
+      });
+      if (init.method === "PATCH") {
+        mutations.push(init.method);
+        expect(JSON.parse(init.body ?? "{}")).toEqual({ is_archived: true });
+        archived = true;
+        return reply(feature);
+      }
+      if (url.includes("experiments")) return reply({ results: [] });
+      if (url.endsWith("/features/")) return reply({ results: [feature] });
+      if (init.method === "GET") return reply(feature);
+      throw new Error("Unexpected destructive request");
+    },
+  });
+  expect(await cleanupOrchFlags(opts(true), new EventLog(false), http)).toEqual(
+    ["lift_orch_stale"],
+  );
+  expect(mutations).toEqual(["PATCH"]);
 });

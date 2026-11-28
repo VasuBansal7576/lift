@@ -23,12 +23,19 @@ export async function installRuntime(context: BrowserContext) {
 export async function applyRuntime(
   page: Page,
   spec: PatchSpec,
+  options: { trial?: boolean } = {},
 ): Promise<{ ok: boolean; error?: string; ops: unknown[] }> {
   // Playwright's audit context may bypass CSP; the Worker separately honours CSP and fails open.
-  const payload = JSON.stringify({ spec, prefix });
+  const payload = JSON.stringify({
+    spec,
+    prefix,
+    trial: options.trial === true,
+  });
   return page.evaluate(`(async () => {
-    const {spec,prefix} = ${payload};
+    const {spec,prefix,trial} = ${payload};
     const mod = await import(new URL(prefix+'runtime.js',location.origin).href);
-    return mod.applyPatchSpec(spec);
+    const result = mod.applyPatchSpec(spec);
+    if (trial) result.undo?.();
+    return result;
   })()`);
 }

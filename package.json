@@ -55,7 +55,10 @@
     "reach:demo": "tsx scripts/reach-demo.ts",
     "eval:reach": "tsx scripts/reach-eval.ts",
     "eval:fixer": "tsx fixer/cli.ts eval",
-    "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2"
+    "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2",
+    "passport:build": "node passport/build.mjs",
+    "eval:s5": "tsx fixer/cli.ts agent-ready",
+    "s5:proof": "tsx scripts/s5/proof.ts"
   },
   "engines": {
     "node": ">=20"
@@ -80,7 +83,9 @@
     "vitest": "^5.1.2",
     "wrangler": "^4.50.0",
     "yaml": "^2.9.1",
-    "@types/pngjs": "^6.0.5"
+    "@types/pngjs": "^6.0.5",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2"
   },
   "bin": {
     "lift": "lift"

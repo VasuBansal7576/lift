@@ -78,7 +78,10 @@ export interface FixerConfig {
   };
 }
 export type Barrier =
-  "blind_sr" | "low_vision" | "keyboard_motor" | "cognitive";
+  | "blind_sr"
+  | "low_vision"
+  | "keyboard_motor"
+  | "cognitive";
 export interface Finding {
   rule: string;
   selector: string;
@@ -145,6 +148,9 @@ export interface ScanSnapshot {
   title: string;
 }
 export interface SiteResult {
+  agentReadiness?: import("../agent-readiness/tasks.ts").AgentReadyScore & {
+    specDigest: string;
+  };
   url: string;
   finalUrl: string;
   scannedAt: string;

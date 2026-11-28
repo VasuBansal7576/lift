@@ -1,0 +1,367 @@
+import type { PatchOp } from "../shared/patch-spec.ts";
+import { contrastRatio, cssColorToRgb } from "../runtime/css-typed.js";
+import type {
+  ElementEvidence,
+  FixerConfig,
+  ScanSnapshot,
+  PatchEvidence,
+} from "./types.ts";
+// Mixing toward black/white changes lightness/saturation while retaining the RGB hue ordering.
+export function improveContrast(
+  fg: string,
+  bg: string,
+  min: number,
+): string | null {
+  const f = cssColorToRgb(fg),
+    b = cssColorToRgb(bg);
+  if (!f || !b || contrastRatio(f, b) >= min) return null;
+  const options: { color: number[]; distance: number }[] = [];
+  for (const end of [0, 255])
+    for (let step = 1; step <= 100; step++) {
+      const rgb = f.map((x) => Math.round(x + ((end - x) * step) / 100));
+      if (contrastRatio(rgb, b) >= min) {
+        options.push({
+          color: rgb,
+          distance: rgb.reduce((a, x, i) => a + (x - f[i]) ** 2, 0),
+        });
+        break;
+      }
+    }
+  const best = options.sort((a, b) => a.distance - b.distance)[0];
+  return best
+    ? "#" + best.color.map((x) => x.toString(16).padStart(2, "0")).join("")
+    : null;
+}
+function words(raw: string): string | null {
+  const cleaned = raw
+    .replace(/\.[a-z0-9]{2,5}$/i, "")
+    .replace(/(?:^|[_-])(\d{2,}x\d{2,}|[a-f0-9]{12,})(?:[_-]|$)/gi, " ")
+    .replace(/[_-]+/g, " ")
+    .replace(/\b(?:img|image|photo|picture|icon)\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (
+    !cleaned ||
+    cleaned.length > 100 ||
+    !/[a-zA-Z]{3}/.test(cleaned) ||
+    /^(?:DSC|IMG|PXL)?\s*\d+$/i.test(cleaned)
+  )
+    return null;
+  return cleaned;
+}
+export function destinationName(href?: string): string | null {
+  if (!href) return null;
+  try {
+    const u = new URL(href);
+    if (!["http:", "https:", "mailto:", "tel:"].includes(u.protocol))
+      return null;
+    if (u.protocol === "mailto:") return "Send email";
+    if (u.protocol === "tel:") return "Call " + u.pathname;
+    const target = words(
+      decodeURIComponent(
+        u.hash.slice(1) || u.pathname.split("/").filter(Boolean).pop() || "",
+      ),
+    );
+    return target || (u.pathname === "/" ? `${u.hostname} home` : null);
+  } catch {
+    return null;
+  }
+}
+export function contextualName(e: ElementEvidence): string | null {
+  const icon = e.icon?.match(
+    /(?:^|[-_# ])(search|menu|cart|close|next|previous|download|user|home|play|pause|expand|collapse)(?:$|[-_ ])/i,
+  )?.[1];
+  const candidates = [
+    e.title,
+    e.placeholder,
+    icon,
+    e.context,
+    destinationName(e.href),
+    e.input ? words(e.fieldName || "") : null,
+  ];
+  const candidate = candidates.find(
+    (v) => v && v.length >= 2 && v.length <= 120 && !/[<>]/.test(v),
+  );
+  return candidate ? candidate.replace(/\s+/g, " ").trim() : null;
+}
+export function descriptiveWords(text: string, c: FixerConfig): string | null {
+  const banned = new Set(c.altQualityPolicy.genericWords);
+  const tokens = (
+    text
+      .toLowerCase()
+      .replace(/\.[a-z0-9]{2,5}$/i, "")
+      .match(/[\p{L}\p{M}\p{N}]+/gu) || []
+  ).filter(
+    (t) =>
+      !/[\p{N}]/u.test(t) &&
+      t.length >= 3 &&
+      !banned.has(t) &&
+      !/^[a-f0-9]{10,}$/i.test(t),
+  );
+  const nouns = tokens.filter((t) =>
+    c.altQualityPolicy.descriptiveNouns.includes(t),
+  );
+  if (new Set(nouns).size < c.altQualityPolicy.minNouns) return null;
+  return tokens.join(" ");
+}
+export function imageName(
+  e: ElementEvidence,
+  c: FixerConfig,
+): { value: string; source: string; review: boolean } | null {
+  let file = "";
+  try {
+    file = decodeURIComponent(new URL(e.src!).pathname.split("/").pop() || "");
+  } catch {}
+  const explicit = e.role === "presentation" || e.role === "none";
+  const spacer =
+    !e.href &&
+    !e.figcaption &&
+    !e.title &&
+    e.width > 0 &&
+    e.height > 0 &&
+    e.width <= 8 &&
+    e.height <= 8 &&
+    /^(?:spacer|transparent|blank|shim|clear|pixel)(?:[._-]|$)/i.test(file);
+  if (explicit || spacer)
+    return {
+      value: "",
+      source: explicit
+        ? "decorative: explicit presentational role"
+        : "decorative: tiny named spacer with no link/caption",
+      review: !explicit,
+    };
+  if (e.figcaption && descriptiveWords(e.figcaption, c))
+    return { value: e.figcaption, source: "visible figcaption", review: false };
+  if (e.title && descriptiveWords(e.title, c))
+    return { value: e.title, source: "image title", review: false };
+  const purpose = destinationName(e.href);
+  if (purpose)
+    return {
+      value: purpose,
+      source: "functional image link destination",
+      review: true,
+    };
+  const name = descriptiveWords(file, c);
+  if (name)
+    return {
+      value: name,
+      source: "image filename (unverified; owner review required)",
+      review: true,
+    };
+  if (e.context && e.context.length <= 120 && descriptiveWords(e.context, c))
+    return {
+      value: e.context,
+      source: "adjacent visible text (unverified; owner review required)",
+      review: true,
+    };
+  return null;
+}
+export function detectedLanguage(text: string, c: FixerConfig): string | null {
+  if (text.length < 100) return null;
+  const tokens = new Set(text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || []);
+  const ranked = Object.entries(c.languageDetection.lexicons)
+    .map(([lang, words]) => ({
+      lang,
+      score: words.filter((w) => tokens.has(w)).length,
+    }))
+    .sort((a, b) => b.score - a.score);
+  return ranked[0]?.score >= c.languageDetection.minMatches &&
+    ranked[0].score >= (ranked[1]?.score || 0) * c.languageDetection.minMargin
+    ? ranked[0].lang
+    : null;
+}
+export function fallbackOps(
+  scan: ScanSnapshot,
+  c: FixerConfig,
+): { ops: PatchOp[]; pending: string[]; evidence: PatchEvidence[] } {
+  const ops: PatchOp[] = [],
+    pending: string[] = [],
+    evidence: PatchEvidence[] = [];
+  const attr = (
+    selector: string,
+    name: string,
+    value: string,
+    source: string,
+    review = false,
+  ) => {
+    ops.push({ op: "setAttribute", selector, name, value });
+    evidence.push({ selector, attribute: name, value, source, review });
+  };
+  if (!scan.lang && c.rules.lang) {
+    const explicit = scan.languageHint.split(",")[0].trim();
+    const lang =
+      explicit ||
+      detectedLanguage(scan.elements.map((e) => e.text).join(" "), c) ||
+      "";
+    if (/^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(lang))
+      attr(
+        "html",
+        "lang",
+        lang,
+        explicit
+          ? "explicit content-language metadata"
+          : "deterministic page-language word evidence (owner review)",
+        !explicit,
+      );
+    else
+      pending.push(
+        "Page language missing: no explicit language evidence; model or owner required.",
+      );
+  }
+  for (const e of scan.elements) {
+    // A non-native click target can become a named control only with explicit
+    // author intent. The runtime still rejects structural/interactive hosts.
+    if (
+      c.rules.keyboard &&
+      e.hasClickHandler &&
+      ["span", "div"].includes(e.tag) &&
+      !e.role &&
+      e.title.trim() &&
+      e.title.length <= 100 &&
+      e.text.length <= 25
+    ) {
+      const title = e.title.trim();
+      const name =
+        e.text.trim() && !title.includes(e.text.trim())
+          ? title + " " + e.text.trim()
+          : title;
+      attr(
+        e.selector,
+        "aria-label",
+        name,
+        "author title and visible text",
+        false,
+      );
+      ops.push({ op: "promoteToControl", selector: e.selector, as: "button" });
+    }
+
+    if (
+      !e.named &&
+      (e.input || ["button", "a"].includes(e.tag)) &&
+      c.rules.labels
+    ) {
+      const name = contextualName(e);
+      if (name)
+        attr(
+          e.selector,
+          "aria-label",
+          name,
+          e.title
+            ? "author title"
+            : e.placeholder
+              ? "placeholder"
+              : e.icon
+                ? "icon semantics"
+                : e.context
+                  ? "adjacent visible context"
+                  : e.href
+                    ? "link destination"
+                    : "field identifier",
+          !e.title && !e.placeholder,
+        );
+      else
+        pending.push(
+          `${e.selector}: no meaningful label context or destination`,
+        );
+    }
+    if (e.image && e.alt === null && c.rules.alt) {
+      const name = imageName(e, c);
+      if (name) attr(e.selector, "alt", name.value, name.source, name.review);
+      else
+        pending.push(
+          `${e.selector}: needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence`,
+        );
+    }
+    if (e.css && e.background && e.text && c.rules.contrast) {
+      const color = improveContrast(e.color, e.background, c.contrastRatio);
+      if (color)
+        ops.push({
+          op: "injectCSS",
+          rules: [
+            {
+              selector: e.css,
+              declarations: [
+                { property: "color", value: color, important: true },
+              ],
+            },
+          ],
+        });
+    }
+    if (
+      e.css &&
+      c.rules.focus &&
+      scan.findings.some(
+        (f) =>
+          f.rule === "focus-visible-review" &&
+          (f.selector === e.selector ||
+            f.selector === e.tag ||
+            (e.id && f.selector === "#" + e.id)),
+      ) &&
+      (e.tabIndex >= 0 ||
+        ["a", "button", "input", "select", "textarea"].includes(e.tag))
+    ) {
+      const bg = cssColorToRgb(e.background || ""),
+        outside = cssColorToRgb(e.surroundingBackground || "");
+      const options =
+        bg && outside
+          ? Array.from({ length: 256 }, (_, n) => ({
+              n,
+              ratio: Math.min(
+                contrastRatio([n, n, n], bg),
+                contrastRatio([n, n, n], outside),
+              ),
+            })).sort((a, b) => b.ratio - a.ratio)
+          : [];
+      const best = options[0];
+      if (best && best.ratio >= c.focusMinContrast) {
+        const color = "#" + best.n.toString(16).padStart(2, "0").repeat(3);
+        ops.push({
+          op: "injectCSS",
+          rules: [
+            {
+              selector: { ...e.css, state: "focus-visible" },
+              declarations: [
+                { property: "outline-style", value: "solid" },
+                { property: "outline-color", value: color },
+                { property: "outline-width", value: "2px" },
+                { property: "outline-offset", value: "2px" },
+              ],
+            },
+          ],
+        });
+      } else
+        pending.push(
+          `${e.selector}: focus outline needs a human/two-colour source repair; no guarded single colour contrasts against both control and surroundings`,
+        );
+    }
+    if (
+      e.css &&
+      c.rules.targets &&
+      ["button", "input", "select"].includes(e.tag) &&
+      Math.min(e.width, e.height) < c.targetSize
+    )
+      ops.push({
+        op: "injectCSS",
+        rules: [
+          {
+            selector: e.css,
+            declarations: [
+              { property: "min-width", value: `${c.targetSize}px` },
+              { property: "min-height", value: `${c.targetSize}px` },
+            ],
+          },
+        ],
+      });
+    if (
+      c.rules.keyboard &&
+      ["div", "span"].includes(e.tag) &&
+      ["button", "link"].includes(e.role) &&
+      e.tabIndex < 0
+    )
+      ops.push(
+        { op: "makeFocusable", selector: e.selector },
+        { op: "bindEnterToClick", selector: e.selector },
+      );
+  }
+  return { ops, pending, evidence };
+}

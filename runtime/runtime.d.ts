@@ -22,8 +22,8 @@ export function applyPatchSpec(
   input: unknown,
   root?: ParentNode | Document,
 ):
-  | { ok: true; ops: ApplyOpStatus[] }
-  | { ok: false; error: string; ops: ApplyOpStatus[] };
+  | { ok: true; ops: ApplyOpStatus[]; undo?: () => void }
+  | { ok: false; error: string; ops: ApplyOpStatus[]; undo?: never };
 
 export function resetRuntimeGuards(): void;
 export function setTestBackstopsPaused(paused: boolean): boolean;

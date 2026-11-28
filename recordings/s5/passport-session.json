@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-28T19:15:03.232Z",
+  "responseStatus": 200,
+  "returnedFlags": 19,
+  "transientIdentity": true,
+  "transientTraits": 7,
+  "traitNames": [
+    "lift_passport_reducedMotion",
+    "lift_passport_largerText",
+    "lift_passport_largerTargets",
+    "lift_passport_contrast",
+    "lift_passport_plainLanguage",
+    "lift_passport_readingSupport",
+    "lift_passport_focusBoost"
+  ],
+  "persistentMatches": 0
+}

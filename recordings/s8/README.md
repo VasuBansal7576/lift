@@ -41,3 +41,12 @@ The shared declarative `setAttribute`/`alt` allowlist is unchanged; the existing
 operation now has a same-control evidence guard at application and mutation time.
 Its implementation remains inside the runtime's existing shared module manifest.
 The writer, runtime, and regression test use that same shipped path.
+
+Headline review correction: the replacement timeline capture uses S3’s accepted
+`approved-state.json`, rather than its preserved `approved-state-original.json`.
+The original file held approval-segment timing and a metric-loader placeholder.
+The accepted completed experiment1739 has metric580, 40.5min wall time, a425min
+itemised estimate, and384.5min estimated difference. The UI explicitly labels saved
+and wall time; a source-digested fixture and browser regression lock these values
+and the completed winner’s selection even though the last generation is1748.
+The follow-up passes typecheck and all three S8 browser tests.

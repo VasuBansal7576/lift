@@ -5,6 +5,23 @@ import { loadConfig } from "../../fixer/config.ts";
 import { fallbackOps } from "../../fixer/rules.ts";
 import { EventLog } from "../../orchestrator/src/log.ts";
 import { startUiServer } from "../../orchestrator/src/ui-server.ts";
+import completed1739 from "../fixtures/s3-completed-1739.json" with { type: "json" };
+
+test("accepted completed 1739 record renders its metric and full-run timing", async ({ page }) => {
+  const log = new EventLog(false);
+  log.setPhase("complete");
+  log.snapshot = completed1739.state;
+  const ui = await startUiServer(log, 0);
+  try {
+    await page.goto(ui.url);
+    // The completed winner is 1739, even though the last generation is 1748.
+    await expect(page.locator("#exp-id")).toHaveText("1739");
+    await expect(page.locator("#metric-id")).toHaveText("580");
+    await expect(page.locator("#time-saved")).toContainText("384.5 min saved");
+    await expect(page.locator("#time-saved")).toContainText("40.5 min wall");
+    await expect(page.locator("#time-saved")).toContainText("manual 425 min");
+  } finally { await ui.close(); }
+});
 
 test("resumed evidence UI renders the last recorded role messages", async ({ page }) => {
   const roles = ["scanner", "mutator", "gatekeeper", "flag", "traffic"] as const;

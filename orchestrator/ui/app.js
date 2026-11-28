@@ -109,9 +109,10 @@ function renderResults(state) {
   );
   if (state.timeSaved) {
     const minutes = (state.timeSaved.savedMs / 60000).toFixed(1);
+    const wallMinutes = (state.timeSaved.wallClockMs / 60000).toFixed(1);
     setText(
       document.getElementById("time-saved"),
-      `${minutes} min vs est. manual ${state.timeSaved.manualEstimateMinutes} min (itemised estimate)`,
+      `${minutes} min saved · ${wallMinutes} min wall vs est. manual ${state.timeSaved.manualEstimateMinutes} min (itemised estimate)`,
     );
   }
   resultsEl.replaceChildren();

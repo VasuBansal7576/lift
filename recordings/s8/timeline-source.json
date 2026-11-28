@@ -1,0 +1,16 @@
+{
+  "source": "S3 accepted approved-state.json",
+  "sourceSha256": "a6f6b07917d6e2edf969c14687e7034bb2b025b2e24a42ba4afc9adc100c7da6",
+  "experimentId": 1739,
+  "metricId": 580,
+  "timeSaved": {
+    "wallClockMs": 2432450,
+    "manualEstimateMs": 25500000,
+    "manualEstimateMinutes": 425,
+    "savedMs": 23067550
+  },
+  "captureAt": "2026-11-28T21:10:30.308517+00:00",
+  "screenshotSha256": "34a7126d8bf769b477e32453998210d19904ac9dda9d3412603dda9df2fa791c",
+  "correction": "Capture had selected approved-state-original.json with approval-segment timing and metric loader placeholder. Accepted corrected run is authoritative.",
+  "secretScanFindings": 0
+}

@@ -15,7 +15,7 @@ export default defineConfig({
   projects: [
     {
       name: "site",
-      testIgnore: /l3-balancer/,
+      testIgnore: /l3-(balancer|v2)/,
       use: { baseURL: origin },
     },
     {

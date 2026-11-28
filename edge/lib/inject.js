@@ -1,3 +1,4 @@
+import {NEEDS} from '../../runtime/l3-needs.js';
 import {
   BOOTSTRAP_PATH,
   CONFIG_SCRIPT_ID,
@@ -45,6 +46,9 @@ export function buildHeadSnippet(cfg) {
     `<script type="module" src="${RUNTIME_PATH_PREFIX}runtime.js"${n}></script>`,
     `<script type="module" src="${BOOTSTRAP_PATH}"${n}></script>`,
   );
+  if (cfg.l3) {
+    tags.push(`<script type="application/json" id="lift-l3-config"${n}>${escapeJsonForScript(cfg.l3)}</script>`, `<link rel="stylesheet" href="${RUNTIME_PATH_PREFIX}l3.css">`, `<script type="module" src="${RUNTIME_PATH_PREFIX}l3-v2.js"${n}></script>`);
+  }
   return tags.join("");
 }
 
@@ -105,6 +109,12 @@ export async function injectHtmlResponse(response, snippet, extraHeaders, inject
     if (typeof HTMLRewriter === "function") {
       let injected = false;
       const rewritten = new HTMLRewriter()
+        .on("html", {element(el) {
+          if (injectOpts?.l3Rules) {
+            for (const need of NEEDS) if(injectOpts.l3Rules[need]) el.setAttribute(`data-lift-l3-${need}`, "");
+            el.setAttribute("data-lift-l3-edge", "");
+          }
+        }})
         .on("head", {
           element(el) {
             el.append(snippet, { html: true });

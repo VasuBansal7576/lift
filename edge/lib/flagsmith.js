@@ -1,3 +1,4 @@
+import {transientPayload, rulesFromFlags} from '../../runtime/l3-needs.js';
 import { DEFAULT_EVAL_TIMEOUT_MS, trailingSlash } from "./constants.js";
 
 export { DEFAULT_EVAL_TIMEOUT_MS };
@@ -41,14 +42,16 @@ export async function evaluateSpecId(input) {
   if (typeof fetchFn !== "function") return { ok: false, reason: "flagsmith-down" };
   if (!input.apiUrl || !input.environmentKey) return { ok: false, reason: "flagsmith-down" };
 
-  const url = flagsmithIdentitiesUrl(input.apiUrl, input.identifier);
+  const url = input.states ? `${trailingSlash(input.apiUrl)}identities/` : flagsmithIdentitiesUrl(input.apiUrl, input.identifier);
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetchFn(url, {
-      method: "GET",
+      method: input.states ? "POST" : "GET",
+      body: input.states ? JSON.stringify(transientPayload(input.identifier, input.states)) : undefined,
       headers: {
         Accept: "application/json",
+        ...(input.states ? {"Content-Type": "application/json"} : {}),
         "X-Environment-Key": input.environmentKey,
       },
       signal: ctrl.signal,
@@ -60,7 +63,7 @@ export async function evaluateSpecId(input) {
     } catch {
       return { ok: false, reason: "parse-error" };
     }
-    return { ok: true, specId: specIdFromIdentityFlags(data, input.flagName) };
+    return { ok: true, specId: specIdFromIdentityFlags(data, input.flagName), ...(input.states ? {l3Rules: rulesFromFlags(data, input.states)} : {}) };
   } catch (err) {
     return { ok: false, reason: isTimeoutError(err) ? "flagsmith-timeout" : "flagsmith-down" };
   } finally {

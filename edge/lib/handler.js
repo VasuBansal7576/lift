@@ -1,3 +1,4 @@
+import {readSessionCookie} from '../../runtime/l3-session.js';
 import { bootstrapResponse } from "./bootstrap-source.js";
 import {
   COOKIE_CACHE_CONTROL,
@@ -55,6 +56,9 @@ export function readEnv(env) {
     flagName: String(env?.FLAGSMITH_FLAG_NAME || DEFAULT_FLAG_NAME),
     sdkUrl: String(env?.FLAGSMITH_SDK_URL || FLAGSMITH_SDK_URL_DEFAULT),
     timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout : DEFAULT_EVAL_TIMEOUT_MS,
+    l3Enabled: env?.LIFT_L3_ENABLED === "true",
+    l3ApiUrl: trailingSlash(String(env?.LIFT_L3_API_URL || env?.FLAGSMITH_API_URL || "")),
+    l3EnvironmentKey: clientEnvironmentKey(env?.LIFT_L3_ENVIRONMENT_KEY || env?.FLAGSMITH_ENVIRONMENT_KEY),
     specs: env?.SPECS || null,
     assets: env?.ASSETS || null,
   };
@@ -136,6 +140,7 @@ function applyInjectedHtmlHeaders(headers, opts) {
       adjustCsp(headers.get(key), {
         sdkOrigin: sdkOriginFromUrl(opts.sdkUrl),
         flagsmithOrigin: originOf(opts.apiUrl),
+        additionalConnectOrigins: opts.l3ApiUrl ? [originOf(opts.l3ApiUrl)] : [],
         scriptNonce: opts.scriptNonce || null,
       }),
     );
@@ -391,6 +396,9 @@ export async function handleRequest(request, env) {
   const personalize = isDocumentRequest(request);
   const visitor = personalize ? visitorFromRequest(request, url) : { id: null, setCookie: null, minted: false };
 
+  const l3Session = cfg.l3Enabled && personalize ? readSessionCookie(request.headers.get("Cookie") || "") : null;
+  const l3Promise = l3Session ? evaluateSpecId({apiUrl:cfg.l3ApiUrl, environmentKey:cfg.l3EnvironmentKey, identifier:l3Session.id, states:l3Session.states, timeoutMs:cfg.timeoutMs}) : Promise.resolve(null);
+
   const evalPromise =
     personalize && visitor.id
       ? evaluateSpecId({
@@ -404,12 +412,14 @@ export async function handleRequest(request, env) {
 
   let originRes;
   let evaluated;
+  let l3Evaluated;
   try {
     const originPromise = fetch(built.request).then(
       (res) => ({ ok: true, res }),
       (err) => ({ ok: false, err }),
     );
-    const [evalResult, originSettled] = await Promise.all([evalPromise, originPromise]);
+    const [evalResult, originSettled, l3Result] = await Promise.all([evalPromise, originPromise, l3Promise]);
+    l3Evaluated = l3Result;
     evaluated = evalResult;
     if (!originSettled.ok) {
       return new Response("not found", { status: 404 });
@@ -490,6 +500,7 @@ export async function handleRequest(request, env) {
       return failOpenFrom(buffered.bytes, originRes, "flagsmith-down");
     }
     if (!evaluated.ok) return failOpenFrom(buffered.bytes, originRes, evaluated.reason);
+    if (l3Evaluated && !l3Evaluated.ok) return failOpenFrom(buffered.bytes, originRes, l3Evaluated.reason);
 
     let spec = null;
     if (evaluated.specId) {
@@ -502,10 +513,13 @@ export async function handleRequest(request, env) {
     const cspOpts = {
       sdkOrigin: sdkOriginFromUrl(cfg.sdkUrl),
       flagsmithOrigin: originOf(cfg.apiUrl),
+      additionalConnectOrigins: cfg.l3Enabled ? [originOf(cfg.l3ApiUrl)] : [],
       scriptNonce: cspInfo.scriptNonce,
     };
 
+    const l3 = cfg.l3Enabled ? {flagsmithApiUrl:cfg.l3ApiUrl, flagsmithEnvironmentKey:cfg.l3EnvironmentKey, rules:l3Evaluated?.l3Rules || {}} : null;
     const snippet = buildHeadSnippet({
+      l3,
       identity: visitor.id,
       flagName: cfg.flagName,
       apiUrl: cfg.apiUrl,
@@ -528,7 +542,7 @@ export async function handleRequest(request, env) {
     }
 
     const toInject = replayResponse(originRes, buffered.bytes);
-    const injected = await injectHtmlResponse(toInject, snippet, extra, { cspOpts });
+    const injected = await injectHtmlResponse(toInject, snippet, extra, { cspOpts, l3Rules: l3?.rules });
     if (!injected) return failOpenFrom(buffered.bytes, originRes, "parse-error");
     rewriteLocation(injected.headers, cfg.origin, url.origin);
     stripValidators(injected.headers);

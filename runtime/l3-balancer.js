@@ -1,5 +1,6 @@
 /**
- * Lift Layer 3 — Cognitive Overload Balancer
+ * Lift Layer 3 — Cognitive Overload Balancer (v1 compatibility)
+ * New integrations use ./l3-v2.js; six transient traits and reversible responses.
  * Standalone browser module (no dependencies). Load with:
  *   <script type="module" src="/runtime/l3-balancer.js"></script>
  *

@@ -1,0 +1,12 @@
+
+[data-lift-l3-ui]{font:16px/1.5 system-ui!important;color:#172638!important;background:#fff!important;border:2px solid #244c62!important;border-radius:12px;padding:14px!important;box-sizing:border-box;z-index:2147483646}
+#lift-l3-banner{position:fixed;bottom:16px;left:16px;max-width:min(600px,calc(100vw - 32px));box-shadow:0 4px 24px #0003}
+[data-lift-l3-ui] button{font:inherit!important;color:#fff!important;background:#244c62!important;border:2px solid #244c62!important;border-radius:6px;padding:8px 12px!important;margin:4px;min-height:44px;cursor:pointer}
+[data-lift-l3-ui] button:focus-visible{outline:3px solid #ab4c00!important;outline-offset:3px}
+html[data-lift-l3-overload] *,html[data-lift-l3-overload] *::before,html[data-lift-l3-overload] *::after{animation-play-state:paused!important;scroll-behavior:auto!important;transition-duration:0s!important}
+html[data-lift-l3-reading_difficulty] :is(main,article,[role=main]) :is(p,li){line-height:1.8!important;letter-spacing:.035em!important;word-spacing:.12em!important;max-width:70ch}
+html[data-lift-l3-motor_difficulty] :is(button,a,input,select,[role=button],summary){min-height:44px!important;min-width:44px!important;touch-action:manipulation}
+html[data-lift-l3-motor_difficulty] :is(nav,[role=navigation]) :is(ul,[role=menu]){transition:none!important}
+[data-lift-l3-line]{outline:3px solid #ab4c00!important;outline-offset:4px;background:#fff4cc!important;color:#172638!important}
+@media(prefers-reduced-transparency:reduce){[data-lift-l3-ui]{backdrop-filter:none!important;opacity:1!important}}
+@media(forced-colors:active){[data-lift-l3-ui],[data-lift-l3-ui] button{forced-color-adjust:auto}}

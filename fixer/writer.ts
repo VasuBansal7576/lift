@@ -225,6 +225,15 @@ export function fallbackOps(
       );
   }
   for (const e of scan.elements) {
+    // A non-native click target can become a named control only with explicit
+    // author intent. The runtime still rejects structural/interactive hosts.
+    if (c.rules.keyboard && e.hasClickHandler && ["span", "div"].includes(e.tag) &&
+        !e.role && e.title.trim() && e.title.length <= 100 && e.text.length <= 25) {
+      const title = e.title.trim();
+      const name = e.text.trim() && !title.includes(e.text.trim()) ? title + " " + e.text.trim() : title;
+      attr(e.selector, "aria-label", name, "author title and visible text", false);
+      ops.push({ op: "promoteToControl", selector: e.selector, as: "button" });
+    }
     if (
       !e.named &&
       (e.input || ["button", "a"].includes(e.tag)) &&

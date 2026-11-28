@@ -1,3 +1,4 @@
+import {validateReach} from '../../runtime/reach-schema.js';
 import {readSessionCookie} from '../../runtime/l3-session.js';
 import { bootstrapResponse } from "./bootstrap-source.js";
 import {
@@ -518,7 +519,10 @@ export async function handleRequest(request, env) {
     };
 
     const l3 = cfg.l3Enabled ? {flagsmithApiUrl:cfg.l3ApiUrl, flagsmithEnvironmentKey:cfg.l3EnvironmentKey, rules:l3Evaluated?.l3Rules || {}} : null;
+    const reach = spec?.reach;
+    if (reach && (reach.origin !== new URL(cfg.origin).origin || !await validateReach(reach))) return failOpenFrom(buffered.bytes, originRes, "reach-gate");
     const snippet = buildHeadSnippet({
+      reach: reach || null,
       l3,
       identity: visitor.id,
       flagName: cfg.flagName,

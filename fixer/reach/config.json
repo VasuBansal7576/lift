@@ -1,0 +1,15 @@
+{
+  "model": "qwen2.5:3b",
+  "endpoint": "http://127.0.0.1:4148",
+  "maxBlocks": 5,
+  "minWords": 24,
+  "maxChars": 1200,
+  "timeoutMs": 120000,
+  "maxTokens": 1600,
+  "threads": 2,
+  "maxLoad": 8,
+  "languages": [],
+  "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s6",
+  "whisperModel": "/Users/vasu/.cache/hyperframes/whisper/models/ggml-small.en.bin",
+  "reviewedHindi": []
+}

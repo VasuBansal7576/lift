@@ -47,6 +47,37 @@ export async function navigateHtml(page: Page, url: string, c: FixerConfig) {
   if (!response?.ok() || !/text\/html/i.test(response.headers()["content-type"] || ""))
     throw new Error("Origin did not return successful HTML after read-only browser-UA retry");
   await page.waitForTimeout(c.settleMs);
+  await pauseCarousels(page);
+}
+
+/** Stop known public autoplay APIs without activating a page control or cancelling app timers. */
+export async function pauseCarousels(page: Page) {
+  return page.evaluate(() => {
+    let stopped = 0;
+    // Swiper publishes its instance on its container; no selector/site assumptions.
+    for (const node of document.querySelectorAll("*")) {
+      try {
+        const instance = (node as any).swiper;
+        if (typeof instance?.autoplay?.stop === "function") { instance.autoplay.stop(); stopped++; }
+      } catch { /* unsupported/broken application instance */ }
+    }
+    const globals = window as any;
+    for (const node of document.querySelectorAll('[data-bs-ride="carousel"],[data-ride="carousel"]')) {
+      try {
+        const instance = globals.bootstrap?.Carousel?.getInstance(node);
+        if (typeof instance?.pause === "function") { instance.pause(); stopped++; }
+        const legacy = globals.jQuery?.(node)?.data?.("bs.carousel");
+        if (typeof legacy?.pause === "function") { legacy.pause(); stopped++; }
+      } catch { /* library absent */ }
+    }
+    for (const node of document.querySelectorAll(".slick-initialized")) {
+      try {
+        const instance = (node as any).slick;
+        if (typeof instance?.slickPause === "function") { instance.slickPause(); stopped++; }
+      } catch { /* library absent */ }
+    }
+    return stopped;
+  });
 }
 
 export async function stableAxe(page: Page, c: FixerConfig) {

@@ -187,6 +187,7 @@ export interface SiteResult {
     semanticUnfixed: number;
   };
   patchEvidence?: PatchEvidence[];
+  candidatePatchCount?: number;
   residuals?: { rule: string; reason: string; count: number }[];
   metrics: {
     violations_before: Record<string, number>;

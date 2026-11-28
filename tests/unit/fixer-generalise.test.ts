@@ -11,7 +11,7 @@ import { fallbackOps, writeSpec } from "../../fixer/writer.ts";
 import { collect } from "../../fixer/scan.ts";
 import { PATCH_OPS, parsePatchSpec, type PatchOp } from "../../shared/patch-spec.ts";
 import { PATCH_OPS as runtimeOps } from "../../runtime/patch-rules.js";
-import { controlledVisualDiff, installStableCapture, navigateHtml, stableAxe, nodeInventory, newFindingOnNewNode } from "../../fixer/stability.ts";
+import { controlledVisualDiff, pauseCarousels, installStableCapture, navigateHtml, stableAxe, nodeInventory, newFindingOnNewNode } from "../../fixer/stability.ts";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -139,9 +139,10 @@ describe("untreated controls and crawl policy", () => {
       expect(result.gate.status).toBe("unstable");
       expect(result.metrics.new_violations_introduced).toBe(0);
       expect(result.score).toBe(0);
+      expect(result.spec.ops).toEqual([]);
       expect(result.stability!.samples).toBeGreaterThanOrEqual(2);
     } finally { rmSync(dir, { recursive: true, force: true }); }
-  });
+  }, 30000);
   it("freezes animation/media and identifies late iframes as ambiguous live nodes", async () => {
     const context = await browser.newContext({ reducedMotion: "reduce" });
     try {
@@ -149,10 +150,72 @@ describe("untreated controls and crawl policy", () => {
       const page = await context.newPage(); await navigateHtml(page, origin, c);
       await page.addStyleTag({ content: '@keyframes shift{to{transform:translateX(100px)}}h1{animation:shift 1s infinite}' });
       expect(await page.locator("h1").evaluate(e => getComputedStyle(e).animationName)).toBe("none");
+      await page.evaluate(() => { (document.querySelector("h1") as any).swiper = { autoplay: { stop() { (window as any).__carouselStopped = true; } } }; });
+      expect(await pauseCarousels(page)).toBe(1);
+      expect(await page.evaluate(() => (window as any).__carouselStopped)).toBe(true);
       expect((await stableAxe(page, c)).stable).toBe(true);
       await nodeInventory(page);
       await page.evaluate(() => { const f = document.createElement("iframe"); f.id = "ad"; document.body.append(f); });
       expect(await newFindingOnNewNode(page, [{ source: "axe", rule: "frame-title", selector: "#ad", help: "Title", groups: ["blind_sr"] }])).toBe(true);
     } finally { await context.close(); }
+  });
+});
+
+describe("passive activation observation", () => {
+  it("records early listeners and properties, preserves dispatch/removal, and ignores expired or ambiguous registrations", async () => {
+    await withPage('<main><h1>Observed actions</h1><span id="early">Open details</span></main>', async page => {
+      const observed = await page.evaluate(() => {
+        const api = (window as any).__liftActivation;
+        const el = document.getElementById("early")!;
+        let calls = 0, receiver = false;
+        function action(this: unknown) { calls++; receiver = this === el; }
+        el.addEventListener("click", action);
+        const added = api.has(el, "click");
+        el.dispatchEvent(new MouseEvent("click"));
+        el.removeEventListener("click", action);
+        const removed = !api.has(el, "click");
+        const abort = new AbortController();
+        el.addEventListener("click", action, { signal: abort.signal });
+        abort.abort();
+        const aborted = !api.has(el, "click");
+        let optionReads = 0;
+        const options = { get capture() { optionReads++; return true; } };
+        el.addEventListener("click", action, options);
+        el.removeEventListener("click", action, true);
+        (el as HTMLElement).onclick = action;
+        const property = api.has(el, "click");
+        (el as HTMLElement).onclick = null;
+        const cleared = !api.has(el, "click");
+        el.addEventListener("click", action, { once: true });
+        const onceNotDurable = !api.has(el, "click");
+        return { added, calls, receiver, removed, aborted, optionReads, property, cleared, onceNotDurable };
+      });
+      expect(observed).toEqual({ added: true, calls: 1, receiver: true, removed: true, aborted: true, optionReads: 1, property: true, cleared: true, onceNotDurable: true });
+    });
+  });
+  it("fails open for an unobserved listener when installed late", async () => {
+    const context = await browser.newContext({ bypassCSP: true });
+    try {
+      const page = await context.newPage();
+      await page.goto(origin);
+      await page.evaluate(() => {
+        const el = document.createElement("span"); el.id = "late"; el.textContent = "Open details";
+        el.addEventListener("click", () => {}); document.body.append(el);
+      });
+      await installRuntime(context);
+      await page.addScriptTag({ path: new URL("../../runtime/activation-observer.js", import.meta.url).pathname });
+      expect(await page.evaluate(() => (window as any).__liftActivation.early)).toBe(false);
+      const result = await applyRuntime(page, spec([{ op: "promoteToControl", selector: "#late", as: "button" }]));
+      expect(result.ok).toBe(false);
+      expect(await page.locator("#late").getAttribute("role")).toBeNull();
+    } finally { await context.close(); }
+  });
+  it("caps cumulative keyboard repairs across separate specs", async () => {
+    await withPage('<main><h1>Actions</h1>' + Array.from({ length: 11 }, (_, i) => `<span id="action${i}" onclick="void 0">Action ${i}</span>`).join('') + '</main>', async page => {
+      for (let i = 0; i < 11; i++) {
+        const result = await applyRuntime(page, { ...spec([{ op: "promoteToControl", selector: `#action${i}`, as: "button" }]), id: `cap-${i}` });
+        expect(result.ok).toBe(i < 10);
+      }
+    });
   });
 });

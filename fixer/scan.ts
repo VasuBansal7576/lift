@@ -193,7 +193,7 @@ export async function collect(
             'meta[property="og:site_name"]',
           )?.content || ""
         : "";
-      const activationHandler = typeof (el as HTMLElement).onclick === "function";
+      const activationHandler = typeof (el as HTMLElement).onclick === "function" || Boolean((window as any).__liftActivation?.has(el, "click"));
       const clickable =
         el.matches('[onclick],[role="button"],[role="link"]') ||
         (s.cursor === "pointer" && ["div", "span"].includes(tag));

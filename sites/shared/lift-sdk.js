@@ -1,3 +1,5 @@
+import "../../runtime/activation-observer.js";
+
 import { applyFixes, setStatus } from "./fixes.js";
 import { browserIdentityEnv, resolveVisitorId } from "./identity.js";
 

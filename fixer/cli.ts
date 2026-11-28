@@ -125,7 +125,7 @@ export async function main(argv = process.argv.slice(2)) {
     const object = {
       score:
         (judged.reduce((n, r) => n + r.score, 0) - 100 * failures.length) /
-        Math.max(1, judged.length + failures.length),
+        urls.length,
       metrics: {
         violations_before: results.map((r) => ({
           url: r.url,

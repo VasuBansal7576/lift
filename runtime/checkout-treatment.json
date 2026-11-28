@@ -7,17 +7,41 @@
       "id": "checkout-treatment-css",
       "rules": [
         {
-          "selector": { "tag": "p", "classes": ["terms", "contrast-fail"] },
+          "selector": {
+            "tag": "p",
+            "classes": [
+              "terms",
+              "contrast-fail"
+            ]
+          },
           "declarations": [
-            { "property": "color", "value": "#111" },
-            { "property": "background-color", "value": "#fff" }
+            {
+              "property": "color",
+              "value": "#111"
+            },
+            {
+              "property": "background-color",
+              "value": "#fff"
+            }
           ]
         },
         {
-          "selector": { "id": "shop-trigger" },
-          "declarations": [{ "property": "cursor", "value": "pointer" }]
+          "selector": {
+            "id": "shop-trigger"
+          },
+          "declarations": [
+            {
+              "property": "cursor",
+              "value": "pointer"
+            }
+          ]
         }
       ]
+    },
+    {
+      "op": "toggleDisclosure",
+      "trigger": "#shop-trigger",
+      "panel": "#shop-menu"
     },
     {
       "op": "promoteToControl",
@@ -29,11 +53,6 @@
       "selector": "#shop-trigger",
       "name": "aria-controls",
       "value": "shop-menu"
-    },
-    {
-      "op": "toggleDisclosure",
-      "trigger": "#shop-trigger",
-      "panel": "#shop-menu"
     },
     {
       "op": "setAttribute",

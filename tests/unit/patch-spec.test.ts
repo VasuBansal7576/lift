@@ -21,9 +21,9 @@ describe("parsePatchSpec", () => {
     expect(parsed.spec.version).toBe(0);
     expect(parsed.spec.ops.map((op) => op.op)).toEqual([
       "injectCSS",
+      "toggleDisclosure",
       "promoteToControl",
       "setAttribute",
-      "toggleDisclosure",
       "setAttribute",
       "wrapLabel",
       "wrapLabel",

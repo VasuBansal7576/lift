@@ -126,14 +126,6 @@ export async function evaluateUrl(
       ...beforeProbe,
       findings: [...response.findings, ...beforeProbe.findings],
     };
-    const writer = await writeSpec(
-      page,
-      before,
-      c,
-      process.env.LIFT_S2_LLM_CACHE ||
-        join(process.env.HOME || output, "Desktop/lift-ops/llm-cache/s2"),
-      output,
-    );
     const baselines = [beforePng];
     let freshBefore = response;
     let axeStable = initial.stable;
@@ -154,6 +146,20 @@ export async function evaluateUrl(
       axeStable = axeStable && stable.stable && sameAxe(previous.findings, freshBefore.findings);
       baselines.push(await page.screenshot({ path: join(output, "baseline-repeat.png"), animations: "disabled" }));
     }
+    const untreatedVisual = controlledVisualDiff({ images: baselines, threshold: c.visualDiffThreshold }, baselines.at(-1)!);
+    const canGenerate = axeStable && untreatedVisual.maskedPixels <= c.maxVisualChange;
+    const writer = canGenerate ? await writeSpec(
+      page,
+      { ...before, ...freshBefore, findings: [...freshBefore.findings, ...beforeProbe.findings] },
+      c,
+      process.env.LIFT_S2_LLM_CACHE ||
+        join(process.env.HOME || output, "Desktop/lift-ops/llm-cache/s2"),
+      output,
+    ) : {
+      spec: { id: `unstable-${digest(url).slice(0, 20)}`, version: 0 as const, ops: [] as import("../shared/patch-spec.ts").PatchOp[] },
+      pending: ["No candidate generated: untreated controls remained unstable"], rejected: [] as string[],
+      evidence: [], visionSamples: [], llmCalls: 0, writer: "not generated: untreated page unstable",
+    };
     // Runtime checks each node atomically. Keyboard candidates additionally run axe
     // on the rendered node before/after; discard candidates that add a finding.
     const accepted: typeof writer.spec.ops = [];
@@ -255,6 +261,13 @@ export async function evaluateUrl(
           c.taskWeight * taskCompletion) *
           100,
       ) / 100;
+    const candidatePatchCount = writer.spec.ops.length;
+    if (unstable || reasons.length) {
+      writeFileSync(join(output, "candidate-spec.json"), JSON.stringify(writer.spec, null, 2));
+      artifacts.candidateSpec = "candidate-spec.json";
+      writer.spec = { ...writer.spec, ops: [] };
+      acceptedEvidence.length = 0;
+    }
     const result: SiteResult = {
       url,
       finalUrl: page.url(),
@@ -269,6 +282,7 @@ export async function evaluateUrl(
       visionSamples: writer.visionSamples,
       altQuality: quality,
       patchEvidence: acceptedEvidence,
+      candidatePatchCount,
       residuals: await residualReasons(
         page,
         after,
@@ -306,6 +320,11 @@ export async function evaluateUrl(
       Math.round(
         (0.5 + Buffer.byteLength(JSON.stringify(result.spec)) / 50000) * 100,
       ) / 100;
+    if (unstable && candidatePatchCount) {
+      // Candidate preview was confined to this isolated audit context. Restore the
+      // original document before closing; no approved/servable op survives.
+      await navigateHtml(page, url, c);
+    }
     await page.close();
     const video = await page.video()?.path();
     await context.close();

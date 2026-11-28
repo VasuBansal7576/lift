@@ -15,14 +15,20 @@ pauses Web Animations and autoplay media, and blocks service workers. Untreated 
 are captured on at least two loads plus the final load immediately before applying the
 combined spec. Axe is repeated until two consecutive results match, within the attempt
 budget. Baseline differences trigger another untreated load. Pages that keep varying
-are **unstable, not judged**, have no regression penalty, and cannot receive approval.
+are **unstable, not judged**, score zero gain in the full target denominator, have no
+regression penalty, and cannot receive approval. Their delivered spec contains zero
+operations. Any candidate preview is saved separately as `candidate-spec.json`, is
+confined to the audit context, and is restored to the original document before closing.
+If untreated baselines are already unstable, candidate generation is skipped.
 
 The screenshot mask is derived exclusively from untreated captures. Changed pixels are
 dilated by two pixels to cover moving edges. Candidate differences are measured only
 outside that mask. If too much of the page must be masked, the result is not judged.
 This preserves the configured visual threshold rather than increasing it for busy sites.
-Script-driven carousels that ignore reduced motion may still require a repeat scan;
-Lift does not disable application timers wholesale.
+Swiper, Bootstrap and Slick autoplay are paused through their public instance APIs.
+Other script-driven carousels may still require a repeat scan; Lift does not disable
+application timers wholesale. The pause APIs are capture-only interventions, never
+operations in the delivered repair spec.
 
 New axe findings on elements inserted after the last untreated snapshot are ambiguous
 on live pages (for example an advertisement iframe). Those candidates are withheld as
@@ -86,3 +92,32 @@ robots.txt. Explicit Disallow rules continue to apply. A non-HTML page response 
 one read-only retry using a browser User-Agent that still identifies LiftAccessibilityAudit.
 
 Reference: https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.3
+
+## Early activation observer
+
+`runtime/activation-observer.js` is standalone JavaScript, usable as a blocking external
+classic script with the origin's CSP nonce, or at an extension's `document_start` in
+the **page world**. It must execute before application scripts. The edge Worker prepends
+it as the first element of `head`; config and module loaders remain at the end of head.
+The shared demo bootstrap imports it before application handlers are installed.
+
+The read-only interface is `window.__liftActivation`:
+
+```js
+window.__liftActivation.version // 1
+window.__liftActivation.early   // installed while document was loading
+window.__liftActivation.has(element, "click") // observed durable activation listener
+```
+
+Listener registration/removal and native `on*` setters are recorded in WeakMaps.
+Original methods are always called with their original receiver and arguments. The
+observer does not substitute callbacks, dispatch events, walk the DOM, use eval, or
+perform network requests. Aborted, removed, once-only and ambiguous registrations do
+not authorize a reusable keyboard control. Option getters are not invoked again by
+the observer. Late loading records future registrations, but cannot infer past ones;
+those nodes fail open unless an actual `onclick` property is directly observable.
+Load this file at document_start in the S5 extension later; an isolated extension
+world cannot observe page-world EventTarget registrations.
+
+Reference API contracts: [Swiper](https://swiperjs.com/swiper-api#autoplay-methods),
+[Bootstrap](https://getbootstrap.com/docs/5.3/components/carousel/#methods).

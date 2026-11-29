@@ -127,6 +127,8 @@ export interface PanelRun {
   headline: string;
   completed: number;
   failed: number;
+  /** Budget/infrastructure-censored personas are excluded from completed/failed headline counts. */
+  unmeasured?: number;
   results: PersonaResult[];
 }
 export interface PanelReport {

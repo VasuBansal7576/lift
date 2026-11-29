@@ -60,7 +60,7 @@
     "passport:build": "node passport/build.mjs",
     "test:unit:h1": "vitest run tests/unit/h1 --maxWorkers=2",
     "test:e2e:h1": "playwright test -c playwright.h1.config.ts --workers=1",
-    "h1:eval": "tsx scripts/h1/moondream-eval.ts",
+    "h1:eval": "tsx scripts/h1/vision-eval.ts",
     "eval:s5": "tsx fixer/cli.ts agent-ready",
     "s5:proof": "tsx scripts/s5/proof.ts"
   },

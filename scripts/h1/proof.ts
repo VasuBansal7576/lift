@@ -1,5 +1,5 @@
 /**
- * H1 proof capture: real packaged extension, real local moondream, two pages:
+ * H1 proof capture: real packaged extension, real local qwen2.5vl:3b, two pages:
  *   1. the demo shop (Northline Market checkout, sites/checkout) with a labelled test image injected
  *      into its DOM, because the shop has no images of its own;
  *   2. one real public page (Wikipedia, Golden Gate Bridge) with its real cross-origin infobox image.

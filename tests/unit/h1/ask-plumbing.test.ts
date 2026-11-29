@@ -12,6 +12,10 @@ import {
   normaliseQuestion,
   parseAskRequest,
   promptFor,
+  sanitiseAnswer,
+  buildPrompt,
+  HONEST_INSTRUCTION,
+  ANSWER_OPTIONS,
   statesForAction,
 } from "../../../passport/ask-core.ts";
 import {
@@ -94,7 +98,7 @@ describe("answers are always announced with the required prefix", () => {
 describe("loopback-only model endpoint", () => {
   it("only ever targets the local Ollama port", () => {
     expect(LOOPBACK_ENDPOINT).toBe("http://127.0.0.1:4148/api/generate");
-    expect(VISION_MODEL).toBe("moondream");
+    expect(VISION_MODEL).toBe("qwen2.5vl:3b");
     expect(isLoopbackEndpoint(LOOPBACK_ENDPOINT)).toBe(true);
     expect(isLoopbackEndpoint("https://api.example.com/v1")).toBe(false);
     expect(isLoopbackEndpoint("http://user:pw@127.0.0.1:4148/")).toBe(false);
@@ -114,8 +118,8 @@ describe("handleAskImage", () => {
       d,
     );
     expect(d.generate).toHaveBeenCalledWith({
-      model: "moondream",
-      prompt: "Describe the colour of this image.",
+      model: "qwen2.5vl:3b",
+      prompt: buildPrompt("What colour is it?", "honest"),
       images: ["anBlZw=="],
     });
     expect(result).toEqual({ ok: true, answer: "A red square." });
@@ -276,5 +280,66 @@ describe("quick panel actions map to existing L3 responses", () => {
 
   it("Read it to me is speech only and changes no response state", () => {
     expect(statesForAction("read", { overload: true })).toBeNull();
+  });
+});
+
+describe("sanitiser: first answer only, no invented follow-up questions", () => {
+  it("cuts the run-on example to its first answer", () => {
+    expect(
+      sanitiseAnswer("The bridge is red. 2. What is the bridge made of? Answer: The bridge is made of steel."),
+    ).toEqual({ ok: true, text: "The bridge is red." });
+  });
+
+  it("stops at a line break, a Q:/A: marker or a numbered item", () => {
+    expect(sanitiseAnswer("\nA brown sole.\nQ: anything else?")).toEqual({ ok: true, text: "A brown sole." });
+    expect(sanitiseAnswer("A stop sign. Answer: red")).toEqual({ ok: true, text: "A stop sign." });
+    expect(sanitiseAnswer("A tomato 1) red")).toEqual({ ok: true, text: "A tomato" });
+  });
+
+  it("rejects an answer that asks a question of its own", () => {
+    expect(sanitiseAnswer("The bridge is red. What is it made of?")).toEqual({ ok: false, reason: "invented-question" });
+    expect(sanitiseAnswer("Is it a bridge?")).toEqual({ ok: false, reason: "invented-question" });
+  });
+
+  it("rejects structured junk such as number lists and brackets", () => {
+    expect(sanitiseAnswer("ids = [0, 0.26, 0.64, 0.5]")).toEqual({ ok: false, reason: "not-prose" });
+    expect(sanitiseAnswer("ids = [0, 1, 2, 3, 4, 5, 6, 7]")).toEqual({ ok: false, reason: "not-prose" });
+    expect(sanitiseAnswer("Scores 1, 2, 3 are fine.")).toEqual({ ok: true, text: "Scores 1, 2, 3 are fine." });
+  });
+
+  it("keeps at most two sentences and normalises whitespace", () => {
+    expect(sanitiseAnswer("One.   Two!  Three. Four.")).toEqual({ ok: true, text: "One. Two!" });
+    expect(sanitiseAnswer("  A   red\tsquare. ")).toEqual({ ok: true, text: "A red square." });
+  });
+
+  it("treats empty or non-text output as empty, and keeps an honest 'I can't tell'", () => {
+    expect(sanitiseAnswer("")).toEqual({ ok: false, reason: "empty" });
+    expect(sanitiseAnswer("   \n ")).toEqual({ ok: false, reason: "empty" });
+    expect(sanitiseAnswer(undefined)).toEqual({ ok: false, reason: "empty" });
+    expect(sanitiseAnswer("I can't tell.")).toEqual({ ok: true, text: "I can't tell." });
+  });
+
+  it("maps a rejected answer to a plain error, never shows it", async () => {
+    const d = deps({ generate: vi.fn(async () => "The bridge is red. Is it steel?") });
+    const result = await handleAskImage(
+      { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/png;base64,AAAA" },
+      d,
+    );
+    expect(result).toEqual({ ok: false, code: "invented-question", error: ERROR_TEXT["invented-question"] });
+  });
+});
+
+describe("honesty prompt and generation limits", () => {
+  it("tells the model to use only what is visible, to say I can't tell, and not to ask questions", () => {
+    expect(HONEST_INSTRUCTION).toContain("clearly visible");
+    expect(HONEST_INSTRUCTION).toContain("I can't tell");
+    expect(HONEST_INSTRUCTION).toContain("Do not ask any questions");
+    expect(buildPrompt("Describe it", "honest")).toContain("Describe this image.");
+    expect(buildPrompt("Describe it", "plain")).toBe("Describe this image.");
+  });
+
+  it("caps output length and ends the answer at line breaks and run-on markers", () => {
+    expect(ANSWER_OPTIONS.num_predict).toBeLessThanOrEqual(120);
+    expect(ANSWER_OPTIONS.stop).toEqual(expect.arrayContaining(["\n", "Answer:", " 2."]));
   });
 });

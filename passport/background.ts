@@ -1,4 +1,5 @@
 import {
+  ANSWER_OPTIONS,
   AskError,
   ERROR_TEXT,
   LIMITS,
@@ -38,7 +39,7 @@ async function generate(body: { model: string; prompt: string; images: string[] 
       method: "POST",
       credentials: "omit",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, stream: false, keep_alive: "5m" }),
+      body: JSON.stringify({ ...body, stream: false, keep_alive: "5m", options: ANSWER_OPTIONS }),
       signal: AbortSignal.timeout(LIMITS.askTimeoutMs),
     });
   } catch (error) {

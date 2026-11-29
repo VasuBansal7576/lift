@@ -1,6 +1,6 @@
 /**
  * H1 end-to-end: the unpacked passport extension, a local fixture, and the real local
- * moondream model on 127.0.0.1:4148 (start it first; this test never contacts anything else).
+ * qwen2.5vl:3b vision model on 127.0.0.1:4148 (start it first; this test never contacts anything else).
  *
  * Fixture ports (H1 range 4380–4399): page 4382, cross-origin image host 4383.
  */
@@ -131,7 +131,7 @@ test("Alt+I asks the local model about a cross-origin image and announces the pr
 
   await dialog.getByRole("button", { name: "Describe it", exact: true }).click();
   const status = dialog.getByRole("status");
-  // The first call loads moondream, so allow time for it.
+  // The first call loads the model, so allow time for it.
   await expect(status).toContainText("AI description, may be wrong:", { timeout: 180_000 });
   const answer = (await status.textContent()) ?? "";
   expect(answer.startsWith("AI description, may be wrong: ")).toBe(true);

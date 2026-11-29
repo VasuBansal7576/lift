@@ -8,7 +8,7 @@
 
 export const ANSWER_PREFIX = "AI description, may be wrong:";
 
-export const VISION_MODEL = "moondream";
+export const VISION_MODEL = "qwen2.5vl:3b";
 export const LOOPBACK_ENDPOINT = "http://127.0.0.1:4148/api/generate";
 
 export const LIMITS = Object.freeze({
@@ -38,7 +38,8 @@ export type AskErrorCode =
   | "server-down"
   | "timeout"
   | "bad-response"
-  | "empty-answer";
+  | "empty-answer"
+  | "invented-question";
 
 export class AskError extends Error {
   constructor(
@@ -57,11 +58,13 @@ export const ERROR_TEXT: Record<AskErrorCode, string> = {
     "This image could not be read. The site may block access to it.",
   "image-too-large": "This image is too large to describe here.",
   "server-down":
-    "The local vision model is not running on this computer (127.0.0.1:4148). Start Ollama with the moondream model, then try again.",
+    "The local vision model is not running on this computer (127.0.0.1:4148). Start Ollama with the qwen2.5vl:3b model, then try again.",
   timeout: "The local vision model took too long. Try again or use a smaller image.",
   "bad-response": "The local vision model returned something unexpected.",
   "empty-answer":
     "The local vision model gave no answer to that question. Try rewording it.",
+  "invented-question":
+    "The local vision model added questions of its own, so its answer was not shown. Try again or ask a shorter question.",
 };
 
 export type AskRequest =
@@ -139,6 +142,55 @@ export function fitWithin(width: number, height: number, max: number) {
 /** Maps a quick-question label to its prompt. Unknown labels fall back to the typed text. */
 export function promptFor(question: string): string {
   return QUICK_QUESTIONS.find((q) => q.label === question)?.prompt ?? question;
+}
+
+/**
+ * Honesty instruction (the product default). The model must answer only what is visible,
+ * say "I can't tell" when unsure, answer briefly, and never ask questions.
+ */
+export const HONEST_INSTRUCTION =
+  'Use only what is clearly visible in the image. If you are not sure, or the detail is too small or unclear, say "I can\'t tell." Answer in one or two short sentences. Do not ask any questions.';
+
+export type PromptMode = "honest" | "plain";
+
+/** The text sent to the model for a question. "plain" is the pre-honesty prompt, kept for measurement. */
+export function buildPrompt(question: string, mode: PromptMode = "honest"): string {
+  const base = promptFor(question);
+  return mode === "honest" ? `${HONEST_INSTRUCTION} Request: ${base}` : base;
+}
+
+/**
+ * Generation limits sent with every request. Stop sequences end the answer at a line break or
+ * at the first sign of the model writing its own questions or a numbered list.
+ */
+export const ANSWER_OPTIONS = Object.freeze({
+  num_predict: 80,
+  temperature: 0.1,
+  stop: ["\n", "Question", "Answer:", "Q:", "A:", " 2.", " 2)"],
+});
+
+export type SanitiseResult =
+  | { ok: true; text: string }
+  | { ok: false; reason: "empty" | "invented-question" | "not-prose" };
+
+/**
+ * Keeps only the first answer. Cuts at a line break, a numbered item, or a Q:/A: marker. Rejects an
+ * answer that contains a question mark (the model asked something of its own). Keeps at most two sentences.
+ */
+export function sanitiseAnswer(raw: unknown): SanitiseResult {
+  if (typeof raw !== "string") return { ok: false, reason: "empty" };
+  const first = raw
+    .replace(/^\s+/, "")
+    .split(/\n|\s(?=\d{1,2}[.)]\s)|\s(?=(?:Question|Answer|Q|A)\s*:)/)[0]
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!first) return { ok: false, reason: "empty" };
+  if (first.includes("?")) return { ok: false, reason: "invented-question" };
+  // Structured junk (lists, brackets, runs of numbers) is not a description of the image.
+  if (/[\[\]{}<>]/.test(first) || /(?:\d+(?:\.\d+)?\s*,\s*){4,}/.test(first))
+    return { ok: false, reason: "not-prose" };
+  const text = first.split(/(?<=[.!])\s+/).slice(0, 2).join(" ").trim();
+  return text ? { ok: true, text } : { ok: false, reason: "empty" };
 }
 
 /** Quick-panel actions and the existing L3/passport response each one drives. */

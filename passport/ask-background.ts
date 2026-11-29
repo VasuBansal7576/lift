@@ -3,8 +3,9 @@ import {
   ERROR_TEXT,
   LIMITS,
   VISION_MODEL,
+  buildPrompt,
   parseAskRequest,
-  promptFor,
+  sanitiseAnswer,
   type AskRequest,
   type AskResult,
 } from "./ask-core.ts";
@@ -28,14 +29,17 @@ export async function handleAskImage(request: AskRequest, deps: AskDeps): Promis
       const blob = await deps.fetchImage(request.imageUrl);
       images.push(await deps.toJpegBase64(blob));
     }
-    const answer = await deps.generate({
+    const raw = await deps.generate({
       model: VISION_MODEL,
-      prompt: promptFor(request.question),
+      prompt: buildPrompt(request.question, "honest"),
       images,
     });
-    const text = answer.replace(/\s+/g, " ").trim();
-    if (!text) throw new AskError("empty-answer", ERROR_TEXT["empty-answer"]);
-    return { ok: true, answer: text };
+    const clean = sanitiseAnswer(raw);
+    if (!clean.ok) {
+      const code = clean.reason === "empty" ? "empty-answer" : "invented-question";
+      throw new AskError(code, ERROR_TEXT[code]);
+    }
+    return { ok: true, answer: clean.text };
   } catch (error) {
     // Unexpected failures keep only the error name as detail: never image bytes or page text.
     const err =

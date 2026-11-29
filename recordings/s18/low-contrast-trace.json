@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "label": "SIMULATED",
+  "persona": "low-vision",
+  "variant": "before",
+  "seed": 12,
+  "plannerSeed": 12,
+  "recorded": true,
+  "task": {
+    "description": "Continue",
+    "success": {
+      "kind": "url",
+      "includes": "/done"
+    }
+  },
+  "config": {
+    "provider": "heuristic",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:4148",
+    "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+    "jitterRadius": 24,
+    "zoom": 4,
+    "blurPx": 0.5,
+    "maxSteps": 40,
+    "maxTimeMs": 30000,
+    "maxTokens": 48000,
+    "cognitive": {
+      "maxSteps": 9,
+      "maxTimeMs": 30000,
+      "maxTokens": 9000,
+      "distractionCost": 2
+    },
+    "lowVisionMinContrast": 4.5,
+    "stochasticRollouts": 20,
+    "stochasticTimeBudgetMs": 180000,
+    "maxStates": 40,
+    "maxCandidatesPerState": 12,
+    "plannerTimeoutMs": 8000,
+    "allowRemoteVision": false,
+    "remoteDemoUrls": []
+  },
+  "result": {
+    "persona": "low-vision",
+    "variant": "before",
+    "completion": false,
+    "steps": 5,
+    "timeMs": 8844,
+    "failureReason": "FAIL: no reachable route (1 states, 0 unexplored): No reachable route in the explored constrained state graph (1 states)",
+    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s18/negative-fixed/before/low-vision/trace.json",
+    "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s18/negative-fixed/before/low-vision/page@8dbe6aac4265712247f48ead9d01b329.webm",
+    "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s18/negative-fixed/before/low-vision/final.png",
+    "planner": "heuristic",
+    "entryUrl": "http://contrast.invalid/",
+    "exploration": {
+      "status": "unreachable",
+      "states": 1,
+      "unexplored": 0,
+      "backtracks": 0
+    }
+  },
+  "trace": [
+    {
+      "phase": "state",
+      "state": "62d46806805eb7a5bc67082505296085e832e13631c4ba62fe933f102257c0ac",
+      "observedStates": 1,
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "ranking": {
+        "source": "heuristic",
+        "reason": "Deterministic candidate ranking"
+      },
+      "candidates": [
+        {
+          "type": "scroll",
+          "direction": "down"
+        },
+        {
+          "type": "scroll",
+          "direction": "right"
+        },
+        {
+          "type": "scroll",
+          "direction": "left"
+        },
+        {
+          "type": "scroll",
+          "direction": "up"
+        },
+        {
+          "type": "key",
+          "key": "Escape"
+        }
+      ],
+      "unexplored": 5
+    },
+    {
+      "step": 1,
+      "atMs": 1418,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "scroll",
+        "direction": "down"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://contrast.invalid/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Continue",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "step": 2,
+      "atMs": 2913,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "scroll",
+        "direction": "right"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://contrast.invalid/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Continue",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "step": 3,
+      "atMs": 4160,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "scroll",
+        "direction": "left"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://contrast.invalid/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Continue",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "step": 4,
+      "atMs": 5482,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "scroll",
+        "direction": "up"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://contrast.invalid/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Continue",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "step": 5,
+      "atMs": 6613,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "key",
+        "key": "Escape"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://contrast.invalid/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Continue",
+          "tabIndex": -1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "verifiedAt": "2026-11-29T14:16:43.209Z",
+  "experimentId": 3014,
+  "status": "running",
+  "flag": "lift_live_keyboard_checkout",
+  "metricId": 2777,
+  "event": "lift_live_keyboard_checkout_completed",
+  "rollout": {
+    "enabled": true,
+    "rollout_percentage": 100,
+    "feature_state_value": {
+      "type": "string",
+      "value": "control"
+    },
+    "multivariate_feature_state_values": [
+      {
+        "multivariate_feature_option": 40488,
+        "percentage_allocation": 50
+      }
+    ],
+    "audience": {
+      "match": "any",
+      "segments": []
+    }
+  },
+  "eventsGeneratedByThisVerification": 0
+}

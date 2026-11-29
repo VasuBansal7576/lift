@@ -1,0 +1,78 @@
+{
+  "label": "SIMULATED",
+  "matchedConfig": "scripts/s18/panel-config.json",
+  "targets": "scripts/s18/public-targets.json",
+  "limitations": [
+    "No real users. Before/after runs are not simultaneous; live pages can change.",
+    "Example renders its destination link client-side; static HTML alone was an incomplete diagnostic."
+  ],
+  "rows": [
+    {
+      "url": "https://example.com/",
+      "task": "Learn more about example domains",
+      "before": {
+        "completion": false,
+        "unknown": true,
+        "steps": 40
+      },
+      "after": {
+        "completion": true,
+        "unknown": false,
+        "steps": 14
+      },
+      "beforeProof": "public-0-before.png",
+      "afterProof": "public-0-after.png"
+    },
+    {
+      "url": "https://www.python.org/",
+      "task": "Open Downloads",
+      "before": {
+        "completion": false,
+        "unknown": true,
+        "steps": 40
+      },
+      "after": {
+        "completion": false,
+        "unknown": true,
+        "steps": 20
+      },
+      "beforeProof": "public-1-before.png",
+      "afterProof": "public-1-after.png"
+    },
+    {
+      "url": "https://www.wikipedia.org/",
+      "task": "Open English Wikipedia",
+      "before": {
+        "completion": true,
+        "unknown": false,
+        "steps": 2
+      },
+      "after": {
+        "completion": true,
+        "unknown": false,
+        "steps": 2
+      },
+      "beforeProof": "public-2-before.png",
+      "afterProof": "public-2-after.png"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/",
+      "task": "Open CSS documentation",
+      "before": {
+        "completion": true,
+        "unknown": false,
+        "steps": 3
+      },
+      "after": {
+        "completion": true,
+        "unknown": false,
+        "steps": 5
+      },
+      "beforeProof": "public-3-before.png",
+      "afterProof": "public-3-after.png"
+    }
+  ],
+  "unknownBefore": 0.5,
+  "unknownAfter": 0.25,
+  "capturedAt": "2026-11-29"
+}

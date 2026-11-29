@@ -1,0 +1,23 @@
+{
+  "unit": {
+    "filesPassed": 101,
+    "testsPassed": 948,
+    "skipped": 10
+  },
+  "liveInitial": {
+    "passed": 13
+  },
+  "realVisitorCasesAfterComparisonRegression": {
+    "passed": 6
+  },
+  "typecheck": "passed",
+  "realVisitorEventsGenerated": 0,
+  "unitLogWrittenAt": "2026-11-29T14:16:10.527176+00:00",
+  "unitLogSha256": "3837fad06d69e4936b9cf6919d1c9191c772a01a6275944569545071c1dfe6e1",
+  "finalLive": {
+    "passed": 14,
+    "checkedAt": "2026-11-29T14:21:17.860039+00:00"
+  },
+  "gate": "real-gate.json",
+  "builtArtifactSecretScanFindings": 0
+}

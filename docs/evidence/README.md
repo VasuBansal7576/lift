@@ -175,3 +175,7 @@ These are constrained software agents with bounded perception and search. Unknow
 | Observation | Evidence |
 | --- | --- |
 | All 49 Markdown files pass the local file/fragment check, including same-repository GitHub URLs. The checker also detects four deliberate broken-target controls. | [Link check](../../recordings/docs/link-check.json), [validation](../../recordings/docs/validation.json) |
+
+## Magnification and consented visitor experiments
+
+[Magnification, Cloud recovery and real visitor events](low-vision-cloud-real.md) records the four-page recheck, the actual disposable Cloud write/compensation/deletion, and the prepared real-visitor experiment. Python remains unknown; public verification awaits deployment.

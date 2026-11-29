@@ -1,21 +1,14 @@
 # Guides
 
-Start with the [live demo](demo.md) or [local setup](setup.md). The [evidence index](evidence/README.md) links measurements, continuous recordings and known corrections.
+Start with [setup](setup.md) or [how Lift works](how-it-works.md). The [evidence index](evidence/README.md) links the measured results, continuous recordings and corrections.
 
-| Topic | Guide |
+| Guide | Use it to |
 | --- | --- |
-| Scan, repair, approve and export | [Page repairs and evaluation](fixer.md) |
-| Deliver an approved spec | [Edge Worker](edge.md) |
-| Generate and test new variants | [Gated evolution](evolution.md) |
-| Offer reversible session support | [Cognitive and interaction support](l3.md) |
-| Save visitor preferences | [Accessibility passport](passport.md) |
-| Check an agent's task and watch deploys | [Agent readiness and deploy guard](agent-readiness.md) |
-| Describe an image on request | [Ask image](ask-image.md) |
-| Simplify text, generate captions, try shopping commands | [Reading and media support](reach.md) |
-| Measure bounded persona tasks | [Persona Panel](../panel/README.md) |
-| Review per-need experiment regressions | [Guardrail](../guardrail/README.md) |
-| Run open-source Flagsmith | [Self-hosting](../selfhost/README.md) |
-| Run the CLI-backed experiment job | [Agent Skill](../skills/flagsmith-a11y-experiment/SKILL.md) |
-| Plan paid human verification | [Tester network design](tester-network.md) |
+| [Guardrail](guardrail.md) | Check each experiment variant by need and review an override. |
+| [Persona Panel](panel.md) | Run bounded, simulated task attempts. |
+| [Edge Worker](edge.md) | Deliver an approved repair and fail open. |
+| [Self-hosting](self-host.md) | Run the local Flagsmith integration and dashboard. |
+| [Agent Skill](skill.md) | Run the CLI experiment job and understand its usage measurements. |
+| [Film source](../video/README.md) | Watch or rebuild the narrated film and music-only cuts. |
 
-All experiment and persona outcomes are **SIMULATED**. Automated gates and task probes support review; they do not certify compliance or establish outcomes for disabled people.
+Submitted on 29 November 2026 at 19:39 IST. Track descriptions: [T1](submission/T1.md), [T2](submission/T2.md), [T3](submission/T3.md), [T4](submission/T4.md).

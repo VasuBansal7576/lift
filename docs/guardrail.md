@@ -47,7 +47,7 @@ npm run guardrail -- --selfhost --list --project 1
 
 Discovery paginates existing project flags and environment experiments. Admin snapshot refuses environment/project mismatches. A missing or forbidden Experiments API is recorded explicitly on a scan (flags can still be tested); listing experiments directly reports failure. Flagsmith feature versioning uses the experimental `__future__` update API; unsupported versions fail with no automatic legacy write fallback.
 
-Read-only behavior has been exercised on both self-hosted and Cloud; see the [evidence index](../docs/evidence/README.md#experiment-guardrails) for the exact scope.
+Read-only behavior has been exercised on both self-hosted and Cloud; see the [evidence index](evidence/README.md#experiment-guardrails) for the exact scope.
 
 ## Breaches, per-need winners, and approval
 

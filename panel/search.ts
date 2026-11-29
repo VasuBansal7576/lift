@@ -116,7 +116,8 @@ export function candidates(
           y: Math.round(w.y + w.height / 2),
         },
         w.text,
-        relevance(w.text, task) + (w.surface === "inverted" ? 2 : 0),
+        relevance(w.text, task) +
+          (w.surface === "inverted" && persona !== "low-vision" ? 2 : 0),
       );
     for (const r of o.regions ?? [])
       add(
@@ -128,7 +129,13 @@ export function candidates(
         `Visible region ${r.width}×${r.height}`,
         /\b(center|centre|middle)\b/i.test(task) ? 5 : 0,
       );
-    add({ type: "scroll", direction: "down" }, "Scroll down", 1);
+    // Magnification can put ordinary navigation below or beside the viewport.
+    // Explore it before guessing at unrelated text; matching OCR still wins.
+    add({ type: "scroll", direction: "down" }, "Scroll down", persona === "low-vision" ? 2 : 1);
+    if (persona === "low-vision") {
+      add({ type: "scroll", direction: "right" }, "Pan right", 1);
+      add({ type: "scroll", direction: "left" }, "Pan left", -1);
+    }
     add({ type: "scroll", direction: "up" }, "Scroll up", -1);
     add({ type: "key", key: "Escape" }, "Dismiss current overlay", -2);
   }

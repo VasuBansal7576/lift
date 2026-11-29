@@ -3,7 +3,7 @@ import { serializeSelectorForQuery } from '../../runtime/css-typed.js';
 import { createResponses } from '../../runtime/l3-responses.js';
 import spec from '../../runtime/checkout-treatment.json';
 let patch, responses, annotations = [], overlay;
-let xray = false;
+let xray = false, realState;
 const style = document.createElement('style');
 style.textContent = `
 [data-lift-demo-repair]{outline:2px solid #a34712!important;outline-offset:3px}
@@ -70,6 +70,24 @@ function showXray(on) {
 }
 addEventListener('resize', positionTags);
 window.LiftDemoShop = {
+  resetRealJourney() {
+    // Fixed sample values keep real visitors from supplying personal/payment data.
+    const values = {email:'demo@example.invalid','card-name':'Demo visitor','card-number':'4242 4242 4242 4242','card-exp':'12/30','card-cvc':'123'};
+    realState = {
+      inputs:Object.keys(values).map(id=>{const input=document.getElementById(id);return {id,value:input.value,readOnly:input.readOnly};}),
+      terms:document.getElementById('terms').checked,
+      formHidden:document.getElementById('checkout-form').hidden,
+      confirmationHidden:document.getElementById('confirmation').hidden,
+      converted:window.__LIFT_CONVERTED,convertedAttribute:document.body.dataset.converted,
+    };
+    for (const [id,value] of Object.entries(values)) {
+      const input=document.getElementById(id);input.value=value;input.readOnly=true;
+    }
+    document.getElementById('terms').checked=false;
+    document.getElementById('checkout-form').hidden=false;
+    document.getElementById('confirmation').hidden=true;
+    document.body.dataset.converted='false';window.__LIFT_CONVERTED=false;
+  },
   apply(on) {
     clearXray(); xray = false;
     patch?.undo?.(); patch = null; annotations = [];
@@ -80,6 +98,17 @@ window.LiftDemoShop = {
       annotations = before.map(item => ({...item, after: announcement(document.querySelector(item.selector))}));
     }
     document.documentElement.dataset.liftAppliedVariant = on ? 'treatment' : 'control';
+  },
+  endRealJourney() {
+    if(!realState)return;
+    for(const saved of realState.inputs){const input=document.getElementById(saved.id);input.value=saved.value;input.readOnly=saved.readOnly;}
+    document.getElementById('terms').checked=realState.terms;
+    document.getElementById('checkout-form').hidden=realState.formHidden;
+    document.getElementById('confirmation').hidden=realState.confirmationHidden;
+    window.__LIFT_CONVERTED=realState.converted;
+    if(realState.convertedAttribute===undefined)delete document.body.dataset.converted;
+    else document.body.dataset.converted=realState.convertedAttribute;
+    realState=null;
   },
   xray: showXray,
   get repairs() {return annotations.map(item => ({...item}));},

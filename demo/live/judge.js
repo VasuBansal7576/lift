@@ -1,3 +1,4 @@
+import { comparisonStarted } from './real-experiment.js';
 import config from './public-config.json';
 import { browserIdentityEnv, resolveVisitorId } from '../../sites/shared/identity.js';
 const $ = id => document.getElementById(id);
@@ -88,6 +89,7 @@ function display(entry,calm,cached) {
 }
 async function evaluate(mode = 'assigned', calm = false) {
   if (busy || !consented) return;
+  comparisonStarted();
   const gen = generation, key = `${mode}:${calm}`, start = performance.now();
   busy = true; controls(); original(); requestFailure = null;
   $('status').textContent = 'Checking this session’s evaluation…';

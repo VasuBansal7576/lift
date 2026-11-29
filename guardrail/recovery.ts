@@ -389,16 +389,21 @@ export async function compensate(
       await log("effective_state_restored");
     }
     if (segmentPath) {
-      const segment = await admin.get<{ name: string; description: string }>(
-        segmentPath,
-      );
-      if (segment.name !== segmentName(p) || segment.description !== noteFor(p))
+      const segment = await admin.get<any>(segmentPath);
+      if (!ownedSegment(p, segment))
         return summary(
           "manual_undo_required",
           "Created segment was edited; refusing deletion",
         );
       const uses = await admin.list(segmentPath + "associated-features/");
-      if (uses.length)
+      // Cloud lists the feature-scoped owner even after its last override is
+      // removed. That association is not use by another feature. Require an
+      // explicit global no-overrides readback before accepting this case.
+      const ownerOnly = segment.feature === before.feature.id &&
+        segment.has_overrides === false &&
+        uses.every((use: any) =>
+          (typeof use.feature === "number" ? use.feature : use.feature?.id) === before.feature.id);
+      if ((uses.length && !ownerOnly) || segment.has_overrides === true)
         return summary(
           "manual_undo_required",
           "Created segment is now used by another feature; refusing deletion",

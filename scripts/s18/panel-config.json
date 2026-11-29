@@ -1,0 +1,8 @@
+{
+  "provider": "heuristic",
+  "maxSteps": 40,
+  "maxTimeMs": 60000,
+  "maxStates": 20,
+  "maxCandidatesPerState": 8,
+  "allowRemoteVision": false
+}

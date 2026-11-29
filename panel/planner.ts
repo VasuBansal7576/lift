@@ -77,7 +77,7 @@ export function validAction(
       ) === true
     );
   if (v.type === "scroll")
-    return persona !== "blind" && ["down", "up"].includes(String(v.direction));
+    return persona !== "blind" && ["down", "up", "left", "right"].includes(String(v.direction));
   if (v.type === "click")
     return (
       persona !== "blind" &&
@@ -244,7 +244,7 @@ function rankPrompt(input: PromptInput) {
       ? "key(key=Tab|Shift+Tab|Enter|Space|ArrowDown|ArrowUp|ArrowLeft|ArrowRight|Escape), stop(reason)"
       : persona === "blind"
         ? "activate(role,name from observed tree), key, type(text into focused control), wait, stop(reason)"
-        : "click(x,y in viewport), key, type(text into focused control), scroll(direction=down|up), wait, stop(reason)";
+        : "click(x,y in viewport), key, type(text into focused control), scroll(direction=down|up|left|right), wait, stop(reason)";
   const strategy =
     persona === "keyboard"
       ? "If no control is focused, press Tab. Explore by Tab, activate a task-relevant focused control with Enter. Use arrows only inside an appropriate focused widget. A focused RootWebArea is the document, not an actionable control. A page title mentioning the goal is not completion. No upcoming element information is available. Examples: document focused => Tab; unrelated Home link focused => Tab; relevant destination button focused => Enter."

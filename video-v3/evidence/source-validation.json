@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "duration": 169.458,
+  "narrationWords": 281,
+  "meanWPM": 149.5954003407155,
+  "voice": "af_heart",
+  "maxCaptionWords": 7,
+  "chapters": 6,
+  "captionGroups": 59,
+  "timing": "source WAV durations + Whisper word timestamps; actual encoded mix checked separately",
+  "v2TrackedFilesUnchanged": true
+}

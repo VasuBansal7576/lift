@@ -11,4 +11,4 @@ Docs: https://docs.flagsmith.com/integrating-with-flagsmith/CLI (checked 2026-11
 
 SDK evaluation and events use the official SDK. Bootstrap uses unauthenticated session HTTP to create the first account and organisation credential.
 
-On error, stop and report redacted output. Never fall back silently from a failed skill CLI mutation to another transport. Self-hosted experiments need a connected Postgres warehouse and `EXPERIMENTATION_ENABLED=true`.
+On error, stop and report the redacted output. Never fall back silently from a failed skill CLI mutation to another transport. Self-hosted experiments need a connected Postgres warehouse and `EXPERIMENTATION_ENABLED=true`.

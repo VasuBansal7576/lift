@@ -6,19 +6,19 @@ license: MIT
 
 # Flagsmith accessibility experiment
 
-Needs the Lift repo, Node 20+, `npm ci`, Playwright Chromium, a reachable Flagsmith and a POSIX TTY for rollout. Run from the Lift repo. Execute the scripts and read their compact JSON (`--verbose` for full output); don't read their source. Credentials: `~/.config/lift/lift.env`, `LIFT_SELFHOST_` namespace. Run `npm run selfhost:up` only when asked.
+Run from the Lift repo with Node 20+, `npm ci`, Playwright Chromium and reachable Flagsmith. Rollout needs a POSIX TTY. Execute the scripts and read compact JSON; use `--verbose` for full output. Credentials: `~/.config/lift/lift.env`, `LIFT_SELFHOST_` namespace. Run `npm run selfhost:up` only when asked.
 
-## Whole job
+## Run an experiment
 
-1. Dry-run: `bash skills/flagsmith-a11y-experiment/scripts/run.sh`. The bad demo variant must fail the axe gate; the good one must pass.
+1. Preview: `bash skills/flagsmith-a11y-experiment/scripts/run.sh`. The bad demo variant must fail the axe gate; the good one must pass.
 2. With the user's authorization, rerun with `--apply --start --flag <unique-name>` in a real TTY. This creates the feature and keyed variant via CLI, holds treatment at 0%, and gates the served control and treatment through an isolated identity override, cleared afterwards. Only a passing served gate lets `flagsmith api` start the experiment.
 3. Conversions are **SIMULATED** (200 SDK identities, seed 20261127, demo barriers, equal base rates), not customer results. Per-arm `chance_to_win` is printed after polling.
-4. Stop. The user reads the result and types exactly `APPROVE <experimentId>` at the controlling TTY. Never type it for them. The workflow re-fetches results, refuses a changed winner or probability below 0.95, completes the experiment and verifies the winner's allocation.
-5. Confirm `stale-flag-deleted`. Cleanup matches recorded name and id, deletes by id, and keeps the winner. For a later explicit cleanup, review [cleanup.sh](scripts/cleanup.sh) as a dry-run before `--apply`.
+4. Pause while the user reads the result and types exactly `APPROVE <experimentId>` at the controlling TTY. Never type it for them. The workflow re-fetches results, refuses a changed winner or probability below 0.95, completes the experiment and verifies the winner's allocation.
+5. Confirm `stale-flag-deleted`. Cleanup deletes only the recorded matching name/id and keeps the winner. For a later explicit cleanup, review [cleanup.sh](scripts/cleanup.sh) as a dry-run before `--apply`.
 
 For an application's own URLs, use [scan.sh](scripts/scan.sh) and [axe-gate.sh](scripts/axe-gate.sh), then [references/workflow.md](references/workflow.md). A fixture gate never authorizes traffic on another application.
 
-## Existing experiment guardrail (SIMULATED Panel)
+## Review an existing experiment
 
 1. Read-only: `npm run guardrail -- --selfhost --project ID --flag NAME --url URL --task TEXT --success-text TEXT --dashboard`. Omit `--selfhost` for Cloud; keys stay in the env file. Independent URL or accessibility success predicates are also supported; see `npm run guardrail -- --help`.
 2. Read the compact default JSON (`--verbose` only if needed; full report/proposals stay on disk): breach, per-need counts/intervals and proposal IDs. Missing forcing is an infrastructure error. “Not enough data” is valid. These are SIMULATED task attempts, never human conversions. Review local Panel videos before proposing a change.

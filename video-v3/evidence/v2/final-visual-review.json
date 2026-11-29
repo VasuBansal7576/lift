@@ -1,0 +1,218 @@
+[
+  {
+    "name": "v2-pass1",
+    "videoSHA256": "00b1773c02ea80c98c529f4b1a5de89a227ea405f99c25b2acc73689b9c6d0cb",
+    "allListedSheetsInspected": true,
+    "finding": "Scorecard too small; corrected in final pass",
+    "sheetHashes": [
+      {
+        "file": "contact-1fps-01.jpg",
+        "sha256": "d27d0a6361e9c1748a342e6afcbc3b27470ef52f1c3c73d8e4124a76ab96ed3f"
+      },
+      {
+        "file": "contact-1fps-02.jpg",
+        "sha256": "f64e09965b701605b1350515122bab3476a425c43fa27eacf54856a2a68b7cdc"
+      },
+      {
+        "file": "contact-1fps-03.jpg",
+        "sha256": "7c4738ca0606ff8c84595ba5b5a9ecc067c1f7b18789f4eec7b6f0bcd42205df"
+      },
+      {
+        "file": "contact-1fps-04.jpg",
+        "sha256": "3f04d4e6974bd541bb61571f835e9f5769ad8f7ae39e6fd927895ae47efe75fc"
+      },
+      {
+        "file": "contact-1fps-05.jpg",
+        "sha256": "62a237eb36490ec6dd1b8871c72ff617762c70345ec3deedca3aec944ed6c9c9"
+      },
+      {
+        "file": "contact-1fps-06.jpg",
+        "sha256": "3530fa9f5602b7a8f08e0393161ad3caa8507290f562974c637cdf9661d8db73"
+      },
+      {
+        "file": "contact-1fps-07.jpg",
+        "sha256": "a5be136f44f3efb22a333b9a773a88c6501d7ca4629dbb6bbd1b7132bd62a104"
+      },
+      {
+        "file": "contact-1fps-08.jpg",
+        "sha256": "6dedc4a18c0be31313513cbc120ee8e5e90e48e13752c7949ffcbd7786bbd120"
+      },
+      {
+        "file": "contact-1fps-09.jpg",
+        "sha256": "3ee4c77c192b2fb72c4701818fd1170533dd5aa3ce1eaa14b6eb5d6d1fc0caf2"
+      },
+      {
+        "file": "number-56.1-every-frame.jpg",
+        "sha256": "ba269236d1655b167bdd2622205c1ee91840fa0c9cc9359bf65701a44b276656"
+      },
+      {
+        "file": "number-95.9-every-frame.jpg",
+        "sha256": "852375ddb89edd05e8c94363ead01a05e6b8d160e2c3acf40abca1f3c2f9ef22"
+      },
+      {
+        "file": "scene-changes-01.jpg",
+        "sha256": "dcc8241fd2ec6a96ff9dca222a232f427800d0b21dc120eee8577db461eb37d3"
+      },
+      {
+        "file": "scene-changes-02.jpg",
+        "sha256": "15a4a8fbba51d63163620832b6870fcacfd3db2aa09049b27c17bbb15f7e0c35"
+      },
+      {
+        "file": "scene-changes-03.jpg",
+        "sha256": "e96918d81a19bda00bbc36e562bf611a674282b346b9e856a4777a122a68fadd"
+      },
+      {
+        "file": "scene-changes-04.jpg",
+        "sha256": "0a300bf2ffb0b665cd268fd81b9175fb8a3b930c29563e008187b2e4d2c79dca"
+      },
+      {
+        "file": "scene-changes-05.jpg",
+        "sha256": "e150ce1dfe7038f5da31217f4fbfa29e9edbea6e96ebf7b1599bc7948dd3226a"
+      },
+      {
+        "file": "scene-changes-06.jpg",
+        "sha256": "3d2bd71019d5380873328bf632af4009089b2b26c470f28c80ad084979bc9520"
+      }
+    ]
+  },
+  {
+    "name": "A",
+    "videoSHA256": "f9d6d13f2f80247f36f2703936b3462229074f03c0fa8b07d3dec7320e4d9db7",
+    "allListedSheetsInspected": true,
+    "sheetHashes": [
+      {
+        "file": "contact-1fps-01.jpg",
+        "sha256": "acc6e25f2207180ede130a817e7e5658b9d1a628bde4c2720b4731d8e36e10a4"
+      },
+      {
+        "file": "contact-1fps-02.jpg",
+        "sha256": "1fd1f99d7f56a9eb7d040f99436e9244c130a3379978c3b904b4071db531b904"
+      },
+      {
+        "file": "contact-1fps-03.jpg",
+        "sha256": "be9bb9f565127460f976a143d97321a1262d959d9874eb8de871e6b35c7e9fa2"
+      },
+      {
+        "file": "contact-1fps-04.jpg",
+        "sha256": "27ce32def0c6a90f4a2226069f0c50157957c744462c83fd3af39d29125accf2"
+      },
+      {
+        "file": "contact-1fps-05.jpg",
+        "sha256": "a7f325e9c8a04a587abdc38fd7e65c0f559ae589bee7d15818a1f46a5a7ca1c5"
+      },
+      {
+        "file": "contact-1fps-06.jpg",
+        "sha256": "2cc092609fa2ce0f31a1b15b8e996f1581e6b9907b7a466f9c79c707827af1ec"
+      },
+      {
+        "file": "contact-1fps-07.jpg",
+        "sha256": "04c1f684d036ab54bbe12f517fceb4a66ea27eb71815473ee29ebce794b0ab35"
+      },
+      {
+        "file": "contact-1fps-08.jpg",
+        "sha256": "a36df20bb31e20bc23626cecb112db48aa8eb1a14a4277f1fa0b6dbbc46ba3c9"
+      },
+      {
+        "file": "contact-1fps-09.jpg",
+        "sha256": "f0510da34eccb7d4a4773c5d791f5564b3653d8c6a42c781840d0445c540ff7f"
+      },
+      {
+        "file": "number-56.1-every-frame.jpg",
+        "sha256": "f41311bd0022fe1d42fe344dec3cd897273168a23eb8129c60939c9358fdfb26"
+      },
+      {
+        "file": "number-95.9-every-frame.jpg",
+        "sha256": "6c69d2900bd0736d490828689b8c775692c79bd89d5115bb844fca2d5aa34db3"
+      },
+      {
+        "file": "scene-changes-01.jpg",
+        "sha256": "4eeaba7f9bd4c218e98c8fa4342962ad042222920b56ee874c4e74c8452d966a"
+      },
+      {
+        "file": "scene-changes-02.jpg",
+        "sha256": "133fdab6b7ebd2ff1d1da49e5e59eeb09a321ed8a49b8bdcee0f846a217874f7"
+      },
+      {
+        "file": "scene-changes-03.jpg",
+        "sha256": "5c159fdfc0421ed8d1e49278977ef609b70d7a02c02cd3519faed64811ce86c4"
+      },
+      {
+        "file": "scene-changes-04.jpg",
+        "sha256": "2c12e15a30612cfd58027e69d3835454bddf3cd52480053a25836ce7d8d45460"
+      },
+      {
+        "file": "scene-changes-05.jpg",
+        "sha256": "b4183ae8c7a3c27c0d28c38592f938dc4d72fd2e7d673b9c29b3c9add417a820"
+      },
+      {
+        "file": "scene-changes-06.jpg",
+        "sha256": "b9cdaa565335244a717f53bb8140b55895c539c7f08a712c709d5419e7f8b53c"
+      }
+    ],
+    "scope": "All1fps and scene-neighbour sheets inspected; A includes both 150-frame statistic sheets. Listening approval not claimed."
+  },
+  {
+    "name": "t1",
+    "videoSHA256": "900fff7f43980349127f1b5ebce3b3f8346ac1ea43d9b753957df7975ea225e2",
+    "allListedSheetsInspected": true,
+    "sheetHashes": [
+      {
+        "file": "contact-1.jpg",
+        "sha256": "5b7d8e6999afd2dea8338530a0eee7186d778f04f90c6f6754d50442755d98ca"
+      },
+      {
+        "file": "contact-2.jpg",
+        "sha256": "1880cb38bf9eb0918f5e16f08e01d103d4f487fbfcb475f2820979b9e51ca532"
+      },
+      {
+        "file": "contact-3.jpg",
+        "sha256": "d05c492d2450165507e4542f41798ea593dd98f8106727e9566ef7bcce9c9a62"
+      },
+      {
+        "file": "contact-4.jpg",
+        "sha256": "c86c5e6912cf1cc315b3f2800089c1d3f5a37f61069ee981a4567d4ff184a52d"
+      },
+      {
+        "file": "cuts-1.jpg",
+        "sha256": "a88fd788758dcbe688d6e4f406c4d3fc96e836282f6e2db9fd1d23c69ff76324"
+      },
+      {
+        "file": "cuts-2.jpg",
+        "sha256": "2fc631b8ea27da3121c8abe1548145d0667c49f24d71d6a24b397c10e983df4f"
+      }
+    ],
+    "scope": "All1fps and scene-neighbour sheets inspected; A includes both 150-frame statistic sheets. Listening approval not claimed."
+  },
+  {
+    "name": "t2",
+    "videoSHA256": "45034db85242219db522d92375103fc546bd4312f7f5ecd637ce06e567309313",
+    "allListedSheetsInspected": true,
+    "sheetHashes": [
+      {
+        "file": "contact-1.jpg",
+        "sha256": "6dca58e87a2279a13f949664d9fe82c3189f6c0b0d422102f4647b2e50bc6929"
+      },
+      {
+        "file": "contact-2.jpg",
+        "sha256": "eb139e8187e69df2a063e03cfcf3e93ac7fe26dd3c369ab89de223a6da260273"
+      },
+      {
+        "file": "contact-3.jpg",
+        "sha256": "484c694f1ea040939d70a1c79acf4bab6cee122a00d82507c4b77f505abae665"
+      },
+      {
+        "file": "contact-4.jpg",
+        "sha256": "5ff9193e20d4fc5b586111318220932c6020ce06f168b20df32a3fd177e50dd3"
+      },
+      {
+        "file": "cuts-1.jpg",
+        "sha256": "af0e10907314ae7a88b9c2057bb64783ad402ae7314e681dcf83d448e60b1db5"
+      },
+      {
+        "file": "cuts-2.jpg",
+        "sha256": "3bfad0024fc6b4c54421756aed54b52d75082053ca8d34c34a334e88f76d4768"
+      }
+    ],
+    "scope": "All1fps and scene-neighbour sheets inspected; A includes both 150-frame statistic sheets. Listening approval not claimed."
+  }
+]

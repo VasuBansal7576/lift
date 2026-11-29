@@ -1,0 +1,9 @@
+--- actual-before-tree-excerpt
++++ actual-after-tree-excerpt
+@@ -1,5 +1,4 @@
+-link;
+-image;
++flagsmith api, link;
+ Sign In, link;
+ Contact Us, link;
+ Start Free, link;

@@ -1,0 +1,28 @@
+[
+  {
+    "name": "pass1-raw",
+    "seconds": 151.321,
+    "summary": [
+      "13.2 MB \u00b7 2m 49.5s video \u00b7 rendered in 2m 31.5s",
+      "drawelement capture \u00b7 hardware gpu \u00b7 compile 0.9s \u00b7 extract 4.1s \u00b7 audio 4.0s \u00b7 probe 0.3s \u00b7 setup 0.2s \u00b7 capture 2m 25.2s \u00b7 encode (during capture) 2m 25.2s \u00b7 assemble 0.8s"
+    ],
+    "logSHA256": "6bd9edfbede2b7d42c6412a4879aa0f78f5a93bce9a1cfe64197ae5f991fed7b",
+    "workers": 1,
+    "encoderThreads": 4,
+    "preset": "fast",
+    "libx264Invocations": 1
+  },
+  {
+    "name": "delivery-raw",
+    "seconds": 105.265,
+    "summary": [
+      "13.3 MB \u00b7 2m 49.5s video \u00b7 rendered in 1m 45.4s",
+      "drawelement capture \u00b7 hardware gpu \u00b7 compile 0.8s \u00b7 extract 0.1s \u00b7 audio 2.6s \u00b7 probe 0.2s \u00b7 setup 0.2s \u00b7 capture 1m 43.6s \u00b7 encode (during capture) 1m 43.6s \u00b7 assemble 0.5s"
+    ],
+    "logSHA256": "629ae009855670f1e8d8002d49057a4bf59df9e133b42b03c88c7d43f6373f2e",
+    "workers": 1,
+    "encoderThreads": 4,
+    "preset": "medium",
+    "libx264Invocations": 1
+  }
+]

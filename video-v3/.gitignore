@@ -1,0 +1,11 @@
+.hyperframes/
+assets/audio/*.wav
+!assets/audio/screenreader-before.wav
+!assets/audio/s11-before.wav
+!assets/audio/s11-after.wav
+assets/audio/mix-t*.m4a
+assets/audio/mix-A.m4a
+__pycache__/
+assets/audio/narrator/
+!assets/audio/cold-open-v2.wav
+!assets/audio/sfx-thud.wav

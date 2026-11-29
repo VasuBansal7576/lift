@@ -1,0 +1,207 @@
+[
+  {
+    "path": "assets/audio/cold-open-v2.wav",
+    "bytes": 3840092,
+    "sha256": "b7d3abc3ab428306e6b2ba9bb1033d8b6fb15e0f5277dc894d121b718630e30d"
+  },
+  {
+    "path": "assets/audio/mix-v3.m4a",
+    "bytes": 6818918,
+    "sha256": "a8ec5103f41355f10cd7f340a37268917eccf606db5721f1ac7050c47c6777f9"
+  },
+  {
+    "path": "assets/cinema.css",
+    "bytes": 5823,
+    "sha256": "ed1091b688a74bf5f698783e17941473488278a9b31979cc35fbf8179e584010"
+  },
+  {
+    "path": "assets/fonts/SpaceGrotesk.ttf",
+    "bytes": 136676,
+    "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+  },
+  {
+    "path": "assets/footage/approve-glyphs.mp4",
+    "bytes": 10618,
+    "sha256": "8ed2551409dfa93796990dad9da4935be221b5d3a83ab89f166c3430ea9e29d3"
+  },
+  {
+    "path": "assets/footage/calm-tight.mp4",
+    "bytes": 57740,
+    "sha256": "77382e91f997680f74f7b28ef1645c872c60832c6da7f731cd237e2c893c3a52"
+  },
+  {
+    "path": "assets/footage/guard-approve.mp4",
+    "bytes": 17321,
+    "sha256": "7fe936b581472ce885f9627cd2c208115daaf702f290f548a8fad2ce084b6cbc"
+  },
+  {
+    "path": "assets/footage/guard-route-banner.mp4",
+    "bytes": 20979,
+    "sha256": "f0525ebf9f0b1433eb2d24795a021cce207323ab0f78062a0db956fda7223af3"
+  },
+  {
+    "path": "assets/footage/guard-route.mp4",
+    "bytes": 32950,
+    "sha256": "b7d13adb5f0e4f78183900b42a54c4217d6006fc7d61a926159f868a48ee1ef8"
+  },
+  {
+    "path": "assets/footage/guard-wrong.mp4",
+    "bytes": 12407,
+    "sha256": "13a07c342ca3de2a77084994f8291cfb9684d37efce207384642d9f911ed5582"
+  },
+  {
+    "path": "assets/footage/hook-real.mp4",
+    "bytes": 32412,
+    "sha256": "b27aa58d5921af8331661e00e4de78e83197540eb8fcefe83642cd9fbb5b411d"
+  },
+  {
+    "path": "assets/footage/owner-tight.mp4",
+    "bytes": 77225,
+    "sha256": "1ff61ea6c8fefb40a9a66a180dda1d59be839cf522eafa523150ad223ca067a1"
+  },
+  {
+    "path": "assets/footage/persona-blind.mp4",
+    "bytes": 25563,
+    "sha256": "397d632f064c142fe57d6dde472bf0e34c154c831e4f7a2fdbc73ae74f271b95"
+  },
+  {
+    "path": "assets/footage/persona-cognitive.mp4",
+    "bytes": 23804,
+    "sha256": "7ac11b68d66b660e4c23b5b6d24f792c0a65964c01b7d2ecee30dad75789a593"
+  },
+  {
+    "path": "assets/footage/persona-keyboard.mp4",
+    "bytes": 23295,
+    "sha256": "7e71d3dbabd09121017bd655127fb063c0f615232ea5f4cae0be4c6c80934271"
+  },
+  {
+    "path": "assets/footage/persona-low-vision.mp4",
+    "bytes": 35024,
+    "sha256": "f9e58d5f38e2f550fd893e62bd27063f313761bc0912c3c615f661fdca6d8527"
+  },
+  {
+    "path": "assets/footage/persona-tremor.mp4",
+    "bytes": 23898,
+    "sha256": "50d1a1e03df352ccb9767b200ecff7d8d5b881e8d169d9689af88fe4addb2a25"
+  },
+  {
+    "path": "assets/footage/s11-clock.mp4",
+    "bytes": 243259,
+    "sha256": "98207bf5a8990600995dea1717067d4ad93ce48af319008dbaca6e4c3d3ff8cf"
+  },
+  {
+    "path": "assets/footage/s11-hear-after.mp4",
+    "bytes": 49607,
+    "sha256": "e9e3537f110591309d46cb0d4212c71d2daa33d00bea362ec5777c4754c843bb"
+  },
+  {
+    "path": "assets/footage/s11-hear-before.mp4",
+    "bytes": 67368,
+    "sha256": "e6b1be414f5696691efcaa96293e4798163ce756fdc4358e972b5dfff3025307"
+  },
+  {
+    "path": "assets/footage/s11-judges.mp4",
+    "bytes": 58976,
+    "sha256": "97b920cc3f95d077158558649ee7e06e27ef25ef2cf6f236e7d647a60be74ddc"
+  },
+  {
+    "path": "assets/footage/s11-speed.mp4",
+    "bytes": 102970,
+    "sha256": "56413c103a83280bd79fe476870870667d25bd9cc14a374f73a6d335f499785c"
+  },
+  {
+    "path": "assets/footage/skill-approval-line.mp4",
+    "bytes": 43407,
+    "sha256": "41c978b2d9a3049bf78c043d8124e42bf5c69c5360df5bd77f256ab935b286e1"
+  },
+  {
+    "path": "assets/footage/timer-tight.mp4",
+    "bytes": 59258,
+    "sha256": "4cf6f16a4fad37bc4823bbc423f1ebc7fceeef6e324d0df3735ffe13e650b292"
+  },
+  {
+    "path": "assets/gsap.min.js",
+    "bytes": 72925,
+    "sha256": "c3a03a345e45bc954cd48c43f11572891f5dca7a5d99348d5bc14753a728618c"
+  },
+  {
+    "path": "assets/stills/allocation-detail.png",
+    "bytes": 112914,
+    "sha256": "e3a20d52453891cb1fef38707f873160650ee3b75dd71610ff599595a6a4f767"
+  },
+  {
+    "path": "assets/stills/banner-still.png",
+    "bytes": 76431,
+    "sha256": "5edffaec4071a65cedb71331a3c9e30a8e7a39c48407a089c6b46155259fe9d6"
+  },
+  {
+    "path": "assets/stills/cloud-sponsor.png",
+    "bytes": 180134,
+    "sha256": "de08f8afa6b3d9ec353ecf5c7d948d18ce0702c2a939bb61657e918cf13a226c"
+  },
+  {
+    "path": "assets/stills/guard-banner.png",
+    "bytes": 3590,
+    "sha256": "8bc05eda6b04ea58007c0d3e6e0ed65b7c297afeb8cc2c01746afe763e5fdbd6"
+  },
+  {
+    "path": "assets/stills/guard-completion.png",
+    "bytes": 1854,
+    "sha256": "74c9e39a40b87b9d956cf493e89e7d506ad7461c416a45d503b981f2e54362cc"
+  },
+  {
+    "path": "assets/stills/guard-decision.png",
+    "bytes": 3005,
+    "sha256": "6f74fdc0f3c7bbe6098c5cbdeb9c9cedae7cc2f51f30fafb7d8c0ae2c9bf407e"
+  },
+  {
+    "path": "assets/stills/guard-interval.png",
+    "bytes": 6399,
+    "sha256": "cdc4d9d783e82f4957a5e2e0a255bf77f42f2796d94789e505c1546bf1444145"
+  },
+  {
+    "path": "assets/stills/guard-label-count.png",
+    "bytes": 14260,
+    "sha256": "542b21a719411854a82840eb013ea3e525481583343932bd93289b24754f559f"
+  },
+  {
+    "path": "assets/stills/guard-override.png",
+    "bytes": 28225,
+    "sha256": "542d6977ed9ce6a4de97f92b0a3d0e283d97bf0eecfb00534416ea3db16dca93"
+  },
+  {
+    "path": "assets/stills/guard-scorecard.png",
+    "bytes": 95595,
+    "sha256": "55015789a2ce6b0bf1899e0e0c530bebabe27d4045071ade3dfd377b44c9b42d"
+  },
+  {
+    "path": "assets/stills/persona-headline.png",
+    "bytes": 10375,
+    "sha256": "62162e98b7ab61adf280e705933225626c104a3449ceab30d5df696444c94830"
+  },
+  {
+    "path": "assets/tokens.css",
+    "bytes": 2439,
+    "sha256": "7996a1e483111fbbb1231fc25eae133d00049d94f20df5418ea10855b7c32882"
+  },
+  {
+    "path": "assets/audio/digital-lemonade.mp3",
+    "bytes": 5764221,
+    "sha256": "be9f665efd035dea23a1e9539c534ba905f44144f7dda05a0a663ccecda1ab21"
+  },
+  {
+    "path": "assets/audio/sfx-thud.wav",
+    "bytes": 124844,
+    "sha256": "bf7e56ef6791ed8008748a4dd6c110609a938a95c7d4de85dfe68442ace23137"
+  },
+  {
+    "path": "assets/audio/s11-before.wav",
+    "bytes": 139218,
+    "sha256": "01ef6e97db742bdaa7db330136856446dfdb84ddfbe0d54a25a49b69e168a9de"
+  },
+  {
+    "path": "assets/audio/s11-after.wav",
+    "bytes": 341090,
+    "sha256": "c0a1d569ebf0a13e1c928d2fa1ac3cc265bed6e3934f5e1fd83dd636ec170c4d"
+  }
+]

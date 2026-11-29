@@ -1,0 +1,58 @@
+{
+  "predictor": "UTMOS22 strong / tarepan/SpeechMOS:v1.2.0",
+  "ASR": "faster-whisper small.en int8 CPU",
+  "text": "Your checkout looks fine, until you try it without a mouse. Give Lift a page, review the proposed repairs, and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+  "selectionRule": "Highest predicted MOS among WER <= 5%; WER breaks exact ties",
+  "selected": "af_heart",
+  "voices": [
+    {
+      "voice": "af_heart",
+      "predictedMOS": 4.53574275970459,
+      "WER": 0.02702702702702703,
+      "transcript": "Your checkout looks fine until you try it without a mouse. Give Lyft a page, review the proposed repairs, and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+      "seconds": 14.122666666666667,
+      "sha256": "c5a7844a2d0bb197631ff07bb73b5ebcaa229364556dca095ce666405afa0b22"
+    },
+    {
+      "voice": "af_bella",
+      "predictedMOS": 4.4203948974609375,
+      "WER": 0.02702702702702703,
+      "transcript": "Your checkout looks fine until you try it without a mouse. Give Lyft a page, review the proposed repairs, and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+      "seconds": 14.613333333333333,
+      "sha256": "3970875ac413c66683aacd635198b94a6a3d32069729e7ad0e290a4bd874d9b1"
+    },
+    {
+      "voice": "am_michael",
+      "predictedMOS": 4.435733318328857,
+      "WER": 0.0,
+      "transcript": "Your checkout looks fine until you try it without a mouse. Give lift a page, review the proposed repairs, and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+      "seconds": 15.338666666666667,
+      "sha256": "0a0bbda49d70604728f96331eba34913ba9e3f5b9b94554e12e60c1a16d4a87a"
+    },
+    {
+      "voice": "am_fenrir",
+      "predictedMOS": 4.483976364135742,
+      "WER": 0.0,
+      "transcript": "Your checkout looks fine until you try it without a mouse. Give lift a page, review the proposed repairs, and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+      "seconds": 14.037333333333333,
+      "sha256": "22cfec6f250e2d04ff1e330c58717bf0519d9cabba73c8b2082d5b66fc347b1c"
+    },
+    {
+      "voice": "bf_emma",
+      "predictedMOS": 4.431532859802246,
+      "WER": 0.0,
+      "transcript": "Your checkout looks fine until you try it without a mouse. Give lift a page, review the proposed repairs and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+      "seconds": 12.650666666666666,
+      "sha256": "2ab473db276255abd6510bb5523873967e6f9b87508904c831b8b74a986d6e1c"
+    },
+    {
+      "voice": "bm_george",
+      "predictedMOS": 4.371838092803955,
+      "WER": 0.02702702702702703,
+      "transcript": "Your checkout looks fine until you try it without a mouse. Give Lyft a page, review the proposed repairs, and keep the changes that help. This experiment uses simulated traffic. The next test is with real people.",
+      "seconds": 14.805333333333333,
+      "sha256": "008200e3e05c958b4125334c1a6cc7edc2e59c39db724498208010dbc747e090"
+    }
+  ],
+  "limits": "Automatic naturalness proxy, not human MOS or listening approval. One matched passage, no claim of statistical superiority."
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "asset": "assets/footage/cut-selfhost.mp4",
+    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+    "sourceStart": 55,
+    "sourceDuration": 6,
+    "crop": [
+      70,
+      1070,
+      1380,
+      450
+    ]
+  },
+  {
+    "asset": "assets/footage/cut-skill-command.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 11,
+    "sourceDuration": 6,
+    "crop": [
+      70,
+      250,
+      1600,
+      390
+    ]
+  },
+  {
+    "asset": "assets/footage/cut-skill-gate.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 36,
+    "sourceDuration": 8,
+    "crop": [
+      70,
+      530,
+      2300,
+      650
+    ]
+  },
+  {
+    "asset": "assets/footage/cut-skill-results.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 59,
+    "sourceDuration": 8,
+    "crop": [
+      70,
+      810,
+      2100,
+      650
+    ]
+  },
+  {
+    "asset": "assets/footage/cut-skill-approve.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 78.5,
+    "sourceDuration": 5,
+    "crop": [
+      70,
+      1390,
+      650,
+      72
+    ]
+  },
+  {
+    "asset": "assets/footage/cut-flag-allocation.mp4",
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "sourceStart": 30,
+    "sourceDuration": 0.6,
+    "finalFrameHold": 2.9,
+    "crop": [
+      1000,
+      700,
+      1500,
+      400
+    ],
+    "scope": "Actual allocation read-back then same visitor checkout; navigation waits omitted, final frame held for legibility. No pixels or state replaced."
+  },
+  {
+    "asset": "assets/footage/cut-flag-page.mp4",
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "sourceStart": 35.5,
+    "sourceDuration": 3.5,
+    "finalFrameHold": 1,
+    "crop": [
+      660,
+      0,
+      1280,
+      900
+    ],
+    "scope": "Actual allocation read-back then same visitor checkout; navigation waits omitted, final frame held for legibility. No pixels or state replaced."
+  },
+  {
+    "asset": "assets/footage/cut-skill-cleanup.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceStart": 96,
+    "sourceDuration": 1.5,
+    "finalFrameHold": 2.5,
+    "crop": [
+      70,
+      1280,
+      1700,
+      280
+    ],
+    "scope": "Actual own-stale-flag receipt, final frame held; subsequent Results navigation omitted."
+  }
+]

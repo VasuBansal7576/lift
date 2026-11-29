@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 4,
+  "infoCount": 0,
+  "findings": [
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"calm-timer\"> has data-start=\"3.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "calm-timer",
+      "fixHint": "Keep data-start=\"3.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"calm-timer\" class=\"clip\" data-start=\"3.0\" data-duration=\"3.5\" data-track-index=\"1\" src=\"assets/footage/timer-tight.mp4\" muted playsinline>",
+      "file": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/calm.html",
+      "line": 2,
+      "column": 553
+    },
+    {
+      "code": "timeline_track_too_dense",
+      "severity": "warning",
+      "message": "This HTML file has 31 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+      "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate.",
+      "file": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/clarity.html"
+    },
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"guard-approved-video\"> has data-start=\"2.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "guard-approved-video",
+      "fixHint": "Keep data-start=\"2.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"guard-approved-video\" class=\"clip\" data-start=\"2.0\" data-duration=\"3.0\" data-track-index=\"1\" src=\"assets/footage/guard-approve.mp4\" muted playsinline>",
+      "file": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/guard-approval.html",
+      "line": 2,
+      "column": 626
+    },
+    {
+      "code": "nested_media_start_basis_ambiguous",
+      "severity": "warning",
+      "message": "<video id=\"hear-after\"> has data-start=\"2.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+      "elementId": "hear-after",
+      "fixHint": "Keep data-start=\"2.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start.",
+      "snippet": "<video id=\"hear-after\" class=\"clip\" data-start=\"2.0\" data-duration=\"4.0\" data-track-index=\"1\" src=\"assets/footage/s11-hear-after.mp4\" muted playsinline>",
+      "file": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/repair.html",
+      "line": 2,
+      "column": 455
+    }
+  ],
+  "filesScanned": 30,
+  "unmountedCompositions": [],
+  "_meta": {
+    "version": "0.9.106",
+    "latestVersion": "0.9.106",
+    "updateAvailable": false,
+    "checkedAt": "2026-11-29T13:24:06.692Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

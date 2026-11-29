@@ -1,0 +1,114 @@
+[
+  {
+    "id": "people",
+    "start": 10,
+    "v2Duration": 4,
+    "v3Duration": 4.142,
+    "extraSeconds": 0.142,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "web",
+    "start": 14.142,
+    "v2Duration": 5,
+    "v3Duration": 5.123,
+    "extraSeconds": 0.123,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "six",
+    "start": 19.265,
+    "v2Duration": 4,
+    "v3Duration": 5.379,
+    "extraSeconds": 1.379,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "gate",
+    "start": 39.533,
+    "v2Duration": 3,
+    "v3Duration": 3.737,
+    "extraSeconds": 0.737,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "owner",
+    "start": 49.27,
+    "v2Duration": 5,
+    "v3Duration": 6.617,
+    "extraSeconds": 1.617,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "drafts",
+    "start": 55.887,
+    "v2Duration": 5,
+    "v3Duration": 8.323,
+    "extraSeconds": 3.323,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "approve",
+    "start": 64.21,
+    "v2Duration": 6,
+    "v3Duration": 6.254,
+    "extraSeconds": 0.254,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "privacy",
+    "start": 76.964,
+    "v2Duration": 5,
+    "v3Duration": 6.169,
+    "extraSeconds": 1.169,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "persona",
+    "start": 83.133,
+    "v2Duration": 7,
+    "v3Duration": 9.006,
+    "extraSeconds": 2.006,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "engine",
+    "start": 92.139,
+    "v2Duration": 5,
+    "v3Duration": 6.979,
+    "extraSeconds": 1.979,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "guard-hook",
+    "start": 99.118,
+    "v2Duration": 4,
+    "v3Duration": 4.121,
+    "extraSeconds": 0.121,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "guard-score",
+    "start": 103.239,
+    "v2Duration": 5,
+    "v3Duration": 7.15,
+    "extraSeconds": 2.15,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "unseen",
+    "start": 152.889,
+    "v2Duration": 6,
+    "v3Duration": 7.235,
+    "extraSeconds": 1.235,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  },
+  {
+    "id": "honest",
+    "start": 160.124,
+    "v2Duration": 4,
+    "v3Duration": 4.334,
+    "extraSeconds": 0.334,
+    "reason": "Space for recorded narration; original authored animation/playback retained, final state held"
+  }
+]

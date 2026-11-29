@@ -1,0 +1,26 @@
+[
+  {
+    "asset": "assets/stills/skill-rejected.png",
+    "source": "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t4-gate42.png",
+    "sourceSha256": "c80e544611265628ff61ab0f10874849c0eac212cbcd1ae49e38604b0bdbae71",
+    "crop": [
+      1020,
+      620,
+      1710,
+      690
+    ],
+    "scope": "recordings/t3-t4/t4-skill-run.mp4 at42s; native REJECT phrase"
+  },
+  {
+    "asset": "assets/stills/skill-uncertainty.png",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s1/t4-results.png",
+    "sourceSha256": "825fefab7ca622cfd551cc1788738b5de0c396e7392440b0d140a85525fb2109",
+    "crop": [
+      1140,
+      1180,
+      2510,
+      1540
+    ],
+    "scope": "Actual self-hosted completed experiment5 Results; same CLI run;200 SIMULATED identities"
+  }
+]

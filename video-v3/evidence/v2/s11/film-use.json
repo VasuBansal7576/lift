@@ -1,0 +1,42 @@
+{
+  "sourceHashes": [
+    {
+      "file": "www.flagsmith.com-instant.webm",
+      "sha256": "2364fc0f1699d75e360ce264cee33a5118bb521c0353b56932bb7d54ace589ee"
+    },
+    {
+      "file": "www.sqlite.org-instant.webm",
+      "sha256": "91d12bef14f4f8e21403b85233e12caf47a1031f247e2bfcfa13ce38784e29f9"
+    },
+    {
+      "file": "www.sqlite.org-before-listen.wav",
+      "sha256": "ebbfc6a471257a8ccd715e04196459a288e6b494f12edc69ebc96dd2b28cc07a"
+    },
+    {
+      "file": "www.sqlite.org-after-listen.wav",
+      "sha256": "8c2ce29ace2064593e444b329b50a95cc92c167a847687d6ecc25f24c5683e7b"
+    }
+  ],
+  "continuousUiSeconds": 22.204855166,
+  "display": "22.2s",
+  "sourceEntry": 0.11179637500000002,
+  "sourceSubmit": 1.065312792,
+  "sourceReportReady": 23.270167958000002,
+  "filmSpeedDuration": 10,
+  "pictureCrop": [
+    410,
+    510,
+    1100,
+    250
+  ],
+  "reportHold": 2,
+  "counts": {
+    "before": 32,
+    "after": 6,
+    "kind": "axe node/rule findings on this page"
+  },
+  "name": "flagsmith api",
+  "nameQualification": "URL-inferred \u00b7 owner reviews before rollout",
+  "speech": "Verbatim first two S11 SQLite utterances, synthesized Alex300wpm; not VoiceOver or a human tester. SQLite is declared public training material.",
+  "playbackRate": 2.894796447875
+}

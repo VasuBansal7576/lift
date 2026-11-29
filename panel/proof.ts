@@ -49,6 +49,13 @@ const targets: Record<string, { url: string; task: PanelTask }> = {
       success: { kind: "url", includes: "/philosophy/" },
     },
   },
+  mdn: {
+    url: "https://developer.mozilla.org/en-US/",
+    task: {
+      description: "Open CSS documentation",
+      success: { kind: "url", includes: "/Web/CSS" },
+    },
+  },
   wikipedia: {
     url: "https://www.wikipedia.org/",
     task: {

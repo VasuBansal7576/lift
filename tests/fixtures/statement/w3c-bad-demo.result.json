@@ -1,0 +1,2620 @@
+{
+  "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+  "finalUrl": "https://www.w3.org/WAI/demos/bad/before/home.html",
+  "scannedAt": "2026-11-28T18:32:53.454Z",
+  "configDigest": "ad728523cc039f9a2e7454d44409dfd3f6599197bab8678824f51b66477770ec",
+  "writer": "local VLM moondream",
+  "llmCalls": 1,
+  "before": {
+    "title": "Welcome to CityLights! [Inaccessible Home Page]",
+    "lang": "",
+    "findings": [
+      {
+        "rule": "color-contrast",
+        "selector": "tr[height=\"25px\"]:nth-child(2) > td[bgcolor=\"#A9B8BF\"][width=\"150px\"] > font[color=\"#41545D\"][size=\"2\"] > b",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "source": "axe",
+        "groups": [
+          "low_vision"
+        ]
+      },
+      {
+        "rule": "color-contrast",
+        "selector": "tr[height=\"25px\"]:nth-child(7) > td[bgcolor=\"#A9B8BF\"][width=\"150px\"] > font[color=\"#41545D\"][size=\"2\"] > b",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "source": "axe",
+        "groups": [
+          "low_vision"
+        ]
+      },
+      {
+        "rule": "html-has-lang",
+        "selector": "html",
+        "help": "<html> element must have a lang attribute",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_left_top.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_top.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_right_top.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_left.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"top_logo_next_end.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"top_weather.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"top_logo_next_start.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"mark.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[colspan=\"5\"][background=\"./img/marker2_w.gif\"][width=\"780px\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"155px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[width=\"1\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[name=\"nav_home\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(3) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"nav_news.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(5) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[name=\"nav_facts\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(7) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"nav_survey.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(9) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"20px\"]:nth-child(2) > img[src$=\"blank_5x5.gif\"][height=\"5px\"][width=\"20px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": ".newsheadline:nth-child(1) > img[src$=\"headline_middle.gif\"][width=\"23\"][height=\"24\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": ".newsheadline:nth-child(2) > img[src$=\"headline_middle.gif\"][width=\"23\"][height=\"24\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": ".newsheadline:nth-child(3) > img[src$=\"headline_middle.gif\"][width=\"23\"][height=\"24\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"20px\"]:nth-child(4) > img[src$=\"blank_5x5.gif\"][height=\"5px\"][width=\"20px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"marker2_t.gif\"][height=\"30px\"][width=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"151px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"teaser_right1.jpg\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[background=\"./img/marker2_w.gif\"][width=\"150px\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"teaser_right2.jpg\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_right.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_bottom_left.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_bottom.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_bottom_right.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "landmark-one-main",
+        "selector": "html",
+        "help": "Document should have one main landmark",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": "#home > a[onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": "#news > a[onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": "#tickets > a[onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": "#survey > a[onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": ".story:nth-child(1) > span > a[href$=\"news.html\"][onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": ".story:nth-child(2) > span > a[href$=\"news.html\"][onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "link-name",
+        "selector": ".story:nth-child(3) > span > a[href$=\"news.html\"][onfocus=\"blur();\"]",
+        "help": "Links must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#logos",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "h1",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".subline",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#mnav",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#startcontent",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "tr[height=\"10px\"]:nth-child(1)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[background=\"./img/border_left.gif\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "table[height=\"144px\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[bgcolor=\"#E4E4E4\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[width=\"20px\"]:nth-child(2)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".headline",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#main > p:nth-child(2)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".newsbar:nth-child(2)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".newsbar:nth-child(4)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".subheadline",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "p:nth-child(7)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[width=\"20px\"]:nth-child(4)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[width=\"151px\"][valign=\"TOP\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "table[height=\"17px\"][bgcolor=\"#EDEDED\"][cellpadding=\"0px\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[background=\"./img/border_right.gif\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "tr[height=\"10px\"]:nth-child(3)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#meta-footer",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "select-name",
+        "selector": "select",
+        "help": "Select element must have an accessible name",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > select:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(3) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(7) > :nth-child(3) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(7) > :nth-child(3) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(9) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(6)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(7)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(8)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(10)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(7)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(6)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(7)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(8)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(9)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(10)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(11)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(12)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      }
+    ],
+    "elements": [],
+    "axeIncomplete": 1,
+    "tasks": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "13/14 visited controls named",
+          "<a href=\"#page\">Skip to inaccessible demo page</a>",
+          "<a href=\"https://www.w3.org/\" title=\"W3C Home\"><img alt=\"W3C logo\" src=\"../img/w3c.png\" height=\"48\" width=\"72\"></a>",
+          "<a href=\"https://www.w3.org/WAI/\" title=\"WAI Home\"><img alt=\"Web Accessibility Initiative (WAI) logo\" src=\"../img/wai.png\" height=\"48\"></a>",
+          "<a href=\"../Overview.html\">Overview</a>",
+          "<a href=\"./reports/home.html\" class=\"report\"><span class=\"hidden\">Inaccessible Home Page </span> Report</a>",
+          "<a href=\"../after/home.html\" class=\"page\"><span class=\"hidden\">Accessible </span>Home Page</a>",
+          "<a href=\"../after/reports/home.html\" class=\"report\"><span class=\"hidden\">Accessible Home Page </span> Report</a>",
+          "<a href=\"./annotated/home.html\" class=\"annotoggle\">Show <br>Annotations</a>",
+          "<a href=\"news.html\">News</a>",
+          "<a href=\"tickets.html\">Tickets</a>",
+          "<a href=\"survey.html\">Survey</a>",
+          "<a href=\"template.html\">Template</a>",
+          "<a href=\"home.html\"><img src=\"./img/top_logo.gif\" width=\"443px\" height=\"86px\" alt=\"Red dot with a white letter 'C' that symbolizes a moon cr",
+          "<select onchange=\"location.href = this.value;\">\n            <option selected=\"\">QUICKMENU ----&gt;\n            </option><option value=\"../of",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "heading: Inaccessible Home Page - Before and After Demonstration",
+          "48/56 controls named"
+        ]
+      }
+    }
+  },
+  "after": {
+    "title": "Welcome to CityLights! [Inaccessible Home Page]",
+    "lang": "en",
+    "findings": [
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_left_top.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_top.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_right_top.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_left.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"top_logo_next_end.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"top_logo_next_start.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"mark.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[colspan=\"5\"][background=\"./img/marker2_w.gif\"][width=\"780px\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"155px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[width=\"1\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(3) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(5) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(7) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "tr[height=\"1px\"]:nth-child(9) > td[width=\"154px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"20px\"]:nth-child(2) > img[src$=\"blank_5x5.gif\"][height=\"5px\"][width=\"20px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"20px\"]:nth-child(4) > img[src$=\"blank_5x5.gif\"][height=\"5px\"][width=\"20px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"marker2_t.gif\"][height=\"30px\"][width=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[width=\"151px\"][background=\"./img/marker2_w.gif\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "td[background=\"./img/marker2_w.gif\"][width=\"150px\"] > img[src$=\"marker2_w.gif\"][width=\"78px\"][height=\"1px\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_right.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_bottom_left.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_bottom.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "image-alt",
+        "selector": "img[src$=\"border_bottom_right.gif\"]",
+        "help": "Images must have alternative text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "landmark-one-main",
+        "selector": "html",
+        "help": "Document should have one main landmark",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#logos",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "h1",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".subline",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#mnav",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#startcontent",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "tr[height=\"10px\"]:nth-child(1)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[background=\"./img/border_left.gif\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "table[height=\"144px\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[bgcolor=\"#E4E4E4\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[width=\"20px\"]:nth-child(2)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".headline",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#main > p:nth-child(2)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".newsbar:nth-child(2)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".newsbar:nth-child(4)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".subheadline",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "p:nth-child(7)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[width=\"20px\"]:nth-child(4)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[width=\"151px\"][valign=\"TOP\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "table[height=\"17px\"][bgcolor=\"#EDEDED\"][cellpadding=\"0px\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "td[background=\"./img/border_right.gif\"]",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "tr[height=\"10px\"]:nth-child(3)",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": "#meta-footer",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > select:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(3) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(7) > :nth-child(3) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(7) > :nth-child(3) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(9) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(6)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(7)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(8)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(2) > a:nth-child(10)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(3) > a:nth-child(7)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(2)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(4)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(5)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(6)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(7)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(8)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(9)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(10)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(11)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(3) > :nth-child(4) > :nth-child(1) > a:nth-child(12)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      }
+    ],
+    "elements": [],
+    "axeIncomplete": 1,
+    "tasks": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "14/14 visited controls named",
+          "<a href=\"#page\">Skip to inaccessible demo page</a>",
+          "<a href=\"https://www.w3.org/\" title=\"W3C Home\"><img alt=\"W3C logo\" src=\"../img/w3c.png\" height=\"48\" width=\"72\"></a>",
+          "<a href=\"https://www.w3.org/WAI/\" title=\"WAI Home\"><img alt=\"Web Accessibility Initiative (WAI) logo\" src=\"../img/wai.png\" height=\"48\"></a>",
+          "<a href=\"../Overview.html\">Overview</a>",
+          "<a href=\"./reports/home.html\" class=\"report\"><span class=\"hidden\">Inaccessible Home Page </span> Report</a>",
+          "<a href=\"../after/home.html\" class=\"page\"><span class=\"hidden\">Accessible </span>Home Page</a>",
+          "<a href=\"../after/reports/home.html\" class=\"report\"><span class=\"hidden\">Accessible Home Page </span> Report</a>",
+          "<a href=\"./annotated/home.html\" class=\"annotoggle\">Show <br>Annotations</a>",
+          "<a href=\"news.html\">News</a>",
+          "<a href=\"tickets.html\">Tickets</a>",
+          "<a href=\"survey.html\">Survey</a>",
+          "<a href=\"template.html\">Template</a>",
+          "<a href=\"home.html\"><img src=\"./img/top_logo.gif\" width=\"443px\" height=\"86px\" alt=\"Red dot with a white letter 'C' that symbolizes a moon cr",
+          "<select onchange=\"location.href = this.value;\" aria-label=\"QUICKMENU\">\n            <option selected=\"\">QUICKMENU ----&gt;\n            </opti",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document",
+          "document"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "heading: Inaccessible Home Page - Before and After Demonstration",
+          "56/56 controls named"
+        ]
+      }
+    }
+  },
+  "rejected": [
+    "{\"op\":\"injectCSS\",\"rules\":[{\"selector\":{\"path\":[2,2,2,1,1,1,1,1,2,2,1,1,1,5,1]},\"declarations\":[{\"property\":\"min-width\",\"value\":\"24px\"},{\"property\":\"min-height\",\"value\":\"24px\"}]}]}: ops[0] target is not allowlisted"
+  ],
+  "pending": [
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1): no meaningful label context or destination",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > a:nth-child(1): no meaningful label context or destination",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > a:nth-child(1): no meaningful label context or destination",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(7) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > a:nth-child(1): no meaningful label context or destination",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(9) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(3) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(4) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(2) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > img:nth-child(1): needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence",
+    "Model context: Model HTTP 503; labelled deterministic fallback retained",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(7) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(9) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): local vision failed (Uniform or placeholder raster: no trustworthy informative caption; remains unfixed); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(4) > img:nth-child(1): local vision failed (Uniform or placeholder raster: no trustworthy informative caption; remains unfixed); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > img:nth-child(1): local vision failed (Image is unloaded, a placeholder, or too small for a reliable visual description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(2) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > img:nth-child(1): local model caption rejected (Generic shape/background-only caption; needs description); next provider or needs description",
+    "Model service returned HTTP 503; remaining calls skipped, labelled rules retained. No paid fallback."
+  ],
+  "altQuality": {
+    "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+    "bySource": {
+      "model": {
+        "count": 0,
+        "samples": []
+      },
+      "model (local)": {
+        "count": 10,
+        "samples": [
+          {
+            "alt": "A digital illustration of a sun and a cloud",
+            "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1)",
+            "review": true
+          },
+          {
+            "alt": "HOME",
+            "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+            "review": true
+          },
+          {
+            "alt": "NEWS",
+            "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+            "review": true
+          },
+          {
+            "alt": "TICKETS",
+            "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+            "review": true
+          }
+        ]
+      },
+      "caption": {
+        "count": 0,
+        "samples": []
+      },
+      "context": {
+        "count": 0,
+        "samples": []
+      },
+      "filename": {
+        "count": 0,
+        "samples": []
+      },
+      "decorative": {
+        "count": 0,
+        "samples": []
+      },
+      "functional": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "needsDescription": 23,
+    "unverifiedDescriptions": 0,
+    "semanticUnfixed": 23
+  },
+  "patchEvidence": [
+    {
+      "selector": "html",
+      "attribute": "lang",
+      "value": "en",
+      "source": "deterministic page-language word evidence (owner review)",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > select:nth-child(1)",
+      "attribute": "aria-label",
+      "value": "QUICKMENU",
+      "source": "placeholder",
+      "review": false
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+      "attribute": "aria-label",
+      "value": "news",
+      "source": "link destination",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+      "attribute": "aria-label",
+      "value": "news",
+      "source": "link destination",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(3) > :nth-child(1) > a:nth-child(1)",
+      "attribute": "aria-label",
+      "value": "news",
+      "source": "link destination",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A digital illustration of a sun and a cloud",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "HOME",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "NEWS",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "TICKETS",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A black and white illustration of a survey form",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A blue square with a white \"C\" prominently displayed in the center",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(2) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A blue square with a white \"C\" prominently displayed in the center",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(3) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A blue square with a white \"C\" prominently displayed in the center",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A person is standing on a stage, holding a microphone and singing into it",
+      "source": "model (local): moondream",
+      "review": true
+    },
+    {
+      "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > img:nth-child(1)",
+      "attribute": "alt",
+      "value": "A single white flower with a yellow center",
+      "source": "model (local): moondream",
+      "review": true
+    }
+  ],
+  "residuals": [
+    {
+      "rule": "image-alt",
+      "reason": "UNFIXED: generic/unknown filename and insufficient descriptive context; pixels require a description",
+      "count": 22
+    },
+    {
+      "rule": "image-alt",
+      "reason": "Image did not load; no actual pixels to describe",
+      "count": 1
+    },
+    {
+      "rule": "landmark-one-main",
+      "reason": "Rule requires a human/source repair outside the allowlisted operations",
+      "count": 1
+    },
+    {
+      "rule": "region",
+      "reason": "Rule requires a human/source repair outside the allowlisted operations",
+      "count": 22
+    }
+  ],
+  "metrics": {
+    "violations_before": {
+      "color-contrast": 2,
+      "html-has-lang": 1,
+      "image-alt": 33,
+      "landmark-one-main": 1,
+      "link-name": 7,
+      "region": 22,
+      "select-name": 1,
+      "small-target": 47,
+      "keyboard-unreachable": 3
+    },
+    "violations_after": {
+      "image-alt": 23,
+      "landmark-one-main": 1,
+      "region": 22,
+      "small-target": 47,
+      "keyboard-unreachable": 3
+    },
+    "barriers_before": {
+      "blind_sr": 68,
+      "low_vision": 49,
+      "keyboard_motor": 50,
+      "cognitive": 0
+    },
+    "barriers_after": {
+      "blind_sr": 49,
+      "low_vision": 47,
+      "keyboard_motor": 50,
+      "cognitive": 0
+    },
+    "new_violations_introduced": 0,
+    "task_completion": 1,
+    "patch_count": 17,
+    "worker_cpu_ms_est": 0.62,
+    "llm_calls": 1,
+    "visual_change": 0
+  },
+  "gate": {
+    "passed": true,
+    "reasons": []
+  },
+  "score": 41.34,
+  "spec": {
+    "id": "url-eef9fa4d8590f0ca8f82",
+    "version": 0,
+    "scope": {
+      "pathname": "/WAI/demos/bad/before/home.html",
+      "search": ""
+    },
+    "ops": [
+      {
+        "op": "setAttribute",
+        "selector": "html",
+        "name": "lang"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > select:nth-child(1)",
+        "name": "aria-label"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "name": "aria-label"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "name": "aria-label"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(4) > :nth-child(3) > :nth-child(1) > a:nth-child(1)",
+        "name": "aria-label"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(2) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(3) > :nth-child(2) > :nth-child(3) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "setAttribute",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(8) > :nth-child(1) > img:nth-child(1)",
+        "name": "alt"
+      },
+      {
+        "op": "injectCSS"
+      },
+      {
+        "op": "injectCSS"
+      }
+    ]
+  },
+  "artifacts": {
+    "before": "before.png",
+    "after": "after.png"
+  }
+}

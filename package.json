@@ -40,6 +40,7 @@
     "edge:dev": "wrangler dev --config edge/wrangler.toml --persist-to edge/.wrangler/state",
     "edge:put-spec": "tsx edge/put-spec.ts",
     "edge:record": "node edge/record/live.mjs",
+    "statement": "tsx fixer/statement-cli.ts",
     "orch": "tsx orchestrator/src/cli.ts",
     "orch:approve": "tsx orchestrator/src/cli.ts --approve",
     "orch:selfhost": "bash orchestrator/scripts/flagsmith-selfhost.sh",

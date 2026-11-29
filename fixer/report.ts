@@ -1,5 +1,32 @@
 import type { SiteResult } from "./types.ts";
 import { digest } from "./writer.ts";
+import { LAWS, LAW_LABELS, statementBundle } from "./statement.ts";
+
+// Owner-report download section. The statement drafts are embedded as inert JSON and
+// saved client-side as Blobs, so the report needs no extra endpoint.
+function statementSection(r: SiteResult): { html: string; script: string } {
+  let bundle: ReturnType<typeof statementBundle>;
+  try {
+    bundle = statementBundle(r);
+  } catch (error) {
+    return {
+      html: `<section id="accessibility-statement"><h2>Your accessibility statement</h2><p>Not available for this result: ${escapeHtml(error instanceof Error ? error.message : "unknown error")}.</p></section>`,
+      script: "",
+    };
+  }
+  const data = JSON.stringify(bundle).replace(/</g, "\\u003c");
+  const options = LAWS.map(
+    (law) => `<option value="${law}">${escapeHtml(LAW_LABELS[law])}</option>`,
+  ).join("");
+  return {
+    html: `<section id="accessibility-statement"><h2>Your accessibility statement</h2><p>A draft statement built from this scan’s results: commitment, measures taken, conformance status, known limitations, a feedback placeholder, technical approach and the assessment date and time. It never claims compliance or conformance. Complete the highlighted placeholders and review it before you publish it. The legal notes are informational, not legal advice.</p><label>Legal variant <select id="statement-law">${options}</select></label><p><button id="statement-html" type="button">Download your accessibility statement</button> <button id="statement-md" type="button" class="secondary">Editable Markdown</button></p><p id="statement-status" role="status" class="muted"></p></section>`,
+    script: `<script type="application/json" id="statement-data">${data}</script><script>
+  (()=>{const S=JSON.parse(document.getElementById('statement-data').textContent);const status=document.getElementById('statement-status');
+  const save=(kind)=>{const law=document.getElementById('statement-law').value;const ext=kind==='md'?'md':'html';const body=kind==='md'?S[law].md:S[law].html;const blob=new Blob([body],{type:kind==='md'?'text/markdown;charset=utf-8':'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='accessibility-statement-'+law+'.'+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Saved accessibility-statement-'+law+'.'+ext+'. Complete the highlighted placeholders before publishing.';};
+  document.getElementById('statement-html').onclick=()=>save('html');document.getElementById('statement-md').onclick=()=>save('md');})();
+  </script>`,
+  };
+}
 export const escapeHtml = (s: unknown) =>
   String(s).replace(
     /[&<>"']/g,
@@ -10,6 +37,7 @@ export const escapeHtml = (s: unknown) =>
   );
 export function renderReport(r: SiteResult): string {
   const h = escapeHtml;
+  const statement = statementSection(r);
   const agent =
     r.agentReadiness?.specDigest === digest(r.spec)
       ? r.agentReadiness
@@ -63,10 +91,11 @@ export function renderReport(r: SiteResult): string {
     )
     .join("")}</div></section>
   <section><h2>Where each name came from</h2><details><summary>Inspect alt text and labels with their evidence sources</summary><table><tr><th>Value</th><th>Source</th><th>Owner review</th></tr>${(r.patchEvidence || []).map((e) => `<tr><td>${h(e.attribute)}: ${h(e.value || "(decorative: empty alt)")}</td><td>${h(e.source)}</td><td>${e.review ? "Required" : "Recommended"}</td></tr>`).join("")}</table></details></section>
+  ${statement.html}
   <section><h2>Still needs attention</h2><table><tr><th>Residual rule</th><th>Count</th><th>Why it remains</th></tr>${(r.residuals || []).map((x) => `<tr><td>${h(x.rule)}</td><td>${x.count}</td><td>${h(x.reason)}</td></tr>`).join("")}</table><ul>${[...r.pending, ...r.rejected].map((x) => `<li>${h(x)}</li>`).join("") || "<li>Automated queue empty. Human journey testing still required.</li>"}</ul><p>Screenshot change: ${(r.metrics.visual_change * 100).toFixed(2)}%. New automated node/rule violations: ${r.metrics.new_violations_introduced}. Worker CPU estimate ${r.metrics.worker_cpu_ms_est}ms is an unmeasured model, not billing telemetry.</p></section>
   <script>
   const estimate=()=>{const n=id=>Math.max(0,Number(document.getElementById(id).value)||0),v=n('traffic')*.16*Math.min(100,n('impact'))/100;document.getElementById('estimate').textContent=Math.round(v).toLocaleString()+' potentially blocked visits; '+(v*Math.min(100,n('conversion'))/100*n('order')).toLocaleString(undefined,{maximumFractionDigits:0})+' in potential monthly sales (your currency).';};document.querySelectorAll('input').forEach(e=>e.addEventListener('input',estimate));estimate();
   async function act(action){const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{const info=await fetch('/api/session',{cache:'no-store'}).then(r=>r.json());const res=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Lift-Token':info.token},body:'{}'});const data=await res.json();document.getElementById('status').textContent=data.message||data.error;if(!res.ok)throw new Error(data.error||'Action failed');}catch(e){document.getElementById('status').textContent=e.message+' · Local controls require the Lift report server.';}finally{buttons.forEach(b=>b.disabled=false);}}document.getElementById('approve').onclick=()=>act('approve');document.getElementById('undo').onclick=()=>act('undo');
   async function refresh(){if(document.getElementById('approve').disabled)return;try{const r=await fetch('/api/session',{cache:'no-store'});if(r.ok){const state=await r.json();document.getElementById('status').textContent=state.message;}}catch{}}refresh();setInterval(refresh,3000);
-  </script></body></html>`;
+  </script>${statement.script}</body></html>`;
 }

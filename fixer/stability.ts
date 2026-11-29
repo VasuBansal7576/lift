@@ -2,7 +2,7 @@ import type { BrowserContext, Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import pixelmatch from "pixelmatch";
 import { writeFileSync } from "node:fs";
-import { collect } from "./scan.ts";
+import { collect, collectEvidence } from "./scan.ts";
 import type { Finding, FixerConfig } from "./types.ts";
 import { AGENT } from "./policy.ts";
 
@@ -48,6 +48,7 @@ export async function navigateHtml(page: Page, url: string, c: FixerConfig) {
     throw new Error("Origin did not return successful HTML after read-only browser-UA retry");
   await page.waitForTimeout(c.settleMs);
   await pauseCarousels(page);
+  return response;
 }
 
 /** Stop known public autoplay APIs without activating a page control or cancelling app timers. */
@@ -81,14 +82,14 @@ export async function pauseCarousels(page: Page) {
 }
 
 export async function stableAxe(page: Page, c: FixerConfig) {
-  let snapshot = await collect(page, c);
+  let snapshot = await collect(page, c, { evidence: false });
   for (let attempt = 1; attempt < c.stabilityAttempts; attempt++) {
     await page.waitForTimeout(Math.min(c.settleMs, 500));
-    const next = await collect(page, c);
-    if (sameAxe(snapshot.findings, next.findings)) return { snapshot: next, stable: true };
+    const next = await collect(page, c, { evidence: false });
+    if (sameAxe(snapshot.findings, next.findings)) return { snapshot: await collectEvidence(page, c, next.findings, next.axeIncomplete), stable: true };
     snapshot = next;
   }
-  return { snapshot, stable: false };
+  return { snapshot: await collectEvidence(page, c, snapshot.findings, snapshot.axeIncomplete), stable: false };
 }
 
 export interface VisualControl { images: Buffer[]; threshold: number }

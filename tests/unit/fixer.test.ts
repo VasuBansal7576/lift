@@ -38,6 +38,7 @@ let tall = false;
 const config = {
   ...loadConfig(),
   allowLocal: true,
+  fingerprints: {...loadConfig().fingerprints,enabled:false,learn:false},
   settleMs: 30,
   stepMs: 0,
   keyboardSteps: 8,

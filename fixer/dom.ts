@@ -12,6 +12,11 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
       document.querySelectorAll("#" + CSS.escape(el.id)).length === 1
     )
       return "#" + CSS.escape(el.id);
+    const classes = [...el.classList].filter(x => /^[a-zA-Z_][\w-]{0,63}$/.test(x)).slice(0, 5);
+    if (classes.length) {
+      const candidate = el.localName + classes.map(x => "." + CSS.escape(x)).join("");
+      if(document.querySelectorAll(candidate).length === 1) return candidate;
+    }
     const parts: string[] = [];
     let node: Element | null = el;
     while (node && node !== document.documentElement) {
@@ -38,6 +43,10 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
       !e.closest('[hidden],[inert],[aria-hidden="true"]')
     );
   };
+  const visibleText = (e: Element | null | undefined) =>
+    e && visible(e) && !["script","style","template","noscript"].includes(e.localName)
+      ? ((e as HTMLElement).innerText || "").trim()
+      : "";
   const named = (e: Element) =>
     !!(
       e.getAttribute("aria-label")?.trim() ||
@@ -57,6 +66,24 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
       (["submit", "reset", "button"].includes((e as HTMLInputElement).type) &&
         (e as HTMLInputElement).value)
     );
+  const structuralRole = (node: Element) => {
+    const role = node.getAttribute("role") || "";
+    return /^[a-z]+$/.test(role) ? role : "";
+  };
+  const structuralTag = (node: Element) => node.localName.includes("-") ? "custom-element" : node.localName;
+  const structure = (node: Element) => {
+    const ancestors: {tag:string;role:string}[] = [];
+    let parent = node.parentElement;
+    for(let depth=0;parent && depth<3;depth++,parent=parent.parentElement)
+      ancestors.push({tag:structuralTag(parent),role:structuralRole(parent)});
+    const attributes = [...new Set([...node.attributes].map(a => {
+      const name=a.name.startsWith("data-")?"data-*":a.name.startsWith("on")?"on*":a.name;
+      return name+":"+(a.value.trim()?"present":"empty");
+    }))].sort();
+    return {tag:structuralTag(node),role:structuralRole(node),attributes,
+      ...(node.localName==="input" ? {inputType:(node as HTMLInputElement).type} : {}),
+      children:[...node.children].slice(0,8).map(child=>({tag:structuralTag(child),role:structuralRole(child)})),ancestors};
+  };
   const elements: ElementEvidence[] = [];
   const extra: {
     rule: string;
@@ -246,9 +273,9 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
         text: (el.textContent || "").trim().slice(0, 800),
         context: (
           (input && el.parentElement?.querySelectorAll("input,select,textarea").length === 1
-            ? el.parentElement.querySelector("label:not([for])")?.textContent : "") ||
-          el.closest("figure")?.textContent ||
-          el.previousElementSibling?.textContent ||
+            ? visibleText(el.parentElement.querySelector("label:not([for])")) : "") ||
+          visibleText(el.closest("figure")) ||
+          visibleText(el.previousElementSibling) ||
           ""
         )
           .trim()
@@ -285,11 +312,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
         naturalHeight: image
           ? (el as HTMLImageElement).naturalHeight
           : undefined,
-        figcaption: el
-          .closest("figure")
-          ?.querySelector("figcaption")
-          ?.textContent?.trim()
-          .slice(0, 200),
+        figcaption: visibleText(el.closest("figure")?.querySelector("figcaption")).slice(0, 200),
         icon:
           el.querySelector("svg title")?.textContent ||
           el.querySelector("use")?.getAttribute("href") ||
@@ -305,6 +328,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
         input,
         named: named(el) && !(failed.get(el) || []).some(rule => ["link-name", "button-name", "label", "select-name"].includes(rule)),
         failedRules: findings ? failed.get(el) || [] : undefined,
+        structure: structure(el),
         role: el.getAttribute("role") || "",
         color: s.color,
         background,

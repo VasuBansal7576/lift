@@ -1,7 +1,7 @@
 import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import robotsParser from "robots-parser";
-import type { BrowserContext } from "@playwright/test";
+import type { BrowserContext, Route } from "@playwright/test";
 import type { FixerConfig } from "./types.ts";
 export const AGENT = "LiftAccessibilityAudit";
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -105,7 +105,7 @@ export class CrawlPolicy {
     }
   }
   async install(context: BrowserContext) {
-    await context.route("**/*", async (route) => {
+    const handler = async (route: Route) => {
       const req = route.request();
       if (!["GET", "HEAD"].includes(req.method())) {
         this.blocked.push(`${req.method()} blocked`);
@@ -115,10 +115,12 @@ export class CrawlPolicy {
         if (req.isNavigationRequest()) await this.allow(req.url());
         else if (/^https?:/.test(req.url()))
           await validateUrl(req.url(), this.c.allowLocal);
-        await route.continue();
+        await route.fallback();
       } catch {
         await route.abort();
       }
-    });
+    };
+    await context.route("**/*", handler);
+    return () => context.unroute("**/*", handler);
   }
 }

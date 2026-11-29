@@ -1,0 +1,4 @@
+https://www.lua.org/
+https://www.haskell.org/
+https://www.erlang.org/
+https://ocaml.org/

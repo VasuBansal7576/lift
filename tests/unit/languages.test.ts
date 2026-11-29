@@ -69,6 +69,13 @@ describe("language-safe repairs", () => {
     expect(repairLanguageMatches("नाम", "hi", unknown, true)).toBe(true);
     expect(repairLanguageMatches("Search", "hi", unknown, true)).toBe(false);
     expect(repairLanguageMatches("", null, unknown)).toBe(true);
+    expect(repairLanguageMatches("Search", "fr", unknown, true)).toBe(false);
+    expect(repairLanguageMatches("Email address", "si", unknown, true)).toBe(
+      false,
+    );
+    expect(repairLanguageMatches("ඔබේ සම්පූර්ණ නම", "si", unknown, true)).toBe(
+      true,
+    );
   });
   it("corrects wrong document language and annotates a clearly foreign passage", () => {
     const scan = {

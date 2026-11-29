@@ -1,0 +1,12 @@
+16:37  up 7 days,  7:43, 1 user, load averages: 2.55 3.86 4.86
+
+ RUN  v5.1.2 /Users/vasu/.t3/worktrees/scratch/t3-b1df6ec7-659e0d9329a15de1/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift
+
+valid spec id=checkout-treatment-v0 ops=13
+invalid spec: unknown key
+
+ Test Files  20 passed (20)
+      Tests  266 passed (266)
+   Start at  16:37:58
+   Duration  46.05s (tests 92%, import 7%, transform 1%)
+

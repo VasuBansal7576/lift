@@ -56,6 +56,8 @@
     "scan:fixture": "tsx agent/src/scan.ts",
     "reach:demo": "tsx scripts/reach-demo.ts",
     "eval:reach": "tsx scripts/reach-eval.ts",
+    "instant": "tsx fixer/cli.ts instant",
+    "eval:s11": "tsx scripts/s11/profile.ts",
     "eval:fixer": "tsx fixer/cli.ts eval",
     "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2",
     "passport:build": "node passport/build.mjs",
@@ -101,7 +103,8 @@
     "typescript": "^5.8.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.50.0",
-    "yaml": "^2.9.1"
+    "yaml": "^2.9.1",
+    "miniflare": "5.20261123.1-beta"
   },
   "bin": {
     "lift": "lift"

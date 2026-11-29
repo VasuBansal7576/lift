@@ -68,6 +68,18 @@ const scriptNames = [
   "Hebrew",
   "Thai",
   "Greek",
+  "Oriya",
+  "Sinhala",
+  "Myanmar",
+  "Lao",
+  "Khmer",
+  "Ethiopic",
+  "Armenian",
+  "Georgian",
+  "Tibetan",
+  "Thaana",
+  "Syriac",
+  "Mongolian",
 ];
 export function scriptsIn(text: string) {
   return scriptNames.filter(
@@ -137,12 +149,29 @@ export function repairLanguageMatches(
     "expand",
     "collapse",
     "continue",
+    "email address",
+    "phone number",
+    "first name",
+    "last name",
+    "full name",
+    "open account",
+    "show basket",
+    "shipping policy",
+    "sign up",
+    "log in",
+    "buy now",
   ];
   if (
     baseLanguage(target) === "en" &&
     englishActions.includes(text.trim().toLowerCase())
   )
     return true;
+  if (
+    !result.reliable &&
+    baseLanguage(target) !== "en" &&
+    englishActions.includes(text.trim().toLowerCase())
+  )
+    return false;
   if (result.reliable)
     return baseLanguage(result.language) === baseLanguage(target);
   // Literal author text may be short. Require the same script and no confident contradiction.
@@ -166,9 +195,11 @@ export function repairLanguageMatches(
   const scripts = targetScripts[baseLanguage(target)!];
   if (scripts)
     return scripts.some((s) => new RegExp(`\\p{Script=${s}}`, "u").test(text));
-  return (
-    baseLanguage(result.candidate) === baseLanguage(target) ||
-    (/\p{Script=Latin}/u.test(text) &&
-      scriptsIn(text).every((s) => s === "Latin"))
-  );
+  if (baseLanguage(result.candidate) === baseLanguage(target)) return true;
+  try {
+    const script = new Intl.Locale(target).maximize().script;
+    return !!script && new RegExp(`\p{Script=${script}}`, "u").test(text);
+  } catch {
+    return false;
+  }
 }

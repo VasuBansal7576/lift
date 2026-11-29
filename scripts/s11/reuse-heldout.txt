@@ -1,0 +1,4 @@
+https://flask.palletsprojects.com/en/stable/
+https://www.sphinx-doc.org/en/master/
+https://www.debian.org/
+https://www.freebsd.org/

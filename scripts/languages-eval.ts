@@ -260,6 +260,8 @@ try {
       JSON.stringify(
         {
           at: new Date().toISOString(),
+          protocol: 2,
+          sourceDigest,
           rows,
           scope:
             "Language/alt/label repairs only, other rules disabled. Live pages; expected language is publisher/URL evidence, not bilingual review. No source site changed. No model call or repair means not measured, never passed.",

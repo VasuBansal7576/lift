@@ -14,9 +14,11 @@ npm run selfhost:up
 
 The last command starts compose project `lift-selfhost`, waits for health, and idempotently creates the local account, organisation, project, Development environment, Postgres experiment warehouse, and sample flag. UI/API: **http://127.0.0.1:8000**. The task processor is not published. Images are pinned to OSS Flagsmith 2.295.2.
 
-Credentials and compose secrets are generated into `~/.config/lift/lift.env` (0600), under **`LIFT_SELFHOST_`** prefixes; unrelated cloud variables are preserved. To see your generated login, read the `LIFT_SELFHOST_FLAGSMITH_BOOTSTRAP_EMAIL` and `LIFT_SELFHOST_FLAGSMITH_BOOTSTRAP_PASSWORD` entries privately. Bootstrap never prints credentials. Public ids and the demo's public client configuration are generated under gitignored paths.
+Credentials and compose secrets are generated into `~/.config/lift/lift.env` (0600), under **`LIFT_SELFHOST_`** prefixes; unrelated cloud variables are preserved. To see your generated login, read the `LIFT_SELFHOST_FLAGSMITH_BOOTSTRAP_EMAIL` and `LIFT_SELFHOST_FLAGSMITH_BOOTSTRAP_PASSWORD` entries privately. Bootstrap never prints credentials.
 
-On the shared hackathon Mac, the private login handoff is `/Users/vasu/Desktop/lift-ops/selfhost-access.md`. Leave the shared stack running. `npm run selfhost:down -- --yes-shared` is the explicit opt-in stop command. The recorder and skill never call it. If Colima has stopped, use only `colima start`; do not restart, delete or prune it.
+Public ids and the demo's public client configuration are generated under gitignored paths.
+
+Leave an instance shared with other work running. `npm run selfhost:down -- --yes-shared` is the explicit opt-in stop command. The recorder and skill never call it. If Colima has stopped, use only `colima start`; do not restart, delete or prune it.
 
 The compose file is derived from [Flagsmith's official Docker setup](https://docs.flagsmith.com/deployment-self-hosting/hosting-guides/docker). Deviations: pinned image, generated secrets, compose-owned container names, loopback API binding, and an unpublished processor. The built-in Postgres warehouse is an evaluation setup, not a production warehouse.
 
@@ -42,7 +44,9 @@ Run one of those commands at a time. The example starts an unmodified demo origi
 
 `--apply` scans actual Worker responses at control and at a gate-only identity override. New/increased axe violations reject allocation. The override is removed afterwards. A running experiment blocks resetting a feature. The Worker preserves the original page when evaluation fails.
 
-Copy `edge.example.json` for another origin/spec: set `origin`, omit `originPort` when supplying your own server, set `specFile`, `specId`, `gatePath`, `flagName`, `workerPort`, `treatmentPercent`, and `evalTimeoutMs`. It does not generate patches for arbitrary sites; the spec must already implement that site's repair. The existing checkout spec is a demo, not a universal accessibility fix. Use a separate origin/Worker port pair for concurrent copies.
+Copy `edge.example.json` for another origin/spec: set `origin`, omit `originPort` when supplying your own server, set `specFile`, `specId`, `gatePath`, `flagName`, `workerPort`, `treatmentPercent`, and `evalTimeoutMs`. It does not generate patches for arbitrary sites; the spec must already implement that site's repair. The existing checkout spec is a demo, not a universal accessibility fix.
+
+Use a separate origin/Worker port pair for concurrent copies.
 
 ## Reuse the client
 
@@ -68,7 +72,9 @@ npm run skill:a11y                            # dry-run; exit 3 = waiting
 npm run skill:a11y -- --apply --start --flag my_a11y_demo
 ```
 
-The whole bundled run gates the served checkout demo, starts a real Flagsmith experiment, sends SIMULATED SDK events, reads real results, and prompts for `APPROVE <id>` from `/dev/tty`. It completes/pins only after exact approval and a fresh results check, then deletes the run's stale flag by recorded name and id. Remote mutation needs `--allow-remote`; production needs `--confirm-prod`. No TTY means no rollout. The winner remains in place.
+The whole bundled run gates the served checkout demo, starts a real Flagsmith experiment, sends SIMULATED SDK events, reads real results, and prompts for `APPROVE <id>` from `/dev/tty`. It completes/pins only after exact approval and a fresh results check, then deletes the run's stale flag by recorded name and id. Remote mutation needs `--allow-remote`; production needs `--confirm-prod`. No TTY means no rollout.
+
+The winner remains in place.
 
 [Measured agent usage and reproduction](../skills/flagsmith-a11y-experiment/TOKENS.md) includes provider-reported counts for a complete coding-agent run, not just a file-size estimate.
 
@@ -94,7 +100,9 @@ npx playwright test --config playwright.selfhost.config.ts
 
 The last check exercises the real shared self-hosted API and Worker using its own temporary feature and ports 4125/4126. Unit tests do not need Docker.
 
-For scripted Playwright capture, `recordBrowserProof({url, outFile: 'proof.webm', run, privateValues})` is exported by the module. It owns a fresh browser/context, scans the actual DOM (including form values, attributes, open shadows and same-origin frames) throughout `run`, and removes aborted output. The `run(page)` callback performs real Playwright input. Run one capture at a time and close it when finished; convert/scan the resulting WebM before publishing. The supplied final clips were captured through the shared preview tab recorder instead.
+For scripted Playwright capture, `recordBrowserProof({url, outFile: 'proof.webm', run, privateValues})` is exported by the module. It owns a fresh browser/context, scans the actual DOM (including form values, attributes, open shadows and same-origin frames) throughout `run`, and removes aborted output. The `run(page)` callback performs real Playwright input.
+
+Run one capture at a time and close it when finished; convert/scan the resulting WebM before publishing. The supplied final clips were captured through the shared preview tab recorder instead.
 
 ### Dashboard lifecycle and local tidy
 

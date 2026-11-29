@@ -1,28 +1,14 @@
-# Edge Worker live recordings
+# Record the edge Worker
 
-Proof videos are **continuous screen captures** of a real browser window (address
-bar visible) plus a real terminal, against **self-hosted Flagsmith 2.295.2**.
-They are not Playwright webm, not stitched stills, and not overlay text standing
-in for evidence.
+With your local Flagsmith instance running at `http://127.0.0.1:8000` and its public client key in ignored `edge/.dev.vars`, run:
 
-```bash
-# Flagsmith already up at http://127.0.0.1:8000 (image flagsmith/flagsmith:2.295.2)
-# edge/.dev.vars already has the public client key (never display it)
+```sh
 npm run edge:put-spec -- runtime/checkout-treatment.json
 npm run edge:record
 ```
 
-`live.mjs` starts the edge-origin site and `wrangler dev`, then drives headed
-Chromium. A human or Cloud Agent captures the desktop (URL bar, DevTools,
-terminal) with the VM screen recorder.
+`live.mjs` starts the edge-origin server, Wrangler and headed Chromium. It prepares the scenes; a separate recorder captures the browser and terminal. The retained recordings use self-hosted Flagsmith 2.295.2 and continuous headed-browser capture, including the address bar.
 
-Scenes (also exported as `SCENES` from `live.mjs`):
+The four scenes show original versus repaired checkout, a native flag weight change, fail-open when Flagsmith is stopped, and the same `lift_vid` after reload. [Watch the evidence](../../docs/evidence/README.md#edge-runtime-and-historical-fixtures).
 
-| File | Must show |
-| --- | --- |
-| `edge-zero-code-fix` | Terminal `git status` clean. Origin URL with axe count. Worker URL with lower axe count. Keyboard checkout completing. |
-| `edge-flag-flip` | Flagsmith UI weight 0 → 100, save. Worker reload. Elements: Shop `span` → `button`. |
-| `edge-fail-open` | Terminal `docker compose stop`. Reload. Network/Elements: no Lift scripts. Page + checkout still work. |
-| `edge-sticky` | Application → Cookies `lift_vid`, reload, same value. |
-
-Never show keys, tokens, or passwords (including `edge/.dev.vars` and shell history).
+Use a fresh browser profile. Keep credentials, shell history and `edge/.dev.vars` out of frame. Stop only an instance you own; leave shared services running.

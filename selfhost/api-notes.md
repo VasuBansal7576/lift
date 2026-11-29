@@ -1,19 +1,19 @@
-# STEP 0 — Flagsmith CLI, Admin API, Experiments, Docker
+# Flagsmith API and CLI notes
 
-Cited 27 Nov 2026. Never use paid tiers for this work.
+These notes record the API/CLI behavior checked on 27 November 2026. All demonstrations used free services.
 
-## 1. Official Flagsmith CLI — what it actually does
+## CLI coverage
 
 There are two CLIs that share the `flagsmith` name:
 
-### Current CLI (v2) — use this
+### CLI v2
 
 - Docs: https://docs.flagsmith.com/integrating-with-flagsmith/CLI
 - Source / command list: https://github.com/Flagsmith/flagsmith-cli
 - Full reference: https://flagsmith.github.io/flagsmith-cli/
 - Install: `curl -fsSL https://get.flagsmith.com | sh` (npm `@flagsmith/cli` is a fallback)
 
-**First-class commands CAN create flags and segments.** They cannot create metrics or experiments.
+Native commands create flags and segments. Metrics and experiments use the raw API command.
 
 | Area | Commands | Create? |
 | --- | --- | --- |
@@ -41,9 +41,9 @@ Quote: *“Make the API calls below with `flagsmith api <path>`”* for metrics 
 - **Cannot** create flags, segments, or experiments.
 - Official mapping: legacy `flagsmith get` → new `flagsmith eval --js`.
 
-**Answer:** current CLI can create flags and segments. It cannot create experiments as a first-class command. Use `flagsmith api` / Admin API for metrics, warehouse, experiments, start, results, complete. The old npm CLI could only fetch.
+Use `flagsmith api` for metric and experiment lifecycle operations. The deprecated CLI only fetched flags.
 
-## 2. Admin API and official MCP
+## Admin API and MCP
 
 **Admin API** covers the whole job (flags, segments, warehouse, metrics, experiments, start, results/`chance_to_win`, complete/`rollout_decision`, environment default). Same routes Lift already uses, documented in the coding-agent prompt above.
 
@@ -53,14 +53,14 @@ SaaS URL `https://mcp.flagsmith.com`; self-host by running the server from the F
 The same official coding-agent prompt says: *“Don't use the Flagsmith MCP server: it can't start experiments.”*  
 So MCP can create an experiment object, but **start / complete / rollout still need Admin API** (`POST .../experiments/{id}/start/` and `.../complete/`). This skill uses CLI for flags, then `flagsmith api` (Admin API) for metrics/experiments/start/complete.
 
-## 3. Experiments + win probability — OSS self-host and Cloud free
+## Experiments and results
 
 **Self-hosted open source: yes**, with no edition restriction.
 
 - https://docs.flagsmith.com/experimentation/self-hosting — *“Experimentation works in both the Open Source version and the Enterprise Edition, with no edition restriction.”*
 - Turn on with `EXPERIMENTATION_ENABLED=true` (official compose already sets this).
 - Try-out warehouse: Environment Settings → Warehouse → **Flagsmith database** (`warehouse_type: postgres`, `config.source: flagsmith_database`). Docs: https://docs.flagsmith.com/deployment-self-hosting/hosting-guides/docker (Experimentation section) and https://docs.flagsmith.com/experimentation/self-hosting
-- That warehouse is **evaluation-only**; production should use ClickHouse/Databricks. Fine for this hackathon.
+- That warehouse is **evaluation-only**; production should use ClickHouse/Databricks. This demo uses it only for evaluation.
 
 **Cloud free tier: yes.** FAQ: *“Experimentation is available on all Flagsmith SaaS plans and private or on-premises deployments. You can use Flagsmith's managed warehouse to store your experiment data on all plans”* — https://www.flagsmith.com/feature/experimentation-platform
 
@@ -68,7 +68,7 @@ So MCP can create an experiment object, but **start / complete / rollout still n
 
 This work never uses paid tiers.
 
-## 4. Official one-command Docker self-host
+## Docker setup
 
 https://docs.flagsmith.com/deployment-self-hosting/hosting-guides/docker
 
@@ -81,6 +81,6 @@ Then http://localhost:8000 — first account is a superuser. Coding-agent bootst
 
 `selfhost/docker-compose.yml` is that official file. `npm run selfhost:up` runs it and bootstraps via the API.
 
-## Verified on this VM (27 Nov 2026)
+## Local check (27 Nov 2026)
 
 Self-hosted Flagsmith `2.295.2` (`is_enterprise: false`, `is_saas: false`, `experimentation_enabled: true`). Warehouse status **connected**. `flagsmith api` created experiment id 1 and started it. Demo checkout read `checkout_a11y` from `FLAGSMITH_API_URL=http://127.0.0.1:8000/api/v1/` and flipped control → treatment.

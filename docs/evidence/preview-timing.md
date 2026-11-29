@@ -1,4 +1,4 @@
-# S11 URL-to-gated-preview timing
+# URL-to-gated-preview timing
 
 Final measurement: 29 November 2026, sequential Chromium, `nice -n 15`, one global heavy slot. **Eight public training URLs attempted; six completed and passed, two failed.** Successful-preview percentiles exclude failures, which remain in the table. This is one run per engine on a shared Mac, not a controlled multi-repeat benchmark or an arbitrary-site guarantee.
 
@@ -31,7 +31,9 @@ Median milliseconds per completed URL in the **final six-page run**. These are w
 
 Other time includes robots/DNS policy, screenshots, fresh control comparison, guarded application and artifact writes. Per-stage medians do not add to the overall median; `gate_rescan` is an inclusive parent of axe/DOM work and is deliberately not added again. Zero captioning here does not establish an LLM/vision speed-up. Audio synthesis is not part of this batch benchmark; it is included in the separate instant request clock.
 
-The first findings stream before spec generation and the final gate. **Final Flagsmith example:** 32 automated node/rule findings streamed at **5.67s**; the full gated report with two speech exports was ready at **25.11s** on the server request clock (**25.44s** from UI submission to the rendered report link). That is a single real-site example, not a median or a compliance claim. The video and machine timeline record both clocks separately. Warm **already-gated native HTML delivery** measured about **20ms median / 37ms p90** on the owned local sample; that is author-once/deliver-many, not a new-site gate ([scope and raw proof](s11-native.md)).
+The first findings stream before spec generation and the final gate. **Final Flagsmith example:** 32 automated node/rule findings streamed at **5.67s**; the full gated report with two speech exports was ready at **25.11s** on the server request clock (**25.44s** from UI submission to the rendered report link). That is a single real-site example, not a median or a compliance claim.
+
+The video and machine timeline record both clocks separately. Warm **already-gated native HTML delivery** measured about **20ms median / 37ms p90** on the owned local sample; that is author-once/deliver-many, not a new-site gate ([scope and raw proof](native-delivery.md)).
 
 ## What changed
 
@@ -42,7 +44,9 @@ The first findings stream before spec generation and the final gate. **Final Fla
 - Candidate keyboard checks can inspect the affected node; complete final page checks remain mandatory. Stability sample counts, visual limits, runtime atomic validation, request policy and regression checks remain.
 - Contrast search uses binary search but returns the exact first integer mixing step of the original exhaustive search; a reference comparison verifies it.
 
-Navigation already used `domcontentloaded`. Heavy resources/fonts were not blocked, so the controls and gate still see the real page. There are no per-host repair rules. Initial experiments reduced settle to 500ms; that was restored before the final measurement to preserve observation time. The initial 10.19s median / 12.34s p90 is historical development evidence, **not the current performance claim**. Higher shared-machine CPU contention also makes attribution uncertain; all final URL starts/ends stayed below the mandatory load limit of 8.
+Navigation already used `domcontentloaded`. Heavy resources/fonts were not blocked, so the controls and gate still see the real page. There are no per-host repair rules. Initial experiments reduced settle to 500ms; that was restored before the final measurement to preserve observation time. The initial 10.19s median / 12.34s p90 is historical development evidence, **not the current performance claim**.
+
+Higher shared-machine CPU contention also makes attribution uncertain; all final URL starts/ends stayed below the mandatory load limit of 8.
 
 ## Reproduce
 
@@ -51,8 +55,10 @@ python3 scripts/s11/heavy.py npm run --silent eval:s11 -- --baseline --targets s
 python3 scripts/s11/heavy.py npm run --silent eval:s11 -- --config scripts/s11/speed.json --targets scripts/s11/training.txt --out artifacts/s11-final
 ```
 
-`--baseline` extracts pinned `8c55338` into a private temporary directory, instruments it using the locked installed dependencies, and deletes it afterward. It does not switch the checkout. The original engine records its original audit video/captions; the new unrecorded preview omits that optional work. Batch process/browser startup is outside per-URL time. The instant UI instead measures from receipt of the local request through browser allocation, gate, audio and report creation.
+`--baseline` extracts pinned `8c55338` into a private temporary directory, instruments it using the locked installed dependencies, and deletes it afterward. It does not switch the checkout. The original engine records its original audit video/captions; the new unrecorded preview omits that optional work. Batch process/browser startup is outside per-URL time.
 
-Tunables remain in `fixer/config.json`: navigation/settle/Tab budgets, existing safety thresholds, model/provider budgets and optional structural-library settings. `eval:s11` emits one JSON score with failure/blocked-gate/time penalties. Template matches never transfer approval. [Frozen reuse evaluation](s11-fingerprints.md): 1/7 eligible hits, no demonstrated latency gain; library defaults off.
+The instant UI instead measures from receipt of the local request through browser allocation, gate, audio and report creation.
+
+Tunables remain in `fixer/config.json`: navigation/settle/Tab budgets, existing safety thresholds, model/provider budgets and optional structural-library settings. `eval:s11` emits one JSON score with failure/blocked-gate/time penalties. Template matches never transfer approval. [Frozen reuse evaluation](template-reuse.md): 1/7 eligible hits, no demonstrated latency gain; library defaults off.
 
 Raw data: [baseline](s11-speed-baseline.json), [final](s11-speed-final.json), [initial development run](s11-speed-initial.json). The original initial-summary median used lower nearest rank; the documented baseline and final use the conventional median, and nearest-rank p90.

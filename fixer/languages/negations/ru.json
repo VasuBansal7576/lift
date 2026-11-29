@@ -1,0 +1,5 @@
+{
+  "tokens": ["не", "нет", "никогда", "без", "нельзя"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

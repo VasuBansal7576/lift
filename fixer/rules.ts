@@ -1,3 +1,4 @@
+import { identifyLanguage, languageCode, baseLanguage, elementLanguage, repairLanguageMatches } from "./languages/core.ts";
 import type { PatchOp } from "../shared/patch-spec.ts";
 import { contrastRatio, cssColorToRgb } from "../runtime/css-typed.js";
 import type {
@@ -104,6 +105,15 @@ export function descriptiveWords(text: string, c: FixerConfig): string | null {
   if (new Set(nouns).size < c.altQualityPolicy.minNouns) return null;
   return tokens.join(" ");
 }
+/** Literal author descriptions do not require an English noun dictionary. */
+export function knownEnglishCaption(text: string, target: string | null, c: FixerConfig): boolean {
+  const words = text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || [];
+  return baseLanguage(target) === "en" && words.length >= 2 && words.every(w => /^[a-z]+$/.test(w) && (c.altQualityPolicy.descriptiveNouns.includes(w) || c.vision.nonDescriptiveWords.includes(w)));
+}
+export function authorCaption(text: string, c: FixerConfig): boolean {
+  const words = (text.match(/[\p{L}\p{M}]+/gu) || []).filter(w => !c.altQualityPolicy.genericWords.includes(w.toLowerCase()));
+  return text.trim().length <= c.vision.maxAltChars && !/[<>]|(?:\.\.\.|…)\s*$/.test(text) && words.join("").length >= 8 && (words.length >= 2 || /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(text));
+}
 export function imageName(
   e: ElementEvidence,
   c: FixerConfig,
@@ -130,10 +140,12 @@ export function imageName(
         : "decorative: tiny named spacer with no link/caption",
       review: !explicit,
     };
-  if (e.figcaption && descriptiveWords(e.figcaption, c))
+  if (e.figcaption && (descriptiveWords(e.figcaption, c) || authorCaption(e.figcaption, c)))
     return { value: e.figcaption, source: "visible figcaption", review: false };
-  if (e.title && descriptiveWords(e.title, c))
+  if (e.title && (descriptiveWords(e.title, c) || authorCaption(e.title, c)))
     return { value: e.title, source: "image title", review: false };
+  if (e.href && e.purposeText && authorCaption(e.purposeText, c))
+    return { value: e.purposeText, source: "functional image: author link or matching-destination headline", review: true };
   const purpose = destinationName(e.href);
   if (purpose)
     return {
@@ -157,22 +169,12 @@ export function imageName(
   return null;
 }
 export function detectedLanguage(text: string, c: FixerConfig): string | null {
-  if (text.length < 100) return null;
-  const tokens = new Set(text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || []);
-  const ranked = Object.entries(c.languageDetection.lexicons)
-    .map(([lang, words]) => ({
-      lang,
-      score: words.filter((w) => tokens.has(w)).length,
-    }))
-    .sort((a, b) => b.score - a.score);
-  return ranked[0]?.score >= c.languageDetection.minMatches &&
-    ranked[0].score >= (ranked[1]?.score || 0) * c.languageDetection.minMargin
-    ? ranked[0].lang
-    : null;
+  return identifyLanguage(text).language;
 }
 export function fallbackOps(
   scan: ScanSnapshot,
   c: FixerConfig,
+  options: { deferLanguageGate?: boolean } = {},
 ): { ops: PatchOp[]; pending: string[]; evidence: PatchEvidence[] } {
   const ops: PatchOp[] = [],
     pending: string[] = [],
@@ -184,29 +186,32 @@ export function fallbackOps(
     source: string,
     review = false,
   ) => {
+    if (!options.deferLanguageGate && ["alt", "aria-label", "title"].includes(name) && value) {
+      const e = scan.elements.find(e => e.selector === selector);
+      const target = e && elementLanguage(e, { ...scan, language: documentLanguage });
+      const copied = !!e && [e.title, e.placeholder, e.context, e.text, e.figcaption, e.purposeText, e.linkText, e.productName, e.title && e.text ? e.title + " " + e.text : ""].some(t => t && t.includes(value));
+      if (!repairLanguageMatches(value, target || null, identifyLanguage(value, 12), copied)) {
+        pending.push(`${selector}: ${name} withheld; language unverified or differs from element (${target || "unknown"})`);
+        return;
+      }
+    }
     ops.push({ op: "setAttribute", selector, name, value });
     evidence.push({ selector, attribute: name, value, source, review });
   };
-  if (!scan.lang && c.rules.lang) {
-    const explicit = scan.languageHint.split(",")[0].trim();
-    const lang =
-      explicit ||
-      detectedLanguage(scan.elements.map((e) => e.text).join(" "), c) ||
-      "";
-    if (/^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(lang))
-      attr(
-        "html",
-        "lang",
-        lang,
-        explicit
-          ? "explicit content-language metadata"
-          : "deterministic page-language word evidence (owner review)",
-        !explicit,
-      );
-    else
-      pending.push(
-        "Page language missing: no explicit language evidence; model or owner required.",
-      );
+  const documentLanguage = scan.language || identifyLanguage(scan.documentText || [...new Set(scan.elements.map(e => e.text))].join(" "));
+  if (c.rules.lang) {
+    const inferred = documentLanguage.language;
+    if (inferred && baseLanguage(inferred) !== baseLanguage(scan.lang))
+      attr("html", "lang", inferred, `${documentLanguage.provider}: high-confidence document language`, true);
+    else if (!inferred && !languageCode(scan.lang))
+      pending.push("Page language missing or invalid: uncertain language identification; owner review required.");
+    for (const e of scan.elements) {
+      const lang = e.language?.language;
+      if (lang && e.text && !["html", "body", "div", "main", "article", "section"].includes(e.tag) && baseLanguage(lang) !== baseLanguage(e.langIsDocument === false ? e.lang : inferred || scan.lang))
+        attr(e.selector, "lang", lang, `${e.language!.provider}: foreign-language text block`, true);
+      if (e.language && e.language.scripts.length > 1 && !e.language.reliable)
+        pending.push(`${e.selector}: mixed-script passage needs owner review; no guessed span language`);
+    }
   }
   let keyboardRepairs = 0;
   for (const e of scan.elements) {

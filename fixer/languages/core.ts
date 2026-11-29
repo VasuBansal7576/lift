@@ -1,0 +1,174 @@
+import { francAll } from "franc-all";
+import { iso6393To1 } from "iso-639-3";
+import languageConfig from "./config.json" with { type: "json" };
+import type { ElementEvidence, ScanSnapshot } from "../types.ts";
+export { languageConfig };
+export function configureLanguages(custom: Record<string, unknown>) {
+  for (const [key, value] of Object.entries(custom)) {
+    if (
+      !Object.hasOwn(languageConfig, key) ||
+      typeof value !== "number" ||
+      !Number.isFinite(value) ||
+      value <= 0
+    )
+      throw Error("Invalid language tunable: " + key);
+    if (
+      (/Letters$/.test(key) && (!Number.isInteger(value) || value > 2000)) ||
+      (key === "minJudgeScore" && (!Number.isInteger(value) || value > 5)) ||
+      (key === "glotlidTimeoutMs" && value > 60000)
+    )
+      throw Error("Language tunable outside bounds: " + key);
+    if (/Probability|Margin|Similarity/.test(key) && value > 1)
+      throw Error("Language score tunable must be <= 1");
+    (languageConfig as unknown as Record<string, number>)[key] = value;
+  }
+}
+export interface LanguageResult {
+  language: string | null;
+  candidate: string | null;
+  reliable: boolean;
+  provider: "glotlid-v4-small" | "cld3" | "franc-all";
+  score: number;
+  margin: number;
+  scripts: string[];
+  reason?: string;
+}
+export function languageCode(raw?: string | null): string | null {
+  try {
+    if (!raw || /^(?:und|zxx|mul|unknown)(?:[-_]|$)/i.test(raw)) return null;
+    const code = raw.replace(/_/g, "-");
+    const parts = code.split("-");
+    parts[0] = iso6393To1[parts[0] as keyof typeof iso6393To1] || parts[0];
+    // GlotLID's Mandarin label is the Chinese macrolanguage for HTML/voice purposes.
+    if (parts[0] === "cmn") parts[0] = "zh";
+    if (parts[0] === "arb") parts[0] = "ar";
+    return Intl.getCanonicalLocales(parts.join("-"))[0] || null;
+  } catch {
+    return null;
+  }
+}
+export const baseLanguage = (raw?: string | null) =>
+  languageCode(raw)?.split("-")[0] || null;
+const scriptNames = [
+  "Latin",
+  "Devanagari",
+  "Bengali",
+  "Tamil",
+  "Telugu",
+  "Kannada",
+  "Malayalam",
+  "Gujarati",
+  "Gurmukhi",
+  "Arabic",
+  "Cyrillic",
+  "Han",
+  "Hiragana",
+  "Katakana",
+  "Hangul",
+  "Hebrew",
+  "Thai",
+  "Greek",
+];
+export function scriptsIn(text: string) {
+  return scriptNames.filter(
+    (s) => (text.match(new RegExp(`\\p{Script=${s}}`, "gu")) || []).length >= 3,
+  );
+}
+const letters = (text: string) => (text.match(/\p{L}/gu) || []).length;
+export function identifyLanguage(
+  text: string,
+  minLetters = languageConfig.minDocumentLetters,
+): LanguageResult {
+  const ranked = francAll(text.slice(0, 20000), { minLength: minLetters });
+  const candidate = languageCode(ranked[0]?.[0]);
+  const margin = (ranked[0]?.[1] || 0) - (ranked[1]?.[1] || 0);
+  const reliable =
+    !!candidate &&
+    letters(text) >= Math.max(minLetters, languageConfig.minBlockLetters) &&
+    margin >= languageConfig.francMargin;
+  return {
+    language: reliable ? candidate : null,
+    candidate,
+    reliable,
+    provider: "franc-all",
+    score: ranked[0]?.[1] || 0,
+    margin,
+    scripts: scriptsIn(text),
+    reason: reliable
+      ? undefined
+      : "Short or ambiguous sample; owner review required",
+  };
+}
+export function elementLanguage(
+  e: ElementEvidence,
+  scan: Pick<ScanSnapshot, "lang" | "language">,
+): string | null {
+  if (e.language?.reliable) return e.language.language;
+  if (
+    e.lang &&
+    e.langIsDocument !== true &&
+    (e.langIsDocument === false || e.lang !== scan.lang)
+  )
+    return languageCode(e.lang);
+  return scan.language?.language || languageCode(scan.lang);
+}
+/** Uncertain generated text is never accepted merely because it shares a script. */
+export function repairLanguageMatches(
+  text: string,
+  target: string | null,
+  result: LanguageResult,
+  copied = false,
+): boolean {
+  if (!text.trim()) return true; // proven decorative alternatives have no spoken language
+  if (!target) return false;
+  // These short action words have a known language even when too short for statistical ID.
+  const englishActions = [
+    "search",
+    "menu",
+    "cart",
+    "close",
+    "next",
+    "previous",
+    "download",
+    "user",
+    "home",
+    "play",
+    "pause",
+    "expand",
+    "collapse",
+    "continue",
+  ];
+  if (
+    baseLanguage(target) === "en" &&
+    englishActions.includes(text.trim().toLowerCase())
+  )
+    return true;
+  if (result.reliable)
+    return baseLanguage(result.language) === baseLanguage(target);
+  // Literal author text may be short. Require the same script and no confident contradiction.
+  if (!copied) return false;
+  const targetScripts: Record<string, string[]> = {
+    hi: ["Devanagari"],
+    mr: ["Devanagari"],
+    bn: ["Bengali"],
+    ta: ["Tamil"],
+    te: ["Telugu"],
+    kn: ["Kannada"],
+    ml: ["Malayalam"],
+    gu: ["Gujarati"],
+    pa: ["Gurmukhi"],
+    ar: ["Arabic"],
+    ur: ["Arabic"],
+    ja: ["Han", "Hiragana", "Katakana"],
+    zh: ["Han"],
+    ru: ["Cyrillic"],
+  };
+  const scripts = targetScripts[baseLanguage(target)!];
+  if (scripts)
+    return scripts.some((s) => new RegExp(`\\p{Script=${s}}`, "u").test(text));
+  return (
+    baseLanguage(result.candidate) === baseLanguage(target) ||
+    (/\p{Script=Latin}/u.test(text) &&
+      scriptsIn(text).every((s) => s === "Latin"))
+  );
+}

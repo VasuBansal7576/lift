@@ -1,3 +1,4 @@
+import { analyseLanguages } from "./languages/id.ts";
 import { collectDom } from "./dom.ts";
 import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
@@ -40,8 +41,11 @@ export async function collect(
       groups: groupsFor(f.rule),
     })),
   );
+  const language = await analyseLanguages(dom);
   return {
     findings,
+    documentText: dom.documentText,
+    language,
     elements: dom.elements,
     axeIncomplete: axe.incomplete.length,
     lang: dom.lang,

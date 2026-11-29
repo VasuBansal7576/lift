@@ -1,0 +1,5 @@
+{
+  "tokens": ["లేదు", "కాదు", "వద్దు", "లేకుండా"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

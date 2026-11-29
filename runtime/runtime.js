@@ -297,7 +297,7 @@ function applySetAttribute(root, op, index) {
   // Metadata-only exceptions: no structural, scripting or control-state mutation.
   const metadata =
     (attrName === "role" && op.value === "main" && safeMainContainer(el)) ||
-    (el === docOf(root).documentElement &&
+    (!["head", "script", "style", "title", "meta", "link", "base", "template"].includes(localTagName(el)) &&
       attrName === "lang" &&
       /^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(op.value)) ||
     (["input", "select", "textarea"].includes(localTagName(el)) &&

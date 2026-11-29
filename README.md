@@ -194,3 +194,9 @@ These are fixture measurements, not results about disabled users. The audio is g
 
 Reproduce the public artifact: `npm ci && npm run demo:build && npm run demo:audio && npm run demo:scan && npm run test:demo` (Chromium and `espeak-ng` required for the build-time gate/audio job). The local one-command launcher uses the committed narration and does not require Chromium or speech tools. Full proof: [S14 evidence](recordings/s14/README.md).
 <!-- S14 DEMO DETAILS END -->
+
+### Repairs in the page's language
+
+Missing document language affected **13.5% of home pages** in the [WebAIM Million 2026](https://webaim.org/projects/million/)—one of its six most common error types. Lift now uses local GlotLID identification, with labelled CLD3/franc fallbacks, to propose missing or wrong language declarations and identify foreign-language blocks. Generated names and descriptions must match the element language; uncertain output remains unfixed. Coverage is finite, and short/mixed-language text can require owner review.
+
+[Language repairs, meaning checks, native voices and evaluation](docs/languages.md) documents the model licences, installation, tunables and limitations. Run `npm run eval:languages -- --config fixer/languages/config.json --targets fixer/languages/targets.json`. The passport and browser L3 evaluations can send a coarse transient `lift_lang` trait; sharing the passport's preferences remains opt-in.

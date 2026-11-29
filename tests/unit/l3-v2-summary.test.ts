@@ -12,7 +12,7 @@ const cache = () => {
 afterEach(() => {
   dirs.splice(0).forEach((p) => rmSync(p, { recursive: true, force: true }));
 });
-it("validates summaries and caches a quota fallback without retrying", async () => {
+it("retains a short uncertain excerpt without calling the model or inventing English", async () => {
   const fetchImpl = vi.fn(async () => new Response("", { status: 429 }));
   const dir = cache();
   const opts = {
@@ -25,7 +25,8 @@ it("validates summaries and caches a quota fallback without retrying", async () 
   expect(validSummary(first)).toBe(true);
   expect(first.source).toContain("fallback");
   await plainSummary("A public article excerpt", opts);
-  expect(fetchImpl.mock.calls.length).toBe(1);
+  expect(fetchImpl.mock.calls.length).toBe(0);
+  expect(first.text).toBe("A public article excerpt");
   expect(readFileSync(join(dir, readdirSync(dir)[0]!), "utf8")).not.toContain(
     "Api-Key",
   );

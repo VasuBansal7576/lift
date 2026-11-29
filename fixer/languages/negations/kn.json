@@ -1,0 +1,5 @@
+{
+  "tokens": ["ಇಲ್ಲ", "ಬೇಡ", "ಅಲ್ಲ", "ಇಲ್ಲದೆ"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

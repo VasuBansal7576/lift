@@ -1,3 +1,4 @@
+import { checkPageRepairLanguages } from "../../../fixer/languages/patch-gate.ts";
 import { RUNTIME_MODULES } from "../../../shared/runtime-modules.ts";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -23,6 +24,8 @@ export async function applyOnSurface(
   page: Page,
   spec: PatchSpec,
 ): Promise<{ ok: boolean; error?: string }> {
+  const languageIssues = await checkPageRepairLanguages(page, spec);
+  if (languageIssues.length) return { ok: false, error: languageIssues.join("; ") };
   return page.evaluate(async (value) => {
     const runtime = await import(
       new URL("/__lift-evolution-runtime/runtime.js", location.origin).href
@@ -37,6 +40,7 @@ export async function openTask(page: Page, task: TaskContract): Promise<void> {
 }
 export interface SurfaceNode {
   selector: string;
+  lang?: string;
   css: CssSelector;
   tag: string;
   type: string;
@@ -91,6 +95,7 @@ export async function observeSurface(
           const box = el.getBoundingClientRect();
           return {
             selector,
+            lang: el.closest("[lang]")?.getAttribute("lang") || document.documentElement.lang,
             css,
             tag: el.tagName.toLowerCase(),
             type: input.type || "",

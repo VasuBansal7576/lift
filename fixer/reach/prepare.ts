@@ -1,3 +1,4 @@
+import { LanguageGenerator } from "../languages/generate.ts";
 import { chromium, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -90,11 +91,12 @@ export async function prepareReach(
               .slice(0, maxBlocks)
               .map((el) => ({ selector: path(el), original: el.textContent! }));
           }, c)) as { selector: string; original: string }[]);
+    const generator = new LanguageGenerator(c.multilingualModel, c.cacheDir + "/multilingual", 18, { provider: c.multilingualProvider || "gemini" });
     const generated = [];
     const metrics = [];
     for (const b of blocks) {
-      const result = await rewrite(b.original, c);
-      generated.push({ ...b, variants: result.variants });
+      const result = await rewrite(b.original, c, generator);
+      generated.push({ ...b, variants: result.variants, languages: result.variantLanguages });
       metrics.push({ selector: b.selector, ...result });
     }
     const mediaResults = [];
@@ -146,16 +148,10 @@ export async function prepareReach(
       "original",
       ...new Set(generated.flatMap((b) => Object.keys(b.variants))),
     ].sort();
-    const hindiReviews = generated
-      .filter((b) => b.variants.hi)
-      .map((b) => ({
-        digest: "sha256:" + hash({ original: b.original, hi: b.variants.hi }),
-        status: c.reviewedHindi.includes(
-          "sha256:" + hash({ original: b.original, hi: b.variants.hi }),
-        )
-          ? "approved"
-          : "pending",
-      }));
+    const hindiReviews = generated.flatMap(b => Object.entries(b.variants)
+      .filter(([mode]) => b.languages[mode as keyof typeof b.languages]?.split("-")[0] === "hi")
+      .map(([mode, text]) => ({ digest: "sha256:" + hash({ original: b.original, hi: text }), mode,
+        status: c.reviewedHindi.includes("sha256:" + hash({ original: b.original, hi: text })) ? "approved" : "pending" })));
     const pendingHindi = hindiReviews.some((r) => r.status !== "approved");
     const reach = {
       ...content,
@@ -202,7 +198,7 @@ export async function prepareReach(
       JSON.stringify(
         {
           at: new Date().toISOString(),
-          provider: c.model,
+          provider: [...new Set(metrics.map(m => m.provider))].join(" + ") || "media transcription only",
           readability: metrics,
           perVariant,
           hindiReviews,

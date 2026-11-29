@@ -1,5 +1,6 @@
 import type { ElementEvidence } from "./types.ts";
 export interface AltContext {
+  language?: string;
   ocr?: string;
   purpose?: string;
   purposeSource?: string;
@@ -66,6 +67,11 @@ export function composeAlt(
   logo?: boolean;
   textRead?: boolean;
 } {
+  // English copy conventions ("home", quoted-caption rewriting) must not leak into other languages.
+  if (ctx.language && !/^en(?:-|$)/i.test(ctx.language)) {
+    const text = (ctx.productName || (ctx.purposeSource === "visible link/headline text" ? ctx.purpose : "") || raw).trim().replace(/\s+/g, " ");
+    return { text };
+  }
   const caption = cleanCaption(raw);
   if (ctx.isLogo) {
     // Logo text comes from author site metadata, or text actually read by the VLM/OCR.

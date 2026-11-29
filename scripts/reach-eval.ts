@@ -29,17 +29,18 @@ for (const [i, url] of targetUrls(targets).entries()) {
     failures++;
   }
 }
-const score = metrics.length
-  ? metrics.reduce(
+const englishReadability = metrics.filter(m => m.before && m.after);
+const score = englishReadability.length
+  ? englishReadability.reduce(
       (n, m) =>
         n +
         Math.max(
           -100,
-          Math.min(100, m.after.fleschApprox - m.before.fleschApprox),
+          Math.min(100, (m.after?.fleschApprox || 0) - (m.before?.fleschApprox || 0)),
         ),
       0,
     ) /
-      metrics.length -
+      englishReadability.length -
     100 * failures
   : -100 * failures;
 console.log(
@@ -47,6 +48,7 @@ console.log(
     score,
     metrics: {
       blocks: metrics,
+      englishReadabilityMeasured: englishReadability.length,
       failures,
       semanticAccuracy: "unmeasured; human bilingual review required",
     },

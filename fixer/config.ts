@@ -27,10 +27,6 @@ export function loadConfig(path?: string): FixerConfig {
       ...defaults.altQualityPolicy,
       ...custom.altQualityPolicy,
     },
-    languageDetection: {
-      ...defaults.languageDetection,
-      ...custom.languageDetection,
-    },
   } as FixerConfig;
   const bounds: Record<string, [number, number]> = {
     keyboardRepairLimit: [0, 10],
@@ -118,17 +114,6 @@ export function loadConfig(path?: string): FixerConfig {
       c.altQualityPolicy.descriptiveNouns,
     ].every(
       (list) => Array.isArray(list) && list.every((w) => typeof w === "string"),
-    ) ||
-    !c.languageDetection ||
-    !Number.isFinite(c.languageDetection.minMatches) ||
-    c.languageDetection.minMatches < 3 ||
-    !Number.isFinite(c.languageDetection.minMargin) ||
-    c.languageDetection.minMargin < 1 ||
-    !Object.entries(c.languageDetection.lexicons || {}).every(
-      ([key, words]) =>
-        /^[a-z]{2,3}$/.test(key) &&
-        Array.isArray(words) &&
-        words.every((w) => typeof w === "string"),
     ) ||
     typeof c.allowLocal !== "boolean" ||
     typeof c.gemini.enabled !== "boolean" ||

@@ -1,3 +1,4 @@
+import { preferredLanguage } from "../runtime/language.js";
 import { collectDom } from "../fixer/dom.ts";
 import { fallbackOps, limitRepairOps } from "../fixer/rules.ts";
 import config from "../fixer/config.json" with { type: "json" };
@@ -160,7 +161,7 @@ async function start() {
     reading_difficulty: p.readingSupport || p.plainLanguage,
   });
   // Add an explicit local plain-language aid; extraction does not pretend to rewrite complex prose.
-  if (p.plainLanguage) {
+  if (p.plainLanguage && preferredLanguage(document.documentElement.lang, []) === "en" && preferredLanguage(p.preferredLanguage) === "en") {
     const aid = document.createElement("p");
     aid.setAttribute("data-lift-l3-ui", "");
     aid.textContent =

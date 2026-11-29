@@ -1,0 +1,5 @@
+{
+  "tokens": ["si", "sio", "bila", "hakuna", "usifanye"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

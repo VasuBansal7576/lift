@@ -1,0 +1,5 @@
+{
+  "tokens": ["tidak", "bukan", "jangan", "tanpa", "belum"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

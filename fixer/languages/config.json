@@ -1,0 +1,11 @@
+{
+  "minDocumentLetters": 100,
+  "minBlockLetters": 45,
+  "minOutputLetters": 12,
+  "minProbability": 0.9,
+  "minMargin": 0.2,
+  "francMargin": 0.22,
+  "minEmbeddingSimilarity": 0.82,
+  "minJudgeScore": 4,
+  "glotlidTimeoutMs": 15000
+}

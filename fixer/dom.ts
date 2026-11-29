@@ -243,7 +243,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
         tag,
         id: el.id,
         css,
-        text: (el.textContent || "").trim().slice(0, 160),
+        text: (el.textContent || "").trim().slice(0, 800),
         context: (
           (input && el.parentElement?.querySelectorAll("input,select,textarea").length === 1
             ? el.parentElement.querySelector("label:not([for])")?.textContent : "") ||
@@ -265,6 +265,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
             : ""),
         title: el.getAttribute("title") || "",
         lang: el.closest("[lang]")?.getAttribute("lang") || "",
+        langIsDocument: el.closest("[lang]") === document.documentElement,
         src: image
           ? (el as HTMLImageElement).currentSrc ||
             (el as HTMLImageElement).src
@@ -375,6 +376,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
     elements,
     extra,
     lang: document.documentElement.lang,
+    documentText: document.body.innerText.slice(0, 20000),
     languageHint:
       document
         .querySelector('meta[http-equiv="content-language" i]')

@@ -367,6 +367,7 @@ export function isSafeAttributeValue(name, value) {
   if (/^\s*javascript:/i.test(value)) return false;
   const attr = name.toLowerCase();
   if (attr === "href") return isSafeHref(value);
+  if (attr === "lang") return /^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(value);
   if (attr === "tabindex") {
     return value === "0" || value === "-1";
   }
@@ -730,8 +731,7 @@ function parseOp(raw, index, doc) {
         return { error: `ops[${index}] unsafe attribute value` };
       }
       const metadata =
-        (raw.selector === "html" &&
-          raw.name.toLowerCase() === "lang" &&
+        (raw.name.toLowerCase() === "lang" &&
           /^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(raw.value)) ||
         (["aria-label", "aria-labelledby"].includes(raw.name.toLowerCase()) &&
           (/^(input|select|textarea)(?:[.#[:]|$)/.test(raw.selector) ||

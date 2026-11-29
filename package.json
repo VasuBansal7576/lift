@@ -67,7 +67,10 @@
     "demo:audio": "node scripts/live/audio.mjs",
     "demo:scan": "node scripts/live/scan.mjs",
     "test:demo": "playwright test -c playwright.live.config.ts --workers=1",
-    "demo:verify-live": "node scripts/live/verify-public.mjs"
+    "demo:verify-live": "node scripts/live/verify-public.mjs",
+    "eval:languages": "tsx scripts/languages-eval.ts",
+    "hear:languages": "tsx scripts/hear-languages.ts",
+    "eval:languages:meaning": "tsx scripts/languages-meaning-eval.ts"
   },
   "engines": {
     "node": ">=20"
@@ -75,8 +78,11 @@
   "dependencies": {
     "@flagsmith/flagsmith": "12.4.0",
     "@flagsmith/nodejs": "^9.1.0",
+    "cld3-asm": "4.0.0",
     "dotenv": "^16.4.7",
+    "franc-all": "7.2.0",
     "happy-dom": "^21.0.4",
+    "iso-639-3": "3.0.1",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "robots-parser": "^3.1.2"
@@ -86,16 +92,16 @@
     "@flagsmith/cli": "^2.0.0",
     "@playwright/test": "^1.51.0",
     "@types/node": "^22.13.10",
+    "@types/pngjs": "^6.0.5",
     "@xterm/xterm": "^6.0.0",
     "ajv": "^8.20.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "tsx": "^4.19.3",
     "typescript": "^5.8.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.50.0",
-    "yaml": "^2.9.1",
-    "@types/pngjs": "^6.0.5",
-    "axe-core": "^4.14.1",
-    "esbuild": "^0.28.2"
+    "yaml": "^2.9.1"
   },
   "bin": {
     "lift": "lift"

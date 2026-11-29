@@ -56,11 +56,6 @@ export interface FixerConfig {
     descriptiveNouns: string[];
     minNouns: number;
   };
-  languageDetection: {
-    minMatches: number;
-    minMargin: number;
-    lexicons: Record<string, string[]>;
-  };
   rules: {
     labels: boolean;
     alt: boolean;
@@ -104,6 +99,8 @@ export interface ElementEvidence {
   placeholder: string;
   title: string;
   lang: string;
+  langIsDocument?: boolean;
+  language?: import("./languages/id.ts").LanguageResult;
   alt: string | null;
   image: boolean;
   imageLoaded?: boolean;
@@ -153,6 +150,8 @@ export interface ScanSnapshot {
   tasks: { keyboard: TaskResult; screen_reader: TaskResult };
   tree: string;
   lang: string;
+  documentText?: string;
+  language?: import("./languages/id.ts").LanguageResult;
   languageHint: string;
   title: string;
 }

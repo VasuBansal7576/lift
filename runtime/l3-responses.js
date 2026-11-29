@@ -59,6 +59,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   const userPlayback = new WeakSet();
   const own = (el) => {
     el.setAttribute("data-lift-l3-ui", "");
+    el.lang = "en";
     nodes.push(el);
     return el;
   };
@@ -111,6 +112,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   }
   const banner = make("section");
   banner.id = "lift-l3-banner";
+  banner.lang = "en";
   banner.setAttribute("data-lift-l3-ui", "");
   banner.setAttribute("aria-label", "Page adaptations");
   banner.hidden = true;
@@ -208,11 +210,11 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
     if (states.reading_difficulty) {
       const support = own(make("section"));
       support.setAttribute("aria-label", "Reading support");
-      const summary = make(
-        "p",
-        `Extractive fallback summary · ${extractSummary(doc)}`,
-      );
-      support.append(make("h2", "Reading support"), summary);
+      const sourceLabel = make("p", "Extractive fallback summary (source excerpt)");
+      sourceLabel.lang = "en";
+      const summary = make("p", extractSummary(doc));
+      summary.lang = doc.documentElement.lang || "und";
+      support.append(make("h2", "Reading support"), sourceLabel, summary);
       if (summarize)
         support.append(
           make(
@@ -223,14 +225,21 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
       if (summarize)
         support.append(
           button("Request plain-language summary", async () => {
-            summary.textContent = "Preparing summary…";
+            sourceLabel.textContent = "Preparing summary…";
             try {
               const result = await summarize(extractSummary(doc));
-              if (support.isConnected)
-                summary.textContent = `${result.source} · ${result.text}`;
+              if (support.isConnected) {
+                if (!result.extractive && !result.gate?.pass) throw new Error("Ungated summary");
+                summary.textContent = result.text;
+                summary.lang = result.language || doc.documentElement.lang || "und";
+                sourceLabel.textContent = result.source;
+              }
             } catch {
-              if (support.isConnected)
-                summary.textContent = `Extractive fallback summary · ${extractSummary(doc)}`;
+              if (support.isConnected) {
+                summary.textContent = extractSummary(doc);
+                summary.lang = doc.documentElement.lang || "und";
+                sourceLabel.textContent = "Extractive fallback summary (source excerpt retained)";
+              }
             }
           }),
         );
@@ -238,9 +247,14 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
         support.append(
           button("Read summary aloud", () => {
             win.speechSynthesis.cancel();
-            win.speechSynthesis.speak(
-              new win.SpeechSynthesisUtterance(summary.textContent),
-            );
+            const lang = summary.lang;
+            const voices = win.speechSynthesis.getVoices();
+            const voice = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.split("-")[0] === lang.split("-")[0]);
+            if (!voice) { sourceLabel.textContent = `No installed voice for ${lang}; text retained.`; return; }
+            const utterance = new win.SpeechSynthesisUtterance(summary.textContent);
+            utterance.lang = lang;
+            utterance.voice = voice;
+            win.speechSynthesis.speak(utterance);
           }),
           button("Stop reading", () => win.speechSynthesis.cancel()),
         );

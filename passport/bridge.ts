@@ -44,15 +44,16 @@ if (endpoint) {
     const traits = event.data.traits;
     if (
       !Array.isArray(traits) ||
-      traits.length !== 7 ||
-      new Set(traits.map((t) => t.trait_key)).size !== 7 ||
+      (traits.length < 7 || traits.length > 8) ||
+      new Set(traits.map((t) => t.trait_key)).size !== traits.length ||
+      traits.filter(t => t.trait_key !== "lift_lang").length !== 7 ||
       !traits.every(
         (t) =>
-          /^lift_passport_(reducedMotion|largerText|largerTargets|contrast|plainLanguage|readingSupport|focusBoost)$/.test(
+          (t.trait_key === "lift_lang" ? typeof t.trait_value === "string" && /^[a-z]{2,3}$/.test(t.trait_value) : /^lift_passport_(reducedMotion|largerText|largerTargets|contrast|plainLanguage|readingSupport|focusBoost)$/.test(
             t.trait_key,
           ) &&
           (typeof t.trait_value === "boolean" ||
-            ["original", "soft", "high"].includes(t.trait_value)),
+            ["original", "soft", "high"].includes(t.trait_value))),
       )
     )
       return;

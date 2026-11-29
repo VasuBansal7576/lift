@@ -1,3 +1,6 @@
+import { identifyLanguages } from "../languages/id.ts";
+import { labseSimilarities } from "../languages/embeddings.ts";
+import { meaningGate } from "../languages/meaning-gate.ts";
 // Per-passage Hindi pipeline with the meaning gate.
 //   1. simplify: English source -> plain Hindi               (role: simplify)
 //   2. back-translate: Hindi -> English, blind to the source  (role: backTranslate)
@@ -32,6 +35,7 @@ export interface PassageResult {
   gate: GateResult | null;
   judge: { score: number; reason: string } | null;
   audit: { missing: string[] } | null;
+  multilingualGate?: ReturnType<typeof meaningGate>;
   gatePass: boolean; // serve Hindi for this passage?
   leak: boolean; // gate passed but the independent audit found a lost item
   unevaluated: string | null; // quota/exhaustion: counted as not passed
@@ -132,7 +136,10 @@ export async function runPassage(
     record("audit", a);
     out.audit = { missing: a.value };
 
-    out.gatePass = out.gate.pass && out.judge.score >= c.minJudgeScore;
+    const [outputLanguage, backLanguage] = await identifyLanguages([s.value, b.value], 12);
+    const [embeddingSimilarity] = await labseSimilarities([[p.text, s.value]]);
+    out.multilingualGate = meaningGate({ source: p.text, output: s.value, backTranslation: b.value, sourceLanguage: "en", targetLanguage: "hi", outputLanguage, backLanguage, embeddingSimilarity, judge: j.value });
+    out.gatePass = out.gate.pass && out.multilingualGate.pass && out.judge.score >= c.minJudgeScore;
     out.leak = out.gatePass && out.audit.missing.length > 0;
   } catch (e) {
     if (e instanceof QuotaError) {

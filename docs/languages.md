@@ -68,3 +68,8 @@ The [PR #25 review report](../recordings/s15/review-regression.md) compares the 
 `npm run eval:languages:regression -- --baseline-root <separate-main-tree> --baseline-ref ba96bb7 --targets fixer/languages/regression-targets.json --out <private-directory>` prints one JSON score and requires at least ten complete comparisons. Acquire the heavy-job slot, use `nice -n 15` and keep raw HARs/results outside git. See the report for baseline setup and `--reuse`. This evaluates deterministic repair retention, not generated-caption correctness or universal language accuracy.
 
 Sparse-page ID uses author control text when prose is insufficient, excluding select-option enumerations. Short elements can use reliable navigation/form language with compatible scripts. Exact unchanged English deterministic rules retain their existing provenance without approving uncertain model output. In-document axe comparisons use actual node identity plus rule, without adding marker attributes; across documents they retain the conservative selector comparison. Genuine new rules and replacement nodes still fail the gate.
+
+
+## Untreated variability follow-up
+
+[PR #25 gate explanation and regression proof](../recordings/s15/variability-review.md) documents the control order and the distinction between observed and attributed axe additions. Any observed untreated axe change now remains unstable for the whole evaluation, even after later convergence. Such pages approve no operations and score zero. `stability.observedNewAxeFindings` retains raw final-control-to-candidate additions; the existing introduced-violation metric remains unattributed on unstable pages. No post-candidate control scan is used to excuse a candidate finding.

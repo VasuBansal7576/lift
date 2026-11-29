@@ -1,5 +1,7 @@
 # S15 language evidence — 29 November 2026
 
+**Untreated-variability follow-up:** [control ordering, conservative withholding and timed name-loss regression](variability-review.md). Observed variability stays unstable even after later convergence; zero attributed findings on an unstable page does not mean zero observed additions.
+
 **PR review update, 18:41 IST:** [main-versus-branch regression report](review-regression.md), [table](review-comparison.png) and [source-identified data](review-regression.json). Eleven completed public comparisons, zero repair-count drops, zero new branch axe violations; eight missing document languages fixed. The evidence below remains the earlier dated snapshot.
 
 These are dated observations of real public pages in fresh local browser contexts. No source website, public deployment or visitor traffic changed. Videos are continuous owner/audit report interactions. The six seconds of narration actually played are muxed from the corresponding generated WAV at the recorded playback offset; they are synthesised Chromium AX names, not VoiceOver or disabled-tester recordings.

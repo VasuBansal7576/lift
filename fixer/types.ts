@@ -242,6 +242,10 @@ export interface SiteResult {
     maskedPixels: number;
     samples: number;
     axeStable: boolean;
+    /** False once any untreated sample disagrees; later convergence cannot reset it. */
+    untreatedAxeStable?: boolean;
+    /** Raw final-control-to-candidate additions, including unattributed unstable findings. */
+    observedNewAxeFindings?: number;
   };
   score: number;
   artifacts: Record<string, string>;

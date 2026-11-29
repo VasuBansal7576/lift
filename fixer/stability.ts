@@ -95,10 +95,13 @@ export async function pauseCarousels(page: Page) {
 
 export async function stableAxe(page: Page, c: FixerConfig) {
   let snapshot = await collect(page, c, { evidence: false });
+  let changed = false;
   for (let attempt = 1; attempt < c.stabilityAttempts; attempt++) {
     await page.waitForTimeout(Math.min(c.settleMs, 500));
     const next = await collect(page, c, { evidence: false });
-    if (sameAxe(snapshot.findings, next.findings)) return { snapshot: await collectEvidence(page, c, next.findings, next.axeIncomplete), stable: true };
+    if (sameAxe(snapshot.findings, next.findings)) return { snapshot: await collectEvidence(page, c, next.findings, next.axeIncomplete), stable: !changed };
+    // Later convergence cannot erase variability already observed in this audit.
+    changed = true;
     snapshot = next;
   }
   return { snapshot: await collectEvidence(page, c, snapshot.findings, snapshot.axeIncomplete), stable: false };

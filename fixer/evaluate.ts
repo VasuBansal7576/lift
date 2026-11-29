@@ -226,7 +226,10 @@ async function evaluateUrlImpl(
     for (let i = 1; i < c.baselineSamples; i++) {
       await timed("navigation", () => navigateHtml(page, url, c));
       const stable = await stableAxe(page, c);
-      axeStable = axeStable && stable.stable;
+      axeStable =
+        axeStable &&
+        stable.stable &&
+        sameAxe(freshBefore.findings, stable.snapshot.findings);
       freshBefore = stable.snapshot;
       baselines.push(
         await page.screenshot({
@@ -235,8 +238,8 @@ async function evaluateUrlImpl(
         }),
       );
     }
-    // Repeated-load changes get one further untreated sample; a moving axe target is
-    // not evidence of a patch regression, but cannot approve traffic either.
+    // Retain the additional untreated sample for diagnosis. Any observed change
+    // stays latched as unstable, even if later untreated loads converge.
     if (!sameAxe(response.findings, freshBefore.findings)) {
       const previous = freshBefore;
       await timed("navigation", () => navigateHtml(page, url, c));
@@ -335,6 +338,7 @@ async function evaluateUrlImpl(
       finalControl.stable &&
       sameAxe(freshBefore.findings, finalControl.snapshot.findings);
     freshBefore = finalControl.snapshot;
+    const untreatedAxeStable = axeStable;
     baselines.push(
       await page.screenshot({
         path: join(output, "fresh-baseline.png"),
@@ -425,6 +429,10 @@ async function evaluateUrlImpl(
     if (newCount) reasons.push(`${newCount} new axe node/rule violations`);
     if (change > c.maxVisualChange)
       reasons.push("Screenshot change exceeds configured visual gate");
+    if (unstable && newFindings.length)
+      reasons.push(
+        `${newFindings.length} additional axe node/rule findings observed; causality not attributed on unstable page`,
+      );
     if (unstable)
       reasons.push(
         "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required",
@@ -513,6 +521,8 @@ async function evaluateUrlImpl(
         maskedPixels: visual.maskedPixels,
         samples: baselines.length,
         axeStable,
+        untreatedAxeStable,
+        observedNewAxeFindings: newFindings.length,
       },
       score,
       artifacts,

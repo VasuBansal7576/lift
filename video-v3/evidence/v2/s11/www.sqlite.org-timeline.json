@@ -1,0 +1,65 @@
+{
+  "target": "https://www.sqlite.org/index.html",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "status": "passed"
+  },
+  "timing": {
+    "totalMs": 17583.629083,
+    "stagesMs": {
+      "navigation": 6093.187792000001,
+      "axe": 1937.1257909999986,
+      "heuristics_dom": 81.00133399999868,
+      "heuristics_hover": 4.076832999999169,
+      "task_probes": 1772.1760420000028,
+      "spec_building": 3.6501659999994445,
+      "gate_rescan": 960.7222089999996,
+      "audio": 3009.0235829999983
+    },
+    "calls": {
+      "navigation": 3,
+      "axe": 8,
+      "heuristics_dom": 4,
+      "heuristics_hover": 2,
+      "task_probes": 2,
+      "spec_building": 1,
+      "gate_rescan": 1,
+      "audio": 2
+    }
+  },
+  "events": [
+    {
+      "atSeconds": 0.14030495799999995,
+      "event": "URL entry visible"
+    },
+    {
+      "atSeconds": 1.2011463329999998,
+      "event": "Scan submitted"
+    },
+    {
+      "atSeconds": 19.068724167,
+      "event": "Full gate result and report ready"
+    },
+    {
+      "atSeconds": 19.309301292,
+      "event": "Before audio playing"
+    },
+    {
+      "atSeconds": 37.3353345,
+      "event": "Before audio ended"
+    },
+    {
+      "atSeconds": 37.343809833,
+      "event": "After audio playing"
+    },
+    {
+      "atSeconds": 55.636832917,
+      "event": "After audio ended"
+    },
+    {
+      "atSeconds": 55.667079833,
+      "event": "Original and candidate screenshots visible"
+    }
+  ]
+}

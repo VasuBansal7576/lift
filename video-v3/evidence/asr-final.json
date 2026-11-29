@@ -1,0 +1,179 @@
+{
+  "file": "/Users/vasu/Desktop/lift-ops/launch/lift-launch-v3.mp4",
+  "sha256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8",
+  "model": "faster-whisper small.en CPU int8",
+  "segments": [
+    {
+      "id": "people",
+      "reference": "Your checkout can look fine, yet leave someone guessing.",
+      "transcript": "Your checkout can look fine, yet leave someone guessing.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "web",
+      "reference": "These are common barriers. Automated checks catch some, but never everything.",
+      "transcript": "These are common barriers. Automated checks catch some, but never everything.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "six",
+      "reference": "A missing label can turn a simple form into a puzzle.",
+      "transcript": "A missing label can turn a simple form into a puzzle.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "reveal",
+      "reference": "Lift helps you try a repair, then check what changed.",
+      "transcript": "Lift helps you try a repair, then check what changed.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "url",
+      "reference": "You give it a page. It scans, proposes fixes, and builds a preview. This recording shows one run.",
+      "transcript": "You give it a page. It scans, proposes fixes, and builds a preview. This recording shows one run.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "gate",
+      "reference": "An accessibility gate checks changes before traffic.",
+      "transcript": "An accessibility gate checks changes before traffic.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "owner",
+      "reference": "You review the labels, approve, or undo. Export can move a fix into your code.",
+      "transcript": "You review the labels, approve or undo. Export can move a fix into your code.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "drafts",
+      "reference": "Here, the model wrote ten drafts. Only one passed. Evolution tests survivors, then combines and changes promising drafts.",
+      "transcript": "Here, the model wrote 10 drafts. Only one passed. Evolution tests survivors, then combines and changes promising drafts.",
+      "WER": 0.05555555555555555,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "approve",
+      "reference": "A typed approval guards rollout. In this recording, a harness stands in for you.",
+      "transcript": "A typed approval guards rollout. In this recording, a harness stands in for you.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "calm",
+      "reference": "Sometimes the barrier is overload. Lift can simplify a form or pause a countdown.",
+      "transcript": "sometimes the barrier is overload. Lift can simplify a form or pause a countdown.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "privacy",
+      "reference": "Signals stay in your browser. A session state goes to Flagsmith. You can undo.",
+      "transcript": "Signals stay in your browser. A session state goes to Flagsmith. You can undo.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "persona",
+      "reference": "These five simulated agents tried to reach checkout. Four completed. Low vision stayed unknown. These are not disabled user studies.",
+      "transcript": "These five simulated agents tried to reach checkout. Four completed. Low vision stayed unknown. These are not disabled user studies.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "engine",
+      "reference": "Flagsmith chooses the experience. The edge delivers it. Lift applies the change, with a way back.",
+      "transcript": "Flagsmith chooses the experience, the edge delivers it. Lift applies the change with a way back.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "guard-hook",
+      "reference": "But an average can hide someone getting stuck.",
+      "transcript": "But an average can hide someone getting stuck.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "guard-score",
+      "reference": "This separate, simulated rehearsal checks each need. The sample is tiny. There is no statistical winner.",
+      "transcript": "This separate simulated rehearsal checks each need. The sample is tiny. There is no statistical winner.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "guard-approval",
+      "reference": "The earlier approval recording shows a wrong code refused.",
+      "transcript": "The earlier approval recording shows a wrong code refused.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "guard-native",
+      "reference": "Flagsmith holds the fallback rule.",
+      "transcript": "Flagsmith holds the fallback rule.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "guard-route",
+      "reference": "With the same identity, a keyboard preference changes the route. The task completes, in simulation.",
+      "transcript": "With the same identity, a keyboard preference changes the route. The task completes in simulation.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "cloud",
+      "reference": "The Cloud experiment is separate: eight hundred simulated identities. That confidence is a model belief, not human conversion evidence.",
+      "transcript": "The cloud experiment is separate, 800 simulated identities. That confidence is a model belief, not human conversion evidence.",
+      "WER": 0.10526315789473684,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "skill",
+      "reference": "The agent skill makes the workflow repeatable.",
+      "transcript": "The agent skill makes the workflow repeatable.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "unseen",
+      "reference": "On sixteen unseen sites, newly introduced violations fell to zero. That is not a compliance claim.",
+      "transcript": "On 16 unseen sites, newly introduced violations fell to zero. That is not a compliance claim.",
+      "WER": 0.0625,
+      "orthographicNormalizedWER": 0.0
+    },
+    {
+      "id": "honest",
+      "reference": "Next, test with real people, and pay disabled testers.",
+      "transcript": "Next, test with real people and pay disabled testers.",
+      "WER": 0.0,
+      "orthographicNormalizedWER": 0.0
+    }
+  ],
+  "totalWords": 281,
+  "weightedWER": 0.014234875444839857,
+  "orthographicNormalizedWER": 0.0,
+  "diegetic": {
+    "reference": "textbox. textbox. textbox. textbox. checkbox. link. link. Try it live!, link. fiddle, link.",
+    "transcript": "Text box, text box, text box, text box, check box. Link, link, try it live. Link, fiddle, link.",
+    "compactRoleWER": 0.0,
+    "normalizations": [
+      "text box \u2192 textbox",
+      "check box \u2192 checkbox"
+    ]
+  },
+  "normalizations": [
+    "Lyft \u2192 Lift (homophone brand spelling)",
+    "eight hundred \u2194 800",
+    "sixteen \u2194 16",
+    "ten \u2194 10"
+  ]
+}

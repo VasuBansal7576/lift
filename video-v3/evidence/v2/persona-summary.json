@@ -1,0 +1,130 @@
+{
+  "before": {
+    "headline": "5 of your customers tried to buy; 0 could not; 1 not yet measurable",
+    "completed": 4,
+    "failed": 0,
+    "unmeasured": 1,
+    "task": "Open cart and reach checkout",
+    "results": [
+      {
+        "persona": "blind",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 1,
+          "unexplored": 1,
+          "backtracks": 0
+        },
+        "planner": "heuristic"
+      },
+      {
+        "persona": "keyboard",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 3,
+          "unexplored": 7,
+          "backtracks": 0
+        },
+        "planner": "llm"
+      },
+      {
+        "persona": "tremor",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 186,
+          "backtracks": 0
+        },
+        "planner": "llm"
+      },
+      {
+        "persona": "low-vision",
+        "completion": false,
+        "exploration": {
+          "status": "budget",
+          "states": 10,
+          "unexplored": 68,
+          "backtracks": 4
+        },
+        "planner": "mixed"
+      },
+      {
+        "persona": "cognitive",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 95,
+          "backtracks": 0
+        },
+        "planner": "llm"
+      }
+    ]
+  },
+  "after": {
+    "headline": "5 of your customers tried to buy; 0 could not; 1 not yet measurable",
+    "completed": 4,
+    "failed": 0,
+    "unmeasured": 1,
+    "task": "Open cart and reach checkout",
+    "results": [
+      {
+        "persona": "blind",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 1,
+          "unexplored": 1,
+          "backtracks": 0
+        },
+        "planner": "llm"
+      },
+      {
+        "persona": "keyboard",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 4,
+          "unexplored": 5,
+          "backtracks": 4
+        },
+        "planner": "mixed"
+      },
+      {
+        "persona": "tremor",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 186,
+          "backtracks": 0
+        },
+        "planner": "llm"
+      },
+      {
+        "persona": "low-vision",
+        "completion": false,
+        "exploration": {
+          "status": "budget",
+          "states": 10,
+          "unexplored": 69,
+          "backtracks": 4
+        },
+        "planner": "mixed"
+      },
+      {
+        "persona": "cognitive",
+        "completion": true,
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 95,
+          "backtracks": 0
+        },
+        "planner": "llm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "SIMULATED raw rapid-scroll replay; genuine Cloud client evaluation; no Admin API writes",
+  "before": "Demo countdown: 90 seconds",
+  "paused": "Timer display paused at Demo countdown: 85 seconds. Request more time if needed.",
+  "afterHold": "Timer display paused at Demo countdown: 85 seconds. Request more time if needed.",
+  "displayHeld": true,
+  "timerHidden": true,
+  "states": {
+    "overload": false,
+    "reading_difficulty": false,
+    "motor_difficulty": false,
+    "time_pressure": true,
+    "lost_memory": false,
+    "form_struggle": false
+  },
+  "evaluatedStates": {
+    "overload": false,
+    "reading_difficulty": false,
+    "motor_difficulty": false,
+    "time_pressure": true,
+    "lost_memory": false,
+    "form_struggle": false
+  },
+  "realEvaluations": 2,
+  "preRoll": 0.64,
+  "crop": {
+    "x": 91,
+    "y": 306,
+    "width": 900,
+    "height": 240
+  },
+  "runtimeSha256": "b82705628fe750c545333e727d7da6c32c9313ba4c11f4d215fd99f7e3a58955"
+}

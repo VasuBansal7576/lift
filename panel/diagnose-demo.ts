@@ -90,6 +90,50 @@ try {
         if (row.action?.type === "click" && row.execution?.actual)
           clicks.push(row.execution);
     }
+    const probe = await ctx.newPage();
+    await probe.goto(result.finalUrl);
+    if (stage === "after") await applyRuntime(probe, result.spec);
+    if (clicks[0])
+      await probe.mouse.click(clicks[0].actual.x, clicks[0].actual.y);
+    await probe.waitForTimeout(200);
+    const revealed = await targets(probe);
+    await probe.screenshot({
+      path: resolve(out, `${stage}-first-recorded-click.png`),
+    });
+    const allRects = [
+      ...rects,
+      ...revealed.filter(
+        (r) =>
+          !rects.some(
+            (base) =>
+              base.tag === r.tag &&
+              base.id === r.id &&
+              base.name === r.name &&
+              base.x === r.x &&
+              base.y === r.y,
+          ),
+      ),
+    ];
+    let zoomAudit;
+    if (stage === "after") {
+      await probe.evaluate(
+        ({ zoom, blur }) => {
+          document.documentElement.style.zoom = String(zoom);
+          document.documentElement.style.filter = `blur(${blur}px)`;
+        },
+        { zoom: panel.config.zoom, blur: panel.config.blurPx },
+      );
+      zoomAudit = {
+        geometry: await probe.evaluate(() => ({
+          viewport: innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          scrollHeight: document.documentElement.scrollHeight,
+        })),
+        targets: await targets(probe),
+      };
+      await probe.screenshot({ path: resolve(out, "after-zoom.png") });
+    }
+    await probe.close();
     const inside = (p: { x: number; y: number }, r: (typeof before)[number]) =>
       p.x >= r.x && p.x <= r.x + r.width && p.y >= r.y && p.y <= r.y + r.height;
     stages.push({
@@ -98,7 +142,10 @@ try {
       total: motor?.rates?.total,
       reasons,
       allPointerActions: clicks.length,
-      targets: rects.map((r) => ({
+      firstRecordedClick: clicks[0],
+      revealedTargets: revealed,
+      zoomAudit,
+      targets: allRects.map((r) => ({
         ...r,
         containsCalibratedJitterDisk:
           r.width >= 2 * panel.config.jitterRadius &&

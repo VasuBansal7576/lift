@@ -61,6 +61,7 @@
     "passport:build": "node passport/build.mjs",
     "eval:s5": "tsx fixer/cli.ts agent-ready",
     "s5:proof": "tsx scripts/s5/proof.ts",
+    "eval:h3": "tsx scripts/h3-hindi-eval.ts",
     "demo": "node scripts/live/start.mjs",
     "demo:build": "node scripts/live/build.mjs",
     "demo:audio": "node scripts/live/audio.mjs",

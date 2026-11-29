@@ -1,0 +1,71 @@
+{
+  "label": "SIMULATED",
+  "mode": "REPLAY of saved original successful attempt; assessor focus added during replay",
+  "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/demo/before/keyboard/trace.json",
+  "semantics": {
+    "shop": {
+      "tag": "SPAN",
+      "tabIndex": -1
+    },
+    "cart": {
+      "tag": "BUTTON",
+      "tabIndex": 0,
+      "pseudo": "\"👜\""
+    }
+  },
+  "actions": [
+    {
+      "key": "Enter",
+      "after": {
+        "url": "http://127.0.0.1:4340/checkout/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "text": "Demo store. Experiment traffic is simulated.\n  \n    Northline Market\n    \n      ",
+          "tabIndex": -1
+        },
+        "checkoutVisible": false
+      }
+    },
+    {
+      "key": "Tab",
+      "after": {
+        "url": "http://127.0.0.1:4340/checkout/",
+        "activeElement": {
+          "tag": "A",
+          "id": "",
+          "text": "Northline Market",
+          "tabIndex": 0
+        },
+        "checkoutVisible": false
+      }
+    },
+    {
+      "key": "Tab",
+      "after": {
+        "url": "http://127.0.0.1:4340/checkout/",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "cart-icon",
+          "text": "",
+          "tabIndex": 0
+        },
+        "checkoutVisible": false
+      }
+    },
+    {
+      "key": "Enter",
+      "after": {
+        "url": "http://127.0.0.1:4340/checkout/",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "cart-icon",
+          "text": "",
+          "tabIndex": 0
+        },
+        "checkoutVisible": true
+      }
+    }
+  ],
+  "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s12/replay-audit/page@448c24f8722b2cc461e3da5013f647c7.webm"
+}

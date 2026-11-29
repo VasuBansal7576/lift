@@ -1,0 +1,18 @@
+{
+  "passed": 8,
+  "checks": [
+    "accessible name repair changes real completion",
+    "before-named variant injection",
+    "blind AX-only trace",
+    "keyboard focused-node-only trace",
+    "videos and screenshots saved",
+    "read-only blocks form submission",
+    "cognitive modal consumes budget",
+    "adversarial LLM ranking backtracks to available route"
+  ],
+  "reportPaths": [
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/browser-verified/boundary/panel.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/browser-verified/read-only/panel.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/browser-verified/cognitive/panel.json"
+  ]
+}

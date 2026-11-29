@@ -1,0 +1,66 @@
+[
+  {
+    "at": "2026-11-29T10:07:36.133Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "treatment"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T10:07:37.247Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "control"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T10:07:39.600Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "treatment"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T10:07:43.774Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "treatment"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": true,
+        "value": "calm"
+      }
+    ]
+  }
+]

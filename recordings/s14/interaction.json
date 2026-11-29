@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-29T10:08:59.075Z",
+  "provider": "real Flagsmith Cloud",
+  "audio": [
+    {
+      "source": "./audio/before.wav",
+      "duration": 61.63102,
+      "currentTime": 0.539305,
+      "paused": false,
+      "readyState": 4
+    },
+    {
+      "source": "./audio/after.wav",
+      "duration": 73.386395,
+      "currentTime": 0.552692,
+      "paused": false,
+      "readyState": 4
+    }
+  ],
+  "keyboard": "Keyboard from first form field: Tab, text, Space and Enter; confirmation visible. Initial field focus set programmatically.",
+  "result": "PASS"
+}

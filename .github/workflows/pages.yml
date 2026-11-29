@@ -19,17 +19,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - name: Build dashboard and live demo
+        run: npm run demo:build
+      - name: Gate treatment and narrate actual accessibility trees
+        run: npm run demo:audio
+      - name: Scan the complete Pages artifact for secrets
+        run: npm run demo:scan
+      - name: Check the built demo
+        run: npm run test:demo
       - name: Upload dashboard artifact (PRs)
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: dashboard
-          path: dashboard
+          path: dist/pages
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dashboard
+          path: dist/pages
 
   deploy:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')

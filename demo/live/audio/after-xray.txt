@@ -1,0 +1,36 @@
+- region "SIMULATED demo store notice": Demo store. Experiment traffic is simulated.
+- banner:
+  - link "Northline Market":
+    - /url: ./
+  - navigation "Primary":
+    - button "Shop"
+  - button "View cart and check out": 👜
+- main:
+  - paragraph: Field kit
+  - heading "Ridge canvas jacket" [level=1]
+  - paragraph: Waxed cotton, taped seams, one jacket for wet commutes.
+  - paragraph: $148.00
+  - heading "Checkout" [level=2]
+  - paragraph:
+    - text: Email
+    - textbox "Email"
+  - paragraph:
+    - text: Name on card
+    - textbox "Name on card"
+  - paragraph:
+    - text: Card number
+    - textbox "Card number"
+  - paragraph:
+    - text: Expiry
+    - textbox "Expiry":
+      - /placeholder: MM/YY
+  - paragraph:
+    - text: CVC
+    - textbox "CVC"
+  - paragraph:
+    - text: I agree to the terms of sale and understand this order is final.
+    - checkbox "I agree to the terms of sale and understand this order is final."
+  - button "Place order"
+- contentinfo:
+  - paragraph: Northline Market — accessibility experiment fixture.
+  - paragraph: SIMULATED fixture · Use the Judge mode panel

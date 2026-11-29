@@ -37,6 +37,9 @@ export interface PanelConfig {
   zoom: number;
   blurPx: number;
   lowVisionMinContrast?: number;
+  plannerTimeoutMs?: number;
+  maxStates?: number;
+  maxCandidatesPerState?: number;
   stochasticRollouts?: number;
   stochasticTimeBudgetMs?: number;
   maxSteps: number;
@@ -75,6 +78,12 @@ export interface PersonaResult {
   planner: "llm" | "heuristic" | "mixed";
   error?: string;
   entryUrl?: string;
+  exploration?: {
+    status: "success" | "unreachable" | "budget" | "infrastructure";
+    states: number;
+    unexplored: number;
+    backtracks: number;
+  };
   /** Legacy completion is this representative attempt; consumers should use rates when present. */
   rates?: PanelRates;
 }
@@ -87,6 +96,7 @@ export interface PanelSample {
   failureReason: string | null;
   tracePath: string;
   error?: string;
+  exploration?: PersonaResult["exploration"];
 }
 export interface PanelRates {
   completed: number;

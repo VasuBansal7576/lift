@@ -22,6 +22,7 @@ export interface EvolutionTarget {
   task: TaskContract;
 }
 export interface EvolutionConfig {
+  panelFitness: import("../../../panel/fitness.ts").PanelFitnessConfig;
   prompt: string;
   population: number;
   generations: number;
@@ -62,6 +63,7 @@ export interface EvolutionConfig {
   };
 }
 export const DEFAULT_EVOLUTION_CONFIG: EvolutionConfig = {
+  panelFitness: { enabled: false, task: null },
   prompt:
     "Design a checkout that maximises completed orders, for keyboard and screen-reader users too",
   population: 10,
@@ -119,6 +121,7 @@ export function parseEvolutionConfig(raw: unknown): EvolutionConfig {
     personaMix: { ...DEFAULT_EVOLUTION_CONFIG.personaMix, ...r.personaMix },
     gate: { ...DEFAULT_EVOLUTION_CONFIG.gate, ...r.gate },
   };
+  if (typeof c.panelFitness?.enabled !== "boolean" || (c.panelFitness.enabled && !c.panelFitness.task)) throw new Error("panelFitness needs enabled boolean and a task when enabled");
   for (const key of Object.keys(r))
     if (!(key in DEFAULT_EVOLUTION_CONFIG))
       throw new Error(`Unknown evolution setting: ${key}`);

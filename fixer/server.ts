@@ -140,6 +140,7 @@ export async function serveReport(
         ...(result.hear ? [result.hear.before.audio,result.hear.before.transcript,...(result.hear.after ? [result.hear.after.audio,result.hear.after.transcript] : [])] : []),
         result.artifacts.recording,
         ...(result.visionSamples || []).map((s) => s.image),
+        ...[...(result.personaPanel?.before.results ?? []), ...(result.personaPanel?.after?.results ?? [])].flatMap(r => [r.videoPath, r.screenshotPath]).filter((p): p is string => !!p && /^panel-(before|after)-(blind|keyboard|tremor|low-vision|cognitive)\.(webm|png)$/.test(p)),
       ]);
       if (!allowed.has(file) || file.includes("/"))
         return reply(404, { error: "Not found" });

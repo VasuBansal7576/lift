@@ -1,3 +1,4 @@
+import { measurePanelFitness, panelParents } from "../../../panel/fitness.ts";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -63,6 +64,7 @@ export async function runEvolution(
   if (resume) {
     if (resume.siteUrl !== target.url)
       throw new Error("Resume target mismatch");
+    if (JSON.stringify(resume.evolution.config.panelFitness ?? { enabled: false, task: null }) !== JSON.stringify(c.panelFitness)) throw new Error("Resume cannot change pre-registered panelFitness");
     for (const key of [
       "population",
       "generations",
@@ -356,6 +358,17 @@ export async function runEvolution(
         log.setPhase("aborted");
         break;
       }
+      if (c.panelFitness.enabled && c.panelFitness.task) {
+        record.panelFitness = [];
+        for (const candidate of passed) {
+          log.emit("conductor", "info", `SIMULATED Persona Panel fitness: ${candidate.spec.id}; no conversion events emitted`);
+          record.panelFitness.push(await measurePanelFitness({
+            url: target.url, task: c.panelFitness.task, spec: candidate.spec,
+            seed: c.seed, outputDir: resolve(dataDir(), "panel", `g${generation}`, candidate.spec.id),
+            config: c.panelFitness.config,
+          }));
+        }
+      }
       writePassedSpecs(passed, champion);
       process.env.LIFT_ORCH_CONTROL_SPEC = champion ? "1" : "";
       process.env.LIFT_ORCH_FLAG =
@@ -410,6 +423,10 @@ export async function runEvolution(
         passed.map((p) => p.spec),
         champion,
       );
+      if (record.panelFitness?.length) {
+        selection.parents = panelParents(selection.parents, passed.map(p => p.spec).filter(p => !selection.killed.includes(p.id)), record.panelFitness);
+        log.emit("conductor", "info", "SIMULATED panel completion used for mutation-parent fitness only; Flagsmith statistical winner unchanged");
+      }
       record.recommendation = selection.recommendation;
       checkpointState("analysing");
       bestObservedLift =

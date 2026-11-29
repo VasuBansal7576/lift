@@ -1,0 +1,13 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:3b",
+  "endpoint": "http://127.0.0.1:4148",
+  "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+  "jitterRadius": 24,
+  "zoom": 4,
+  "blurPx": 1,
+  "maxSteps": 18,
+  "maxTimeMs": 90000,
+  "maxTokens": 18000,
+  "cognitive": { "maxSteps": 9, "maxTimeMs": 60000, "maxTokens": 9000, "distractionCost": 2 }
+}

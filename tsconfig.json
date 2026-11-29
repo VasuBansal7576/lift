@@ -27,6 +27,7 @@
     "fixer/**/*.ts",
     "passport/**/*.ts",
     "agent-readiness/**/*.ts",
-    "guard/**/*.ts"
+    "guard/**/*.ts",
+    "panel/**/*.ts"
   ]
 }

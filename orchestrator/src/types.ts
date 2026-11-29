@@ -165,6 +165,7 @@ export type AnalystRecommendation =
     };
 
 export interface GenerationRecord {
+  panelFitness?: import("../../panel/fitness.ts").PanelFitnessResult[];
   generation: number;
   scan: ScanResult;
   candidates: CandidateSpec[];

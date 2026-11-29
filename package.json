@@ -69,7 +69,9 @@
     "demo:audio": "node scripts/live/audio.mjs",
     "demo:scan": "node scripts/live/scan.mjs",
     "test:demo": "playwright test -c playwright.live.config.ts --workers=1",
-    "demo:verify-live": "node scripts/live/verify-public.mjs"
+    "demo:verify-live": "node scripts/live/verify-public.mjs",
+    "panel": "tsx panel/cli.ts",
+    "eval:panel": "tsx panel/eval.ts"
   },
   "engines": {
     "node": ">=20"

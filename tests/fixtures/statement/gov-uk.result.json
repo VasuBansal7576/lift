@@ -1,0 +1,1915 @@
+{
+  "url": "https://www.gov.uk/",
+  "finalUrl": "https://www.gov.uk/",
+  "scannedAt": "2026-11-28T18:33:24.595Z",
+  "configDigest": "ad728523cc039f9a2e7454d44409dfd3f6599197bab8678824f51b66477770ec",
+  "writer": "labelled deterministic rules; no validated model captions",
+  "llmCalls": 0,
+  "before": {
+    "title": "Welcome to GOV.UK",
+    "lang": "en",
+    "findings": [
+      {
+        "rule": "region",
+        "selector": ".gem-c-skip-link",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".gem-c-feedback__prompt-question",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(2) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(5) > :nth-child(1) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(7) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(8) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(9) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(10) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(11) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(12) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(13) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(14) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(15) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(16) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(9) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(10) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(6) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(6) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(1) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(9) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(10) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(11) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(12) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(13) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(14) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(15) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(16) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-trap-risk",
+        "selector": "a",
+        "help": "Four Tab presses retained the same focus target; investigate a possible trap",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      }
+    ],
+    "elements": [],
+    "axeIncomplete": 0,
+    "tasks": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "19/19 visited controls named",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-accept-cookies=\"true\" data-cookie-types=\"all\">Accept additional cookies</button",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-reject-cookies=\"true\">Reject additional cookies</button>",
+          "<a class=\"govuk-link\" href=\"/help/cookies\">View cookies</a>",
+          "<a data-module=\"govuk-skip-link\" class=\"gem-c-skip-link govuk-skip-link govuk-!-display-none-print\" href=\"#content\" data-govuk-skip-link-ini",
+          "#logo",
+          "#super-navigation-menu-toggle",
+          "#super-search-menu-toggle",
+          "#search-main-fb6e256b",
+          "<button class=\"gem-c-search__submit\" type=\"submit\" enterkeyhint=\"search\">\n        Search GOV.UK\n        \n<svg class=\"gem-c-search__icon\" wid",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/log-in-register-hmrc-online-services\">HMRC account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/evisa\">eVisas: access and use your online immigration statu",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-universal-credit\">Universal Credit account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/personal-tax-account\">Personal tax account: sign in or set ",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-childcare-account\">Childcare account: sign in</a>",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/check-state-pension\">Check your State Pension forecast</a>",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "88/88 controls named"
+        ]
+      }
+    }
+  },
+  "after": {
+    "title": "Welcome to GOV.UK",
+    "lang": "en",
+    "findings": [
+      {
+        "rule": "region",
+        "selector": ".gem-c-skip-link",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "region",
+        "selector": ".gem-c-feedback__prompt-question",
+        "help": "All page content should be contained by landmarks",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(2) > :nth-child(1) > :nth-child(2) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > a:nth-child(3)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(3) > :nth-child(2) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(5) > :nth-child(1) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(3) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(5) > :nth-child(1) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(7) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(8) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(9) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(10) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(11) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(12) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(13) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(14) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(15) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(16) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(3) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(5) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(6) > :nth-child(1) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(9) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(5) > :nth-child(4) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(10) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(6) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(1) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-unreachable",
+        "selector": ":root > :nth-child(2) > :nth-child(6) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(1) > :nth-child(2) > :nth-child(3) > :nth-child(1) > span:nth-child(1)",
+        "help": "Possible click control outside the tab order; verify intended behaviour",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(9) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(10) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(11) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(12) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(13) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(14) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(15) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(1) > :nth-child(2) > :nth-child(16) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(2) > :nth-child(2) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(1) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(2) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(3) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(4) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(5) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(6) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(7) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "small-target",
+        "selector": ":root > :nth-child(2) > :nth-child(7) > :nth-child(1) > :nth-child(4) > :nth-child(1) > :nth-child(2) > :nth-child(8) > a:nth-child(1)",
+        "help": "Target smaller than 24px; spacing exceptions need review",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "low_vision"
+        ],
+        "review": true
+      },
+      {
+        "rule": "keyboard-trap-risk",
+        "selector": "a",
+        "help": "Four Tab presses retained the same focus target; investigate a possible trap",
+        "source": "heuristic",
+        "groups": [
+          "keyboard_motor",
+          "blind_sr"
+        ],
+        "review": true
+      }
+    ],
+    "elements": [],
+    "axeIncomplete": 0,
+    "tasks": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "19/19 visited controls named",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-accept-cookies=\"true\" data-cookie-types=\"all\">Accept additional cookies</button",
+          "<button class=\"gem-c-button govuk-button\" type=\"submit\" data-reject-cookies=\"true\">Reject additional cookies</button>",
+          "<a class=\"govuk-link\" href=\"/help/cookies\">View cookies</a>",
+          "<a data-module=\"govuk-skip-link\" class=\"gem-c-skip-link govuk-skip-link govuk-!-display-none-print\" href=\"#content\" data-govuk-skip-link-ini",
+          "#logo",
+          "#super-navigation-menu-toggle",
+          "#super-search-menu-toggle",
+          "#search-main-fb6e256b",
+          "<button class=\"gem-c-search__submit\" type=\"submit\" enterkeyhint=\"search\">\n        Search GOV.UK\n        \n<svg class=\"gem-c-search__icon\" wid",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/log-in-register-hmrc-online-services\">HMRC account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/evisa\">eVisas: access and use your online immigration statu",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-universal-credit\">Universal Credit account: sign in",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/personal-tax-account\">Personal tax account: sign in or set ",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/sign-in-childcare-account\">Childcare account: sign in</a>",
+          "<a class=\"govuk-link gem-c-action-link__link gem-print-force-link-styles\" href=\"/check-state-pension\">Check your State Pension forecast</a>",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type",
+          "<a class=\"govuk-link gem-c-cards__link gem-print-force-link-styles\" data-ga4-link=\"{&quot;event_name&quot;:&quot;navigation&quot;,&quot;type"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "88/88 controls named"
+        ]
+      }
+    }
+  },
+  "rejected": [],
+  "pending": [],
+  "altQuality": {
+    "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+    "bySource": {
+      "model": {
+        "count": 0,
+        "samples": []
+      },
+      "model (local)": {
+        "count": 0,
+        "samples": []
+      },
+      "caption": {
+        "count": 0,
+        "samples": []
+      },
+      "context": {
+        "count": 0,
+        "samples": []
+      },
+      "filename": {
+        "count": 0,
+        "samples": []
+      },
+      "decorative": {
+        "count": 0,
+        "samples": []
+      },
+      "functional": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "needsDescription": 0,
+    "unverifiedDescriptions": 0,
+    "semanticUnfixed": 0
+  },
+  "patchEvidence": [],
+  "residuals": [
+    {
+      "rule": "region",
+      "reason": "Rule requires a human/source repair outside the allowlisted operations",
+      "count": 2
+    }
+  ],
+  "metrics": {
+    "violations_before": {
+      "region": 2,
+      "small-target": 71,
+      "keyboard-unreachable": 4,
+      "keyboard-trap-risk": 1
+    },
+    "violations_after": {
+      "region": 2,
+      "small-target": 71,
+      "keyboard-unreachable": 4,
+      "keyboard-trap-risk": 1
+    },
+    "barriers_before": {
+      "blind_sr": 7,
+      "low_vision": 71,
+      "keyboard_motor": 76,
+      "cognitive": 0
+    },
+    "barriers_after": {
+      "blind_sr": 7,
+      "low_vision": 71,
+      "keyboard_motor": 76,
+      "cognitive": 0
+    },
+    "new_violations_introduced": 0,
+    "task_completion": 0.5,
+    "patch_count": 2,
+    "worker_cpu_ms_est": 0.51,
+    "llm_calls": 0,
+    "visual_change": 0
+  },
+  "gate": {
+    "passed": true,
+    "reasons": []
+  },
+  "score": 5,
+  "spec": {
+    "id": "url-f72b9404cb40bc4bb38c",
+    "version": 0,
+    "scope": {
+      "pathname": "/",
+      "search": ""
+    },
+    "ops": [
+      {
+        "op": "injectCSS"
+      },
+      {
+        "op": "injectCSS"
+      }
+    ]
+  },
+  "artifacts": {
+    "before": "before.png",
+    "after": "after.png"
+  }
+}

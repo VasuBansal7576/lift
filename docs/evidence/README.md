@@ -169,3 +169,9 @@ These are constrained software agents with bounded perception and search. Unknow
 | The selected first-pass URL shot is 22.204855166s; it is distinct from the later 25.436s capture. The on-screen 19–26s context covers six successful previews of eight attempted public training URLs and excludes batch audio export. | [Selected source](../../video-v2/evidence/s11/README.md), [timing](../../video-v2/evidence/s11/training-timing.json) |
 | Persona's task is open cart→reach checkout; four complete and low vision remains unknown. Guardrail is a separate SIMULATED local rehearsal with no statistical winner. Historical approval footage is disclosed. | [Source claims](../../video-v2/evidence/persona-summary.json), [crop receipts](../../video-v2/evidence/v2-crops.json) |
 | V1 remains a fallback. The earlier 3:59 explainer is superseded; its selected-frame edits are not continuous live sessions. Full 1080p masters are retained outside Git; review copies are under 25MiB. | [V1](../../recordings/launch/lift-launch-A-review.mp4), [earlier explainer](../../recordings/s9/lift-explainer-review.mp4), [earlier delivery](../../recordings/s9/delivery.json), [rebuild](../../video-v2/README.md) |
+
+## Documentation checks
+
+| Observation | Evidence |
+| --- | --- |
+| All 49 Markdown files pass the local file/fragment check, including same-repository GitHub URLs. The checker also detects four deliberate broken-target controls. | [Link check](../../recordings/docs/link-check.json), [validation](../../recordings/docs/validation.json) |

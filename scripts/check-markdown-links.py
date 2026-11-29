@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Check local Markdown links and GitHub heading fragments without network access."""
 import json
-import os
 from pathlib import Path
 import re
-import subprocess
 import sys
 from urllib.parse import unquote, urlsplit
 
@@ -56,11 +54,14 @@ def destinations(text):
         if value:
             yield value
     for m in re.finditer(r'!?\[([^\]\n]+)\](?:\[([^\]\n]*)\])?', text):
+        if text[m.end():].startswith(':'):
+            continue  # A reference definition is not a use of that reference.
         key = (m[2] or m[1]).strip().lower()
         if key in definitions:
             yield definitions[key]
     for m in re.finditer(r'https://github\.com/VasuBansal7576/lift(?:/[^\s<>\"\')]*|#[^\s<>\"\')]*)?', text):
-        yield m[0].rstrip('.,;')
+        if m.start() == 0 or text[m.start() - 1] not in '(\"\'':
+            yield m[0].rstrip('.,;')
     for m in re.finditer(r'\b(?:href|src)=[\"\']([^\"\']+)', text):
         yield m[1]
 

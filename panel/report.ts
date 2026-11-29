@@ -28,7 +28,7 @@ function summaryScore(r: PersonaResult) {
   return `${unmeasurable(r) ? "not yet measurable · " : ""}${q.completed}/${q.total} (${q.completionRate === null ? "unavailable" : (100 * q.completionRate).toFixed(0) + "%"}; 95% CI ${(q.ci95[0] * 100).toFixed(1)}–${(q.ci95[1] * 100).toFixed(1)}%) · mean ${mean.toFixed(1)}s${q.complete ? "" : " · incomplete"}`;
 }
 function attemptCell(r: PersonaResult) {
-  return `<p><strong>${h(outcome(r))}</strong> · ${(r.timeMs / 1000).toFixed(1)}s · ${r.steps} actions · ${h(r.planner)} planner</p>${r.failureReason ? `<p>${h(r.failureReason)}</p>` : ""}${r.fallbacks?.length ? `<p>${r.fallbacks.map(h).join("; ")}</p>` : ""}${r.videoPath ? `<video controls preload="metadata" aria-label="${h(r.persona)} ${h(r.variant)} attempt" src="${h(r.videoPath)}"></video>` : "<p>No representative video available.</p>"}`;
+  return `<p><strong>${h(outcome(r))}</strong> · ${(r.timeMs / 1000).toFixed(1)}s · ${r.steps} actions · ${h(r.planner)} planner</p>${r.failureReason ? `<p>${h(r.failureReason)}</p>` : ""}${r.error ? `<p>Recording or measurement issue: ${h(r.error)}</p>` : ""}${r.fallbacks?.length ? `<p>${r.fallbacks.map(h).join("; ")}</p>` : ""}${r.videoPath ? `<video controls preload="metadata" aria-label="${h(r.persona)} ${h(r.variant)} attempt" src="${h(r.videoPath)}"></video>` : "<p>No representative video available.</p>"}`;
 }
 function cell(r: PersonaResult) {
   if (!r.rates) return attemptCell(r);

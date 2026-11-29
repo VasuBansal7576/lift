@@ -758,7 +758,10 @@ async function stochasticAttempt(
       variant,
       resolve(dir, `representative-${outcome}`),
       applyVariant,
-      { plannerSeed: input.seed ?? 12 },
+      {
+        plannerSeed: input.seed ?? 12,
+        maxTimeMs: Math.min(c.maxTimeMs, 30000),
+      },
     );
     if (recorded.completion !== chosen.result.completion)
       recorded.error =

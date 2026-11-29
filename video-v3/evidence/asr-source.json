@@ -1,0 +1,1578 @@
+[
+  {
+    "id": "people",
+    "reference": "Your checkout can look fine, yet leave someone guessing.",
+    "transcript": "Your checkout can look fine, yet leave someone guessing.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "Your",
+        "start": 10.3,
+        "end": 10.5
+      },
+      {
+        "text": "checkout",
+        "start": 10.5,
+        "end": 10.88
+      },
+      {
+        "text": "can",
+        "start": 10.88,
+        "end": 11.14
+      },
+      {
+        "text": "look",
+        "start": 11.14,
+        "end": 11.3
+      },
+      {
+        "text": "fine,",
+        "start": 11.3,
+        "end": 11.8
+      },
+      {
+        "text": "yet",
+        "start": 12.14,
+        "end": 12.360000000000001
+      },
+      {
+        "text": "leave",
+        "start": 12.360000000000001,
+        "end": 12.620000000000001
+      },
+      {
+        "text": "someone",
+        "start": 12.620000000000001,
+        "end": 12.98
+      },
+      {
+        "text": "guessing.",
+        "start": 12.98,
+        "end": 13.32
+      }
+    ]
+  },
+  {
+    "id": "web",
+    "reference": "These are common barriers. Automated checks catch some, but never everything.",
+    "transcript": "These are common barriers. Automated checks catch some, but never everything.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "These",
+        "start": 14.442,
+        "end": 14.662
+      },
+      {
+        "text": "are",
+        "start": 14.662,
+        "end": 14.802
+      },
+      {
+        "text": "common",
+        "start": 14.802,
+        "end": 15.122
+      },
+      {
+        "text": "barriers.",
+        "start": 15.122,
+        "end": 15.642
+      },
+      {
+        "text": "Automated",
+        "start": 16.262,
+        "end": 16.602
+      },
+      {
+        "text": "checks",
+        "start": 16.602,
+        "end": 16.882
+      },
+      {
+        "text": "catch",
+        "start": 16.882,
+        "end": 17.182000000000002
+      },
+      {
+        "text": "some,",
+        "start": 17.182000000000002,
+        "end": 17.522
+      },
+      {
+        "text": "but",
+        "start": 17.782,
+        "end": 17.842
+      },
+      {
+        "text": "never",
+        "start": 17.842,
+        "end": 18.082
+      },
+      {
+        "text": "everything.",
+        "start": 18.082,
+        "end": 18.522
+      }
+    ]
+  },
+  {
+    "id": "six",
+    "reference": "A missing label can turn a simple form into a puzzle.",
+    "transcript": "A missing label can turn a simple form into a puzzle.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "A",
+        "start": 19.565,
+        "end": 19.845000000000002
+      },
+      {
+        "text": "missing",
+        "start": 19.845000000000002,
+        "end": 20.265
+      },
+      {
+        "text": "label",
+        "start": 20.265,
+        "end": 20.865000000000002
+      },
+      {
+        "text": "can",
+        "start": 20.865000000000002,
+        "end": 21.485
+      },
+      {
+        "text": "turn",
+        "start": 21.485,
+        "end": 21.785
+      },
+      {
+        "text": "a",
+        "start": 21.785,
+        "end": 21.945
+      },
+      {
+        "text": "simple",
+        "start": 21.945,
+        "end": 22.405
+      },
+      {
+        "text": "form",
+        "start": 22.405,
+        "end": 22.905
+      },
+      {
+        "text": "into",
+        "start": 22.905,
+        "end": 23.325000000000003
+      },
+      {
+        "text": "a",
+        "start": 23.325000000000003,
+        "end": 23.545
+      },
+      {
+        "text": "puzzle.",
+        "start": 23.545,
+        "end": 23.805
+      }
+    ]
+  },
+  {
+    "id": "reveal",
+    "reference": "Lift helps you try a repair, then check what changed.",
+    "transcript": "Lyft helps you try a repair, then check what changed.",
+    "WER": 0.1,
+    "words": [
+      {
+        "text": "Lyft",
+        "start": 24.944,
+        "end": 25.404
+      },
+      {
+        "text": "helps",
+        "start": 25.404,
+        "end": 25.704
+      },
+      {
+        "text": "you",
+        "start": 25.704,
+        "end": 25.964
+      },
+      {
+        "text": "try",
+        "start": 25.964,
+        "end": 26.264
+      },
+      {
+        "text": "a",
+        "start": 26.264,
+        "end": 26.444
+      },
+      {
+        "text": "repair,",
+        "start": 26.444,
+        "end": 26.884
+      },
+      {
+        "text": "then",
+        "start": 27.343999999999998,
+        "end": 27.584
+      },
+      {
+        "text": "check",
+        "start": 27.584,
+        "end": 27.944
+      },
+      {
+        "text": "what",
+        "start": 27.944,
+        "end": 28.204
+      },
+      {
+        "text": "changed.",
+        "start": 28.204,
+        "end": 28.744
+      }
+    ]
+  },
+  {
+    "id": "url",
+    "reference": "You give it a page. It scans, proposes fixes, and builds a preview. This recording shows one run.",
+    "transcript": "You give it a page. It scans, proposes fixes, and builds a preview. This recording shows one run.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "You",
+        "start": 29.833,
+        "end": 29.993
+      },
+      {
+        "text": "give",
+        "start": 29.993,
+        "end": 30.153
+      },
+      {
+        "text": "it",
+        "start": 30.153,
+        "end": 30.253
+      },
+      {
+        "text": "a",
+        "start": 30.253,
+        "end": 30.352999999999998
+      },
+      {
+        "text": "page.",
+        "start": 30.352999999999998,
+        "end": 30.793
+      },
+      {
+        "text": "It",
+        "start": 31.313,
+        "end": 31.433
+      },
+      {
+        "text": "scans,",
+        "start": 31.433,
+        "end": 31.953
+      },
+      {
+        "text": "proposes",
+        "start": 32.293,
+        "end": 32.693
+      },
+      {
+        "text": "fixes,",
+        "start": 32.693,
+        "end": 33.073
+      },
+      {
+        "text": "and",
+        "start": 33.433,
+        "end": 33.513
+      },
+      {
+        "text": "builds",
+        "start": 33.513,
+        "end": 33.753
+      },
+      {
+        "text": "a",
+        "start": 33.753,
+        "end": 33.893
+      },
+      {
+        "text": "preview.",
+        "start": 33.893,
+        "end": 34.173
+      },
+      {
+        "text": "This",
+        "start": 34.933,
+        "end": 35.073
+      },
+      {
+        "text": "recording",
+        "start": 35.073,
+        "end": 35.452999999999996
+      },
+      {
+        "text": "shows",
+        "start": 35.452999999999996,
+        "end": 35.852999999999994
+      },
+      {
+        "text": "one",
+        "start": 35.852999999999994,
+        "end": 36.193
+      },
+      {
+        "text": "run.",
+        "start": 36.193,
+        "end": 36.452999999999996
+      }
+    ]
+  },
+  {
+    "id": "gate",
+    "reference": "An accessibility gate checks changes before traffic.",
+    "transcript": "An accessibility gate checks changes before traffic.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "An",
+        "start": 39.833,
+        "end": 39.973
+      },
+      {
+        "text": "accessibility",
+        "start": 39.973,
+        "end": 40.452999999999996
+      },
+      {
+        "text": "gate",
+        "start": 40.452999999999996,
+        "end": 40.952999999999996
+      },
+      {
+        "text": "checks",
+        "start": 40.952999999999996,
+        "end": 41.373
+      },
+      {
+        "text": "changes",
+        "start": 41.373,
+        "end": 41.812999999999995
+      },
+      {
+        "text": "before",
+        "start": 41.812999999999995,
+        "end": 42.153
+      },
+      {
+        "text": "traffic.",
+        "start": 42.153,
+        "end": 42.592999999999996
+      }
+    ]
+  },
+  {
+    "id": "owner",
+    "reference": "You review the labels, approve, or undo. Export can move a fix into your code.",
+    "transcript": "You review the labels, approve, or undo. Export can move a fix into your code.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "You",
+        "start": 49.57,
+        "end": 49.83
+      },
+      {
+        "text": "review",
+        "start": 49.83,
+        "end": 50.09
+      },
+      {
+        "text": "the",
+        "start": 50.09,
+        "end": 50.29
+      },
+      {
+        "text": "labels,",
+        "start": 50.29,
+        "end": 50.71
+      },
+      {
+        "text": "approve,",
+        "start": 51.49,
+        "end": 51.53
+      },
+      {
+        "text": "or",
+        "start": 51.91,
+        "end": 52.01
+      },
+      {
+        "text": "undo.",
+        "start": 52.01,
+        "end": 52.43
+      },
+      {
+        "text": "Export",
+        "start": 53.61,
+        "end": 53.61
+      },
+      {
+        "text": "can",
+        "start": 53.61,
+        "end": 53.89
+      },
+      {
+        "text": "move",
+        "start": 53.89,
+        "end": 54.07
+      },
+      {
+        "text": "a",
+        "start": 54.07,
+        "end": 54.230000000000004
+      },
+      {
+        "text": "fix",
+        "start": 54.230000000000004,
+        "end": 54.43
+      },
+      {
+        "text": "into",
+        "start": 54.43,
+        "end": 54.65
+      },
+      {
+        "text": "your",
+        "start": 54.65,
+        "end": 54.83
+      },
+      {
+        "text": "code.",
+        "start": 54.83,
+        "end": 55.13
+      }
+    ]
+  },
+  {
+    "id": "drafts",
+    "reference": "Here, the model wrote ten drafts. Only one passed. Evolution tests survivors, then combines and changes promising drafts.",
+    "transcript": "Here, the model wrote 10 drafts. Only one passed. Evolution tests survivors, then combines and changes promising drafts.",
+    "WER": 0.05555555555555555,
+    "words": [
+      {
+        "text": "Here,",
+        "start": 56.187,
+        "end": 56.467
+      },
+      {
+        "text": "the",
+        "start": 56.607,
+        "end": 56.687
+      },
+      {
+        "text": "model",
+        "start": 56.687,
+        "end": 56.907
+      },
+      {
+        "text": "wrote",
+        "start": 56.907,
+        "end": 57.166999999999994
+      },
+      {
+        "text": "10",
+        "start": 57.166999999999994,
+        "end": 57.427
+      },
+      {
+        "text": "drafts.",
+        "start": 57.427,
+        "end": 57.867
+      },
+      {
+        "text": "Only",
+        "start": 58.327,
+        "end": 58.527
+      },
+      {
+        "text": "one",
+        "start": 58.527,
+        "end": 58.787
+      },
+      {
+        "text": "passed.",
+        "start": 58.787,
+        "end": 59.147
+      },
+      {
+        "text": "Evolution",
+        "start": 59.647,
+        "end": 59.967
+      },
+      {
+        "text": "tests",
+        "start": 59.967,
+        "end": 60.387
+      },
+      {
+        "text": "survivors,",
+        "start": 60.387,
+        "end": 60.927
+      },
+      {
+        "text": "then",
+        "start": 61.306999999999995,
+        "end": 61.446999999999996
+      },
+      {
+        "text": "combines",
+        "start": 61.446999999999996,
+        "end": 61.887
+      },
+      {
+        "text": "and",
+        "start": 61.887,
+        "end": 62.187
+      },
+      {
+        "text": "changes",
+        "start": 62.187,
+        "end": 62.586999999999996
+      },
+      {
+        "text": "promising",
+        "start": 62.586999999999996,
+        "end": 63.027
+      },
+      {
+        "text": "drafts.",
+        "start": 63.027,
+        "end": 63.467
+      }
+    ]
+  },
+  {
+    "id": "approve",
+    "reference": "A typed approval guards rollout. In this recording, a harness stands in for you.",
+    "transcript": "a typed Approval Guards rollout. In this recording, a harness stands in for you.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "a",
+        "start": 64.51,
+        "end": 64.75
+      },
+      {
+        "text": "typed",
+        "start": 64.75,
+        "end": 65.05000000000001
+      },
+      {
+        "text": "Approval",
+        "start": 65.05000000000001,
+        "end": 65.63000000000001
+      },
+      {
+        "text": "Guards",
+        "start": 65.63000000000001,
+        "end": 65.87
+      },
+      {
+        "text": "rollout.",
+        "start": 65.87,
+        "end": 66.37
+      },
+      {
+        "text": "In",
+        "start": 67.07000000000001,
+        "end": 67.21000000000001
+      },
+      {
+        "text": "this",
+        "start": 67.21000000000001,
+        "end": 67.37
+      },
+      {
+        "text": "recording,",
+        "start": 67.37,
+        "end": 67.93
+      },
+      {
+        "text": "a",
+        "start": 68.35000000000001,
+        "end": 68.43
+      },
+      {
+        "text": "harness",
+        "start": 68.43,
+        "end": 68.79
+      },
+      {
+        "text": "stands",
+        "start": 68.79,
+        "end": 69.21000000000001
+      },
+      {
+        "text": "in",
+        "start": 69.21000000000001,
+        "end": 69.45
+      },
+      {
+        "text": "for",
+        "start": 69.45,
+        "end": 69.61
+      },
+      {
+        "text": "you.",
+        "start": 69.61,
+        "end": 69.83000000000001
+      }
+    ]
+  },
+  {
+    "id": "calm",
+    "reference": "Sometimes the barrier is overload. Lift can simplify a form or pause a countdown.",
+    "transcript": "Sometimes the barrier is overload. Lift can simplify a form or pause a countdown.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "Sometimes",
+        "start": 70.764,
+        "end": 71.22399999999999
+      },
+      {
+        "text": "the",
+        "start": 71.22399999999999,
+        "end": 71.484
+      },
+      {
+        "text": "barrier",
+        "start": 71.484,
+        "end": 71.844
+      },
+      {
+        "text": "is",
+        "start": 71.844,
+        "end": 72.064
+      },
+      {
+        "text": "overload.",
+        "start": 72.064,
+        "end": 72.484
+      },
+      {
+        "text": "Lift",
+        "start": 73.36399999999999,
+        "end": 73.36399999999999
+      },
+      {
+        "text": "can",
+        "start": 73.36399999999999,
+        "end": 73.624
+      },
+      {
+        "text": "simplify",
+        "start": 73.624,
+        "end": 74.08399999999999
+      },
+      {
+        "text": "a",
+        "start": 74.08399999999999,
+        "end": 74.36399999999999
+      },
+      {
+        "text": "form",
+        "start": 74.36399999999999,
+        "end": 74.664
+      },
+      {
+        "text": "or",
+        "start": 74.664,
+        "end": 75.044
+      },
+      {
+        "text": "pause",
+        "start": 75.044,
+        "end": 75.36399999999999
+      },
+      {
+        "text": "a",
+        "start": 75.36399999999999,
+        "end": 75.544
+      },
+      {
+        "text": "countdown.",
+        "start": 75.544,
+        "end": 75.884
+      }
+    ]
+  },
+  {
+    "id": "privacy",
+    "reference": "Signals stay in your browser. A session state goes to Flagsmith. You can undo.",
+    "transcript": "Signals stay in your browser. A session state goes to Flagsmith. You can undo.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "Signals",
+        "start": 77.264,
+        "end": 77.824
+      },
+      {
+        "text": "stay",
+        "start": 77.824,
+        "end": 78.044
+      },
+      {
+        "text": "in",
+        "start": 78.044,
+        "end": 78.184
+      },
+      {
+        "text": "your",
+        "start": 78.184,
+        "end": 78.304
+      },
+      {
+        "text": "browser.",
+        "start": 78.304,
+        "end": 78.78399999999999
+      },
+      {
+        "text": "A",
+        "start": 79.42399999999999,
+        "end": 79.50399999999999
+      },
+      {
+        "text": "session",
+        "start": 79.50399999999999,
+        "end": 79.804
+      },
+      {
+        "text": "state",
+        "start": 79.804,
+        "end": 80.124
+      },
+      {
+        "text": "goes",
+        "start": 80.124,
+        "end": 80.404
+      },
+      {
+        "text": "to",
+        "start": 80.404,
+        "end": 80.664
+      },
+      {
+        "text": "Flagsmith.",
+        "start": 80.664,
+        "end": 81.22399999999999
+      },
+      {
+        "text": "You",
+        "start": 81.824,
+        "end": 81.824
+      },
+      {
+        "text": "can",
+        "start": 81.824,
+        "end": 82.00399999999999
+      },
+      {
+        "text": "undo.",
+        "start": 82.00399999999999,
+        "end": 82.344
+      }
+    ]
+  },
+  {
+    "id": "persona",
+    "reference": "These five simulated agents tried to reach checkout. Four completed. Low vision stayed unknown. These are not disabled user studies.",
+    "transcript": "These five simulated agents tried to reach checkout. Four completed. Low vision stayed unknown. These are not disabled user studies.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "These",
+        "start": 83.433,
+        "end": 83.63300000000001
+      },
+      {
+        "text": "five",
+        "start": 83.63300000000001,
+        "end": 84.013
+      },
+      {
+        "text": "simulated",
+        "start": 84.013,
+        "end": 84.47300000000001
+      },
+      {
+        "text": "agents",
+        "start": 84.47300000000001,
+        "end": 84.97300000000001
+      },
+      {
+        "text": "tried",
+        "start": 84.97300000000001,
+        "end": 85.233
+      },
+      {
+        "text": "to",
+        "start": 85.233,
+        "end": 85.393
+      },
+      {
+        "text": "reach",
+        "start": 85.393,
+        "end": 85.593
+      },
+      {
+        "text": "checkout.",
+        "start": 85.593,
+        "end": 86.013
+      },
+      {
+        "text": "Four",
+        "start": 86.533,
+        "end": 86.793
+      },
+      {
+        "text": "completed.",
+        "start": 86.793,
+        "end": 87.253
+      },
+      {
+        "text": "Low",
+        "start": 87.85300000000001,
+        "end": 87.97300000000001
+      },
+      {
+        "text": "vision",
+        "start": 87.97300000000001,
+        "end": 88.293
+      },
+      {
+        "text": "stayed",
+        "start": 88.293,
+        "end": 88.673
+      },
+      {
+        "text": "unknown.",
+        "start": 88.673,
+        "end": 89.153
+      },
+      {
+        "text": "These",
+        "start": 89.71300000000001,
+        "end": 89.893
+      },
+      {
+        "text": "are",
+        "start": 89.893,
+        "end": 90.033
+      },
+      {
+        "text": "not",
+        "start": 90.033,
+        "end": 90.25300000000001
+      },
+      {
+        "text": "disabled",
+        "start": 90.25300000000001,
+        "end": 90.733
+      },
+      {
+        "text": "user",
+        "start": 90.733,
+        "end": 91.033
+      },
+      {
+        "text": "studies.",
+        "start": 91.033,
+        "end": 91.41300000000001
+      }
+    ]
+  },
+  {
+    "id": "engine",
+    "reference": "Flagsmith chooses the experience. The edge delivers it. Lift applies the change, with a way back.",
+    "transcript": "Flagsmith chooses the experience, the edge delivers it. Lift applies the change with a way back.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "Flagsmith",
+        "start": 92.439,
+        "end": 92.999
+      },
+      {
+        "text": "chooses",
+        "start": 92.999,
+        "end": 93.39899999999999
+      },
+      {
+        "text": "the",
+        "start": 93.39899999999999,
+        "end": 93.67899999999999
+      },
+      {
+        "text": "experience,",
+        "start": 93.67899999999999,
+        "end": 94.279
+      },
+      {
+        "text": "the",
+        "start": 94.839,
+        "end": 94.919
+      },
+      {
+        "text": "edge",
+        "start": 94.919,
+        "end": 95.17899999999999
+      },
+      {
+        "text": "delivers",
+        "start": 95.17899999999999,
+        "end": 95.559
+      },
+      {
+        "text": "it.",
+        "start": 95.559,
+        "end": 95.979
+      },
+      {
+        "text": "Lift",
+        "start": 96.639,
+        "end": 96.639
+      },
+      {
+        "text": "applies",
+        "start": 96.639,
+        "end": 97.059
+      },
+      {
+        "text": "the",
+        "start": 97.059,
+        "end": 97.23899999999999
+      },
+      {
+        "text": "change",
+        "start": 97.23899999999999,
+        "end": 97.619
+      },
+      {
+        "text": "with",
+        "start": 97.619,
+        "end": 97.89899999999999
+      },
+      {
+        "text": "a",
+        "start": 97.89899999999999,
+        "end": 97.999
+      },
+      {
+        "text": "way",
+        "start": 97.999,
+        "end": 98.15899999999999
+      },
+      {
+        "text": "back.",
+        "start": 98.15899999999999,
+        "end": 98.439
+      }
+    ]
+  },
+  {
+    "id": "guard-hook",
+    "reference": "But an average can hide someone getting stuck.",
+    "transcript": "But an average can hide someone getting stuck.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "But",
+        "start": 99.418,
+        "end": 99.67800000000001
+      },
+      {
+        "text": "an",
+        "start": 99.67800000000001,
+        "end": 99.81800000000001
+      },
+      {
+        "text": "average",
+        "start": 99.81800000000001,
+        "end": 100.378
+      },
+      {
+        "text": "can",
+        "start": 100.378,
+        "end": 100.778
+      },
+      {
+        "text": "hide",
+        "start": 100.778,
+        "end": 101.11800000000001
+      },
+      {
+        "text": "someone",
+        "start": 101.11800000000001,
+        "end": 101.578
+      },
+      {
+        "text": "getting",
+        "start": 101.578,
+        "end": 101.918
+      },
+      {
+        "text": "stuck.",
+        "start": 101.918,
+        "end": 102.45800000000001
+      }
+    ]
+  },
+  {
+    "id": "guard-score",
+    "reference": "This separate, simulated rehearsal checks each need. The sample is tiny. There is no statistical winner.",
+    "transcript": "This separate simulated rehearsal checks each need. The sample is tiny. There is no statistical winner.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "This",
+        "start": 103.539,
+        "end": 103.739
+      },
+      {
+        "text": "separate",
+        "start": 103.739,
+        "end": 104.159
+      },
+      {
+        "text": "simulated",
+        "start": 104.159,
+        "end": 104.819
+      },
+      {
+        "text": "rehearsal",
+        "start": 104.819,
+        "end": 105.279
+      },
+      {
+        "text": "checks",
+        "start": 105.279,
+        "end": 105.699
+      },
+      {
+        "text": "each",
+        "start": 105.699,
+        "end": 105.93900000000001
+      },
+      {
+        "text": "need.",
+        "start": 105.93900000000001,
+        "end": 106.259
+      },
+      {
+        "text": "The",
+        "start": 106.799,
+        "end": 106.899
+      },
+      {
+        "text": "sample",
+        "start": 106.899,
+        "end": 107.179
+      },
+      {
+        "text": "is",
+        "start": 107.179,
+        "end": 107.459
+      },
+      {
+        "text": "tiny.",
+        "start": 107.459,
+        "end": 107.779
+      },
+      {
+        "text": "There",
+        "start": 108.35900000000001,
+        "end": 108.43900000000001
+      },
+      {
+        "text": "is",
+        "start": 108.43900000000001,
+        "end": 108.599
+      },
+      {
+        "text": "no",
+        "start": 108.599,
+        "end": 108.819
+      },
+      {
+        "text": "statistical",
+        "start": 108.819,
+        "end": 109.339
+      },
+      {
+        "text": "winner.",
+        "start": 109.339,
+        "end": 109.679
+      }
+    ]
+  },
+  {
+    "id": "guard-approval",
+    "reference": "The earlier approval recording shows a wrong code refused.",
+    "transcript": "The earlier approval recording shows a wrong code refused.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "The",
+        "start": 110.689,
+        "end": 110.809
+      },
+      {
+        "text": "earlier",
+        "start": 110.809,
+        "end": 111.189
+      },
+      {
+        "text": "approval",
+        "start": 111.189,
+        "end": 111.56899999999999
+      },
+      {
+        "text": "recording",
+        "start": 111.56899999999999,
+        "end": 112.169
+      },
+      {
+        "text": "shows",
+        "start": 112.169,
+        "end": 112.669
+      },
+      {
+        "text": "a",
+        "start": 112.669,
+        "end": 112.889
+      },
+      {
+        "text": "wrong",
+        "start": 112.889,
+        "end": 113.109
+      },
+      {
+        "text": "code",
+        "start": 113.109,
+        "end": 113.449
+      },
+      {
+        "text": "refused.",
+        "start": 113.449,
+        "end": 113.889
+      }
+    ]
+  },
+  {
+    "id": "guard-native",
+    "reference": "Flagsmith holds the fallback rule.",
+    "transcript": "Flagsmith holds the fallback rule.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "Flagsmith",
+        "start": 115.689,
+        "end": 116.249
+      },
+      {
+        "text": "holds",
+        "start": 116.249,
+        "end": 116.56899999999999
+      },
+      {
+        "text": "the",
+        "start": 116.56899999999999,
+        "end": 116.78899999999999
+      },
+      {
+        "text": "fallback",
+        "start": 116.78899999999999,
+        "end": 117.12899999999999
+      },
+      {
+        "text": "rule.",
+        "start": 117.12899999999999,
+        "end": 117.34899999999999
+      }
+    ]
+  },
+  {
+    "id": "guard-route",
+    "reference": "With the same identity, a keyboard preference changes the route. The task completes, in simulation.",
+    "transcript": "With the same identity, a keyboard preference changes the route. The task completes in simulation.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "With",
+        "start": 118.689,
+        "end": 118.84899999999999
+      },
+      {
+        "text": "the",
+        "start": 118.84899999999999,
+        "end": 119.00899999999999
+      },
+      {
+        "text": "same",
+        "start": 119.00899999999999,
+        "end": 119.229
+      },
+      {
+        "text": "identity,",
+        "start": 119.229,
+        "end": 119.76899999999999
+      },
+      {
+        "text": "a",
+        "start": 120.04899999999999,
+        "end": 120.169
+      },
+      {
+        "text": "keyboard",
+        "start": 120.169,
+        "end": 120.48899999999999
+      },
+      {
+        "text": "preference",
+        "start": 120.48899999999999,
+        "end": 120.92899999999999
+      },
+      {
+        "text": "changes",
+        "start": 120.92899999999999,
+        "end": 121.34899999999999
+      },
+      {
+        "text": "the",
+        "start": 121.34899999999999,
+        "end": 121.589
+      },
+      {
+        "text": "route.",
+        "start": 121.589,
+        "end": 121.84899999999999
+      },
+      {
+        "text": "The",
+        "start": 122.48899999999999,
+        "end": 122.589
+      },
+      {
+        "text": "task",
+        "start": 122.589,
+        "end": 122.90899999999999
+      },
+      {
+        "text": "completes",
+        "start": 122.90899999999999,
+        "end": 123.42899999999999
+      },
+      {
+        "text": "in",
+        "start": 123.42899999999999,
+        "end": 123.829
+      },
+      {
+        "text": "simulation.",
+        "start": 123.829,
+        "end": 124.229
+      }
+    ]
+  },
+  {
+    "id": "cloud",
+    "reference": "The Cloud experiment is separate: eight hundred simulated identities. That confidence is a model belief, not human conversion evidence.",
+    "transcript": "The cloud experiment is separate, 800 simulated identities. That confidence is a model belief, not human conversion evidence.",
+    "WER": 0.10526315789473684,
+    "words": [
+      {
+        "text": "The",
+        "start": 125.689,
+        "end": 125.809
+      },
+      {
+        "text": "cloud",
+        "start": 125.809,
+        "end": 126.06899999999999
+      },
+      {
+        "text": "experiment",
+        "start": 126.06899999999999,
+        "end": 126.62899999999999
+      },
+      {
+        "text": "is",
+        "start": 126.62899999999999,
+        "end": 126.889
+      },
+      {
+        "text": "separate,",
+        "start": 126.889,
+        "end": 127.229
+      },
+      {
+        "text": "800",
+        "start": 128.009,
+        "end": 128.009
+      },
+      {
+        "text": "simulated",
+        "start": 128.009,
+        "end": 128.60899999999998
+      },
+      {
+        "text": "identities.",
+        "start": 128.60899999999998,
+        "end": 129.209
+      },
+      {
+        "text": "That",
+        "start": 129.869,
+        "end": 130.009
+      },
+      {
+        "text": "confidence",
+        "start": 130.009,
+        "end": 130.529
+      },
+      {
+        "text": "is",
+        "start": 130.529,
+        "end": 130.82899999999998
+      },
+      {
+        "text": "a",
+        "start": 130.82899999999998,
+        "end": 130.969
+      },
+      {
+        "text": "model",
+        "start": 130.969,
+        "end": 131.189
+      },
+      {
+        "text": "belief,",
+        "start": 131.189,
+        "end": 131.629
+      },
+      {
+        "text": "not",
+        "start": 131.94899999999998,
+        "end": 132.10899999999998
+      },
+      {
+        "text": "human",
+        "start": 132.10899999999998,
+        "end": 132.429
+      },
+      {
+        "text": "conversion",
+        "start": 132.429,
+        "end": 132.929
+      },
+      {
+        "text": "evidence.",
+        "start": 132.929,
+        "end": 133.32899999999998
+      }
+    ]
+  },
+  {
+    "id": "skill",
+    "reference": "The agent skill makes the workflow repeatable.",
+    "transcript": "The agent skill makes the workflow repeatable.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "The",
+        "start": 141.189,
+        "end": 141.349
+      },
+      {
+        "text": "agent",
+        "start": 141.349,
+        "end": 141.66899999999998
+      },
+      {
+        "text": "skill",
+        "start": 141.66899999999998,
+        "end": 142.089
+      },
+      {
+        "text": "makes",
+        "start": 142.089,
+        "end": 142.589
+      },
+      {
+        "text": "the",
+        "start": 142.589,
+        "end": 142.789
+      },
+      {
+        "text": "workflow",
+        "start": 142.789,
+        "end": 143.16899999999998
+      },
+      {
+        "text": "repeatable.",
+        "start": 143.16899999999998,
+        "end": 143.769
+      }
+    ]
+  },
+  {
+    "id": "unseen",
+    "reference": "On sixteen unseen sites, newly introduced violations fell to zero. That is not a compliance claim.",
+    "transcript": "On 16 unseen sites, newly introduced violations fell to zero. That is not a compliance claim.",
+    "WER": 0.0625,
+    "words": [
+      {
+        "text": "On",
+        "start": 153.189,
+        "end": 153.369
+      },
+      {
+        "text": "16",
+        "start": 153.369,
+        "end": 153.749
+      },
+      {
+        "text": "unseen",
+        "start": 153.749,
+        "end": 154.249
+      },
+      {
+        "text": "sites,",
+        "start": 154.249,
+        "end": 154.749
+      },
+      {
+        "text": "newly",
+        "start": 155.189,
+        "end": 155.349
+      },
+      {
+        "text": "introduced",
+        "start": 155.349,
+        "end": 155.929
+      },
+      {
+        "text": "violations",
+        "start": 155.929,
+        "end": 156.569
+      },
+      {
+        "text": "fell",
+        "start": 156.569,
+        "end": 156.909
+      },
+      {
+        "text": "to",
+        "start": 156.909,
+        "end": 157.10899999999998
+      },
+      {
+        "text": "zero.",
+        "start": 157.10899999999998,
+        "end": 157.369
+      },
+      {
+        "text": "That",
+        "start": 158.029,
+        "end": 158.22899999999998
+      },
+      {
+        "text": "is",
+        "start": 158.22899999999998,
+        "end": 158.38899999999998
+      },
+      {
+        "text": "not",
+        "start": 158.38899999999998,
+        "end": 158.589
+      },
+      {
+        "text": "a",
+        "start": 158.589,
+        "end": 158.709
+      },
+      {
+        "text": "compliance",
+        "start": 158.709,
+        "end": 159.10899999999998
+      },
+      {
+        "text": "claim.",
+        "start": 159.10899999999998,
+        "end": 159.44899999999998
+      }
+    ]
+  },
+  {
+    "id": "honest",
+    "reference": "Next, test with real people, and pay disabled testers.",
+    "transcript": "Next, test with real people and pay disabled testers.",
+    "WER": 0.0,
+    "words": [
+      {
+        "text": "Next,",
+        "start": 160.424,
+        "end": 160.88400000000001
+      },
+      {
+        "text": "test",
+        "start": 161.104,
+        "end": 161.244
+      },
+      {
+        "text": "with",
+        "start": 161.244,
+        "end": 161.44400000000002
+      },
+      {
+        "text": "real",
+        "start": 161.44400000000002,
+        "end": 161.66400000000002
+      },
+      {
+        "text": "people",
+        "start": 161.66400000000002,
+        "end": 162.064
+      },
+      {
+        "text": "and",
+        "start": 162.064,
+        "end": 162.544
+      },
+      {
+        "text": "pay",
+        "start": 162.544,
+        "end": 162.78400000000002
+      },
+      {
+        "text": "disabled",
+        "start": 162.78400000000002,
+        "end": 163.28400000000002
+      },
+      {
+        "text": "testers.",
+        "start": 163.28400000000002,
+        "end": 163.684
+      }
+    ]
+  }
+]

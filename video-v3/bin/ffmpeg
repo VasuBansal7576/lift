@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+"""Local encode budget: cap codecs at four threads; review presets at fast."""
+import os,sys,shutil,json
+from pathlib import Path
+own=Path(__file__).resolve().parent
+search=os.pathsep.join(p for p in os.environ.get('PATH','').split(os.pathsep) if Path(p).resolve()!=own)
+real=os.environ.get('LIFT_REAL_FFMPEG') or shutil.which('ffmpeg',path=search)
+if not real:raise SystemExit('Install ffmpeg before rendering.')
+a=sys.argv[1:]
+if a and any(x in a for x in ['-i','-encoders','-filters','-version','-h']):
+ for i,v in enumerate(a[:-1]):
+  if v in ['-threads','-threads:v','-filter_threads','-filter_complex_threads']:
+   try:a[i+1]=str(min(4,max(1,int(a[i+1]))))
+   except ValueError:a[i+1]='4'
+  if v=='-preset':a[i+1]='medium' if os.environ.get('LIFT_ENCODE_STAGE')=='final' else 'fast'
+ if 'libx264' in a and '-preset' not in a:
+  a[-1:-1]=['-preset','medium' if os.environ.get('LIFT_ENCODE_STAGE')=='final' else 'fast']
+ if '-i' in a:
+  a=['-threads','4','-filter_threads','2','-filter_complex_threads','2']+a
+  if len(a)>1 and a[-1] not in ['-version','-encoders','-filters']:
+   a[-1:-1]=['-threads','4']
+ if os.environ.get('LIFT_ENCODER_LOG'):
+  with open(os.environ['LIFT_ENCODER_LOG'],'a') as f:f.write(json.dumps({'argv':a})+'\n')
+os.execv(real,[real]+a)

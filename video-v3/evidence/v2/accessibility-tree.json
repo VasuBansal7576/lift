@@ -1,0 +1,201 @@
+{
+  "source": "sites/checkout/index.html and app.js",
+  "url": "http://127.0.0.1:4300/checkout/",
+  "scope": "Actual local demo, URL override (no Flagsmith). Diegetic synthesis of exact accessibility-tree role/name strings, not a recording of VoiceOver.",
+  "states": {
+    "control": {
+      "nodes": [
+        {
+          "role": "link",
+          "name": "Northline Market"
+        },
+        {
+          "role": "button",
+          "name": "\ud83d\udc5c"
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "textbox",
+          "name": "MM/YY"
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "checkbox",
+          "name": ""
+        }
+      ],
+      "spokenNodes": [
+        {
+          "role": "button",
+          "name": "\ud83d\udc5c"
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "textbox",
+          "name": "MM/YY"
+        },
+        {
+          "role": "textbox",
+          "name": ""
+        },
+        {
+          "role": "checkbox",
+          "name": ""
+        }
+      ],
+      "speech": "\ud83d\udc5c, button. textbox. textbox. textbox. MM/YY, textbox. textbox. checkbox."
+    },
+    "treatment": {
+      "nodes": [
+        {
+          "role": "link",
+          "name": "Northline Market"
+        },
+        {
+          "role": "button",
+          "name": "View cart and check out"
+        },
+        {
+          "role": "button",
+          "name": "Shop"
+        },
+        {
+          "role": "textbox",
+          "name": "Email"
+        },
+        {
+          "role": "textbox",
+          "name": "Name on card"
+        },
+        {
+          "role": "textbox",
+          "name": "Card number"
+        },
+        {
+          "role": "textbox",
+          "name": "Expiry"
+        },
+        {
+          "role": "textbox",
+          "name": "CVC"
+        },
+        {
+          "role": "checkbox",
+          "name": "I agree to the terms of sale and understand this order is final."
+        },
+        {
+          "role": "button",
+          "name": "Place order"
+        }
+      ],
+      "spokenNodes": [
+        {
+          "role": "button",
+          "name": "View cart and check out"
+        },
+        {
+          "role": "button",
+          "name": "Shop"
+        },
+        {
+          "role": "textbox",
+          "name": "Email"
+        },
+        {
+          "role": "textbox",
+          "name": "Name on card"
+        },
+        {
+          "role": "textbox",
+          "name": "Card number"
+        },
+        {
+          "role": "textbox",
+          "name": "Expiry"
+        },
+        {
+          "role": "textbox",
+          "name": "CVC"
+        },
+        {
+          "role": "checkbox",
+          "name": "I agree to the terms of sale and understand this order is final."
+        },
+        {
+          "role": "button",
+          "name": "Place order"
+        }
+      ],
+      "speech": "View cart and check out, button. Shop, button. Email, textbox. Name on card, textbox. Card number, textbox. Expiry, textbox. CVC, textbox. I agree to the terms of sale and understand this order is final., checkbox. Place order, button."
+    }
+  },
+  "beforeFilmExcerpt": {
+    "nodes": [
+      {
+        "role": "textbox",
+        "name": ""
+      },
+      {
+        "role": "textbox",
+        "name": ""
+      },
+      {
+        "role": "textbox",
+        "name": ""
+      },
+      {
+        "role": "textbox",
+        "name": ""
+      },
+      {
+        "role": "checkbox",
+        "name": ""
+      }
+    ],
+    "speech": "textbox. textbox. textbox. textbox. checkbox.",
+    "voice": "macOS Alex300wpm; exact unnamed-node excerpt"
+  },
+  "afterFilmExcerpt": {
+    "nodes": [
+      {
+        "role": "textbox",
+        "name": "Email"
+      },
+      {
+        "role": "textbox",
+        "name": "Name on card"
+      },
+      {
+        "role": "button",
+        "name": "Place order"
+      }
+    ],
+    "speech": "Email, textbox. Name on card, textbox. Place order, button.",
+    "voice": "macOS Alex, 300 wpm, diegetic role/name synthesis"
+  }
+}

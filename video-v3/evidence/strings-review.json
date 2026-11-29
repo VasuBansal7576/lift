@@ -1,0 +1,26 @@
+{
+  "masterSHA256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8",
+  "reviewed": [
+    {
+      "sha256": "1c4386d3fbe7cbced3f7d760858c5c2d58cd0f64ea0dba4a36e0104922938471",
+      "length": 6,
+      "offset": 331261,
+      "insideMdat": true,
+      "reason": "Six-byte mixed-case email-shaped coincidence in compressed media, surrounded by nontext binary bytes. Not container metadata or pictured text. No OCR or exact-private-value hit. Exact hash only; no broad exception."
+    },
+    {
+      "sha256": "6eea0911226c13b63e5b95ed1c44cf30c5ef75fb109ed0e74334ee2ab4657322",
+      "length": 6,
+      "offset": 385294,
+      "insideMdat": true,
+      "reason": "Six-byte mixed-case email-shaped coincidence in compressed media, surrounded by nontext binary bytes. Not container metadata or pictured text. No OCR or exact-private-value hit. Exact hash only; no broad exception."
+    },
+    {
+      "sha256": "abf9b3f7744954e0f9810ca92c674c938b88d9815979293c6610867c9a9cd8a9",
+      "length": 6,
+      "offset": 2986732,
+      "insideMdat": true,
+      "reason": "Six-byte mixed-case email-shaped coincidence in compressed media, surrounded by nontext binary bytes. Not container metadata or pictured text. No OCR or exact-private-value hit. Exact hash only; no broad exception."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "type": "screen-reader",
+    "name": "before",
+    "start": 0.2,
+    "end": 2.2436875,
+    "text": "textbox. textbox. textbox. textbox. checkbox."
+  },
+  {
+    "type": "screen-reader",
+    "name": "s11-before",
+    "start": 60.25,
+    "end": 60.9746875,
+    "text": "link; link"
+  },
+  {
+    "type": "screen-reader",
+    "name": "s11-after",
+    "start": 62.25,
+    "end": 64.02610416666667,
+    "text": "Try it live!, link; fiddle, link"
+  }
+]

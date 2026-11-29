@@ -1,0 +1,31 @@
+{
+  "pairs": [
+    {
+      "foreground": "ink",
+      "background": "background",
+      "ratio": 17.913
+    },
+    {
+      "foreground": "accent",
+      "background": "background",
+      "ratio": 16.767
+    },
+    {
+      "foreground": "muted",
+      "background": "background",
+      "ratio": 9.614
+    },
+    {
+      "foreground": "fail",
+      "background": "background",
+      "ratio": 6.471
+    },
+    {
+      "foreground": "pass",
+      "background": "background",
+      "ratio": 12.38
+    }
+  ],
+  "passed": true,
+  "scope": "Authored text palette, not all captured UI pixels"
+}

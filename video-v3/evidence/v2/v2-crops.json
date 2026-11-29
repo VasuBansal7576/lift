@@ -1,0 +1,263 @@
+[
+  {
+    "asset": "assets/stills/guard-scorecard.png",
+    "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/s13/final-scorecard.png",
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9",
+    "cropBox": [
+      40,
+      90,
+      1240,
+      715
+    ],
+    "operation": "Exact native pixels, crop only"
+  },
+  {
+    "asset": "assets/stills/guard-override.png",
+    "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/s13/final-native-override.png",
+    "sha256": "687566a5cbe129a8044fb653540196d5bcf36e74a6ae1c76783de8a6118fb873",
+    "cropBox": [
+      495,
+      345,
+      1255,
+      700
+    ],
+    "operation": "Exact native pixels, crop only"
+  },
+  {
+    "asset": "assets/stills/persona-result.png",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/owner-report.png",
+    "sha256": "d1db29314c8468fae17da5a63ad08fa74bb3eec5b989fd841f2d62e511eb4820",
+    "cropBox": [
+      120,
+      445,
+      1080,
+      890
+    ],
+    "operation": "Exact native pixels, crop only"
+  },
+  {
+    "asset": "assets/stills/persona-headline.png",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/owner-report.png",
+    "sha256": "d1db29314c8468fae17da5a63ad08fa74bb3eec5b989fd841f2d62e511eb4820",
+    "cropBox": [
+      145,
+      582,
+      1135,
+      628
+    ],
+    "operation": "Exact native pixels, crop only"
+  },
+  {
+    "asset": "assets/footage/guard-wrong.mp4",
+    "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/s13/guardrail-flow.mp4",
+    "sha256": "f34cc08919d5ccf6dfb5be23d045af3b8a0d68f3fe4205f60316a77f39a9e719",
+    "sourceStart": 11.25,
+    "sourceDuration": 2,
+    "cropXYWH": [
+      20,
+      430,
+      700,
+      68
+    ],
+    "finalFrameHold": 0,
+    "middleHold": 0,
+    "outputDuration": 2,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/guard-approve.mp4",
+    "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/s13/guardrail-flow.mp4",
+    "sha256": "f34cc08919d5ccf6dfb5be23d045af3b8a0d68f3fe4205f60316a77f39a9e719",
+    "sourceStart": 17.9,
+    "sourceDuration": 2.1,
+    "cropXYWH": [
+      20,
+      730,
+      700,
+      65
+    ],
+    "finalFrameHold": 0.9,
+    "middleHold": 0,
+    "outputDuration": 3.0,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/guard-route.mp4",
+    "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/s13/native-routing.mp4",
+    "sha256": "de97caea9da052fdf40618a94a789422de880438fbb26078b0e8c73b23e3ea81",
+    "sourceStart": 12.2,
+    "sourceDuration": 3.4,
+    "cropXYWH": [
+      650,
+      200,
+      600,
+      440
+    ],
+    "finalFrameHold": 2.6,
+    "middleHold": 1,
+    "outputDuration": 7.0,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/guard-route-banner.mp4",
+    "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/s13/native-routing.mp4",
+    "sha256": "de97caea9da052fdf40618a94a789422de880438fbb26078b0e8c73b23e3ea81",
+    "sourceStart": 12.2,
+    "sourceDuration": 3.4,
+    "cropXYWH": [
+      0,
+      105,
+      900,
+      35
+    ],
+    "finalFrameHold": 2.6,
+    "middleHold": 1,
+    "outputDuration": 7.0,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/persona-blind.mp4",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/panel-before-blind.webm",
+    "sha256": "bd4867a23bdfc6e1824e888a27603c43310cb0687bd099643a733dfcb48f234f",
+    "sourceStart": 1.1,
+    "sourceDuration": 2.5,
+    "cropXYWH": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "finalFrameHold": 0,
+    "middleHold": 0,
+    "outputDuration": 2.5,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/persona-keyboard.mp4",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/panel-before-keyboard.webm",
+    "sha256": "e3a0abb0eb592864634a92c019b9f62f4d48ecd22f0db1c2f72ad95354324e5c",
+    "sourceStart": 1.5,
+    "sourceDuration": 2.5,
+    "cropXYWH": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "finalFrameHold": 0,
+    "middleHold": 0,
+    "outputDuration": 2.5,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/persona-tremor.mp4",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/panel-before-tremor.webm",
+    "sha256": "53cbd6e60b21b846a895e79b9e5401bc89b2fa3e7a5ad98698e009d55f530901",
+    "sourceStart": 1.38,
+    "sourceDuration": 2.5,
+    "cropXYWH": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "finalFrameHold": 0,
+    "middleHold": 0,
+    "outputDuration": 2.5,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/persona-low-vision.mp4",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/panel-before-low-vision.webm",
+    "sha256": "defbf3843ee9660474ded00b438972f580b821fae0b7d907b89da292090bd5ed",
+    "sourceStart": 42.42,
+    "sourceDuration": 2.5,
+    "cropXYWH": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "finalFrameHold": 0,
+    "middleHold": 0,
+    "outputDuration": 2.5,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/footage/persona-cognitive.mp4",
+    "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/panel-before-cognitive.webm",
+    "sha256": "460d2ffc13b6006216541363b7232978f2b0183a9cc118e80f584dec8d9f89e7",
+    "sourceStart": 5.18,
+    "sourceDuration": 2.5,
+    "cropXYWH": [
+      0,
+      0,
+      1024,
+      768
+    ],
+    "finalFrameHold": 0,
+    "middleHold": 0,
+    "outputDuration": 2.5,
+    "operation": "Native excerpt; declared crop/hold/playback only"
+  },
+  {
+    "asset": "assets/stills/guard-banner.png",
+    "source": "recordings/s13/final-scorecard.png",
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9",
+    "cropBox": [
+      50,
+      295,
+      780,
+      348
+    ],
+    "operation": "Magnified native table column, explicitly labelled; no text or outcome reconstructed"
+  },
+  {
+    "asset": "assets/stills/guard-label-count.png",
+    "source": "recordings/s13/final-scorecard.png",
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9",
+    "cropBox": [
+      50,
+      457,
+      355,
+      714
+    ],
+    "operation": "Magnified native table column, explicitly labelled; no text or outcome reconstructed"
+  },
+  {
+    "asset": "assets/stills/guard-completion.png",
+    "source": "recordings/s13/final-scorecard.png",
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9",
+    "cropBox": [
+      545,
+      457,
+      610,
+      714
+    ],
+    "operation": "Magnified native table column, explicitly labelled; no text or outcome reconstructed"
+  },
+  {
+    "asset": "assets/stills/guard-interval.png",
+    "source": "recordings/s13/final-scorecard.png",
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9",
+    "cropBox": [
+      650,
+      457,
+      810,
+      714
+    ],
+    "operation": "Magnified native table column, explicitly labelled; no text or outcome reconstructed"
+  },
+  {
+    "asset": "assets/stills/guard-decision.png",
+    "source": "recordings/s13/final-scorecard.png",
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9",
+    "cropBox": [
+      1120,
+      457,
+      1230,
+      714
+    ],
+    "operation": "Magnified native table column, explicitly labelled; no text or outcome reconstructed"
+  }
+]

@@ -1,0 +1,229 @@
+[
+  {
+    "asset": "assets/footage/owner.mp4",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "start": 0,
+    "duration": 6,
+    "crop": [
+      240,
+      940,
+      1400,
+      660
+    ]
+  },
+  {
+    "asset": "assets/footage/approve-owner.mp4",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "start": 24,
+    "duration": 5,
+    "crop": [
+      240,
+      690,
+      1400,
+      650
+    ]
+  },
+  {
+    "asset": "assets/footage/undo-owner.mp4",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "start": 46,
+    "duration": 4,
+    "crop": [
+      240,
+      690,
+      1400,
+      650
+    ]
+  },
+  {
+    "asset": "assets/footage/scan.mp4",
+    "source": "recordings/s2/worker-real-site.mp4",
+    "start": 10,
+    "duration": 6,
+    "crop": [
+      260,
+      350,
+      750,
+      450
+    ]
+  },
+  {
+    "asset": "assets/footage/calm.mp4",
+    "source": "recordings/s4/overload.mp4",
+    "start": 0,
+    "duration": 10,
+    "crop": [
+      70,
+      300,
+      1100,
+      500
+    ]
+  },
+  {
+    "asset": "assets/footage/targets.mp4",
+    "source": "recordings/s4/targets.mp4",
+    "start": 5,
+    "duration": 8,
+    "crop": [
+      385,
+      270,
+      600,
+      450
+    ]
+  },
+  {
+    "asset": "assets/footage/banner.mp4",
+    "source": "recordings/s4/banner.mp4",
+    "start": 3,
+    "duration": 4,
+    "crop": [
+      990,
+      0,
+      280,
+      590
+    ]
+  },
+  {
+    "asset": "assets/footage/selfhost.mp4",
+    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+    "start": 56,
+    "duration": 6,
+    "crop": [
+      70,
+      1120,
+      1100,
+      480
+    ]
+  },
+  {
+    "asset": "assets/footage/flag.mp4",
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "start": 30,
+    "duration": 11,
+    "crop": [
+      70,
+      500,
+      1700,
+      600
+    ]
+  },
+  {
+    "asset": "assets/footage/skill.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "start": 36,
+    "duration": 12,
+    "crop": [
+      70,
+      530,
+      1700,
+      840
+    ]
+  },
+  {
+    "asset": "assets/footage/skill-results.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "start": 59,
+    "duration": 10,
+    "crop": [
+      70,
+      810,
+      1550,
+      650
+    ]
+  },
+  {
+    "asset": "assets/footage/skill-approve.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "start": 77,
+    "duration": 9,
+    "crop": [
+      70,
+      920,
+      1550,
+      680
+    ]
+  },
+  {
+    "asset": "assets/footage/human-approve.mp4",
+    "source": "recordings/s3/approve.mp4",
+    "start": 16,
+    "duration": 10,
+    "crop": [
+      0,
+      125,
+      800,
+      530
+    ]
+  },
+  {
+    "asset": "assets/footage/agent.mp4",
+    "source": "recordings/s5/agent-side-by-side.webm",
+    "start": 6,
+    "duration": 4,
+    "crop": [
+      650,
+      350,
+      610,
+      450
+    ]
+  },
+  {
+    "asset": "assets/footage/talk.mp4",
+    "source": "recordings/s6/talk-to-buy.webm",
+    "start": 7,
+    "duration": 4,
+    "crop": [
+      130,
+      465,
+      1000,
+      435
+    ]
+  },
+  {
+    "asset": "assets/footage/guard.mp4",
+    "source": "recordings/s5/deploy-guard.webm",
+    "start": 22,
+    "duration": 4,
+    "crop": [
+      70,
+      315,
+      1200,
+      535
+    ]
+  },
+  {
+    "asset": "assets/stills/cloud.png",
+    "source": "recordings/s3/cloud-completed.png",
+    "unaltered": true
+  },
+  {
+    "asset": "assets/stills/allocation.png",
+    "source": "recordings/s3/cloud-allocation.png",
+    "unaltered": true
+  },
+  {
+    "asset": "assets/stills/drafts.png",
+    "source": "recordings/s3/gemini-gate.png",
+    "unaltered": true
+  },
+  {
+    "asset": "assets/stills/generations.png",
+    "source": "recordings/s3/three-generations.png",
+    "unaltered": true
+  },
+  {
+    "asset": "assets/stills/banner-still.png",
+    "source": "recordings/s4/banner-320-200.png",
+    "unaltered": true
+  },
+  {
+    "asset": "assets/stills/passport.png",
+    "source": "recordings/s8/passport-dark-100.png",
+    "unaltered": true
+  },
+  {
+    "asset": "assets/stills/flower.png",
+    "source": "docs/evidence/s2/local-vision/sample-2af65c6ea12337b28664.png",
+    "unaltered": true
+  }
+]

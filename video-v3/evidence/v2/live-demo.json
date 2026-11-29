@@ -1,0 +1,71 @@
+{
+  "url": "https://vasubansal7576.github.io/lift/demo/",
+  "httpStatus": 200,
+  "viewport": {
+    "width": 1920,
+    "height": 1080,
+    "dpr": 2
+  },
+  "events": [
+    {
+      "event": "Unrepaired checkout",
+      "at": 3.80172025,
+      "box": {
+        "x": 444.09375,
+        "y": 639.90625,
+        "width": 592,
+        "height": 41.59375
+      }
+    },
+    {
+      "event": "Lift on; X-ray names visible",
+      "at": 4.613825917,
+      "box": {
+        "x": 444.09375,
+        "y": 639.90625,
+        "width": 592,
+        "height": 41.59375
+      }
+    }
+  ],
+  "network": [
+    {
+      "host": "edge.api.flagsmith.com",
+      "status": 200
+    },
+    {
+      "host": "events.api.flagsmith.com",
+      "status": 202
+    },
+    {
+      "host": "edge.api.flagsmith.com",
+      "status": 200
+    },
+    {
+      "host": "events.api.flagsmith.com",
+      "status": 202
+    },
+    {
+      "host": "edge.api.flagsmith.com",
+      "status": 200
+    },
+    {
+      "host": "events.api.flagsmith.com",
+      "status": 202
+    }
+  ],
+  "statusText": "10 repairs live \u00b7 served by Flagsmith",
+  "xrayText": "DEMO STORE. EXPERIMENT TRAFFIC IS SIMULATED.\n\nNorthline Market\nShop\n\nFIELD KIT\n\nRidge canvas jacket\n\nWaxed cotton, taped seams, one jacket for wet commutes.\n\n$148.00\n\nCheckout\n\nEmail\n\nName on card\n\nCard number\n\nExpiry\n\nCVC\n\nI agree to the terms of sale and understand this order is final.\n\nPlace order\n\nNorthline Market \u2014 accessibility experiment fixture.\n\nSIMULATED fixture \u00b7 Use the Judge mode panel\n\nText unchanged; contrast improved\nwas: low contrast\nShop, button\nwas: Shop, text\nView cart and check out, button\nwas: button\nEmail, edit text\nwas: edit text\nName on card, edit text\nwas: edit text\nCard number, edit text\nwas: edit text\nExpiry, edit text\nwas: MM/YY, edit text\nCVC, edit text\nwas: edit text\nI agree to the terms of sale and understand this order is final., checkbox\nwas: checkbox\nPlace order, button\nwas: \ud83d\udcb3, text",
+  "simulated": true,
+  "noPurchaseOrFormSubmission": true,
+  "sourceVideo": "page@c9fe49252dfd7970c89f2952fada5731.webm",
+  "sourceSHA256": "d6c0bcdef78752c4e5c613f6aba2144a694067dff0abfdd1e1cd0704d9d42c02",
+  "filmCrop": [
+    420,
+    595,
+    650,
+    230
+  ],
+  "filmSourceStart": 4.813825917,
+  "filmDuration": 5
+}

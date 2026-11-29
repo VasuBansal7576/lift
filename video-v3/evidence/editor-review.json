@@ -1,0 +1,48 @@
+{
+  "pass1": {
+    "inspected": true,
+    "sheets": [
+      "launch/v3/pass1/cuts-01.jpg",
+      "launch/v3/pass1/cuts-02.jpg",
+      "launch/v3/pass1/cuts-03.jpg",
+      "launch/v3/pass1/cuts-04.jpg",
+      "launch/v3/pass1/cuts-05.jpg",
+      "launch/v3/pass1/seconds-01.jpg",
+      "launch/v3/pass1/seconds-02.jpg",
+      "launch/v3/pass1/seconds-03.jpg",
+      "launch/v3/pass1/seconds-04.jpg",
+      "launch/v3/pass1/seconds-05.jpg",
+      "launch/v3/pass1/seconds-06.jpg",
+      "launch/v3/pass1/seconds-07.jpg",
+      "launch/v3/pass1/seconds-08.jpg",
+      "launch/v3/pass1/seconds-09.jpg"
+    ],
+    "framesAtOneFPS": 169,
+    "sceneNeighbourFrames": 84,
+    "notes": "Found and fixed a brief Make room/One step title collision, native scorecard intro touching the top explanation, and source footnotes touching native/CLI frames. Added a dark chapter chip for contrast over the original cold-open UI; moved the evolution schematic above the draft cards. All 14 sheets were actually inspected.",
+    "masterSHA256": "2dbe1db5ef15647b53bda94b22e941f3b100e1b593de4cb5c99f48e6a0dd15de"
+  },
+  "pass2": {
+    "inspected": true,
+    "masterSHA256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8",
+    "sheets": [
+      "launch/v3/final/cuts-01.jpg",
+      "launch/v3/final/cuts-02.jpg",
+      "launch/v3/final/cuts-03.jpg",
+      "launch/v3/final/cuts-04.jpg",
+      "launch/v3/final/cuts-05.jpg",
+      "launch/v3/final/seconds-01.jpg",
+      "launch/v3/final/seconds-02.jpg",
+      "launch/v3/final/seconds-03.jpg",
+      "launch/v3/final/seconds-04.jpg",
+      "launch/v3/final/seconds-05.jpg",
+      "launch/v3/final/seconds-06.jpg",
+      "launch/v3/final/seconds-07.jpg",
+      "launch/v3/final/seconds-08.jpg",
+      "launch/v3/final/seconds-09.jpg"
+    ],
+    "framesAtOneFPS": 169,
+    "sceneNeighbourFrames": 84,
+    "notes": "All 14 final sheets inspected. The chapter chip is readable over the cold open; the calm titles no longer collide; the native scorecard intro clears the explanation; native/CLI footage clears the source notes; the schematic clears moving draft cards. Exact entered approval glyphs, unknown low vision, wide intervals, SIMULATED tags, and end-card credits remain. The native scorecard is still the densest shot, but no blocking visual finding remains. Sound measured, not heard."
+  }
+}

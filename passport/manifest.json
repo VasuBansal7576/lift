@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lift Accessibility Passport",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Your accessibility needs, saved on this device. Packaged, guarded repairs without remote code.",
   "permissions": [
     "storage",
@@ -55,5 +55,19 @@
   "host_permissions": [
     "http://*/*",
     "https://*/*"
-  ]
+  ],
+  "commands": {
+    "ask-image": {
+      "suggested_key": {
+        "default": "Alt+I"
+      },
+      "description": "Ask this image (describe or question)"
+    },
+    "quick-panel": {
+      "suggested_key": {
+        "default": "Alt+L"
+      },
+      "description": "What's hard right now? quick panel"
+    }
+  }
 }

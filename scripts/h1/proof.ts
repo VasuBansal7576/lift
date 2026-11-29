@@ -5,7 +5,7 @@
  *   2. one real public page (Wikipedia, Golden Gate Bridge) with its real cross-origin infobox image.
  *
  * Writes screenshots and one Playwright video per page into --out, plus a timestamp log.
- *   npx tsx scripts/h1/proof.ts --out <dir> --image <jpeg> --shop-url http://127.0.0.1:4384/checkout/
+ *   npx tsx scripts/h1/proof.ts --out <dir> --image <jpeg> --stamp-image <jpeg> --shop-url http://127.0.0.1:4384/checkout/
  */
 import { chromium, type BrowserContext, type Page } from "@playwright/test";
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync } from "node:fs";
@@ -21,6 +21,7 @@ function arg(name: string): string {
 
 const out = resolve(arg("out"));
 const imagePath = resolve(arg("image"));
+const stampPath = resolve(arg("stamp-image"));
 const shopUrl = arg("shop-url");
 const publicUrl = "https://en.wikipedia.org/wiki/Golden_Gate_Bridge";
 mkdirSync(out, { recursive: true });
@@ -83,10 +84,10 @@ async function shot(page: Page, file: string) {
     await shot(page, "demo-02-ask-dialog-waiting.png");
     await ask.getByRole("status").filter({ hasText: "AI description, may be wrong:" }).waitFor({ timeout: 180_000 });
     await ask.getByRole("button", { name: "What colour is it?", exact: true }).click();
-    stamp("clicked quick question What colour is it? (measured, not model)");
-    await ask.getByRole("status").filter({ hasText: "Measured from the image's pixels:" }).waitFor({ timeout: 30_000 });
+    stamp("clicked quick question What colour is it? (model plain prompt + pixel check)");
+    await ask.getByRole("status").filter({ hasText: "Pixel check:" }).waitFor({ timeout: 180_000 });
     stamp("colour answer announced", (await ask.getByRole("status").textContent()) ?? "");
-    await shot(page, "demo-02b-colour-measured.png");
+    await shot(page, "demo-02b-colour-with-pixel-check.png");
     const answer = await ask.getByRole("status").textContent();
     stamp("answer announced", answer ?? "");
     await shot(page, "demo-03-ask-answer.png");
@@ -105,6 +106,34 @@ async function shot(page: Page, file: string) {
     await page.getByRole("button", { name: "Undo", exact: true }).click();
     stamp("Undo clicked");
     await shot(page, "demo-06-after-undo.png");
+
+    // Real disagreement case (stored offline as image 20): sepia postage stamp that the model calls black and white.
+    await page.reload();
+    await page.waitForLoadState("load");
+    const stampData = "data:image/jpeg;base64," + readFileSync(stampPath).toString("base64");
+    await page.evaluate((src) => {
+      const img = document.createElement("img");
+      img.id = "demo-stamp";
+      img.alt = "Sepia postage stamp (test image added to the demo page)";
+      img.src = src;
+      img.width = 220;
+      img.height = 260;
+      img.tabIndex = 0;
+      img.style.cssText = "display:block;margin:12px 0;border:1px solid #888";
+      document.querySelector("main, body")!.prepend(img);
+    }, stampData);
+    await page.locator("#demo-stamp").focus();
+    await page.keyboard.press("Alt+KeyI");
+    const stampAsk = page.getByRole("dialog", { name: "Ask about this image" });
+    await stampAsk.getByRole("button", { name: "What colour is it?", exact: true }).click();
+    stamp("stamp: clicked What colour is it?");
+    await stampAsk.getByRole("status").filter({ hasText: "Pixel check:" }).waitFor({ timeout: 180_000 });
+    await page.waitForTimeout(300);
+    const stampText = (await stampAsk.getByRole("status").textContent()) ?? "";
+    stamp("stamp answer", stampText);
+    stamp("stamp disagreement caution shown", String(stampText.includes("These disagree")));
+    await shot(page, "demo-07-disagreement-stamp.png");
+    await page.keyboard.press("Escape");
   } finally {
     await context.close();
   }
@@ -129,7 +158,7 @@ async function shot(page: Page, file: string) {
     await ask.getByRole("textbox", { name: "Your question about this image" }).fill("What colour is the bridge?");
     await ask.getByRole("button", { name: "Ask", exact: true }).click();
     stamp("submitted typed question", "What colour is the bridge?");
-    await ask.getByRole("status").filter({ hasText: /AI description, may be wrong:|Measured from the image's pixels:|could not|not running|unexpected|no answer|took too long|added questions/ }).waitFor({ timeout: 180_000 });
+    await ask.getByRole("status").filter({ hasText: /AI description, may be wrong:|Pixel check:|could not|not running|unexpected|no answer|took too long|added questions/ }).waitFor({ timeout: 180_000 });
     const answer = await ask.getByRole("status").textContent();
     stamp("answer or error announced", answer ?? "");
     await shot(page, "public-02-ask-answer.png");

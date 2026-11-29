@@ -9,7 +9,7 @@ const factory: PageFactory = async (context) => {
   await context.route("http://panel-test.invalid/**", (route) =>
     route.fulfill({
       contentType: "text/html",
-      body: `<!doctype html><html lang="en"><title>Journey</title><style>button{width:180px;height:60px}#dom-private-canary{color:red}</style><button id="dom-private-canary" onclick="document.querySelector('p').textContent='Destination reached'">★</button><p>Start</p></html>`,
+      body: `<!doctype html><html lang="en"><title>Journey</title><style>button{width:180px;height:60px}#dom-private-canary{color:red}</style><div id="dom-private-canary" onclick="document.querySelector('p').textContent='Destination reached'">★</div><p>Start</p></html>`,
     }),
   );
   const page = await context.newPage();
@@ -29,9 +29,14 @@ const report = await runPanel({
   variant: {
     id: "before",
     apply: async (page) => {
-      await page
-        .locator("button")
-        .evaluate((el) => el.setAttribute("aria-label", "Proceed"));
+      await page.locator("#dom-private-canary").evaluate((el) => {
+        if (el.tagName === "BUTTON") return;
+        const button = document.createElement("button");
+        button.id = el.id;
+        button.textContent = "Proceed";
+        button.onclick = (el as HTMLElement).onclick;
+        el.replaceWith(button);
+      });
     },
   },
 });
@@ -47,6 +52,7 @@ for (const run of [report.before, report.after!])
     assert.ok(r.screenshotPath);
     const trace = JSON.parse(await readFile(r.tracePath, "utf8"));
     for (const row of trace.trace) {
+      if (!row.observation) continue;
       assert.equal(
         row.observation.kind,
         r.persona === "blind" ? "accessibility" : "focus",
@@ -61,7 +67,7 @@ for (const run of [report.before, report.after!])
           "future controls leaked into keyboard perception",
         );
       assert.ok(
-        !["click", "scroll"].includes(row.action.type),
+        !row.action || !["click", "scroll"].includes(row.action.type),
         "unconstrained blind/keyboard action",
       );
     }
@@ -112,13 +118,66 @@ const cognitive = await runPanel({
   outputDir: resolve(out, "cognitive"),
 });
 assert.equal(cognitive.before.results[0].completion, false);
-assert.match(cognitive.before.results[0].failureReason!, /Cognitive budget/);
+assert.match(cognitive.before.results[0].failureReason!, /Cognitive.*budget/);
 assert.equal(cognitive.before.results[0].steps, 0);
+const originalFetch = globalThis.fetch;
+let adversarial;
+try {
+  globalThis.fetch = async () =>
+    new Response(
+      JSON.stringify({
+        response: JSON.stringify({
+          type: "activate",
+          role: "link",
+          name: "Home",
+        }),
+      }),
+      { status: 200 },
+    );
+  adversarial = await runPanel({
+    pageFactory: async (context) => {
+      await context.route("http://search-control.invalid/**", (route) =>
+        route.fulfill({
+          contentType: "text/html",
+          body:
+            new URL(route.request().url()).pathname === "/wrong"
+              ? "<html><title>Dead end</title><h1>No onward controls</h1></html>"
+              : "<html><title>Route choice</title><a href=\"/wrong\">Home</a><button onclick=\"document.querySelector('p').textContent='Destination reached'\">Continue</button><p>Start</p></html>",
+        }),
+      );
+      const page = await context.newPage();
+      await page.goto("http://search-control.invalid/");
+      return page;
+    },
+    personas: ["blind"],
+    task: {
+      description: "Continue",
+      success: { kind: "text", includes: "Destination reached" },
+    },
+    config: {
+      provider: "ollama",
+      cacheDir: resolve(out, "mock-ranking-cache"),
+      maxSteps: 12,
+    },
+    outputDir: resolve(out, "adversarial-ranker"),
+  });
+} finally {
+  globalThis.fetch = originalFetch;
+}
+assert.equal(
+  adversarial.before.completed,
+  1,
+  "a wrong LLM preference hid an available route",
+);
+assert.ok(
+  adversarial.before.results[0].exploration!.backtracks >= 1,
+  "wrong branch was not backtracked",
+);
 await writeFile(
   resolve(out, "checks.json"),
   JSON.stringify(
     {
-      passed: 7,
+      passed: 8,
       checks: [
         "accessible name repair changes real completion",
         "before-named variant injection",
@@ -127,6 +186,7 @@ await writeFile(
         "videos and screenshots saved",
         "read-only blocks form submission",
         "cognitive modal consumes budget",
+        "adversarial LLM ranking backtracks to available route",
       ],
       reportPaths: [report.jsonPath, readOnly.jsonPath, cognitive.jsonPath],
     },
@@ -134,4 +194,4 @@ await writeFile(
     2,
   ),
 );
-console.log(JSON.stringify({ passed: 7, out }));
+console.log(JSON.stringify({ passed: 8, out }));

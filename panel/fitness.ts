@@ -38,7 +38,12 @@ export async function measurePanelFitness(input: {
     outputDir: input.outputDir,
   });
   if (
-    report.before.results.some((r) => r.error || (r.rates && !r.rates.complete))
+    report.before.results.some(
+      (r) =>
+        r.error ||
+        (r.rates && !r.rates.complete) ||
+        (!r.rates && !r.completion && r.exploration?.status === "budget"),
+    )
   )
     throw new Error(
       "SIMULATED panel fitness unavailable: infrastructure error; no barrier score inferred",

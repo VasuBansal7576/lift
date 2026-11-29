@@ -31,7 +31,10 @@ try {
     );
   const attempts = results.flatMap((r) => (r.after ?? r.before).results);
   const unavailable = attempts.filter(
-    (r) => r.error || (r.rates && !r.rates.complete),
+    (r) =>
+      r.error ||
+      (r.rates && !r.rates.complete) ||
+      (!r.rates && !r.completion && r.exploration?.status === "budget"),
   );
   process.stdout.write(
     JSON.stringify({

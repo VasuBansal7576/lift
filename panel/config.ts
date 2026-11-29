@@ -4,6 +4,9 @@ export const DEFAULT_CONFIG = JSON.parse(
   readFileSync(new URL("./config.json", import.meta.url), "utf8"),
 ) as PanelConfig;
 export function panelConfig(input: Partial<PanelConfig> = {}): PanelConfig {
+  for (const key of Object.keys(input))
+    if (!(key in DEFAULT_CONFIG))
+      throw new Error(`Unknown panel tunable: ${key}`);
   const c = {
     ...DEFAULT_CONFIG,
     ...input,
@@ -92,6 +95,18 @@ export function panelConfig(input: Partial<PanelConfig> = {}): PanelConfig {
     (c.lowVisionMinContrast ?? 4.5) > 10
   )
     throw new Error("lowVisionMinContrast must be 3..10");
+  for (const [key, value] of [
+    ["maxStates", c.maxStates ?? 40],
+    ["maxCandidatesPerState", c.maxCandidatesPerState ?? 12],
+  ] as const)
+    if (!Number.isInteger(value) || value < 1 || value > 200)
+      throw new Error(`${key} must be1..200`);
+  if (
+    !Number.isFinite(c.plannerTimeoutMs ?? 8000) ||
+    (c.plannerTimeoutMs ?? 8000) < 500 ||
+    (c.plannerTimeoutMs ?? 8000) > 30000
+  )
+    throw new Error("plannerTimeoutMs must be500..30000");
   return c;
 }
 export function random(seed: number): () => number {

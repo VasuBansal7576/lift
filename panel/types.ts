@@ -62,6 +62,8 @@ export interface RunPanelInput {
   /** Baseline always runs; variant runs in fresh contexts with matching persona seeds. */
   variant?: PanelInjection;
   outputDir?: string;
+  /** Headless calibration can disable recording; normal runs record attempts. */
+  recordVideo?: boolean;
   config?: Partial<PanelConfig>;
   personas?: PersonaId[];
 }

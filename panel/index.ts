@@ -10,7 +10,13 @@ import { resolve } from "node:path";
 import { loadavg } from "node:os";
 import { panelConfig, random, jitter } from "./config.ts";
 import { accessibility, observe } from "./observe.ts";
-import { plan, heuristic, validAction } from "./planner.ts";
+import {
+  candidates,
+  matchCandidate,
+  stateKey,
+  type Candidate,
+} from "./search.ts";
+import { plan, validAction } from "./planner.ts";
 import {
   PERSONAS,
   type PanelAction,
@@ -251,118 +257,93 @@ async function attempt(
       await cdp.send("Accessibility.enable");
       let tokens = 0,
         spentSteps = 0,
-        unchanged = 0;
-      let previousObservation = "",
-        stalled = false;
-      let perceptionHistory: PanelAction[] = [];
-      for (let i = 0; i < budget.maxSteps && !timedOut; i++) {
-        if (Date.now() - started >= budget.maxTimeMs) {
-          result.failureReason = "Time budget exhausted";
-          break;
-        }
-        if (applyVariant) await input.variant!.apply(page, persona);
+        backtracks = 0,
+        dropped = 0,
+        pending = 0;
+      type Frame = {
+        key: string;
+        path: PanelAction[];
+        choices: Candidate[];
+        next: number;
+      };
+      const stack: Frame[] = [],
+        visited = new Set<string>();
+      result.exploration = {
+        status: "budget",
+        states: 0,
+        unexplored: 1,
+        backtracks: 0,
+      };
+      let currentPath: PanelAction[] = [];
+      const unexplored = () =>
+        dropped +
+        pending +
+        stack.reduce((n, f) => n + Math.max(0, f.choices.length - f.next), 0);
+      const prepare = async () => {
+        if (applyVariant) await input.variant!.apply(page!, persona);
         if (persona === "low-vision")
-          await page.evaluate(
+          await page!.evaluate(
             ({ zoom, blur }) => {
               document.documentElement.style.zoom = String(zoom);
               document.documentElement.style.filter = `blur(${blur}px)`;
             },
             { zoom: c.zoom, blur: c.blurPx },
           );
-        if (await succeeded(page, cdp, input.task)) {
-          result.completion = true;
-          break;
-        }
-        const seen = await observe(page, cdp, persona, c);
-        const fingerprint = JSON.stringify(seen.observation);
-        if (fingerprint !== previousObservation) perceptionHistory = [];
-        unchanged = fingerprint === previousObservation ? unchanged + 1 : 0;
-        previousObservation = fingerprint;
-        if (unchanged >= 3) stalled = true;
-        const estimatedTokens =
-          Math.ceil(
-            (JSON.stringify(seen.observation).length +
-              input.task.description.length +
-              JSON.stringify(history.slice(-8)).length +
-              1000) /
-              4,
-          ) + 180;
-        if (tokens + estimatedTokens > budget.maxTokens) {
-          result.failureReason = "Token budget exhausted";
-          break;
-        }
-        let costs: Awaited<ReturnType<typeof distractions>> | undefined;
+      };
+      const spend = async () => {
+        if (
+          Date.now() - started >= budget.maxTimeMs ||
+          spentSteps >= budget.maxSteps
+        )
+          return false;
         if (persona === "cognitive") {
-          costs = await distractions(page);
-          spentSteps +=
+          const costs = await distractions(page!);
+          const extra =
             costs.motion + costs.modals + costs.countdown + costs.media > 0
               ? c.cognitive.distractionCost
               : 0;
+          spentSteps += extra;
           if (spentSteps >= budget.maxSteps) {
-            result.failureReason =
-              "Cognitive budget exhausted by distracting motion, modal, media or countdown";
-            trace.push({
-              step: i,
-              observation: seen.observation,
-              distractions: costs,
-              spentSteps,
-            });
-            break;
+            trace.push({ phase: "budget", distractions: costs, spentSteps });
+            return false;
           }
         }
-        const next = stalled
-          ? {
-              action: heuristic(
-                persona,
-                input.task.description,
-                seen.observation,
-                perceptionHistory,
-              ),
-              source: "heuristic" as const,
-              tokens: estimatedTokens,
-              cacheHit: false,
-              reason:
-                "Planner stalled on unchanged perception for three attempts; deterministic heuristic fallback",
-            }
-          : await plan({
-              persona,
-              task: input.task.description,
-              ...seen,
-              history,
-              fallbackHistory: perceptionHistory,
-              config: c,
-              seed: options.plannerSeed ?? input.seed ?? 12,
-              remainingMs: budget.maxTimeMs - (Date.now() - started),
-            });
-        tokens += next.tokens;
-        sources.add(next.source);
+        return true;
+      };
+      const execute = async (
+        a: PanelAction,
+        observation: Awaited<ReturnType<typeof observe>>["observation"],
+        phase: string,
+        ranking?: unknown,
+      ) => {
+        if (!(await spend())) return false;
+        if (!validAction(a, persona, observation, history))
+          throw new Error("Search candidate violated persona boundary");
         const row: Record<string, unknown> = {
-          step: i + 1,
+          step: result.steps + 1,
           atMs: Date.now() - started,
-          observation: seen.observation,
-          action: next.action,
-          planner: next.source,
-          cacheHit: next.cacheHit,
-          plannerReason: next.reason,
+          phase,
+          observation,
+          action: a,
+          ranking,
           tokens,
-          distractions: costs,
         };
         trace.push(row);
-        if (!validAction(next.action, persona, seen.observation, history)) {
-          result.failureReason = "Planner action violates persona boundary";
-          row.actionError = result.failureReason;
-          break;
-        }
-        if (next.action.type === "stop") {
-          result.failureReason = next.action.reason;
-          break;
-        }
         result.steps++;
         spentSteps++;
         try {
-          row.execution = await action(page, persona, next.action, rng, c);
-          // Assessor audit only: never supplied to the planner or next observation.
-          row.auditAfter = await page.evaluate(() => {
+          row.execution = await action(page!, persona, a, rng, c);
+        } catch {
+          row.actionError = "Action unavailable, ambiguous, or timed out";
+        }
+        history.push(a);
+        await page!.waitForTimeout(200);
+        await page!
+          .waitForLoadState("domcontentloaded", { timeout: 3000 })
+          .catch(() => {});
+        // Assessor-only DOM focus audit never enters observations, state identity, or candidate ranking.
+        row.auditAfter = await page!
+          .evaluate(() => {
             const el = document.activeElement;
             return {
               url: location.href,
@@ -377,22 +358,222 @@ async function attempt(
                   }
                 : null,
             };
-          });
-        } catch {
-          row.actionError = "Action unavailable, ambiguous, or timed out";
+          })
+          .catch(() => null);
+        await prepare();
+        if (await succeeded(page!, cdp, input.task)) result.completion = true;
+        return true;
+      };
+      const restore = async (frame: Frame) => {
+        if (!(await spend()) || !/^https?:/.test(result.entryUrl ?? ""))
+          return false;
+        result.steps++;
+        spentSteps++;
+        backtracks++;
+        result.exploration = {
+          status: "budget",
+          states: visited.size,
+          unexplored: Math.max(1, unexplored()),
+          backtracks,
+        };
+        trace.push({
+          step: result.steps,
+          atMs: Date.now() - started,
+          phase: "checkpoint",
+          entryUrl: result.entryUrl,
+          path: frame.path,
+        });
+        await page!.goto(result.entryUrl!, { waitUntil: "domcontentloaded" });
+        await page!.waitForTimeout(200);
+        await prepare();
+        history.length = 0;
+        for (const a of frame.path) {
+          const seen = await observe(page!, cdp, persona, c);
+          if (!(await execute(a, seen.observation, "checkpoint-replay")))
+            return false;
+          if (result.completion) return true;
         }
-        history.push(next.action);
-        perceptionHistory.push(next.action);
-        await page.waitForTimeout(250);
-        if (await succeeded(page, cdp, input.task)) {
+        const seen = await observe(page!, cdp, persona, c);
+        currentPath = [...frame.path];
+        return stateKey(page!.url(), seen.observation) === frame.key;
+      };
+      let status: "success" | "unreachable" | "budget" = "budget",
+        reason = "Search budget exhausted";
+      while (
+        !timedOut &&
+        spentSteps < budget.maxSteps &&
+        Date.now() - started < budget.maxTimeMs
+      ) {
+        await prepare();
+        if (await succeeded(page!, cdp, input.task)) {
           result.completion = true;
+          status = "success";
           break;
         }
-        if (spentSteps >= budget.maxSteps) {
-          result.failureReason = "Step budget exhausted";
+        const seen = await observe(page!, cdp, persona, c),
+          key = stateKey(page!.url(), seen.observation);
+        let frame = stack.at(-1);
+        if (visited.has(key) && frame?.key !== key) {
+          if (!frame || !(await restore(frame))) {
+            reason = "Search budget exhausted or checkpoint drifted";
+            break;
+          }
+          if (result.completion) {
+            status = "success";
+            break;
+          }
+          continue;
+        }
+        if (!visited.has(key)) {
+          if (visited.size >= (c.maxStates ?? 40)) {
+            reason = "State budget exhausted";
+            break;
+          }
+          let choices = candidates(
+            persona,
+            input.task.description,
+            seen.observation,
+            history,
+          ).filter((x) =>
+            validAction(x.action, persona, seen.observation, history),
+          );
+          visited.add(key);
+          pending = choices.length;
+          result.exploration = {
+            status: "budget",
+            states: visited.size,
+            unexplored: Math.max(1, unexplored()),
+            backtracks,
+          };
+          let ranking: unknown = {
+            source: "heuristic",
+            reason: "Deterministic candidate ranking",
+          };
+          const estimate =
+            Math.ceil(
+              (JSON.stringify(seen.observation).length +
+                JSON.stringify(choices).length +
+                1000) /
+                4,
+            ) + 180;
+          if (
+            choices.length &&
+            c.provider !== "heuristic" &&
+            loadavg()[0] <= 8 &&
+            tokens + estimate <= budget.maxTokens
+          ) {
+            const ranked = await plan({
+              persona,
+              task: input.task.description,
+              ...seen,
+              history,
+              config: c,
+              seed: options.plannerSeed ?? input.seed ?? 12,
+              remainingMs: budget.maxTimeMs - (Date.now() - started),
+              candidates: choices.map(({ action, label }) => ({
+                action,
+                label,
+              })),
+            });
+            tokens += ranked.tokens;
+            sources.add(ranked.source);
+            ranking = {
+              source: ranked.source,
+              cacheHit: ranked.cacheHit,
+              reason: ranked.reason,
+              proposed: ranked.action,
+            };
+            const preferred = matchCandidate(ranked.action, choices);
+            if (preferred >= 0) {
+              const [top] = choices.splice(preferred, 1);
+              choices.unshift(top);
+            }
+          } else {
+            sources.add("heuristic");
+            if (c.provider !== "heuristic" && loadavg()[0] > 8)
+              ranking = {
+                source: "heuristic",
+                reason:
+                  "Model ranking deferred by machine-load envelope; systematic exploration retained",
+              };
+            if (persona === "cognitive") {
+              tokens += estimate;
+              if (tokens > budget.maxTokens) {
+                reason = "Cognitive token budget exhausted";
+                break;
+              }
+            }
+          }
+          const limit = c.maxCandidatesPerState ?? 12;
+          dropped += Math.max(0, choices.length - limit);
+          choices = choices.slice(0, limit);
+          visited.add(key);
+          result.exploration = {
+            status: "budget",
+            states: visited.size,
+            unexplored: Math.max(1, unexplored()),
+            backtracks,
+          };
+          frame = { key, path: [...currentPath], choices, next: 0 };
+          stack.push(frame);
+          pending = 0;
+          trace.push({
+            phase: "state",
+            state: key,
+            observedStates: visited.size,
+            observation: seen.observation,
+            ranking,
+            candidates: choices.map((x) => x.action),
+            unexplored: unexplored(),
+          });
+        }
+        frame = stack.at(-1)!;
+        if (frame.next >= frame.choices.length) {
+          stack.pop();
+          const parent = stack.at(-1);
+          if (!parent) {
+            status = dropped ? "budget" : "unreachable";
+            reason = dropped
+              ? "Candidate budget exhausted"
+              : `No reachable route in the explored constrained state graph (${visited.size} states)`;
+            break;
+          }
+          if (!(await restore(parent))) {
+            reason = "Search budget exhausted or checkpoint drifted";
+            break;
+          }
+          if (result.completion) {
+            status = "success";
+            break;
+          }
+          continue;
+        }
+        const next = frame.choices[frame.next++];
+        if (!(await execute(next.action, seen.observation, "explore"))) {
+          reason =
+            persona === "cognitive"
+              ? "Cognitive step/distraction budget exhausted"
+              : "Step budget exhausted";
+          break;
+        }
+        currentPath = [...currentPath, next.action];
+        if (result.completion) {
+          status = "success";
           break;
         }
       }
+      if (result.completion) status = "success";
+      result.exploration = {
+        status,
+        states: visited.size,
+        unexplored:
+          status === "success"
+            ? unexplored()
+            : Math.max(status === "budget" ? 1 : 0, unexplored()),
+        backtracks,
+      };
+      if (!result.completion)
+        result.failureReason = `${status === "unreachable" ? "FAIL: no reachable route" : "FAIL: budget exhausted"} (${visited.size} states, ${result.exploration.unexplored} unexplored): ${reason}`;
       if (options.recordVideo === false) return;
       await page.waitForTimeout(800);
       result.screenshotPath = resolve(dir, "final.png");
@@ -413,9 +594,14 @@ async function attempt(
     });
     await Promise.race([work(), timeout]);
   } catch (e) {
+    const progress = result.exploration ?? { states: 0, unexplored: 1 };
     result.failureReason = timedOut
-      ? "Time budget exhausted"
+      ? `FAIL: budget exhausted (${progress.states} states, ${progress.unexplored} unexplored): time`
       : "Infrastructure error";
+    result.exploration = {
+      ...(result.exploration ?? { states: 0, unexplored: 1, backtracks: 0 }),
+      status: timedOut ? "budget" : "infrastructure",
+    };
     result.error = timedOut
       ? undefined
       : e instanceof Error
@@ -507,6 +693,7 @@ async function stochasticAttempt(
     timeMs: t.result.timeMs,
     failureReason: t.result.failureReason,
     tracePath: t.result.tracePath,
+    exploration: t.result.exploration,
     ...(t.result.error ? { error: t.result.error } : {}),
   }));
   const representatives: Partial<Record<"success" | "failure", PersonaResult>> =
@@ -568,7 +755,7 @@ export async function runPanel(input: RunPanelInput): Promise<PanelReport> {
     throw new Error(
       "Panel deferred: machine one-minute load exceeds 8; retry when load falls",
     );
-  const dir = resolve(input.outputDir ?? `data/panel-${Date.now()}`);
+  const dir = resolve(input.outputDir ?? `artifacts/panel-${Date.now()}`);
   await mkdir(dir, { recursive: true });
   const startedAt = new Date().toISOString();
   const browser = await chromium.launch({ headless: true });
@@ -597,6 +784,7 @@ export async function runPanel(input: RunPanelInput): Promise<PanelReport> {
               variant,
               resolve(dir, key, persona),
               key === "after",
+              { recordVideo: input.recordVideo !== false },
             ),
       );
     }

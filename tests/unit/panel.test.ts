@@ -293,3 +293,55 @@ it("low vision cannot bypass unread text with Tab then Enter", () => {
     ]),
   ).toBe(false);
 });
+
+it("systematic candidates preserve keyboard focus boundary and blind name boundary", async () => {
+  const { candidates } = await import("../../panel/search.ts");
+  const root = candidates(
+    "keyboard",
+    "Checkout",
+    {
+      kind: "focus",
+      items: [
+        { role: "RootWebArea", name: "Checkout", states: { focused: true } },
+      ],
+    },
+    [],
+  );
+  expect(root.map((c) => c.action)).toEqual([
+    { type: "key", key: "Tab" },
+    { type: "key", key: "Shift+Tab" },
+  ]);
+  expect(
+    candidates(
+      "blind",
+      "Continue",
+      {
+        kind: "accessibility",
+        items: [{ role: "button", name: "", states: {} }],
+      },
+      [],
+    ),
+  ).toEqual([]);
+});
+it("planner preference cannot remove other candidates from systematic search", async () => {
+  const { candidates, matchCandidate } = await import("../../panel/search.ts");
+  const choices = candidates(
+    "blind",
+    "Continue",
+    {
+      kind: "accessibility",
+      items: [
+        { role: "link", name: "Home", states: {} },
+        { role: "button", name: "Continue", states: {} },
+      ],
+    },
+    [],
+  );
+  expect(choices).toHaveLength(2);
+  expect(matchCandidate({ type: "stop", reason: "guess" }, choices)).toBe(-1);
+  expect(choices[0].action).toEqual({
+    type: "activate",
+    role: "button",
+    name: "Continue",
+  });
+});

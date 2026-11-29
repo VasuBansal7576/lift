@@ -6,9 +6,9 @@
   "jitterRadius": 24,
   "zoom": 4,
   "blurPx": 0.5,
-  "maxSteps": 18,
+  "maxSteps": 80,
   "maxTimeMs": 90000,
-  "maxTokens": 18000,
+  "maxTokens": 48000,
   "cognitive": {
     "maxSteps": 9,
     "maxTimeMs": 60000,
@@ -17,5 +17,8 @@
   },
   "lowVisionMinContrast": 4.5,
   "stochasticRollouts": 20,
-  "stochasticTimeBudgetMs": 180000
+  "stochasticTimeBudgetMs": 180000,
+  "maxStates": 40,
+  "maxCandidatesPerState": 12,
+  "plannerTimeoutMs": 8000
 }

@@ -1,0 +1,84 @@
+import type { BrowserContext, Page } from '@playwright/test';
+
+export const PERSONAS = ['blind', 'keyboard', 'tremor', 'low-vision', 'cognitive'] as const;
+export type PersonaId = typeof PERSONAS[number];
+export type SuccessPredicate =
+  | { kind: 'url'; includes: string }
+  | { kind: 'text'; includes: string }
+  | { kind: 'accessibility'; role?: string; name: string };
+export interface PanelTask {
+  description: string;
+  success: SuccessPredicate;
+  /** Defaults to false: blocks non-GET network requests and form submissions. */
+  allowMutations?: boolean;
+}
+/** Factory must create a fresh page in the supplied recording context. Runner owns cleanup. */
+export type PageFactory = (context: BrowserContext, persona: PersonaId) => Promise<Page>;
+export interface PanelInjection {
+  id: string;
+  /** Runs after navigation, on every document, before the first observation. */
+  apply: (page: Page, persona: PersonaId) => Promise<void>;
+}
+export interface PanelConfig {
+  model: string;
+  provider: 'ollama' | 'gemini' | 'heuristic';
+  endpoint: string;
+  cacheDir: string;
+  jitterRadius: number;
+  zoom: number;
+  blurPx: number;
+  maxSteps: number;
+  maxTimeMs: number;
+  maxTokens: number;
+  cognitive: { maxSteps: number; maxTimeMs: number; maxTokens: number; distractionCost: number };
+}
+export interface RunPanelInput {
+  url?: string;
+  pageFactory?: PageFactory;
+  task: PanelTask;
+  seed?: number;
+  /** Baseline always runs; variant runs in fresh contexts with matching persona seeds. */
+  variant?: PanelInjection;
+  outputDir?: string;
+  config?: Partial<PanelConfig>;
+  personas?: PersonaId[];
+}
+export interface PersonaResult {
+  persona: PersonaId;
+  variant: string;
+  completion: boolean;
+  steps: number;
+  timeMs: number;
+  failureReason: string | null;
+  tracePath: string;
+  videoPath: string | null;
+  screenshotPath: string | null;
+  planner: 'llm' | 'heuristic' | 'mixed';
+  error?: string;
+}
+export interface PanelRun {
+  variant: string;
+  headline: string;
+  completed: number;
+  failed: number;
+  results: PersonaResult[];
+}
+export interface PanelReport {
+  schemaVersion: 1;
+  label: 'SIMULATED';
+  seed: number;
+  task: PanelTask;
+  startedAt: string;
+  config: PanelConfig;
+  before: PanelRun;
+  after?: PanelRun;
+  jsonPath: string;
+}
+export type PanelAction =
+  | { type: 'activate'; role: string; name: string }
+  | { type: 'key'; key: 'Tab' | 'Shift+Tab' | 'Enter' | 'Space' | 'ArrowDown' | 'ArrowUp' | 'ArrowLeft' | 'ArrowRight' | 'Escape' }
+  | { type: 'click'; x: number; y: number }
+  | { type: 'type'; text: string }
+  | { type: 'scroll'; direction: 'down' | 'up' }
+  | { type: 'wait' }
+  | { type: 'stop'; reason: string };

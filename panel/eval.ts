@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { homedir } from "node:os";
 import { config as dotenv } from "dotenv";
+import { unmeasurable } from "./outcome.ts";
 import { runPanel } from "./index.ts";
 import type { RunPanelInput } from "./types.ts";
 dotenv({ path: resolve(homedir(), ".config/lift/lift.env") });
@@ -30,12 +31,7 @@ try {
       }),
     );
   const attempts = results.flatMap((r) => (r.after ?? r.before).results);
-  const unavailable = attempts.filter(
-    (r) =>
-      r.error ||
-      (r.rates && !r.rates.complete) ||
-      (!r.rates && !r.completion && r.exploration?.status === "budget"),
-  );
+  const unavailable = attempts.filter(unmeasurable);
   process.stdout.write(
     JSON.stringify({
       label: "SIMULATED",

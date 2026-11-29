@@ -567,3 +567,67 @@ it("Gemma4 disables thinking and never parses thought-channel text as actions", 
     await rm(cacheDir, { recursive: true, force: true });
   }
 });
+
+it("owner counts exclude budget-censored motor cohorts and deterministic searches", async () => {
+  const { runSummary, ownerHeadline } = await import("../../panel/outcome.ts");
+  const base = {
+    persona: "keyboard" as const,
+    variant: "before",
+    completion: false,
+    steps: 4,
+    timeMs: 20,
+    failureReason: "budget",
+    tracePath: "trace",
+    videoPath: null,
+    screenshotPath: null,
+    planner: "heuristic" as const,
+  };
+  const budget = {
+    status: "budget" as const,
+    states: 2,
+    unexplored: 8,
+    backtracks: 1,
+  };
+  const unknown = { ...base, exploration: budget };
+  const failed = {
+    ...base,
+    exploration: { ...budget, status: "unreachable" as const, unexplored: 0 },
+  };
+  const motor = {
+    ...base,
+    persona: "tremor" as const,
+    rates: {
+      completed: 0,
+      total: 1,
+      scheduled: 1,
+      excluded: 0,
+      complete: true,
+      completionRate: 0,
+      ci95: [0, 1] as [number, number],
+      method: "wilson-95" as const,
+      scope: "x",
+      seeds: [1],
+      samples: [
+        {
+          seed: 1,
+          sampleId: "x",
+          completion: false,
+          steps: 4,
+          timeMs: 20,
+          failureReason: "budget",
+          tracePath: "trace",
+          exploration: budget,
+        },
+      ],
+    },
+  };
+  const run = {
+    results: [unknown, failed, motor, { ...base, completion: true }],
+  };
+  expect(runSummary(run)).toMatchObject({
+    completed: 1,
+    failed: 1,
+    unmeasured: 2,
+  });
+  expect(ownerHeadline(run)).toBe("2 of 4 customer attempts measurable");
+});

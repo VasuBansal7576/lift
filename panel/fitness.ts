@@ -1,3 +1,4 @@
+import { unmeasurable } from "./outcome.ts";
 import { runPanel } from "./index.ts";
 import { installRuntime, applyRuntime } from "../fixer/runtime.ts";
 import type { PanelConfig, PanelTask } from "./types.ts";
@@ -44,14 +45,7 @@ export async function measurePanelFitness(input: {
     outputDir: input.outputDir,
   });
   const measured = report.after!;
-  if (
-    measured.results.some(
-      (r) =>
-        r.error ||
-        (r.rates && !r.rates.complete) ||
-        (!r.rates && !r.completion && r.exploration?.status === "budget"),
-    )
-  )
+  if (measured.results.some(unmeasurable))
     throw new Error(
       "SIMULATED panel fitness unavailable: incomplete measurement or search budget unknown; no barrier score inferred",
     );

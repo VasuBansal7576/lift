@@ -8,6 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { wilson95, sampleIdentity } from "./stats.ts";
 import { resolve } from "node:path";
 import { loadavg } from "node:os";
+import { runSummary } from "./outcome.ts";
 import { remotePageAllowed } from "./privacy.ts";
 import { panelConfig, random, jitter } from "./config.ts";
 import { accessibility, observe } from "./observe.ts";
@@ -846,15 +847,7 @@ export async function runPanel(input: RunPanelInput): Promise<PanelReport> {
             ),
       );
     }
-    const completed = results.filter((x) => x.completion).length,
-      failed = results.length - completed;
-    return {
-      variant,
-      headline: `${results.length} of your customers tried to buy; ${failed} could not`,
-      completed,
-      failed,
-      results,
-    };
+    return { variant, ...runSummary({ results }), results };
   };
   try {
     const before = await run("before", "before");

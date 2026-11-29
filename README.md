@@ -4,6 +4,8 @@ Lift repairs barriers on existing websites and uses Flagsmith to test and delive
 
 An unnamed button can stop someone using a screen reader. A hover-only menu can keep someone using a keyboard from reaching checkout. Lift gives site owners a way to inspect a repair, test it, and move an approved fix into their source.
 
+A redesign can win an A/B test overall and still block someone using a keyboard. Before rollout, [Lift's guardrail](guardrail/README.md) checks each variant with simulated assistive-technology users. If a need is blocked and another version completes the task, it proposes a Flagsmith segment override for that group. You review the proposal and type `APPROVE` before it is applied. [See the recorded rehearsal](docs/evidence/README.md#experiment-guardrails).
+
 [Try the live demo](https://vasubansal7576.github.io/lift/demo/) in about 30 seconds: open Judge mode, consent, then compare Lift off and on. [Watch the 2:59 film](recordings/launch/lift-launch-v2-review.mp4) ([captions](recordings/launch/lift-launch-v2.vtt), [transcript](recordings/launch/lift-launch-v2-transcript.txt)), or run it locally with Node 22+:
 
 ```sh
@@ -14,6 +16,14 @@ Open `http://127.0.0.1:4440/demo/`. No keys are required; without credentials, t
 
 **Experiment traffic is SIMULATED. No compliance claim.** Browser task probes stand in for people; these results do not establish customer conversion gains or disabled-user benefit.
 
+## What you can try
+
+- [Hear your page](docs/demo.md#review-a-public-url): compare before/after audio synthesized from the real accessibility tree.
+- [Five simulated customers](panel/README.md): inspect Persona Panel task attempts and unknown outcomes.
+- [The guardrail](guardrail/README.md): check each variant by need and review a proposed fallback.
+- [Ask this image and Alt+L](docs/ask-image.md): ask about an image or choose support in the passport extension.
+- [Accessibility statement generator](docs/fixer.md#accessibility-statement-drafts): create an owner-editable draft from a scan.
+
 ## How it works
 
 ```mermaid
@@ -21,7 +31,8 @@ flowchart LR
   Page[Existing page] --> Scan[Scan and draft repairs]
   Scan --> Gate[Runtime, axe and task gates]
   Gate --> Review[Owner review]
-  Review --> Flags[Flagsmith assignment and experiments]
+  Review --> Guardrail[Guardrail and Persona Panel]
+  Guardrail --> Flags[Flagsmith assignment and experiments]
   Flags --> Delivery[Worker and browser runtime]
   Delivery --> Events[Observed task events]
   Events --> Review

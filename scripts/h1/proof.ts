@@ -82,6 +82,11 @@ async function shot(page: Page, file: string) {
     stamp("clicked quick question Describe it");
     await shot(page, "demo-02-ask-dialog-waiting.png");
     await ask.getByRole("status").filter({ hasText: "AI description, may be wrong:" }).waitFor({ timeout: 180_000 });
+    await ask.getByRole("button", { name: "What colour is it?", exact: true }).click();
+    stamp("clicked quick question What colour is it? (measured, not model)");
+    await ask.getByRole("status").filter({ hasText: "Measured from the image's pixels:" }).waitFor({ timeout: 30_000 });
+    stamp("colour answer announced", (await ask.getByRole("status").textContent()) ?? "");
+    await shot(page, "demo-02b-colour-measured.png");
     const answer = await ask.getByRole("status").textContent();
     stamp("answer announced", answer ?? "");
     await shot(page, "demo-03-ask-answer.png");
@@ -124,7 +129,7 @@ async function shot(page: Page, file: string) {
     await ask.getByRole("textbox", { name: "Your question about this image" }).fill("What colour is the bridge?");
     await ask.getByRole("button", { name: "Ask", exact: true }).click();
     stamp("submitted typed question", "What colour is the bridge?");
-    await ask.getByRole("status").filter({ hasText: /AI description, may be wrong:|could not|not running|unexpected|no answer|took too long/ }).waitFor({ timeout: 180_000 });
+    await ask.getByRole("status").filter({ hasText: /AI description, may be wrong:|Measured from the image's pixels:|could not|not running|unexpected|no answer|took too long|added questions/ }).waitFor({ timeout: 180_000 });
     const answer = await ask.getByRole("status").textContent();
     stamp("answer or error announced", answer ?? "");
     await shot(page, "public-02-ask-answer.png");

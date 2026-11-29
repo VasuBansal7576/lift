@@ -1,12 +1,14 @@
 import {
   ANSWER_OPTIONS,
   AskError,
+  type AskRequest,
   ERROR_TEXT,
   LIMITS,
   LOOPBACK_ENDPOINT,
   fitWithin,
 } from "./ask-core.ts";
 import { createAskListener, fetchImageBlob, type AskDeps } from "./ask-background.ts";
+import type { RGBA } from "./colour-measure.ts";
 declare const chrome: any;
 
 /** Decode, downscale and JPEG-encode in the service worker (OffscreenCanvas). */
@@ -55,10 +57,36 @@ async function generate(body: { model: string; prompt: string; images: string[] 
   return data.response;
 }
 
+/** Pixels at most 96 px on the long side, read from the decoded image (works for cross-origin too). */
+async function loadPixels(request: AskRequest): Promise<RGBA> {
+  let source: Blob;
+  if ("imageDataUrl" in request) {
+    const bytes = Uint8Array.from(atob(request.imageDataUrl.split(",")[1]), (c) => c.charCodeAt(0));
+    source = new Blob([bytes], { type: request.imageDataUrl.slice(5, request.imageDataUrl.indexOf(";")) });
+  } else {
+    source = await fetchImageBlob(request.imageUrl);
+  }
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(source);
+  } catch {
+    throw new AskError("image-unavailable", ERROR_TEXT["image-unavailable"]);
+  }
+  const { width, height } = fitWithin(bitmap.width, bitmap.height, 96);
+  const canvas = new OffscreenCanvas(width, height);
+  const context = canvas.getContext("2d");
+  if (!context) throw new AskError("bad-request", ERROR_TEXT["bad-request"]);
+  context.drawImage(bitmap, 0, 0, width, height);
+  bitmap.close();
+  const data = context.getImageData(0, 0, width, height).data;
+  return { data, width, height };
+}
+
 const deps: AskDeps = {
   fetchImage: (url) => fetchImageBlob(url),
   toJpegBase64,
   generate,
+  loadPixels,
 };
 
 chrome.runtime.onMessage.addListener(createAskListener(() => deps, chrome.runtime.id));

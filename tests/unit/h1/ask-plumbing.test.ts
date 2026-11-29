@@ -35,6 +35,7 @@ function deps(overrides: Partial<AskDeps> = {}): AskDeps {
     fetchImage: vi.fn(async () => new Blob(["x"], { type: "image/png" })),
     toJpegBase64: vi.fn(async () => "anBlZw=="),
     generate: vi.fn(async () => "  A red   square.\n"),
+    loadPixels: vi.fn(async () => ({ data: new Uint8Array(4), width: 1, height: 1 })),
     ...overrides,
   };
 }
@@ -114,15 +115,15 @@ describe("handleAskImage", () => {
   it("sends the question and the pixels to the model and returns the cleaned answer", async () => {
     const d = deps();
     const result = await handleAskImage(
-      { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/jpeg;base64,anBlZw==" },
+      { type: "lift-passport-ask-image", question: "Describe it", imageDataUrl: "data:image/jpeg;base64,anBlZw==" },
       d,
     );
     expect(d.generate).toHaveBeenCalledWith({
       model: "qwen2.5vl:3b",
-      prompt: buildPrompt("What colour is it?", "honest"),
+      prompt: buildPrompt("Describe it", "honest"),
       images: ["anBlZw=="],
     });
-    expect(result).toEqual({ ok: true, answer: "A red square." });
+    expect(result).toEqual({ ok: true, source: "model", answer: "A red square." });
     expect(d.fetchImage).not.toHaveBeenCalled();
   });
 
@@ -150,7 +151,7 @@ describe("handleAskImage", () => {
   it("refuses an empty answer instead of showing a blank one", async () => {
     const d = deps({ generate: vi.fn(async () => "   ") });
     const result = await handleAskImage(
-      { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/png;base64,AAAA" },
+      { type: "lift-passport-ask-image", question: "Describe it", imageDataUrl: "data:image/png;base64,AAAA" },
       d,
     );
     expect(result).toMatchObject({ ok: false, code: "empty-answer" });
@@ -209,7 +210,7 @@ describe("message listener (sender and routing)", () => {
       listener({ type: "lift-passport-ask-image", question: "Describe it", imageDataUrl: "data:image/png;base64,AAAA" }, { id: RUNTIME_ID }, reply),
     ).toBe(true);
     await vi.waitFor(() => expect(reply).toHaveBeenCalledTimes(1));
-    expect(reply).toHaveBeenCalledWith({ ok: true, answer: "A red square." });
+    expect(reply).toHaveBeenCalledWith({ ok: true, source: "model", answer: "A red square." });
   });
 });
 
@@ -322,7 +323,7 @@ describe("sanitiser: first answer only, no invented follow-up questions", () => 
   it("maps a rejected answer to a plain error, never shows it", async () => {
     const d = deps({ generate: vi.fn(async () => "The bridge is red. Is it steel?") });
     const result = await handleAskImage(
-      { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/png;base64,AAAA" },
+      { type: "lift-passport-ask-image", question: "Describe it", imageDataUrl: "data:image/png;base64,AAAA" },
       d,
     );
     expect(result).toEqual({ ok: false, code: "invented-question", error: ERROR_TEXT["invented-question"] });

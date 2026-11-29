@@ -9,6 +9,13 @@ import {
   type AskRequest,
   type AskResult,
 } from "./ask-core.ts";
+import {
+  colourAnswer,
+  isColourQuestion,
+  isObjectColourQuestion,
+  measureColours,
+  type RGBA,
+} from "./colour-measure.ts";
 
 /** I/O the handler needs. The service worker supplies real ones; tests supply stubs. */
 export interface AskDeps {
@@ -18,9 +25,29 @@ export interface AskDeps {
   toJpegBase64(source: Blob): Promise<string>;
   /** One request to the loopback model. Returns the raw answer text. */
   generate(body: { model: string; prompt: string; images: string[] }): Promise<string>;
+  /** Decoded pixels of the request's image, for colour measurement. No model is involved. */
+  loadPixels(request: AskRequest): Promise<RGBA>;
 }
 
 export async function handleAskImage(request: AskRequest, deps: AskDeps): Promise<AskResult> {
+  // Colour is a measurable property: answer it from pixels, never from the model.
+  if (isColourQuestion(request.question)) {
+    try {
+      const pixels = await deps.loadPixels(request);
+      const report = measureColours(pixels);
+      return {
+        ok: true,
+        source: "measured",
+        answer: colourAnswer(report, isObjectColourQuestion(request.question)),
+      };
+    } catch (error) {
+      const err =
+        error instanceof AskError
+          ? error
+          : new AskError("image-unavailable", ERROR_TEXT["image-unavailable"]);
+      return { ok: false, code: err.code, error: err.message };
+    }
+  }
   try {
     const images: string[] = [];
     if ("imageDataUrl" in request) {
@@ -39,7 +66,7 @@ export async function handleAskImage(request: AskRequest, deps: AskDeps): Promis
       const code = clean.reason === "empty" ? "empty-answer" : "invented-question";
       throw new AskError(code, ERROR_TEXT[code]);
     }
-    return { ok: true, answer: clean.text };
+    return { ok: true, source: "model", answer: clean.text };
   } catch (error) {
     // Unexpected failures keep only the error name as detail: never image bytes or page text.
     const err =

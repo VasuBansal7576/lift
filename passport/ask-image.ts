@@ -4,6 +4,7 @@ import {
   QUICK_QUESTIONS,
   fitWithin,
   formatAnswer,
+  displayText,
   isHttpUrl,
   normaliseQuestion,
   type AskRequest,
@@ -175,7 +176,7 @@ export function openAskImage(deps: AskImageDeps): DialogShell | null {
         const result = await deps.send(request);
         if (!shell.host.isConnected) return;
         if (result.ok) {
-          const text = formatAnswer(result.answer);
+          const text = displayText(result);
           live.textContent = text;
           deps.speak(text);
         } else {

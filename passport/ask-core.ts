@@ -72,8 +72,19 @@ export type AskRequest =
   | { type: "lift-passport-ask-image"; question: string; imageUrl: string };
 
 export type AskResult =
-  | { ok: true; answer: string }
+  | { ok: true; answer: string; source: "model" | "measured" }
   | { ok: false; code: AskErrorCode; error: string };
+
+/** Colour answers are measured from pixels and say so. They never carry the AI prefix. */
+export function formatMeasured(text: string): string {
+  return `${MEASURE_PREFIX_TEXT} ${text.replace(/\s+/g, " ").trim()}`;
+}
+const MEASURE_PREFIX_TEXT = "Measured from the image's pixels:";
+
+/** The sentence shown and spoken for a result of either kind. */
+export function displayText(result: { answer: string; source: "model" | "measured" }): string {
+  return result.source === "measured" ? formatMeasured(result.answer) : formatAnswer(result.answer);
+}
 
 /** Trims, collapses whitespace and bounds the question. Returns null when empty. */
 export function normaliseQuestion(raw: unknown): string | null {

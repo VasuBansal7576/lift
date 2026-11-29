@@ -1,0 +1,90 @@
+[
+  {
+    "asset": "assets/footage/approve-tight.mp4",
+    "source": "recordings/s3/approve.mp4",
+    "start": 14,
+    "duration": 6,
+    "crop": [
+      12,
+      140,
+      690,
+      145
+    ],
+    "purpose": "Tight real control crop for legible cinematic camera move"
+  },
+  {
+    "asset": "assets/footage/calm-tight.mp4",
+    "source": "recordings/s4/overload.mp4",
+    "start": 0,
+    "duration": 8,
+    "crop": [
+      70,
+      290,
+      790,
+      235
+    ],
+    "purpose": "Tight real control crop for legible cinematic camera move"
+  },
+  {
+    "asset": "assets/footage/owner-tight.mp4",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "start": 24,
+    "duration": 6,
+    "crop": [
+      240,
+      690,
+      1300,
+      260
+    ],
+    "purpose": "Tight real control crop for legible cinematic camera move"
+  },
+  {
+    "asset": "assets/footage/skill-tight.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "start": 77,
+    "duration": 6,
+    "crop": [
+      70,
+      1220,
+      1500,
+      315
+    ],
+    "purpose": "Tight real control crop for legible cinematic camera move"
+  },
+  {
+    "asset": "assets/footage/scan-tight.mp4",
+    "source": "recordings/s2/worker-real-site.mp4",
+    "start": 10,
+    "duration": 5,
+    "crop": [
+      280,
+      360,
+      960,
+      500
+    ],
+    "purpose": "Tight real control crop for legible cinematic camera move"
+  },
+  {
+    "asset": "assets/footage/skill-command.mp4",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "start": 11,
+    "duration": 6,
+    "crop": [
+      70,
+      250,
+      1600,
+      390
+    ],
+    "purpose": "Tight real control crop for legible cinematic camera move"
+  },
+  {
+    "asset": "assets/stills/allocation-weight.png",
+    "source": "recordings/s3/cloud-allocation.png",
+    "crop": [
+      2220,
+      1100,
+      680,
+      250
+    ]
+  }
+]

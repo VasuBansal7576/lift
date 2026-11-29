@@ -6,7 +6,7 @@ An unnamed button can stop someone using a screen reader. A hover-only menu can 
 
 A redesign can win an A/B test overall and still block someone using a keyboard. Before rollout, [Lift's guardrail](guardrail/README.md) checks each variant with simulated assistive-technology users. If a need is blocked and another version completes the task, it proposes a Flagsmith segment override for that group. You review the proposal and type `APPROVE` before it is applied. [See the recorded rehearsal](docs/evidence/README.md#experiment-guardrails).
 
-[Try the live demo](https://vasubansal7576.github.io/lift/demo/) in about 30 seconds: open Judge mode, consent, then compare Lift off and on. [Watch the 2:59 film](recordings/launch/lift-launch-v2-review.mp4) ([captions](recordings/launch/lift-launch-v2.vtt), [transcript](recordings/launch/lift-launch-v2-transcript.txt)), or run it locally with Node 22+:
+[Try the live demo](https://vasubansal7576.github.io/lift/demo/) in about 30 seconds: open Judge mode, consent, then compare Lift off and on. [watch the 2:49 narrated film](https://youtu.be/bmwSKElfaaY) ([review copy](recordings/launch/lift-launch-v3-review.mp4), [captions](recordings/launch/lift-launch-v3.vtt), [transcript](recordings/launch/lift-launch-v3-transcript.txt); [music-only cut](recordings/launch/lift-launch-v2-review.mp4)), or run it locally with Node 22+:
 
 ```sh
 npm run demo

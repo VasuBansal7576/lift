@@ -1,0 +1,348 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"calm-timer\"> has data-start=\"3.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#calm-timer",
+        "dataAttributes": {},
+        "sourceFile": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/calm.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"3.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 31 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/clarity.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"guard-approved-video\"> has data-start=\"2.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#guard-approved-video",
+        "dataAttributes": {},
+        "sourceFile": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/guard-approval.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"2.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"hear-after\"> has data-start=\"2.0\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#hear-after",
+        "dataAttributes": {},
+        "sourceFile": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/compositions/repair.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"2.0\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      }
+    ],
+    "filesScanned": 30
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 80.049,
+        "selector": "div.privacy-banner > img:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1083,
+          "top": 295,
+          "right": 1575,
+          "bottom": 1525,
+          "width": 492,
+          "height": 1230
+        },
+        "containerSelector": "div.privacy-banner",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1083,
+          "top": 295,
+          "right": 1575,
+          "bottom": 803.4,
+          "width": 492,
+          "height": 508.4
+        },
+        "overflow": {
+          "bottom": 721.6
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-9",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/privacy.html",
+        "bbox": {
+          "x": 1083,
+          "y": 295,
+          "width": 492,
+          "height": 1230
+        },
+        "firstSeen": 80.049,
+        "lastSeen": 80.049,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          80.049
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 121.889,
+        "selector": "#guard-route-video",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 229.91,
+          "top": 453.37,
+          "right": 1690.09,
+          "bottom": 833.63,
+          "width": 1460.18,
+          "height": 380.25
+        },
+        "containerSelector": "#guard-route-stage > div:nth-of-type(3)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 251.52,
+          "top": 459,
+          "right": 1668.48,
+          "bottom": 828,
+          "width": 1416.96,
+          "height": 369
+        },
+        "overflow": {
+          "left": 21.61,
+          "right": 21.61,
+          "top": 5.63,
+          "bottom": 5.63
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "guard-route-video",
+          "data-start": "0.0",
+          "data-duration": "7.0",
+          "data-track-index": "1",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/guard-route.html",
+        "bbox": {
+          "x": 229.91,
+          "y": 453.37,
+          "width": 1460.18,
+          "height": 380.25
+        },
+        "firstSeen": 121.889,
+        "lastSeen": 121.889,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          121.889
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 131.139,
+        "selector": "img.cloud-image",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -16.69,
+          "top": 300.7,
+          "right": 1712,
+          "bottom": 856.93,
+          "width": 1728.69,
+          "height": 556.22
+        },
+        "containerSelector": "div.cloud-window",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 251.52,
+          "top": 368.8,
+          "right": 1668.48,
+          "bottom": 828,
+          "width": 1416.96,
+          "height": 459.2
+        },
+        "overflow": {
+          "left": 268.21,
+          "right": 43.52,
+          "top": 68.1,
+          "bottom": 28.93
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "hf-media-27",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/cloud.html",
+        "bbox": {
+          "x": -16.69,
+          "y": 300.7,
+          "width": 1728.69,
+          "height": 556.22
+        },
+        "firstSeen": 131.139,
+        "lastSeen": 131.139,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          131.139
+        ]
+      }
+    ],
+    "duration": 169.458,
+    "samples": [
+      2.5,
+      7.5,
+      12.071,
+      16.703,
+      21.954,
+      27.088,
+      34.533,
+      41.401,
+      46.27,
+      52.579,
+      60.049,
+      67.337,
+      73.714,
+      80.049,
+      87.636,
+      95.629,
+      101.178,
+      106.814,
+      112.889,
+      116.889,
+      121.889,
+      131.139,
+      138.889,
+      143.889,
+      149.889,
+      156.507,
+      162.291,
+      166.958
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 9,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.5,
+      34.533,
+      80.049,
+      121.889,
+      166.958
+    ],
+    "checked": 36,
+    "passed": 36
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.28300000000000125,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "1de7c6fb-530c-4887-8da4-da1d89095426",
+    "revision": "4f56c977-fb94-4315-9a0d-a1e34986ffaf",
+    "report": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v3/.hyperframes/artifacts/checks/1de7c6fb-530c-4887-8da4-da1d89095426.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.9.106",
+    "latestVersion": "0.9.106",
+    "updateAvailable": false,
+    "checkedAt": "2026-11-29T13:24:06.692Z",
+    "skillsOutdated": 4,
+    "skillsMissing": 2
+  }
+}

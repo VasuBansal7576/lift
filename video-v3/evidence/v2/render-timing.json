@@ -1,0 +1,10 @@
+{
+  "master": "2m 3.9s",
+  "duration": 179,
+  "workers": 1,
+  "encoderThreads": 4,
+  "filterThreads": 2,
+  "preset": "medium",
+  "sourceLog": "launch/checkpoints/v2-final-raw.mp4.render.log",
+  "sourceLogSHA256": "d1689b0f2f48034f37642055b924f9c6f3f5bb98ce0af71b6041ae2a3a802ac3"
+}

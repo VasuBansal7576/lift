@@ -1,0 +1,297 @@
+[
+  {
+    "start": 0.2,
+    "end": 2.2436875,
+    "text": "textbox. textbox. textbox. textbox. checkbox."
+  },
+  {
+    "start": 10.3,
+    "end": 12.36,
+    "text": "Your checkout can look fine, yet"
+  },
+  {
+    "start": 12.36,
+    "end": 13.32,
+    "text": "leave someone guessing."
+  },
+  {
+    "start": 14.442,
+    "end": 16.882,
+    "text": "These are common barriers. Automated checks"
+  },
+  {
+    "start": 16.882,
+    "end": 18.522,
+    "text": "catch some, but never everything."
+  },
+  {
+    "start": 19.565,
+    "end": 21.945,
+    "text": "A missing label can turn a"
+  },
+  {
+    "start": 21.945,
+    "end": 23.805,
+    "text": "simple form into a puzzle."
+  },
+  {
+    "start": 24.944,
+    "end": 26.884,
+    "text": "Lift helps you try a repair,"
+  },
+  {
+    "start": 27.344,
+    "end": 28.744,
+    "text": "then check what changed."
+  },
+  {
+    "start": 29.833,
+    "end": 31.433,
+    "text": "You give it a page. It"
+  },
+  {
+    "start": 31.433,
+    "end": 33.893,
+    "text": "scans, proposes fixes, and builds a"
+  },
+  {
+    "start": 33.893,
+    "end": 36.453,
+    "text": "preview. This recording shows one run."
+  },
+  {
+    "start": 39.833,
+    "end": 42.153,
+    "text": "An accessibility gate checks changes before"
+  },
+  {
+    "start": 42.153,
+    "end": 42.593,
+    "text": "traffic."
+  },
+  {
+    "start": 43.52,
+    "end": 44.244687500000005,
+    "text": "link. link."
+  },
+  {
+    "start": 45.52,
+    "end": 47.29610416666667,
+    "text": "Try it live!, link. fiddle, link."
+  },
+  {
+    "start": 49.57,
+    "end": 52.01,
+    "text": "You review the labels, approve, or"
+  },
+  {
+    "start": 52.01,
+    "end": 54.43,
+    "text": "undo. Export can move a fix"
+  },
+  {
+    "start": 54.43,
+    "end": 55.13,
+    "text": "into your code."
+  },
+  {
+    "start": 56.187,
+    "end": 57.867,
+    "text": "Here, the model wrote ten drafts."
+  },
+  {
+    "start": 58.327,
+    "end": 60.927,
+    "text": "Only one passed. Evolution tests survivors,"
+  },
+  {
+    "start": 61.307,
+    "end": 63.467,
+    "text": "then combines and changes promising drafts."
+  },
+  {
+    "start": 64.51,
+    "end": 67.21,
+    "text": "A typed approval guards rollout. In"
+  },
+  {
+    "start": 67.21,
+    "end": 69.45,
+    "text": "this recording, a harness stands in"
+  },
+  {
+    "start": 69.45,
+    "end": 69.83,
+    "text": "for you."
+  },
+  {
+    "start": 70.764,
+    "end": 73.364,
+    "text": "Sometimes the barrier is overload. Lift"
+  },
+  {
+    "start": 73.364,
+    "end": 75.364,
+    "text": "can simplify a form or pause"
+  },
+  {
+    "start": 75.364,
+    "end": 75.884,
+    "text": "a countdown."
+  },
+  {
+    "start": 77.264,
+    "end": 79.504,
+    "text": "Signals stay in your browser. A"
+  },
+  {
+    "start": 79.504,
+    "end": 81.824,
+    "text": "session state goes to Flagsmith. You"
+  },
+  {
+    "start": 81.824,
+    "end": 82.344,
+    "text": "can undo."
+  },
+  {
+    "start": 83.433,
+    "end": 85.393,
+    "text": "These five simulated agents tried to"
+  },
+  {
+    "start": 85.393,
+    "end": 88.293,
+    "text": "reach checkout. Four completed. Low vision"
+  },
+  {
+    "start": 88.293,
+    "end": 90.733,
+    "text": "stayed unknown. These are not disabled"
+  },
+  {
+    "start": 90.733,
+    "end": 91.413,
+    "text": "user studies."
+  },
+  {
+    "start": 92.439,
+    "end": 95.179,
+    "text": "Flagsmith chooses the experience. The edge"
+  },
+  {
+    "start": 95.179,
+    "end": 97.619,
+    "text": "delivers it. Lift applies the change,"
+  },
+  {
+    "start": 97.619,
+    "end": 98.439,
+    "text": "with a way back."
+  },
+  {
+    "start": 99.418,
+    "end": 101.578,
+    "text": "But an average can hide someone"
+  },
+  {
+    "start": 101.578,
+    "end": 102.458,
+    "text": "getting stuck."
+  },
+  {
+    "start": 103.539,
+    "end": 105.939,
+    "text": "This separate, simulated rehearsal checks each"
+  },
+  {
+    "start": 105.939,
+    "end": 108.439,
+    "text": "need. The sample is tiny. There"
+  },
+  {
+    "start": 108.439,
+    "end": 109.679,
+    "text": "is no statistical winner."
+  },
+  {
+    "start": 110.689,
+    "end": 112.889,
+    "text": "The earlier approval recording shows a"
+  },
+  {
+    "start": 112.889,
+    "end": 113.889,
+    "text": "wrong code refused."
+  },
+  {
+    "start": 115.689,
+    "end": 117.349,
+    "text": "Flagsmith holds the fallback rule."
+  },
+  {
+    "start": 118.689,
+    "end": 120.489,
+    "text": "With the same identity, a keyboard"
+  },
+  {
+    "start": 120.489,
+    "end": 122.909,
+    "text": "preference changes the route. The task"
+  },
+  {
+    "start": 122.909,
+    "end": 124.229,
+    "text": "completes, in simulation."
+  },
+  {
+    "start": 125.689,
+    "end": 128.009,
+    "text": "The Cloud experiment is separate: eight hundred"
+  },
+  {
+    "start": 128.009,
+    "end": 130.969,
+    "text": "simulated identities. That confidence is a"
+  },
+  {
+    "start": 130.969,
+    "end": 133.329,
+    "text": "model belief, not human conversion evidence."
+  },
+  {
+    "start": 141.189,
+    "end": 143.169,
+    "text": "The agent skill makes the workflow"
+  },
+  {
+    "start": 143.169,
+    "end": 143.769,
+    "text": "repeatable."
+  },
+  {
+    "start": 153.189,
+    "end": 155.929,
+    "text": "On sixteen unseen sites, newly introduced"
+  },
+  {
+    "start": 155.929,
+    "end": 158.389,
+    "text": "violations fell to zero. That is"
+  },
+  {
+    "start": 158.389,
+    "end": 159.449,
+    "text": "not a compliance claim."
+  },
+  {
+    "start": 160.424,
+    "end": 162.544,
+    "text": "Next, test with real people, and"
+  },
+  {
+    "start": 162.544,
+    "end": 163.684,
+    "text": "pay disabled testers."
+  }
+]

@@ -1,0 +1,137 @@
+Lift launch v3 — narration and audio description
+
+The opening uses intentionally robotic speech from the real checkout accessibility tree. Narrator: Kokoro af_heart, selected by local UTMOS22 strong plus Whisper WER. Music: Digital Lemonade by Kevin MacLeod, CC BY4.0, edited. This is recorded evidence, not a live service guarantee.
+
+00:00.000 — hook
+Picture: Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver.
+On-screen explanation: Unnamed controls leave you guessing.
+Screen-reader speech: textbox. textbox. textbox. textbox. checkbox.
+
+00:05.000 — meaning
+Picture: Why the missing accessible names matter.
+
+00:10.000 — people
+Picture: WHO estimated 1.3 billion, one in six.
+On-screen explanation: Access starts with everyday tasks.
+Narrator: Your checkout can look fine, yet leave someone guessing.
+
+00:14.142 — web
+Picture: The sourced values95.9% and56.1 reveal once and hold; there is no running numeric text tween.
+On-screen explanation: Automated checks reveal common barriers.
+Narrator: These are common barriers. Automated checks catch some, but never everything.
+
+00:19.265 — six
+Picture: Six common types are 96% of detected errors.
+On-screen explanation: Start with the barriers you can identify.
+Narrator: A missing label can turn a simple form into a puzzle.
+
+00:24.644 — reveal
+Picture: Lift. Accessibility that proves itself. Zero code.
+On-screen explanation: Preview a repair before you approve.
+Narrator: Lift helps you try a repair, then check what changed.
+
+00:29.533 — url
+Picture: Continuous real Flagsmith URL submission to complete report:22.204855s, sped up into8.5s then held. Editorial clock maps recorder timestamps. One run, not a benchmark. Public target remains read-only.
+On-screen explanation: Scan the page. Review the proposed fixes.
+Narrator: You give it a page. It scans, proposes fixes, and builds a preview. This recording shows one run.
+
+00:39.533 — gate
+Picture: Diagram shows code-backed gate and edge fail-open sequence.
+On-screen explanation: Reject unsafe changes before traffic.
+Narrator: An accessibility gate checks changes before traffic.
+
+00:43.270 — repair
+Picture: Actual SQLite owner-report player controls. Verbatim tree opening before:link;link. After:Try it live!,link;fiddle,link. Speech re-synthesized Alex300wpm. Try it live comes from adjacent visible text;fiddle is URL-inferred. Both generated labels require owner review. SQLite is public training, not held out.
+On-screen explanation: Hear the same links, before and after.
+Screen-reader speech: link; link. Then: Try it live!, link; fiddle, link.
+
+00:49.270 — owner
+Picture: Actual owner Approve and Undo controls. A reflowed actual export attribute, aria-label=Email address, fills the frame. This is an attribute excerpt, not an external source PR.
+On-screen explanation: You choose what to keep or undo.
+Narrator: You review the labels, approve, or undo. Export can move a fix into your code.
+
+00:55.887 — drafts
+Picture: Ten actual Gemini drafts, one passes, nine rejected. Diagram of saved data.
+On-screen explanation: Only passing drafts can enter an experiment.
+Narrator: Here, the model wrote ten drafts. Only one passed. Evolution tests survivors, then combines and changes promising drafts.
+
+01:04.210 — approve
+Picture: Actual whole-line terminal excerpt: Type APPROVE1739, then APPROVE1739. Highlight follows the exact entered glyph bounds. A recording harness stands in for the human approver.
+On-screen explanation: Approval authorizes a specific rollout.
+Narrator: A typed approval guards rollout. In this recording, a harness stands in for you.
+
+01:10.464 — calm
+Picture: SIMULATED inputs, two genuine page responses: one-step form, then the real Flagsmith-evaluated countdown pause. The carousel motor beat is omitted.
+On-screen explanation: Reduce pressure around the current task.
+Narrator: Sometimes the barrier is overload. Lift can simplify a form or pause a countdown.
+
+01:16.964 — privacy
+Picture: Only session state shared; real consent banner.
+On-screen explanation: Share a session state, with visible controls.
+Narrator: Signals stay in your browser. A session state goes to Flagsmith. You can undo.
+
+01:23.133 — persona
+Picture: S12 owner-gemma-final. Five SIMULATED constrained customers attempt open cart and reach checkout, not purchase. Four completed; zero established failures; low vision search budget unknown. Exact report:5 of your customers tried to buy;0 could not;1 not yet measurable. Native five attempt excerpts then exact report headline. Not disabled-user research or a conversion claim.
+On-screen explanation: Simulated attempts reveal what remains unknown.
+Narrator: These five simulated agents tried to reach checkout. Four completed. Low vision stayed unknown. These are not disabled user studies.
+
+01:32.139 — engine
+Picture: Visitor → Edge → Flagsmith → runtime → visitor, reversible.
+On-screen explanation: Flagsmith chooses which experience each visitor receives.
+Narrator: Flagsmith chooses the experience. The edge delivers it. Lift applies the change, with a way back.
+
+01:39.118 — guard-hook
+Picture: Editorial risk framing: An average can hide exclusion. Check each need. Separate SIMULATED self-hosted rehearsal.
+On-screen explanation: An average can hide a blocked task.
+Narrator: But an average can hide someone getting stuck.
+
+01:43.239 — guard-score
+Picture: One-second native scorecard establishing shot, then explicitly labelled magnified native columns and red editorial outlines around B rows. Source pixels show screen reader B0/1,0.0percent versus Control A1/1,100percent; keyboard B0/1,0.0percent versus A1/1,100percent. Posterior95percent credible intervals retained: B1.4–83.8percent, A15.6–98.8percent. Every Decision remains Not enough data. SIMULATED rehearsal; safety fallback, not statistical winner.
+On-screen explanation: Small samples support caution, not a winner.
+Narrator: This separate, simulated rehearsal checks each need. The sample is tiny. There is no statistical winner.
+
+01:50.389 — guard-approval
+Picture: Actual PTY excerpts from the same Guardrail workflow: source11.25–13.25s refuses APPROVE wrong-id, no writes. Source17.9–20s shows exact hash APPROVE, final frame held0.9s. Recording harness stands in for owner. This historical workflow used the earlier attempt-based scorecard; final calibrated scorecard shown separately. Safe fallback, not a statistical winner.
+On-screen explanation: The earlier approval workflow checks the exact proposal.
+Narrator: The earlier approval recording shows a wrong code refused.
+
+01:55.389 — guard-native
+Picture: Native self-hosted Flagsmith Segment Overrides screen. Dedicated keyboard segment70 serves Control A, B weight0; original experiment-managed override remains below. This is actual native configuration, not an editorial dashboard replica.
+On-screen explanation: A native override routes the safer fallback.
+Narrator: Flagsmith holds the fallback rule.
+
+01:58.389 — guard-route
+Picture: Same real Flagsmith identity simulated-1 with fresh environment document. Source native-routing12.2–15.6s: no need trait serves B, keyboard preference serves A, actual Tab/Enter reaches Order confirmed; no query forces a variant. Declared crops show SDK status strip and checkout detail from the same frames. B frame at excerpt0.4s held1s; final2.6s held. SIMULATED local rehearsal, no purchase.
+On-screen explanation: One identity gets a working keyboard path.
+Narrator: With the same identity, a keyboard preference changes the route. The task completes, in simulation.
+
+02:05.389 — cloud
+Picture: Actual Flagsmith Cloud UI, then source-backed API graphic. Eight hundred SIMULATED identities; greater than 99 percent is the model’s current belief. Relative-lift credible interval: plus 42.4 to plus 102.2 percent. The interval is wide; these are not human conversion results.
+On-screen explanation: Model confidence describes simulated traffic here.
+Narrator: The Cloud experiment is separate: eight hundred simulated identities. That confidence is a model belief, not human conversion evidence.
+
+02:16.889 — rollout
+Picture: Actual winning allocation; simulated outcomes.
+On-screen explanation: The recorded allocation follows the simulated result.
+
+02:20.889 — skill
+Picture: Open source. Agent operated.; Real local command output · approval harness disclosed.
+On-screen explanation: The skill runs a repeatable Flagsmith job.
+Narrator: The agent skill makes the workflow repeatable.
+
+02:26.889 — judges
+Picture: Editorial numbers from real S11 Flagsmith-site run:32 to6 axe node/rule findings. Tree probe failed to passed. Link name flagsmith api is URL-inferred and not human-verified;owner review required. No public rollout or form submission.
+On-screen explanation: One training page improves; review still matters.
+
+02:32.889 — unseen
+Picture: 16 private unseen sites: newly introduced violations 24 to zero.
+On-screen explanation: Count new violations, not total accessibility.
+Narrator: On sixteen unseen sites, newly introduced violations fell to zero. That is not a compliance claim.
+
+02:40.124 — honest
+Picture: Confident limitation card and next human validation step.
+On-screen explanation: The next test is with real people.
+Narrator: Next, test with real people, and pay disabled testers.
+
+02:44.458 — end
+Picture: Lift. Built on Flagsmith. Try it live at vasubansal7576.github.io/lift/demo. Five-second end card with CC BY music credit.

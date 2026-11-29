@@ -40,6 +40,7 @@
     "edge:dev": "wrangler dev --config edge/wrangler.toml --persist-to edge/.wrangler/state",
     "edge:put-spec": "tsx edge/put-spec.ts",
     "edge:record": "node edge/record/live.mjs",
+    "statement": "tsx fixer/statement-cli.ts",
     "orch": "tsx orchestrator/src/cli.ts",
     "orch:approve": "tsx orchestrator/src/cli.ts --approve",
     "orch:selfhost": "bash orchestrator/scripts/flagsmith-selfhost.sh",
@@ -60,12 +61,19 @@
     "passport:build": "node passport/build.mjs",
     "eval:s5": "tsx fixer/cli.ts agent-ready",
     "s5:proof": "tsx scripts/s5/proof.ts",
-    "eval:h3": "tsx scripts/h3-hindi-eval.ts"
+    "eval:h3": "tsx scripts/h3-hindi-eval.ts",
+    "demo": "node scripts/live/start.mjs",
+    "demo:build": "node scripts/live/build.mjs",
+    "demo:audio": "node scripts/live/audio.mjs",
+    "demo:scan": "node scripts/live/scan.mjs",
+    "test:demo": "playwright test -c playwright.live.config.ts --workers=1",
+    "demo:verify-live": "node scripts/live/verify-public.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@flagsmith/flagsmith": "12.4.0",
     "@flagsmith/nodejs": "^9.1.0",
     "dotenv": "^16.4.7",
     "happy-dom": "^21.0.4",

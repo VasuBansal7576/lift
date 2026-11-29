@@ -1,0 +1,21 @@
+
+> lift@0.1.0 test:demo
+> playwright test -c playwright.live.config.ts --workers=1
+
+[WebServer] (node:72455) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:72456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/live/demo.spec.ts:14:1 › consent, actual flag response, sticky identity, reversible runtime and calm consent (932ms)
+  ✓  2 tests/live/demo.spec.ts:27:1 › a requested Lift on cannot override a control response (346ms)
+  ✓  3 tests/live/demo.spec.ts:30:1 › unreachable Flagsmith leaves mouse checkout working (482ms)
+  ✓  4 tests/live/demo.spec.ts:34:1 › judge panel axe clean, keyboard drawer and audio assets (1.6s)
+  ✓  5 tests/live/demo.spec.ts:40:1 › treatment completes the checkout with keyboard activation (519ms)
+  ✓  6 tests/live/demo.spec.ts:44:1 › X-ray is visible, counts actual targets and leaves the accessibility tree unchanged (950ms)
+  ✓  7 tests/live/demo.spec.ts:57:1 › session cache reuses visitor evaluations without extra flag or exposure requests (510ms)
+  ✓  8 tests/live/demo.spec.ts:63:1 › HTTP 429 removes prior treatment and caches the fail-open cooldown across reload (440ms)
+
+  8 passed (6.4s)

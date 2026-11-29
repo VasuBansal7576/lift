@@ -1,0 +1,275 @@
+{
+  "url": "http://127.0.0.1:4142/",
+  "finalUrl": "http://127.0.0.1:4142/",
+  "scannedAt": "2026-11-28T18:43:10.957Z",
+  "configDigest": "13fedf02af74d29393df52e99399b57c340660e019da78a9441125e5c016ee55",
+  "writer": "labelled deterministic rules; no validated model captions",
+  "llmCalls": 0,
+  "before": {
+    "title": "Local sample shop · Lift source export demo",
+    "lang": "",
+    "findings": [
+      {
+        "rule": "button-name",
+        "selector": "#next",
+        "help": "Buttons must have discernible text",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "color-contrast",
+        "selector": ".notice",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "source": "axe",
+        "groups": [
+          "low_vision"
+        ]
+      },
+      {
+        "rule": "html-has-lang",
+        "selector": "html",
+        "help": "<html> element must have a lang attribute",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      },
+      {
+        "rule": "label",
+        "selector": "#email",
+        "help": "Form elements must have labels",
+        "source": "axe",
+        "groups": [
+          "blind_sr"
+        ]
+      }
+    ],
+    "elements": [],
+    "axeIncomplete": 0,
+    "tasks": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "8/16 visited controls named",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": false,
+        "status": "failed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "1/2 controls named"
+        ]
+      }
+    }
+  },
+  "after": {
+    "title": "Local sample shop · Lift source export demo",
+    "lang": "en",
+    "findings": [],
+    "elements": [],
+    "axeIncomplete": 0,
+    "tasks": {
+      "keyboard": {
+        "task": "Identify every visited control using only Tab (24 press budget; no activation or submission)",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "16/16 visited controls named",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document",
+          "#email",
+          "#next",
+          "document"
+        ]
+      },
+      "screen_reader": {
+        "task": "Locate a heading/main landmark and identify every exposed link, button and text control in the Chromium accessibility tree",
+        "completed": true,
+        "status": "passed",
+        "simulation": true,
+        "evidence": [
+          "main landmark found",
+          "2/2 controls named"
+        ]
+      }
+    }
+  },
+  "rejected": [],
+  "pending": [],
+  "altQuality": {
+    "scope": "Generated alts for images originally missing alt; source quality is separate from axe. Model/caption accuracy still needs human review.",
+    "bySource": {
+      "model": {
+        "count": 0,
+        "samples": []
+      },
+      "model (local)": {
+        "count": 0,
+        "samples": []
+      },
+      "caption": {
+        "count": 0,
+        "samples": []
+      },
+      "context": {
+        "count": 0,
+        "samples": []
+      },
+      "filename": {
+        "count": 0,
+        "samples": []
+      },
+      "decorative": {
+        "count": 0,
+        "samples": []
+      },
+      "functional": {
+        "count": 0,
+        "samples": []
+      }
+    },
+    "needsDescription": 0,
+    "unverifiedDescriptions": 0,
+    "semanticUnfixed": 0
+  },
+  "patchEvidence": [
+    {
+      "selector": "html",
+      "attribute": "lang",
+      "value": "en",
+      "source": "explicit content-language metadata",
+      "review": false
+    },
+    {
+      "selector": "#email",
+      "attribute": "aria-label",
+      "value": "Email address",
+      "source": "adjacent visible context",
+      "review": true
+    },
+    {
+      "selector": "#next",
+      "attribute": "aria-label",
+      "value": "Continue to details",
+      "source": "adjacent visible context",
+      "review": true
+    }
+  ],
+  "residuals": [],
+  "metrics": {
+    "violations_before": {
+      "button-name": 1,
+      "color-contrast": 1,
+      "html-has-lang": 1,
+      "label": 1
+    },
+    "violations_after": {},
+    "barriers_before": {
+      "blind_sr": 3,
+      "low_vision": 1,
+      "keyboard_motor": 0,
+      "cognitive": 0
+    },
+    "barriers_after": {
+      "blind_sr": 0,
+      "low_vision": 0,
+      "keyboard_motor": 0,
+      "cognitive": 0
+    },
+    "new_violations_introduced": 0,
+    "task_completion": 1,
+    "patch_count": 4,
+    "worker_cpu_ms_est": 0.51,
+    "llm_calls": 0,
+    "visual_change": 0.0012470703125
+  },
+  "gate": {
+    "passed": true,
+    "reasons": []
+  },
+  "score": 109.96,
+  "spec": {
+    "id": "url-ddf44222e16343353ac6",
+    "version": 0,
+    "scope": {
+      "pathname": "/",
+      "search": ""
+    },
+    "ops": [
+      {
+        "op": "setAttribute",
+        "selector": "html",
+        "name": "lang"
+      },
+      {
+        "op": "setAttribute",
+        "selector": "#email",
+        "name": "aria-label"
+      },
+      {
+        "op": "setAttribute",
+        "selector": "#next",
+        "name": "aria-label"
+      },
+      {
+        "op": "injectCSS"
+      }
+    ]
+  },
+  "artifacts": {
+    "before": "before.png",
+    "after": "after.png"
+  }
+}

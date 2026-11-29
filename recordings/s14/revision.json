@@ -1,0 +1,36 @@
+{
+  "at": "2026-11-29T10:07:42.530Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "readoutBounds": {
+    "x": 1025,
+    "y": 197.296875,
+    "width": 391,
+    "height": 183.15625
+  },
+  "panelScrollTop": 0,
+  "durationsBeforePlayback": [
+    {
+      "src": "./audio/before.wav",
+      "duration": 61.63102,
+      "currentTime": 0,
+      "preload": "metadata"
+    },
+    {
+      "src": "./audio/after.wav",
+      "duration": 73.386395,
+      "currentTime": 0,
+      "preload": "metadata"
+    }
+  ],
+  "xray": {
+    "count": 10,
+    "treeUnchanged": true
+  },
+  "sessionCache": {
+    "networkRequestsBefore": 6,
+    "networkRequestsAfter": 6
+  }
+}

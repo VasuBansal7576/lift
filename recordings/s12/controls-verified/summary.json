@@ -1,0 +1,204 @@
+{
+  "label": "SIMULATED",
+  "provider": "heuristic",
+  "seed": 12,
+  "matched": 15,
+  "total": 15,
+  "results": [
+    {
+      "persona": "low-vision",
+      "variant": "negative",
+      "expected": false,
+      "actual": false,
+      "steps": 8,
+      "timeMs": 4051,
+      "planner": "heuristic",
+      "reason": "FAIL: budget exhausted (2 states, 4 unexplored): Search budget exhausted",
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/low-vision/negative/panel.json"
+    },
+    {
+      "persona": "low-vision",
+      "variant": "fixed",
+      "expected": true,
+      "actual": true,
+      "steps": 1,
+      "timeMs": 2026,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/low-vision/fixed/panel.json"
+    },
+    {
+      "persona": "low-vision",
+      "variant": "plain",
+      "expected": true,
+      "actual": true,
+      "steps": 1,
+      "timeMs": 1791,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/low-vision/plain/panel.json"
+    },
+    {
+      "persona": "blind",
+      "variant": "negative",
+      "expected": false,
+      "actual": false,
+      "steps": 0,
+      "timeMs": 1568,
+      "planner": "heuristic",
+      "reason": "FAIL: no reachable route (1 states, 0 unexplored): No reachable route in the explored constrained state graph (1 states)",
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/blind/negative/panel.json"
+    },
+    {
+      "persona": "blind",
+      "variant": "fixed",
+      "expected": true,
+      "actual": true,
+      "steps": 1,
+      "timeMs": 1852,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/blind/fixed/panel.json"
+    },
+    {
+      "persona": "blind",
+      "variant": "plain",
+      "expected": true,
+      "actual": true,
+      "steps": 1,
+      "timeMs": 1835,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/blind/plain/panel.json"
+    },
+    {
+      "persona": "keyboard",
+      "variant": "negative",
+      "expected": false,
+      "actual": false,
+      "steps": 6,
+      "timeMs": 2884,
+      "planner": "heuristic",
+      "reason": "FAIL: no reachable route (2 states, 0 unexplored): No reachable route in the explored constrained state graph (2 states)",
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/keyboard/negative/panel.json"
+    },
+    {
+      "persona": "keyboard",
+      "variant": "fixed",
+      "expected": true,
+      "actual": true,
+      "steps": 2,
+      "timeMs": 2013,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/keyboard/fixed/panel.json"
+    },
+    {
+      "persona": "keyboard",
+      "variant": "plain",
+      "expected": true,
+      "actual": true,
+      "steps": 2,
+      "timeMs": 2008,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/keyboard/plain/panel.json"
+    },
+    {
+      "persona": "cognitive",
+      "variant": "negative",
+      "expected": false,
+      "actual": false,
+      "steps": 2,
+      "timeMs": 2378,
+      "planner": "heuristic",
+      "reason": "FAIL: budget exhausted (2 states, 42 unexplored): Search budget exhausted",
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/cognitive/negative/panel.json"
+    },
+    {
+      "persona": "cognitive",
+      "variant": "fixed",
+      "expected": true,
+      "actual": true,
+      "steps": 4,
+      "timeMs": 3126,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/cognitive/fixed/panel.json"
+    },
+    {
+      "persona": "cognitive",
+      "variant": "plain",
+      "expected": true,
+      "actual": true,
+      "steps": 1,
+      "timeMs": 1967,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/cognitive/plain/panel.json"
+    },
+    {
+      "persona": "tremor",
+      "variant": "negative",
+      "expected": false,
+      "actual": false,
+      "rate": {
+        "completed": 0,
+        "total": 20,
+        "completionRate": 0,
+        "ci95": [
+          0,
+          0.16112515805281938
+        ],
+        "complete": true
+      },
+      "steps": 8,
+      "timeMs": 46985,
+      "planner": "heuristic",
+      "reason": "FAIL: budget exhausted (2 states, 56 unexplored): Search budget exhausted",
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/tremor/negative/panel.json"
+    },
+    {
+      "persona": "tremor",
+      "variant": "fixed",
+      "expected": true,
+      "actual": true,
+      "rate": {
+        "completed": 20,
+        "total": 20,
+        "completionRate": 1,
+        "ci95": [
+          0.8388748419471806,
+          1
+        ],
+        "complete": true
+      },
+      "steps": 1,
+      "timeMs": 11178,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/tremor/fixed/panel.json"
+    },
+    {
+      "persona": "tremor",
+      "variant": "plain",
+      "expected": true,
+      "actual": true,
+      "rate": {
+        "completed": 20,
+        "total": 20,
+        "completionRate": 1,
+        "ci95": [
+          0.8388748419471806,
+          1
+        ],
+        "complete": true
+      },
+      "steps": 1,
+      "timeMs": 10984,
+      "planner": "heuristic",
+      "reason": null,
+      "path": "/Users/vasu/Desktop/lift-ops/proofs/s12/controls-verified/tremor/plain/panel.json"
+    }
+  ]
+}

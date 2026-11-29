@@ -1,0 +1,38 @@
+{
+  "at": "2026-11-29T11:51:46.793509+00:00",
+  "label": "SIMULATED",
+  "sourceHead": "141d97323bd4d60bb4aa295809928c093e4625c2",
+  "panelRuntimePolicyRevision": "e6eeefb24b27dd46cb0d55469b4a92a29382e1b9",
+  "typecheck": "passed",
+  "unitTests": 41,
+  "unitFiles": 3,
+  "genericControls": {
+    "matched": 15,
+    "total": 15,
+    "provider": "heuristic"
+  },
+  "browserChecks": 8,
+  "keyboardConsistency": {
+    "completed": 10,
+    "total": 10,
+    "provenance": "LLM ranking plus labelled ordinary fallbacks; no load fallback"
+  },
+  "publicSites": [
+    "example.com",
+    "python.org",
+    "wikipedia.org",
+    "developer.mozilla.org"
+  ],
+  "finalCognitivePublicPasses": 4,
+  "remoteScreenshotDisclosure": "page screenshots sent to Google Gemini API",
+  "clips": 67,
+  "largestClipBytes": 3903711,
+  "noLiveEvolutionRun": true,
+  "baseSha": "747b8b81e8cf2c56063e153a1fd5a0940b1d817a",
+  "cleanup": {
+    "ownedDemoServer4340": "closed",
+    "ownedBrowserJobs": "closed",
+    "ownedHeavySlots": 0,
+    "sharedOllama": "pre-existing; left untouched"
+  }
+}

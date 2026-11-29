@@ -1,0 +1,938 @@
+{
+  "label": "SIMULATED",
+  "specId": "url-91bad45726205c771ef8",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "status": "passed"
+  },
+  "before": {
+    "variant": "before",
+    "completed": 2,
+    "failed": 0,
+    "unmeasured": 3,
+    "headline": "5 of your customers tried to buy; 0 could not; 3 not yet measurable",
+    "results": [
+      {
+        "persona": "blind",
+        "variant": "before",
+        "completion": true,
+        "steps": 1,
+        "timeMs": 1991,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/blind/trace.json",
+        "videoPath": "panel-before-blind.webm",
+        "screenshotPath": "panel-before-blind.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 1,
+          "unexplored": 1,
+          "backtracks": 0
+        }
+      },
+      {
+        "persona": "keyboard",
+        "variant": "before",
+        "completion": true,
+        "steps": 3,
+        "timeMs": 2381,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/keyboard/trace.json",
+        "videoPath": "panel-before-keyboard.webm",
+        "screenshotPath": "panel-before-keyboard.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 3,
+          "unexplored": 7,
+          "backtracks": 0
+        }
+      },
+      {
+        "persona": "tremor",
+        "variant": "before",
+        "completion": false,
+        "steps": 12,
+        "timeMs": 70000,
+        "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/representative-failure/trace.json",
+        "videoPath": "panel-before-tremor.webm",
+        "screenshotPath": "panel-before-tremor.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 1,
+          "unexplored": 81,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": false,
+        "providersUsed": [],
+        "fallbacks": [],
+        "rates": {
+          "completed": 0,
+          "total": 20,
+          "scheduled": 20,
+          "excluded": 0,
+          "complete": true,
+          "completionRate": 0,
+          "ci95": [
+            0,
+            0.16112515805281938
+          ],
+          "method": "wilson-95",
+          "scope": "http://127.0.0.1:4340/checkout/::before",
+          "seeds": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "samples": [
+            {
+              "seed": 12,
+              "sampleId": "ecded4dfc7edb0a3b3b106412ac015059f1c082d25162cba27aad8d1e2d19e13",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3572,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/12/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 13,
+              "sampleId": "b563653e16fd87435bab58cba52a2a0c275c827c26e2f825ef5a88b1d0096d30",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3355,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/13/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 14,
+              "sampleId": "d8d20131b9d6b15ef579da644b86b2b7433fe80d5bfcffec8e571c98931921d4",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3080,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/14/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 15,
+              "sampleId": "3e903076af5c3fac6bf5ef2d0e478451477c4480df2d6412c09574e009bdc873",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3139,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/15/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 16,
+              "sampleId": "0f2d3dc5148b9af6d6bc3b564699cbbbcf03eb396520d5eb7deba620da3d19bd",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3148,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/16/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 17,
+              "sampleId": "20dded8743746d8853c8067cce08efc606fc0d7f493711a17cbe583081219d72",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3068,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/17/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 18,
+              "sampleId": "2271975178fe848cd715b22d77c72f0cebd290c4ac27353fc79e2d163a5da287",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3148,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/18/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 19,
+              "sampleId": "504dad127ac439b43791773ca230c282b0abab91057e64e36d81750ff2173a9d",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3305,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/19/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 20,
+              "sampleId": "ecf5313814a5a4d833c730a405916378a8d73aff9f6a36bf7c3610f6957e51bf",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3337,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/20/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 21,
+              "sampleId": "a18eae3492715f7a2f381d68deda75523b48d6324ab519c17c530ea2715b5b9f",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3347,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/21/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 22,
+              "sampleId": "dfc7c5bfdaac5eff7f7b0a8db44a2854d70779d9d3009068f731c40c0fa903d1",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3311,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/22/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 23,
+              "sampleId": "2276bc5c786f85f346df178990d367aed229b97740ee7a0364934c70e9cda516",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3113,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/23/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 24,
+              "sampleId": "e58530cee357a572b1581b1ecfeaab53520baa2e77189a42da17ec30bb6c80cf",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3278,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/24/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 25,
+              "sampleId": "6f21a95baeac02ad76ba489c94f439261a7c4222fec3cee4594f79a6cd79c72c",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3375,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/25/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 26,
+              "sampleId": "e9d3343e783323dce88150fe853086eeb7cd6bb79ae9044b83858fef9b20e07a",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3332,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/26/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 27,
+              "sampleId": "d149a536ad4a24de7c2d5eac4c47ebb14bb474a4770bef79828bd6fa43ffa5e8",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3337,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/27/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 28,
+              "sampleId": "667b6768ba59f99d4eb1398113efc42f91b66dbb86a00b17787360c1df871fc3",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3332,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/28/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 29,
+              "sampleId": "df779680504c7d2905d25e507b8a3caa3db833bb6e49b634320e6c97b39c5e98",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3270,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/29/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 30,
+              "sampleId": "b048cfc4ad541e52517c858c2e83ac9542d7f94a787df84ad03fafbcfac565a2",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3334,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/30/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 31,
+              "sampleId": "b23cc1c7ffc379282d32efaf14e908bad2aa4682d16c2fafcd8524dae1721c7e",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3314,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/rollouts/31/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            }
+          ],
+          "representativeFailure": {
+            "persona": "tremor",
+            "variant": "before",
+            "completion": false,
+            "steps": 12,
+            "timeMs": 4469,
+            "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+            "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/tremor/representative-failure/trace.json",
+            "videoPath": "panel-before-tremor-failure.webm",
+            "screenshotPath": "panel-before-tremor-failure.png",
+            "planner": "heuristic",
+            "entryUrl": "http://127.0.0.1:4340/checkout/",
+            "exploration": {
+              "status": "budget",
+              "states": 1,
+              "unexplored": 81,
+              "backtracks": 0
+            }
+          }
+        }
+      },
+      {
+        "persona": "low-vision",
+        "variant": "before",
+        "completion": false,
+        "steps": 80,
+        "timeMs": 23185,
+        "failureReason": "FAIL: budget exhausted (9 states, 57 unexplored): Search budget exhausted or checkpoint drifted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/low-vision/trace.json",
+        "videoPath": "panel-before-low-vision.webm",
+        "screenshotPath": "panel-before-low-vision.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 9,
+          "unexplored": 57,
+          "backtracks": 3
+        }
+      },
+      {
+        "persona": "cognitive",
+        "variant": "before",
+        "completion": false,
+        "steps": 9,
+        "timeMs": 4092,
+        "failureReason": "FAIL: budget exhausted (2 states, 92 unexplored): Search budget exhausted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/before/cognitive/trace.json",
+        "videoPath": "panel-before-cognitive.webm",
+        "screenshotPath": "panel-before-cognitive.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 2,
+          "unexplored": 92,
+          "backtracks": 0
+        }
+      }
+    ]
+  },
+  "after": {
+    "variant": "url-91bad45726205c771ef8",
+    "completed": 2,
+    "failed": 0,
+    "unmeasured": 3,
+    "headline": "5 of your customers tried to buy; 0 could not; 3 not yet measurable",
+    "results": [
+      {
+        "persona": "blind",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": true,
+        "steps": 2,
+        "timeMs": 2239,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/blind/trace.json",
+        "videoPath": "panel-after-blind.webm",
+        "screenshotPath": "panel-after-blind.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 1,
+          "unexplored": 0,
+          "backtracks": 0
+        }
+      },
+      {
+        "persona": "keyboard",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": true,
+        "steps": 21,
+        "timeMs": 6328,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/keyboard/trace.json",
+        "videoPath": "panel-after-keyboard.webm",
+        "screenshotPath": "panel-after-keyboard.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 4,
+          "unexplored": 5,
+          "backtracks": 4
+        }
+      },
+      {
+        "persona": "tremor",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": false,
+        "steps": 12,
+        "timeMs": 71019,
+        "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/representative-failure/trace.json",
+        "videoPath": "panel-after-tremor.webm",
+        "screenshotPath": "panel-after-tremor.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 1,
+          "unexplored": 81,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": false,
+        "providersUsed": [],
+        "fallbacks": [],
+        "rates": {
+          "completed": 0,
+          "total": 20,
+          "scheduled": 20,
+          "excluded": 0,
+          "complete": true,
+          "completionRate": 0,
+          "ci95": [
+            0,
+            0.16112515805281938
+          ],
+          "method": "wilson-95",
+          "scope": "http://127.0.0.1:4340/checkout/::url-91bad45726205c771ef8",
+          "seeds": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "samples": [
+            {
+              "seed": 12,
+              "sampleId": "ec80ba8148f0c3f34c2fb5b70691f45c2b85f3558d854173daec2440bc7eb61b",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3363,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/12/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 13,
+              "sampleId": "0f04bae161886acbfc4541fe25c141c42bc670fd76451f47513441410bb77a8f",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3353,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/13/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 14,
+              "sampleId": "2ab222ef9ecc275b17f14f103184c9a5a69c04be274f234acfce2eeefe99c872",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3324,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/14/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 15,
+              "sampleId": "571a04434f542a0ff81e5b5f5d31bcc94d7198fcf4f0f5ebe904b25964a1f93a",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3396,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/15/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 16,
+              "sampleId": "1429d2b47395b96718619ae948b373be5e1966c8c9c248d780c15ee0c947e110",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3361,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/16/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 17,
+              "sampleId": "b6a12abb9e70ea090d90f4b6aecce84ea46f709b92a0feb92890fd2e6a9c8219",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3350,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/17/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 18,
+              "sampleId": "011ffe07b2f34eb075c6c94d84e8cbc00f0e0863c2bed6919d8e2332e2a0322f",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3359,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/18/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 19,
+              "sampleId": "898a64d42379cfd4e5cff4c124394acb3d5b62828a0e853efa4eee9cfdd42c23",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3349,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/19/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 20,
+              "sampleId": "2e434270c314f9eea9dd8773389af697fb5982890bfca9997d0a96cc2b658447",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3358,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/20/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 21,
+              "sampleId": "12c6d93a57fa5e9e75109ae89ad071dd851d9742e9c3a515eb4a3e6031a35e7e",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3315,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/21/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 22,
+              "sampleId": "27cc544db6651fcf49ecd01d52091d24462a143d26fcd3f1dcfb8184e3922399",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3350,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/22/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 23,
+              "sampleId": "3d43605206978e273a91198df5f742a2109c1531340db2f9bc4274c36a797dc8",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3296,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/23/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 24,
+              "sampleId": "fe10f7d3dac1972d8675e3d3744d34009b1b80a68c592e6da113364b5feb053b",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3351,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/24/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 25,
+              "sampleId": "2e35b09f5f39dca03c80ae820b1a1958e774cc73f595f53f9e66a96220259adf",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3337,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/25/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 26,
+              "sampleId": "5ac9a854cfcf8ae6269d80e006a4679f8131485186c0af41dcc8664ace3dfe14",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3361,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/26/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 27,
+              "sampleId": "d73fa6086bf072c7b49bec98422459cfb16f59010d22b8511dba8d0b77b4c596",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3115,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/27/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 28,
+              "sampleId": "e2b73f12726cd678e536139d2408000340c6bcd135dff11f2ef97c9c2215f838",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3200,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/28/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 29,
+              "sampleId": "009551a9fe19f28024b4325dd112477eda143e92ce4dd7c18630c8663c9a1799",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3073,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/29/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 30,
+              "sampleId": "3f3021558af5871dc60afc1fed994332334dec63ddd4ab08b1ee7e89ab649b09",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3227,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/30/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 31,
+              "sampleId": "c2d56478f8e97c34ce7cb418dbe017d0dce7d4307da33a0e1ba69c8ba93b1bba",
+              "completion": false,
+              "steps": 12,
+              "timeMs": 3416,
+              "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/rollouts/31/trace.json",
+              "exploration": {
+                "status": "budget",
+                "states": 1,
+                "unexplored": 81,
+                "backtracks": 0
+              }
+            }
+          ],
+          "representativeFailure": {
+            "persona": "tremor",
+            "variant": "url-91bad45726205c771ef8",
+            "completion": false,
+            "steps": 12,
+            "timeMs": 4731,
+            "failureReason": "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted",
+            "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/tremor/representative-failure/trace.json",
+            "videoPath": "panel-after-tremor-failure.webm",
+            "screenshotPath": "panel-after-tremor-failure.png",
+            "planner": "heuristic",
+            "entryUrl": "http://127.0.0.1:4340/checkout/",
+            "exploration": {
+              "status": "budget",
+              "states": 1,
+              "unexplored": 81,
+              "backtracks": 0
+            }
+          }
+        }
+      },
+      {
+        "persona": "low-vision",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": false,
+        "steps": 80,
+        "timeMs": 21601,
+        "failureReason": "FAIL: budget exhausted (9 states, 57 unexplored): Search budget exhausted or checkpoint drifted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/low-vision/trace.json",
+        "videoPath": "panel-after-low-vision.webm",
+        "screenshotPath": "panel-after-low-vision.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 9,
+          "unexplored": 57,
+          "backtracks": 3
+        }
+      },
+      {
+        "persona": "cognitive",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": false,
+        "steps": 9,
+        "timeMs": 4135,
+        "failureReason": "FAIL: budget exhausted (2 states, 95 unexplored): Search budget exhausted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final/persona-panel/after/cognitive/trace.json",
+        "videoPath": "panel-after-cognitive.webm",
+        "screenshotPath": "panel-after-cognitive.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 2,
+          "unexplored": 95,
+          "backtracks": 0
+        }
+      }
+    ]
+  },
+  "comparison": "Same exact passed-gate spec and corrected prompt budget as owner-gemma-final; provider only changed to heuristic. Wall times include different model latency."
+}

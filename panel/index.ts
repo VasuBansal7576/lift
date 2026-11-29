@@ -748,6 +748,7 @@ async function stochasticAttempt(
       (t) => t.result.completion === (outcome === "success"),
     );
     if (!chosen) continue;
+    if (input.recordVideo === false) continue;
     const recorded = await attempt(
       browser,
       { ...input, seed: chosen.seed },

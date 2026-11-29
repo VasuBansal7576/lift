@@ -58,7 +58,7 @@ nice -n 15 npx tsx fixer/cli.ts panel DIR/result.json --task-file task.json --pa
 ## L2 optional fitness
 
 Evolution JSON accepts `panelFitness: { "enabled": true, "task": { "description": "…", "success": { "kind": "text", "includes": "…" } }, "config": { "provider": "ollama", "model": "qwen2.5:3b" } }`.
-Default is disabled. Only axe-gated candidates are measured, serially. Persisted per-persona completion is labelled SIMULATED and used as mutation-parent fitness. It does not emit conversions, replace Flagsmith confidence intervals, change the statistical champion, or permit rollout. S13 consumes the public `runPanel` contract for per-need experiment guardrails.
+Default is disabled. Only axe-gated candidates are measured, serially. Each fitness measurement includes baseline and injected runs; only the injected run supplies fitness. The injection is reapplied after checkpoint restoration and navigation. Persisted per-persona completion is labelled SIMULATED and used as mutation-parent fitness. It does not emit conversions, replace Flagsmith confidence intervals, change the statistical champion, or permit rollout. S13 consumes the public `runPanel` contract for per-need experiment guardrails.
 
 ## Generic calibration controls
 

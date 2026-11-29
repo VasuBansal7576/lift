@@ -28,17 +28,24 @@ export async function measurePanelFitness(input: {
       await installRuntime(context);
       const page = await context.newPage();
       await page.goto(input.url, { waitUntil: "domcontentloaded" });
-      const applied = await applyRuntime(page, input.spec);
-      if (!applied.ok) throw new Error("Gated fitness patch no longer applies");
       return page;
+    },
+    variant: {
+      id: input.spec.id,
+      apply: async (page) => {
+        const applied = await applyRuntime(page, input.spec);
+        if (!applied.ok)
+          throw new Error("Gated fitness patch no longer applies");
+      },
     },
     task: input.task,
     seed: input.seed,
     config: input.config,
     outputDir: input.outputDir,
   });
+  const measured = report.after!;
   if (
-    report.before.results.some(
+    measured.results.some(
       (r) =>
         r.error ||
         (r.rates && !r.rates.complete) ||
@@ -46,18 +53,18 @@ export async function measurePanelFitness(input: {
     )
   )
     throw new Error(
-      "SIMULATED panel fitness unavailable: infrastructure error; no barrier score inferred",
+      "SIMULATED panel fitness unavailable: incomplete measurement or search budget unknown; no barrier score inferred",
     );
   return {
     label: "SIMULATED",
     specId: input.spec.id,
     score:
-      report.before.results.reduce(
+      measured.results.reduce(
         (n, r) => n + (r.rates?.completionRate ?? Number(r.completion)),
         0,
-      ) / report.before.results.length,
+      ) / measured.results.length,
     perPersona: Object.fromEntries(
-      report.before.results.map((r) => [
+      measured.results.map((r) => [
         r.persona,
         r.rates?.completionRate ?? Number(r.completion),
       ]),

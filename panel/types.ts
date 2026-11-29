@@ -164,6 +164,6 @@ export type PanelAction =
     }
   | { type: "click"; x: number; y: number }
   | { type: "type"; text: string }
-  | { type: "scroll"; direction: "down" | "up" }
+  | { type: "scroll"; direction: "down" | "up" | "left" | "right" }
   | { type: "wait" }
   | { type: "stop"; reason: string };

@@ -78,7 +78,9 @@
     "guardrail:demo": "tsx guardrail/demo.ts",
     "guardrail:proof": "tsx guardrail/proof.ts",
     "panel": "tsx panel/cli.ts",
-    "eval:panel": "tsx panel/eval.ts"
+    "eval:panel": "tsx panel/eval.ts",
+    "demo:real:prepare": "tsx scripts/live/real-bootstrap.ts",
+    "demo:real:results": "node scripts/live/real-results.mjs"
   },
   "engines": {
     "node": ">=20"

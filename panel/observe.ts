@@ -291,6 +291,26 @@ export function ocr(png: Buffer): Word[] {
   ocrCache.set(key, result);
   return result;
 }
+/** Blur captured screen pixels, not CSS pixels magnified again by root zoom. */
+export function blurViewport(png: Buffer, sigma: number): Buffer {
+  if (!Number.isFinite(sigma) || sigma < 0 || sigma > 8) throw new Error("Invalid viewport blur radius");
+  if (sigma === 0) return png;
+  const image = PNG.sync.read(png), radius = Math.ceil(sigma * 3);
+  const kernel = Array.from({length: radius * 2 + 1}, (_,i) => Math.exp(-((i-radius)**2)/(2*sigma*sigma)));
+  const total = kernel.reduce((a,b)=>a+b,0);
+  const tmp = new Float32Array(image.data.length);
+  for (let y=0;y<image.height;y++) for(let x=0;x<image.width;x++) for(let c=0;c<3;c++) {
+    let value=0;
+    for(let k=-radius;k<=radius;k++) value+=image.data[(y*image.width+Math.max(0,Math.min(image.width-1,x+k)))*4+c]*kernel[k+radius];
+    tmp[(y*image.width+x)*4+c]=value/total;
+  }
+  for (let y=0;y<image.height;y++) for(let x=0;x<image.width;x++) for(let c=0;c<3;c++) {
+    let value=0;
+    for(let k=-radius;k<=radius;k++) value+=tmp[(Math.max(0,Math.min(image.height-1,y+k))*image.width+x)*4+c]*kernel[k+radius];
+    image.data[(y*image.width+x)*4+c]=Math.round(value/total);
+  }
+  return PNG.sync.write(image);
+}
 export async function observe(
   page: Page,
   cdp: CDPSession,
@@ -329,6 +349,7 @@ export async function observe(
     await page.waitForTimeout(150);
     png = await page.screenshot({ type: "png", timeout: 6000 });
   }
+  if (persona === "low-vision") png = blurViewport(png, config?.blurPx ?? 0.5);
   const size = page.viewportSize()!;
   return {
     observation: {
@@ -349,7 +370,9 @@ export async function observe(
             (w.contrast ?? 0) >= (config?.lowVisionMinContrast ?? 4.5)),
       ),
       ...size,
-      note: "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed.",
+      note: persona === "low-vision"
+        ? "OCR of the magnified viewport after screen-pixel Gaussian blur; no DOM targets. Unread text and icons may be missed."
+        : "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed.",
     },
     png,
   };

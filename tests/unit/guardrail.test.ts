@@ -399,6 +399,7 @@ function nativeDouble(
   s: Snapshot,
   failStep3 = false,
   concurrentDescription = false,
+  associatedFeatures?: Array<{id:number;feature:number;environment:number}>,
 ) {
   const feature = structuredClone(s.feature),
     state = structuredClone(s.state),
@@ -424,8 +425,8 @@ function nativeDouble(
           priority: x.priority,
           environment: 1,
         }));
-      else if (path.endsWith("/associated-features/")) data = [];
-      else if (path.endsWith("/segments/91/")) data = segments.get(91);
+      else if (path.endsWith("/associated-features/")) data = associatedFeatures ?? [{id: 1907712,feature: s.feature.id,environment:1}];
+      else if (path.endsWith("/segments/91/")) data = {...segments.get(91),has_overrides: state.segment_overrides.some(x=>x.segment.id===91)};
     } else {
       const body = init?.body ? JSON.parse(String(init.body)) : null;
       writes.push({ method, path, body });
@@ -617,6 +618,16 @@ describe("Guardrail audited writes and candidate gates", () => {
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
+  });
+  it("keeps a segment associated with another feature during compensation", async () => {
+    const s=fixture(), native=nativeDouble(s,true,false,[{id:1907712,feature:s.feature.id,environment:1},{id:1907713,feature:99,environment:2}]);
+    const dir=await mkdtemp(join(tmpdir(),"guardrail-foreign-use-"));
+    try {
+      const p=propose(s,{kind:"segment",need:"keyboard",variant:"$control"},"Measured failure");
+      await expect(applyProposal(new Admin(s.scope.baseUrl,"secret",native.transport),p,join(dir,"audit.jsonl"),io("APPROVE "+p.id))).rejects.toThrow("manual_undo_required");
+      expect(native.segments.size).toBe(1);
+      expect(native.writes.some(w=>w.method==="DELETE"&&w.path.endsWith("/segments/91/"))).toBe(false);
+    } finally { await rm(dir,{recursive:true,force:true}); }
   });
   it("prints exact state and conditional undo steps when concurrent edits make compensation unsafe", async () => {
     const s = fixture(),

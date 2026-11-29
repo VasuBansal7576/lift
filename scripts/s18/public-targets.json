@@ -1,0 +1,58 @@
+[
+  {
+    "url": "https://example.com/",
+    "task": {
+      "description": "Learn more about example domains",
+      "success": {
+        "kind": "url",
+        "includes": "iana.org"
+      }
+    },
+    "personas": [
+      "low-vision"
+    ],
+    "seed": 12
+  },
+  {
+    "url": "https://www.python.org/",
+    "task": {
+      "description": "Open Downloads",
+      "success": {
+        "kind": "url",
+        "includes": "/downloads/"
+      }
+    },
+    "personas": [
+      "low-vision"
+    ],
+    "seed": 12
+  },
+  {
+    "url": "https://www.wikipedia.org/",
+    "task": {
+      "description": "Open English Wikipedia",
+      "success": {
+        "kind": "url",
+        "includes": "en.wikipedia.org"
+      }
+    },
+    "personas": [
+      "low-vision"
+    ],
+    "seed": 12
+  },
+  {
+    "url": "https://developer.mozilla.org/en-US/",
+    "task": {
+      "description": "Open CSS documentation",
+      "success": {
+        "kind": "url",
+        "includes": "/Web/CSS"
+      }
+    },
+    "personas": [
+      "low-vision"
+    ],
+    "seed": 12
+  }
+]

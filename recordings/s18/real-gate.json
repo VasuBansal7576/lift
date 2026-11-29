@@ -1,0 +1,7 @@
+{
+  "checkedAt": "2026-11-29T14:21:09.677Z",
+  "axeViolations": 0,
+  "rules": [],
+  "sourceSha256": "1c08c977cf0840e8378cfbd846467fd78402034848ba989e6ebf83456e50222e",
+  "label": "Automated gate only; no real visitor events"
+}

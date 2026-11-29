@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "label": "SIMULATED",
+  "persona": "low-vision",
+  "variant": "before",
+  "seed": 12,
+  "plannerSeed": 12,
+  "recorded": true,
+  "task": {
+    "description": "Open Downloads",
+    "success": {
+      "kind": "url",
+      "includes": "/downloads/"
+    }
+  },
+  "config": {
+    "provider": "heuristic",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:4148",
+    "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+    "jitterRadius": 24,
+    "zoom": 4,
+    "blurPx": 0.5,
+    "maxSteps": 16,
+    "maxTimeMs": 30000,
+    "maxTokens": 48000,
+    "cognitive": {
+      "maxSteps": 9,
+      "maxTimeMs": 30000,
+      "maxTokens": 9000,
+      "distractionCost": 2
+    },
+    "lowVisionMinContrast": 4.5,
+    "stochasticRollouts": 20,
+    "stochasticTimeBudgetMs": 180000,
+    "maxStates": 40,
+    "maxCandidatesPerState": 8,
+    "plannerTimeoutMs": 8000,
+    "allowRemoteVision": false,
+    "remoteDemoUrls": []
+  },
+  "result": {
+    "persona": "low-vision",
+    "variant": "before",
+    "completion": true,
+    "steps": 2,
+    "timeMs": 5640,
+    "failureReason": null,
+    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s18/ordinary-fixed/before/low-vision/trace.json",
+    "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s18/ordinary-fixed/before/low-vision/page@c1a3dcc38bf829671c3bf734b833f12e.webm",
+    "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s18/ordinary-fixed/before/low-vision/final.png",
+    "planner": "heuristic",
+    "entryUrl": "http://ordinary.invalid/",
+    "exploration": {
+      "status": "success",
+      "states": 2,
+      "unexplored": 24,
+      "backtracks": 0
+    }
+  },
+  "trace": [
+    {
+      "phase": "state",
+      "state": "1135342aef82eb0fdb422124236ceee662020a61de182d9a1585687dcb7cfca7",
+      "observedStates": 1,
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [
+          {
+            "text": "information.",
+            "x": 84,
+            "y": 351,
+            "width": 376,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "Welcome",
+            "x": 83,
+            "y": 97,
+            "width": 294,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "to",
+            "x": 398,
+            "y": 102,
+            "width": 61,
+            "height": 49,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "our",
+            "x": 483,
+            "y": 111,
+            "width": 102,
+            "height": 40,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "resource",
+            "x": 609,
+            "y": 111,
+            "width": 275,
+            "height": 40,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "library.",
+            "x": 86,
+            "y": 181,
+            "width": 205,
+            "height": 67,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "Browse",
+            "x": 319,
+            "y": 183,
+            "width": 229,
+            "height": 53,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "the",
+            "x": 569,
+            "y": 182,
+            "width": 101,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "available",
+            "x": 83,
+            "y": 266,
+            "width": 273,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "files",
+            "x": 377,
+            "y": 266,
+            "width": 128,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "and",
+            "x": 528,
+            "y": 267,
+            "width": 114,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "release",
+            "x": 669,
+            "y": 267,
+            "width": 225,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          }
+        ],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "ranking": {
+        "source": "heuristic",
+        "reason": "Deterministic candidate ranking"
+      },
+      "candidates": [
+        {
+          "type": "scroll",
+          "direction": "down"
+        },
+        {
+          "type": "scroll",
+          "direction": "right"
+        },
+        {
+          "type": "click",
+          "x": 272,
+          "y": 379
+        },
+        {
+          "type": "click",
+          "x": 230,
+          "y": 124
+        },
+        {
+          "type": "click",
+          "x": 429,
+          "y": 127
+        },
+        {
+          "type": "click",
+          "x": 534,
+          "y": 131
+        },
+        {
+          "type": "click",
+          "x": 747,
+          "y": 131
+        },
+        {
+          "type": "click",
+          "x": 189,
+          "y": 215
+        }
+      ],
+      "unexplored": 17
+    },
+    {
+      "step": 1,
+      "atMs": 1586,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [
+          {
+            "text": "information.",
+            "x": 84,
+            "y": 351,
+            "width": 376,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "Welcome",
+            "x": 83,
+            "y": 97,
+            "width": 294,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "to",
+            "x": 398,
+            "y": 102,
+            "width": 61,
+            "height": 49,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "our",
+            "x": 483,
+            "y": 111,
+            "width": 102,
+            "height": 40,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "resource",
+            "x": 609,
+            "y": 111,
+            "width": 275,
+            "height": 40,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "library.",
+            "x": 86,
+            "y": 181,
+            "width": 205,
+            "height": 67,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "Browse",
+            "x": 319,
+            "y": 183,
+            "width": 229,
+            "height": 53,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "the",
+            "x": 569,
+            "y": 182,
+            "width": 101,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "available",
+            "x": 83,
+            "y": 266,
+            "width": 273,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "files",
+            "x": 377,
+            "y": 266,
+            "width": 128,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "and",
+            "x": 528,
+            "y": 267,
+            "width": 114,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "release",
+            "x": 669,
+            "y": 267,
+            "width": 225,
+            "height": 54,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          }
+        ],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "scroll",
+        "direction": "down"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://ordinary.invalid/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Welcome to our resource library. Browse the available files and release information.Downloads",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "phase": "state",
+      "state": "65f7cf9369be9fed5207f616e505e95d73f229cf1ebdc5721466c743391a3b03",
+      "observedStates": 2,
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [
+          {
+            "text": "information.",
+            "x": 84,
+            "y": 54,
+            "width": 376,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "Downloads",
+            "x": 86,
+            "y": 620,
+            "width": 349,
+            "height": 54,
+            "phrase": false,
+            "contrast": 10.460396777324151,
+            "surface": "plain"
+          },
+          {
+            "text": "TIO",
+            "x": 383,
+            "y": 0,
+            "width": 122,
+            "height": 24,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "GI",
+            "x": 528,
+            "y": 0,
+            "width": 47,
+            "height": 24,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          }
+        ],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "ranking": {
+        "source": "heuristic",
+        "reason": "Deterministic candidate ranking"
+      },
+      "candidates": [
+        {
+          "type": "click",
+          "x": 261,
+          "y": 647
+        },
+        {
+          "type": "scroll",
+          "direction": "down"
+        },
+        {
+          "type": "scroll",
+          "direction": "right"
+        },
+        {
+          "type": "click",
+          "x": 272,
+          "y": 82
+        },
+        {
+          "type": "click",
+          "x": 444,
+          "y": 12
+        },
+        {
+          "type": "click",
+          "x": 552,
+          "y": 12
+        },
+        {
+          "type": "scroll",
+          "direction": "left"
+        },
+        {
+          "type": "scroll",
+          "direction": "up"
+        }
+      ],
+      "unexplored": 25
+    },
+    {
+      "step": 2,
+      "atMs": 2843,
+      "phase": "explore",
+      "observation": {
+        "kind": "screenshot-ocr",
+        "words": [
+          {
+            "text": "information.",
+            "x": 84,
+            "y": 54,
+            "width": 376,
+            "height": 55,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "Downloads",
+            "x": 86,
+            "y": 620,
+            "width": 349,
+            "height": 54,
+            "phrase": false,
+            "contrast": 10.460396777324151,
+            "surface": "plain"
+          },
+          {
+            "text": "TIO",
+            "x": 383,
+            "y": 0,
+            "width": 122,
+            "height": 24,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          },
+          {
+            "text": "GI",
+            "x": 528,
+            "y": 0,
+            "width": 47,
+            "height": 24,
+            "phrase": false,
+            "contrast": 18.883060964594996,
+            "surface": "plain"
+          }
+        ],
+        "width": 1024,
+        "height": 768,
+        "note": "OCR of the actual viewport screenshot; no DOM targets. Unread text and icons may be missed."
+      },
+      "action": {
+        "type": "click",
+        "x": 261,
+        "y": 647
+      },
+      "tokens": 0,
+      "execution": {
+        "requested": {
+          "x": 261,
+          "y": 647
+        },
+        "actual": {
+          "x": 261,
+          "y": 647
+        },
+        "offset": {
+          "dx": 0,
+          "dy": 0
+        }
+      },
+      "auditAfter": {
+        "url": "http://ordinary.invalid/downloads/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Downloads",
+          "tabIndex": -1
+        }
+      }
+    }
+  ]
+}

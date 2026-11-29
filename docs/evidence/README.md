@@ -212,3 +212,7 @@ over-fitting to particular seeds, not against the generator's own assumptions ab
 tuning evidence, not evidence about real people.
 
 The documentation set was reduced from 56 to 18 Markdown files after the narrated film merged (82 in the original audit). The same GitHub Markdown API renderer and local layout show the [baseline README](../../recordings/docs/readme-before.png), [problem-first README](../../recordings/docs/readme-after.png) and [rendered diagram](../../recordings/docs/readme-diagram.png). These are local renders, not screenshots of the GitHub branch page. [Full-still OCR and exact-value scan](../../recordings/docs/media-scan.json).
+
+## Magnification and consented visitor experiments
+
+[Magnification, Cloud recovery and real visitor events](low-vision-cloud-real.md) records the four-page recheck, the actual disposable Cloud write/compensation/deletion, and the prepared real-visitor experiment. Python remains unknown; public verification awaits deployment.

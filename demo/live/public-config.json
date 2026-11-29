@@ -4,5 +4,11 @@
   "api": "https://edge.api.flagsmith.com/api/v1/",
   "eventsUrl": "https://events.api.flagsmith.com/",
   "flag": "lift_s14_simulated_demo",
-  "calmFlag": "lift_s14_simulated_calm"
+  "calmFlag": "lift_s14_simulated_calm",
+  "realExperiment": {
+    "id": 3014,
+    "flag": "lift_live_keyboard_checkout",
+    "event": "lift_live_keyboard_checkout_completed",
+    "metricId": 2777
+  }
 }

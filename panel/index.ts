@@ -119,7 +119,10 @@ async function action(
       await page.keyboard.type(a.text, { delay: 25 });
       break;
     case "scroll":
-      await page.mouse.wheel(0, (a.direction === "down" ? 1 : -1) * 420);
+      await page.mouse.wheel(
+        a.direction === "right" ? 420 : a.direction === "left" ? -420 : 0,
+        a.direction === "down" ? 420 : a.direction === "up" ? -420 : 0,
+      );
       break;
     case "wait":
       await page.waitForTimeout(300);
@@ -285,11 +288,10 @@ async function attempt(
         if (applyVariant) await input.variant!.apply(page!, persona);
         if (persona === "low-vision")
           await page!.evaluate(
-            ({ zoom, blur }) => {
+            ({ zoom }) => {
               document.documentElement.style.zoom = String(zoom);
-              document.documentElement.style.filter = `blur(${blur}px)`;
             },
-            { zoom: c.zoom, blur: c.blurPx },
+            { zoom: c.zoom },
           );
       };
       const spend = async () => {
@@ -582,7 +584,12 @@ async function attempt(
               : "Step budget exhausted";
           break;
         }
-        currentPath = [...currentPath, next.action];
+        // A no-op is not a checkpoint step. Replaying inert text clicks used to
+        // consume most of the budget before returning to a useful viewport.
+        const after = await observe(page!, cdp, persona, c);
+        currentPath = stateKey(page!.url(), after.observation) === frame.key
+          ? [...frame.path]
+          : [...frame.path, next.action];
         if (result.completion) {
           status = "success";
           break;
@@ -607,11 +614,12 @@ async function attempt(
       if (options.recordVideo === false) return;
       await page.waitForTimeout(800);
       result.screenshotPath = resolve(dir, "final.png");
-      await page
-        .screenshot({ path: result.screenshotPath, timeout: 2000 })
-        .catch(() => {
-          result.screenshotPath = null;
-        });
+      try {
+        if (persona === "low-vision") {
+          const perceived = await observe(page, cdp, persona, c);
+          await writeFile(result.screenshotPath, perceived.png!);
+        } else await page.screenshot({ path: result.screenshotPath, timeout: 2000 });
+      } catch { result.screenshotPath = null; }
     };
     const timeout = new Promise<void>((_, reject) => {
       timer = setTimeout(

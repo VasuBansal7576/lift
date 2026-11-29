@@ -18,9 +18,10 @@ if(local) {
 if(!local && (config.provider!=='cloud'||!config.environmentKey||config.environmentKey.startsWith('ser.'))) throw new Error('Pages requires a public Cloud key');
 await cp('demo/live/index.html',resolve(dest,'index.html'));
 await cp('demo/live/judge.css',resolve(dest,'judge.css'));
+await cp('demo/live/real-results.json',resolve(dest,'real-results.json'));
 await mkdir(resolve(dest,'shop'),{recursive:true});
 let html=await readFile('sites/checkout/index.html','utf8');
-html=html.replace('class="sim-banner" role="note"','class="sim-banner" role="region" aria-label="SIMULATED demo store notice"').replace('<section id="checkout" class="checkout" hidden>','<section id="checkout" class="checkout">')
+html=html.replace('DEMO STORE. EXPERIMENT TRAFFIC IS SIMULATED.','SIMULATED SHOP. OPTIONAL REAL VISITOR EXPERIMENT; NO PAYMENTS.').replace('class="sim-banner" role="note"','class="sim-banner" role="region" aria-label="SIMULATED demo store notice"').replace('<section id="checkout" class="checkout" hidden>','<section id="checkout" class="checkout">')
   .replace(/autocomplete="[^"]*"/g,'autocomplete="off"')
   .replace('Waiting for Flagsmith…','SIMULATED fixture · Use the Judge mode panel')
   .replace('src="./app.js"','src="./shop.js"');

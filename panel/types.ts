@@ -1,11 +1,17 @@
-import type { BrowserContext, Page } from '@playwright/test';
+import type { BrowserContext, Page } from "@playwright/test";
 
-export const PERSONAS = ['blind', 'keyboard', 'tremor', 'low-vision', 'cognitive'] as const;
-export type PersonaId = typeof PERSONAS[number];
+export const PERSONAS = [
+  "blind",
+  "keyboard",
+  "tremor",
+  "low-vision",
+  "cognitive",
+] as const;
+export type PersonaId = (typeof PERSONAS)[number];
 export type SuccessPredicate =
-  | { kind: 'url'; includes: string }
-  | { kind: 'text'; includes: string }
-  | { kind: 'accessibility'; role?: string; name: string };
+  | { kind: "url"; includes: string }
+  | { kind: "text"; includes: string }
+  | { kind: "accessibility"; role?: string; name: string };
 export interface PanelTask {
   description: string;
   success: SuccessPredicate;
@@ -13,7 +19,10 @@ export interface PanelTask {
   allowMutations?: boolean;
 }
 /** Factory must create a fresh page in the supplied recording context. Runner owns cleanup. */
-export type PageFactory = (context: BrowserContext, persona: PersonaId) => Promise<Page>;
+export type PageFactory = (
+  context: BrowserContext,
+  persona: PersonaId,
+) => Promise<Page>;
 export interface PanelInjection {
   id: string;
   /** Runs after navigation, on every document, before the first observation. */
@@ -21,22 +30,32 @@ export interface PanelInjection {
 }
 export interface PanelConfig {
   model: string;
-  provider: 'ollama' | 'gemini' | 'heuristic';
+  provider: "ollama" | "gemini" | "heuristic";
   endpoint: string;
   cacheDir: string;
   jitterRadius: number;
   zoom: number;
   blurPx: number;
+  lowVisionMinContrast?: number;
+  stochasticRollouts?: number;
+  stochasticTimeBudgetMs?: number;
   maxSteps: number;
   maxTimeMs: number;
   maxTokens: number;
-  cognitive: { maxSteps: number; maxTimeMs: number; maxTokens: number; distractionCost: number };
+  cognitive: {
+    maxSteps: number;
+    maxTimeMs: number;
+    maxTokens: number;
+    distractionCost: number;
+  };
 }
 export interface RunPanelInput {
   url?: string;
   pageFactory?: PageFactory;
   task: PanelTask;
   seed?: number;
+  /** Stable target+variant+revision identity for seed deduplication across repeated Guardrail calls. */
+  sampleScope?: string;
   /** Baseline always runs; variant runs in fresh contexts with matching persona seeds. */
   variant?: PanelInjection;
   outputDir?: string;
@@ -53,8 +72,37 @@ export interface PersonaResult {
   tracePath: string;
   videoPath: string | null;
   screenshotPath: string | null;
-  planner: 'llm' | 'heuristic' | 'mixed';
+  planner: "llm" | "heuristic" | "mixed";
   error?: string;
+  entryUrl?: string;
+  /** Legacy completion is this representative attempt; consumers should use rates when present. */
+  rates?: PanelRates;
+}
+export interface PanelSample {
+  seed: number;
+  sampleId: string;
+  completion: boolean;
+  steps: number;
+  timeMs: number;
+  failureReason: string | null;
+  tracePath: string;
+  error?: string;
+}
+export interface PanelRates {
+  completed: number;
+  total: number;
+  scheduled: number;
+  excluded: number;
+  complete: boolean;
+  completionRate: number | null;
+  ci95: [number, number];
+  method: "wilson-95";
+  scope: string;
+  /** Hash(scope, task, effective policy config, rollout seed). Deduplicate by sampleId. */
+  samples: PanelSample[];
+  seeds: number[];
+  representativeSuccess?: PersonaResult;
+  representativeFailure?: PersonaResult;
 }
 export interface PanelRun {
   variant: string;
@@ -65,7 +113,7 @@ export interface PanelRun {
 }
 export interface PanelReport {
   schemaVersion: 1;
-  label: 'SIMULATED';
+  label: "SIMULATED";
   seed: number;
   task: PanelTask;
   startedAt: string;
@@ -75,10 +123,22 @@ export interface PanelReport {
   jsonPath: string;
 }
 export type PanelAction =
-  | { type: 'activate'; role: string; name: string }
-  | { type: 'key'; key: 'Tab' | 'Shift+Tab' | 'Enter' | 'Space' | 'ArrowDown' | 'ArrowUp' | 'ArrowLeft' | 'ArrowRight' | 'Escape' }
-  | { type: 'click'; x: number; y: number }
-  | { type: 'type'; text: string }
-  | { type: 'scroll'; direction: 'down' | 'up' }
-  | { type: 'wait' }
-  | { type: 'stop'; reason: string };
+  | { type: "activate"; role: string; name: string }
+  | {
+      type: "key";
+      key:
+        | "Tab"
+        | "Shift+Tab"
+        | "Enter"
+        | "Space"
+        | "ArrowDown"
+        | "ArrowUp"
+        | "ArrowLeft"
+        | "ArrowRight"
+        | "Escape";
+    }
+  | { type: "click"; x: number; y: number }
+  | { type: "type"; text: string }
+  | { type: "scroll"; direction: "down" | "up" }
+  | { type: "wait" }
+  | { type: "stop"; reason: string };

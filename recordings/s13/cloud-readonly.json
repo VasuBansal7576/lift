@@ -1,0 +1,13 @@
+{
+  "label": "SIMULATED",
+  "mode": "read-only",
+  "at": "2026-11-29T09:46:56.065Z",
+  "adminUrl": "https://api.flagsmith.com/api/v1",
+  "project": 56470,
+  "flags": 60,
+  "multivariateFlags": 53,
+  "experiments": 24,
+  "snapshotFlag": "checkout_a11y",
+  "variants": 2,
+  "experimentStatus": "No events or writes sent"
+}

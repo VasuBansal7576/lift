@@ -1,0 +1,25 @@
+{
+  "label": "SIMULATED",
+  "capturedAt": "2026-11-29T10:53:39.133Z",
+  "browser": "Fresh Playwright Chromium with separate off-camera login context; storage stays in memory",
+  "flag": "checkout_redesign_s13",
+  "featureId": 62,
+  "segment": 70,
+  "identity": "simulated-1",
+  "before": {
+    "label": "SIMULATED",
+    "source": "Flagsmith local SDK · fresh environment document",
+    "need": "none",
+    "variant": "B",
+    "enabled": true
+  },
+  "after": {
+    "label": "SIMULATED",
+    "source": "Flagsmith local SDK · fresh environment document",
+    "need": "keyboard",
+    "variant": "A",
+    "enabled": true
+  },
+  "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/fresh-playwright-final/page@937c1303194af7149f7b704f49593221.webm",
+  "readonly": true
+}

@@ -18,6 +18,8 @@
     .pill.running { background: #5c6370; }
     .tag { display: inline-block; margin-left: 0.35rem; background: #8a1f11; color: #fff; padding: 0.1rem 0.45rem; font-size: 0.72rem; letter-spacing: 0.02em; }
     details { margin: 1.5rem 0; background: #fff; padding: 0.6rem 0.8rem; }
+    #guardrail-scorecard { overflow-x: auto; }
+    .guardrail-breach { color: #8a1f11; border-left: 4px solid #8a1f11; padding-left: 12px; }
     details summary { cursor: pointer; }
     details ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
   </style>
@@ -39,6 +41,12 @@
   <h2>Personas</h2>
   <p id="personas-note" class="note"></p>
   <table id="persona-table"><thead><tr><th>Persona</th><th>Control</th><th>Treatment</th></tr></thead><tbody></tbody></table>
+  <section aria-labelledby="guardrail-title">
+    <h2 id="guardrail-title">Lift Guardrail · SIMULATED Panel</h2>
+    <p><a href="guardrail.html">Open the per-need scorecard and safety proposals</a></p>
+    <div id="guardrail-scorecard"></div>
+  </section>
+  <script type="module" src="guardrail.js"></script>
   <h2>Barriers shipped behind Flagsmith</h2>
   <ul id="barriers"></ul>
   <details id="history" hidden>

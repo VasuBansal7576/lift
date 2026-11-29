@@ -73,6 +73,10 @@
     "demo:scan": "node scripts/live/scan.mjs",
     "test:demo": "playwright test -c playwright.live.config.ts --workers=1",
     "demo:verify-live": "node scripts/live/verify-public.mjs",
+    "guardrail": "tsx guardrail/cli.ts",
+    "eval:guardrail": "tsx guardrail/eval.ts",
+    "guardrail:demo": "tsx guardrail/demo.ts",
+    "guardrail:proof": "tsx guardrail/proof.ts",
     "panel": "tsx panel/cli.ts",
     "eval:panel": "tsx panel/eval.ts"
   },

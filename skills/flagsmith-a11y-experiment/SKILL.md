@@ -1,6 +1,6 @@
 ---
 name: flagsmith-a11y-experiment
-description: Gate an accessibility change, run a Flagsmith experiment through the official CLI, roll out its winner after TTY approval, and clean up recorded stale flags. Use for a Flagsmith accessibility experiment or its rollout and cleanup.
+description: Gate an accessibility change, run a Flagsmith experiment through the official CLI, roll out its winner after TTY approval, and clean up recorded stale flags. Use for a Flagsmith accessibility experiment or its rollout and cleanup, audit an existing multivariate experiment for per-need regressions, or protect a need segment.
 license: MIT
 ---
 
@@ -17,6 +17,16 @@ Needs the Lift repo, Node 20+, `npm ci`, Playwright Chromium, a reachable Flagsm
 5. Confirm `stale-flag-deleted`. Cleanup matches recorded name and id, deletes by id, and keeps the winner. For a later explicit cleanup, review [cleanup.sh](scripts/cleanup.sh) as a dry-run before `--apply`.
 
 For an application's own URLs, use [scan.sh](scripts/scan.sh) and [axe-gate.sh](scripts/axe-gate.sh), then [references/workflow.md](references/workflow.md). A fixture gate never authorizes traffic on another application.
+
+## Existing experiment guardrail (SIMULATED Panel)
+
+1. Read-only: `npm run guardrail -- --selfhost --project ID --flag NAME --url URL --task TEXT --success-text TEXT --dashboard`. Omit `--selfhost` for Cloud; keys stay in the env file. Independent URL or accessibility success predicates are also supported; see `npm run guardrail -- --help`.
+2. Read the compact default JSON (`--verbose` only if needed; full report/proposals stay on disk): breach, per-need counts/intervals and proposal IDs. Missing forcing is an infrastructure error. “Not enough data” is valid. These are SIMULATED task attempts, never human conversions. Review local Panel videos before proposing a change.
+3. Review the exact proposal JSON and scope. Segment proposals route coarse `lift_need` traits to the best observed safety fallback; confident per-need winners remain separate from the overall winner. A hold moves an explicit variant to 0%.
+4. With the owner at a real TTY: `npm run guardrail -- --selfhost --apply FILE --approve HASH`; the owner types exactly `APPROVE HASH`. Every write, including small reweights, needs this phrase. Changed/expired proposals or stale flag state refuse. Never type approval on behalf of a real owner.
+5. Verify the native segment override and evaluation with the intended trait; rescan after each write. On partial failure, check the verified compensation or exact state-now/manual-undo summary before retrying. Optional `--report FILE --thompson` makes a bounded, dry-run allocation proposal only.
+
+[Guardrail adapter, statistics and limits](../../guardrail/README.md). Existing experiment scans do not authorize new traffic or change production automatically.
 
 ## Mutation boundaries
 

@@ -1,0 +1,4 @@
+{"at":"2026-11-29T09:58:05.824Z","id":"5366913c2ff3d7df0e3d","event":"compensation_started","detail":{"createdSegment":69}}
+{"at":"2026-11-29T09:58:07.303Z","id":"5366913c2ff3d7df0e3d","event":"owned_segment_removed","detail":{"segment":69}}
+{"at":"2026-11-29T09:58:07.511Z","id":"5366913c2ff3d7df0e3d","event":"description_restored"}
+{"at":"2026-11-29T09:58:07.910Z","id":"5366913c2ff3d7df0e3d","event":"compensated_verified","detail":{"fingerprint":"44467bc995a1594104042dae3d370290842ded1a95d5eca21f183ec51ba6f4a0"}}

@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "label": "SIMULATED",
+  "persona": "keyboard",
+  "variant": "before",
+  "seed": 1300,
+  "plannerSeed": 1300,
+  "recorded": true,
+  "task": {
+    "description": "Complete checkout",
+    "success": {
+      "kind": "text",
+      "includes": "Order confirmed"
+    },
+    "allowMutations": false
+  },
+  "config": {
+    "provider": "heuristic",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:4148",
+    "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+    "jitterRadius": 24,
+    "zoom": 4,
+    "blurPx": 0.5,
+    "maxSteps": 80,
+    "maxTimeMs": 90000,
+    "maxTokens": 48000,
+    "cognitive": {
+      "maxSteps": 9,
+      "maxTimeMs": 60000,
+      "maxTokens": 9000,
+      "distractionCost": 2
+    },
+    "lowVisionMinContrast": 4.5,
+    "stochasticRollouts": 20,
+    "stochasticTimeBudgetMs": 180000,
+    "maxStates": 40,
+    "maxCandidatesPerState": 12,
+    "plannerTimeoutMs": 8000
+  },
+  "result": {
+    "persona": "keyboard",
+    "variant": "before",
+    "completion": true,
+    "steps": 2,
+    "timeMs": 2618,
+    "failureReason": null,
+    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/keyboard/trace.json",
+    "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/keyboard/page@0f4ce08a345043e2c70a4d972fa3c1ec.webm",
+    "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/keyboard/final.png",
+    "planner": "heuristic",
+    "entryUrl": "http://127.0.0.1:4360/",
+    "exploration": {
+      "status": "success",
+      "states": 2,
+      "unexplored": 4,
+      "backtracks": 0
+    }
+  },
+  "trace": [
+    {
+      "phase": "state",
+      "state": "f406d708fde418ed3d56783e27665e372a8184702a605c342eaabaad8969209b",
+      "observedStates": 1,
+      "observation": {
+        "kind": "focus",
+        "items": [
+          {
+            "role": "RootWebArea",
+            "name": "Checkout redesign · SIMULATED Lift Guardrail demo",
+            "states": {
+              "focusable": true,
+              "focused": true
+            }
+          }
+        ]
+      },
+      "ranking": {
+        "source": "heuristic",
+        "reason": "Deterministic candidate ranking"
+      },
+      "candidates": [
+        {
+          "type": "key",
+          "key": "Tab"
+        },
+        {
+          "type": "key",
+          "key": "Shift+Tab"
+        }
+      ],
+      "unexplored": 2
+    },
+    {
+      "step": 1,
+      "atMs": 820,
+      "phase": "explore",
+      "observation": {
+        "kind": "focus",
+        "items": [
+          {
+            "role": "RootWebArea",
+            "name": "Checkout redesign · SIMULATED Lift Guardrail demo",
+            "states": {
+              "focusable": true,
+              "focused": true
+            }
+          }
+        ]
+      },
+      "action": {
+        "type": "key",
+        "key": "Tab"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://127.0.0.1:4360/",
+        "activeElement": {
+          "tag": "BUTTON",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "Complete checkout",
+          "tabIndex": 0
+        }
+      }
+    },
+    {
+      "phase": "state",
+      "state": "b92c0a30c6d29013b445ca01ed2bbb3366ec0db56d85c30ae3ba153b44c7077c",
+      "observedStates": 2,
+      "observation": {
+        "kind": "focus",
+        "items": [
+          {
+            "role": "button",
+            "name": "Complete checkout",
+            "states": {
+              "focusable": true,
+              "focused": true
+            }
+          }
+        ]
+      },
+      "ranking": {
+        "source": "heuristic",
+        "reason": "Deterministic candidate ranking"
+      },
+      "candidates": [
+        {
+          "type": "key",
+          "key": "Enter"
+        },
+        {
+          "type": "key",
+          "key": "Space"
+        },
+        {
+          "type": "key",
+          "key": "Tab"
+        },
+        {
+          "type": "key",
+          "key": "Shift+Tab"
+        }
+      ],
+      "unexplored": 5
+    },
+    {
+      "step": 2,
+      "atMs": 1035,
+      "phase": "explore",
+      "observation": {
+        "kind": "focus",
+        "items": [
+          {
+            "role": "button",
+            "name": "Complete checkout",
+            "states": {
+              "focusable": true,
+              "focused": true
+            }
+          }
+        ]
+      },
+      "action": {
+        "type": "key",
+        "key": "Enter"
+      },
+      "tokens": 0,
+      "auditAfter": {
+        "url": "http://127.0.0.1:4360/",
+        "activeElement": {
+          "tag": "BODY",
+          "id": "",
+          "role": null,
+          "ariaLabel": null,
+          "text": "FIELD & FORMConsidered essentials.\n    \n    \n      SIMULATED checkout redesign · No payments, customer data, or real\n      conversions\n    \n    SIMULATED · Flag",
+          "tabIndex": -1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "score": -15.488194208499994,
+  "metrics": {
+    "requested": 4,
+    "completed": 4,
+    "failures": 0,
+    "eligible": 7,
+    "hits": 1,
+    "hitRate": 0.14285714285714285,
+    "gatedHits": 1,
+    "crossOriginHits": 1,
+    "cacheOnMedianSeconds": 23.655560416999986,
+    "cacheOffMedianSeconds": 23.782446749999995,
+    "medianPairedSpeedup": 1.0355218328919862,
+    "libraryUnchanged": true,
+    "libraryDigest": "993409a26bd2e407a97244f50118c9a1970375ce41c5b5c1e53463232173ab0d",
+    "order": "alternating cache-off/on and cache-on/off by declared target index"
+  },
+  "rows": [
+    {
+      "url": "https://www.lua.org/",
+      "arm": "cache-off",
+      "startLoad": 6.12255859375,
+      "endLoad": 5.46142578125,
+      "measurementContended": false,
+      "totalMs": 14060.602084,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 14050.1305,
+        "stagesMs": {
+          "navigation": 4781.670042000002,
+          "axe": 1746.2530439999973,
+          "heuristics_dom": 32.49633299999914,
+          "heuristics_hover": 5.712750000000597,
+          "task_probes": 2209.8583340000005,
+          "spec_building": 2.29254199999923,
+          "gate_rescan": 810.7813750000005
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "patches": 1,
+      "before": 5,
+      "after": 4,
+      "qualityScore": 24.42,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.lua.org/",
+      "arm": "cache-on",
+      "startLoad": 5.46142578125,
+      "endLoad": 4.85498046875,
+      "measurementContended": false,
+      "totalMs": 11383.032208,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 11378.328042,
+        "stagesMs": {
+          "navigation": 4189.838,
+          "axe": 1536.1609579999968,
+          "heuristics_dom": 29.645040999999765,
+          "heuristics_hover": 16.442957999999635,
+          "task_probes": 2131.825708999997,
+          "spec_building": 1.5799999999981083,
+          "gate_rescan": 980.169167
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "fingerprints": {
+        "algorithm": "semantic-structure-v2",
+        "eligible": 1,
+        "hits": 0,
+        "crossOriginHits": 0,
+        "signatures": [],
+        "lookupMs": 0.11895899999944959,
+        "libraryDigest": "9a9dcf15c368e594feb5a6c7b455b8d544f26bc22051f78efdee3c830a9ca43e",
+        "gatedHits": 0,
+        "learnedEntries": 0
+      },
+      "patches": 1,
+      "before": 5,
+      "after": 4,
+      "qualityScore": 24.43,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.haskell.org/",
+      "arm": "cache-on",
+      "startLoad": 4.85498046875,
+      "endLoad": 3.97021484375,
+      "measurementContended": false,
+      "totalMs": 33398.623792,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 33355.862042,
+        "stagesMs": {
+          "navigation": 11987.0435,
+          "axe": 10138.380541000006,
+          "heuristics_dom": 792.0524590000059,
+          "heuristics_hover": 3308.945999999989,
+          "task_probes": 2298.08425,
+          "gate_rescan": 2699.3039169999975
+        },
+        "calls": {
+          "navigation": 4,
+          "axe": 10,
+          "heuristics_dom": 5,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required"
+        ],
+        "status": "unstable"
+      },
+      "patches": 0,
+      "before": 38,
+      "after": 38,
+      "qualityScore": 0,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.haskell.org/",
+      "arm": "cache-off",
+      "startLoad": 3.97021484375,
+      "endLoad": 4.17138671875,
+      "measurementContended": false,
+      "totalMs": 34564.287333,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 34546.72875,
+        "stagesMs": {
+          "navigation": 10874.018291999993,
+          "axe": 12174.656168000001,
+          "heuristics_dom": 1023.2586659999797,
+          "heuristics_hover": 3349.590750000003,
+          "task_probes": 2285.6652909999975,
+          "gate_rescan": 3288.6617079999996
+        },
+        "calls": {
+          "navigation": 4,
+          "axe": 10,
+          "heuristics_dom": 5,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required"
+        ],
+        "status": "unstable"
+      },
+      "patches": 0,
+      "before": 38,
+      "after": 38,
+      "qualityScore": 0,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.erlang.org/",
+      "arm": "cache-off",
+      "startLoad": 4.17138671875,
+      "endLoad": 4.2900390625,
+      "measurementContended": false,
+      "totalMs": 21131.868042000002,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 21122.777000000002,
+        "stagesMs": {
+          "navigation": 5296.283916999979,
+          "axe": 5744.708042000013,
+          "heuristics_dom": 497.70454099999915,
+          "heuristics_hover": 758.6414999999979,
+          "task_probes": 2406.0201249999955,
+          "spec_building": 18.199749999999767,
+          "gate_rescan": 1705.757500000007
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "patches": 0,
+      "before": 3,
+      "after": 3,
+      "qualityScore": 10,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.erlang.org/",
+      "arm": "cache-on",
+      "startLoad": 4.2900390625,
+      "endLoad": 5.92041015625,
+      "measurementContended": false,
+      "totalMs": 20394.758208999992,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 20381.249374999985,
+        "stagesMs": {
+          "navigation": 5240.152583000003,
+          "axe": 6705.5954569999885,
+          "heuristics_dom": 802.1416670000181,
+          "heuristics_hover": 832.3216670000111,
+          "task_probes": 2770.020542000013,
+          "spec_building": 6.46012500001234,
+          "gate_rescan": 2543.4294170000067
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "fingerprints": {
+        "algorithm": "semantic-structure-v2",
+        "eligible": 0,
+        "hits": 0,
+        "crossOriginHits": 0,
+        "signatures": [],
+        "lookupMs": 0.268833000009181,
+        "libraryDigest": "9a9dcf15c368e594feb5a6c7b455b8d544f26bc22051f78efdee3c830a9ca43e",
+        "gatedHits": 0,
+        "learnedEntries": 0
+      },
+      "patches": 0,
+      "before": 3,
+      "after": 3,
+      "qualityScore": 10,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://ocaml.org/",
+      "arm": "cache-on",
+      "startLoad": 5.92041015625,
+      "endLoad": 5.61279296875,
+      "measurementContended": false,
+      "totalMs": 26916.36262499998,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 26897.61262499998,
+        "stagesMs": {
+          "navigation": 9802.010498999996,
+          "axe": 9064.192166000052,
+          "heuristics_dom": 754.833626000036,
+          "heuristics_hover": 63.13558400000329,
+          "task_probes": 2568.7297070000204,
+          "spec_building": 6.84312500001397,
+          "gate_rescan": 2945.040874999977
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "fingerprints": {
+        "algorithm": "semantic-structure-v2",
+        "eligible": 6,
+        "hits": 1,
+        "crossOriginHits": 1,
+        "signatures": [
+          "a0ee2a8b8c39c0360c3949c3ade8a450e76247bd8a717e8908fa72ac7db83bf0"
+        ],
+        "lookupMs": 1.3781659999804106,
+        "libraryDigest": "9a9dcf15c368e594feb5a6c7b455b8d544f26bc22051f78efdee3c830a9ca43e",
+        "gatedHits": 1,
+        "learnedEntries": 0
+      },
+      "patches": 7,
+      "before": 7,
+      "after": 1,
+      "qualityScore": 95.71,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://ocaml.org/",
+      "arm": "cache-off",
+      "startLoad": 5.61279296875,
+      "endLoad": 5.32958984375,
+      "measurementContended": false,
+      "totalMs": 26433.02545799999,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 26418.999667000026,
+        "stagesMs": {
+          "navigation": 9442.601956999948,
+          "axe": 9445.807500999974,
+          "heuristics_dom": 792.027873999963,
+          "heuristics_hover": 62.35954100001254,
+          "task_probes": 2372.5307499999763,
+          "spec_building": 8.392208999983268,
+          "gate_rescan": 3130.763791000005
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "patches": 7,
+      "before": 7,
+      "after": 1,
+      "qualityScore": 95.71,
+      "llmCalls": 0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "filesChecked": 124,
+  "valuesChecked": 17,
+  "scope": "All PR files versus origin/main; exact sensitive central-env literals at least12bytes; values never retained",
+  "flaggedFiles": []
+}

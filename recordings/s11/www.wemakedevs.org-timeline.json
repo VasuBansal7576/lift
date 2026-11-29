@@ -1,0 +1,95 @@
+{
+  "target": "https://www.wemakedevs.org/",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "status": "passed"
+  },
+  "timing": {
+    "scope": "request",
+    "totalMs": 43369.04275,
+    "stagesMs": {
+      "navigation": 4555.889792000002,
+      "axe": 15686.047667000006,
+      "heuristics_dom": 2020.1487510000043,
+      "heuristics_hover": 6891.748749999999,
+      "task_probes": 1383.088874999994,
+      "spec_building": 2.995875000000524,
+      "gate_rescan": 5307.3632499999985,
+      "audio": 8259.008917,
+      "browser_setup": 65.80495799999994,
+      "report": 6.717458999999508
+    },
+    "calls": {
+      "navigation": 3,
+      "axe": 8,
+      "heuristics_dom": 4,
+      "heuristics_hover": 2,
+      "task_probes": 2,
+      "spec_building": 1,
+      "gate_rescan": 1,
+      "audio": 2,
+      "browser_setup": 1,
+      "report": 1
+    },
+    "auditMs": 43285.174
+  },
+  "events": [
+    {
+      "atSeconds": 0.11401900000000001,
+      "event": "URL entry visible"
+    },
+    {
+      "atSeconds": 1.0648564580000002,
+      "event": "Scan submitted"
+    },
+    {
+      "atSeconds": 44.594587667,
+      "event": "Full gate result and report ready"
+    },
+    {
+      "atSeconds": 44.880098417,
+      "event": "Before audio playing"
+    },
+    {
+      "atSeconds": 61.743896708,
+      "event": "Before audio ended"
+    },
+    {
+      "atSeconds": 61.772952542,
+      "event": "Original and candidate screenshots visible"
+    },
+    {
+      "atSeconds": 64.042305333,
+      "event": "After audio playing"
+    },
+    {
+      "atSeconds": 80.955886542,
+      "event": "After audio ended"
+    }
+  ],
+  "serverProgress": [
+    {
+      "stage": "barriers",
+      "elapsedMs": 6543.548542,
+      "findings": 27,
+      "axeFindings": 2,
+      "heuristicSuggestions": 25
+    },
+    {
+      "stage": "candidate",
+      "elapsedMs": 17870.803709,
+      "findings": 0
+    },
+    {
+      "stage": "gate",
+      "elapsedMs": 34984.524166999996,
+      "gate": "passed"
+    }
+  ],
+  "runDirectory": "/Users/vasu/Desktop/lift-ops/proofs/s11/instant-runs/177b45ac28a9fa4f",
+  "beforeFindings": 2,
+  "afterFindings": 2,
+  "patches": 0,
+  "scannedAt": "2026-11-29T11:03:48.462Z"
+}

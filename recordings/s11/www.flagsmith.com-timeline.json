@@ -1,0 +1,95 @@
+{
+  "target": "https://www.flagsmith.com/",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "status": "passed"
+  },
+  "timing": {
+    "scope": "request",
+    "totalMs": 25110.935125,
+    "stagesMs": {
+      "navigation": 6136.977334000001,
+      "axe": 7060.783168999995,
+      "heuristics_dom": 356.9603759999991,
+      "heuristics_hover": 715.7039579999982,
+      "task_probes": 2119.408625,
+      "spec_building": 3.9729999999999563,
+      "gate_rescan": 2303.1035420000007,
+      "audio": 5145.435167,
+      "browser_setup": 61.51633300000003,
+      "report": 13.661334000000352
+    },
+    "calls": {
+      "navigation": 3,
+      "axe": 8,
+      "heuristics_dom": 4,
+      "heuristics_hover": 2,
+      "task_probes": 2,
+      "spec_building": 1,
+      "gate_rescan": 1,
+      "audio": 2,
+      "browser_setup": 1,
+      "report": 1
+    },
+    "auditMs": 25025.727375
+  },
+  "events": [
+    {
+      "atSeconds": 0.11961729200000001,
+      "event": "URL entry visible"
+    },
+    {
+      "atSeconds": 1.085562542,
+      "event": "Scan submitted"
+    },
+    {
+      "atSeconds": 26.521174917,
+      "event": "Full gate result and report ready"
+    },
+    {
+      "atSeconds": 26.761653083000002,
+      "event": "Before audio playing"
+    },
+    {
+      "atSeconds": 41.55519749999999,
+      "event": "Before audio ended"
+    },
+    {
+      "atSeconds": 41.587395083,
+      "event": "Original and candidate screenshots visible"
+    },
+    {
+      "atSeconds": 43.79110708299999,
+      "event": "After audio playing"
+    },
+    {
+      "atSeconds": 58.807171917,
+      "event": "After audio ended"
+    }
+  ],
+  "serverProgress": [
+    {
+      "stage": "barriers",
+      "elapsedMs": 5674.515542,
+      "findings": 107,
+      "axeFindings": 32,
+      "heuristicSuggestions": 75
+    },
+    {
+      "stage": "candidate",
+      "elapsedMs": 11373.369999999999,
+      "findings": 26
+    },
+    {
+      "stage": "gate",
+      "elapsedMs": 19882.672542,
+      "gate": "passed"
+    }
+  ],
+  "runDirectory": "/Users/vasu/Desktop/lift-ops/proofs/s11/instant-runs/3a6aaee4564892b6",
+  "beforeFindings": 32,
+  "afterFindings": 6,
+  "patches": 26,
+  "scannedAt": "2026-11-29T11:00:33.473Z"
+}

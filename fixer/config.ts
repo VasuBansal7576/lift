@@ -15,6 +15,7 @@ export function loadConfig(path?: string): FixerConfig {
   const c = {
     ...defaults,
     ...custom,
+    fingerprints: { ...defaults.fingerprints, ...custom.fingerprints },
     rules: { ...defaults.rules, ...custom.rules },
     gemini: { ...defaults.gemini, ...custom.gemini },
     vision: {
@@ -32,6 +33,13 @@ export function loadConfig(path?: string): FixerConfig {
       ...custom.languageDetection,
     },
   } as FixerConfig;
+  if (
+    typeof c.fingerprints.enabled !== "boolean" ||
+    typeof c.fingerprints.learn !== "boolean" ||
+    typeof c.fingerprints.path !== "string" ||
+    !c.fingerprints.path.trim()
+  )
+    throw new Error("Invalid fingerprint config");
   const bounds: Record<string, [number, number]> = {
     keyboardRepairLimit: [0, 10],
     baselineSamples: [2, 4],
@@ -55,8 +63,16 @@ export function loadConfig(path?: string): FixerConfig {
   };
   for (const [k, [lo, hi]] of Object.entries(bounds)) {
     const v = c[k as keyof FixerConfig];
-    if (typeof v !== "number" || !Number.isFinite(v) || v < lo || v > hi ||
-      (["keyboardRepairLimit", "baselineSamples", "stabilityAttempts"].includes(k) && !Number.isInteger(v)))
+    if (
+      typeof v !== "number" ||
+      !Number.isFinite(v) ||
+      v < lo ||
+      v > hi ||
+      (["keyboardRepairLimit", "baselineSamples", "stabilityAttempts"].includes(
+        k,
+      ) &&
+        !Number.isInteger(v))
+    )
       throw new Error(`Invalid config ${k}: expected ${lo}..${hi}`);
   }
   for (const [k, v] of Object.entries(c.rules))
@@ -70,7 +86,9 @@ export function loadConfig(path?: string): FixerConfig {
     !["gemini", "local", "rules", "needs_description"].every((p) =>
       providers.includes(p as (typeof providers)[number]),
     ) ||
-    !Number.isInteger(c.vision.maxImages) || c.vision.maxImages < 0 || c.vision.maxImages > 32 ||
+    !Number.isInteger(c.vision.maxImages) ||
+    c.vision.maxImages < 0 ||
+    c.vision.maxImages > 32 ||
     c.vision.maxAltChars < 20 ||
     c.vision.maxAltChars > 125 ||
     c.vision.minSpecificWords < 1 ||

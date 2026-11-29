@@ -194,3 +194,11 @@ These are fixture measurements, not results about disabled users. The audio is g
 
 Reproduce the public artifact: `npm ci && npm run demo:build && npm run demo:audio && npm run demo:scan && npm run test:demo` (Chromium and `espeak-ng` required for the build-time gate/audio job). The local one-command launcher uses the committed narration and does not require Chromium or speech tools. Full proof: [S14 evidence](recordings/s14/README.md).
 <!-- S14 DEMO DETAILS END -->
+
+## Instant public-URL review (S11)
+
+Run `npm run instant` and open the printed local URL. Scans stream automated findings separately from heuristic review suggestions, then show the full safety-gate verdict. On macOS, **Hear your page** plays synthetic speech from Chromium's real accessibility tree, with downloadable audio/transcripts and an amplitude waveform. It is not a real screen reader or compliance certification. `npm run instant -- --controls` connects the existing guarded Flagsmith Approve/Undo controls; a plain local preview configures no traffic.
+
+CLI: `npm run lift -- scan https://example.com --hear --out artifacts/review` (`--record` adds audit footage). The optional structural template library defaults off (learning also off); enable it explicitly to evaluate reuse. The same gate still runs on every newly bound template. `fixer/config.json` contains timing/model/library tunables; `npm run --silent eval:s11 -- --config <file> --targets <file>` emits the JSON score. See [measured speed evidence](docs/evidence/s11-speed.md), [frozen library evaluation](docs/evidence/s11-fingerprints.md) and [native delivery proof](docs/evidence/s11-native.md).
+
+`npm run lift -- native <result.json> --out artifacts/native` prepares and separately gates an HTMLRewriter bundle for supported declarative repairs, including JavaScript-disabled checks. `lift edge` uses a successful attached native bundle locally. Unsupported or changed input fails open; guard-dependent/dynamic CSS stays on the ordinary client route. Native warm-delivery timings are distinct from a new URL's scan and gate.

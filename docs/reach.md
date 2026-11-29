@@ -51,3 +51,9 @@ nice -n 15 npm run eval:reach -- --config fixer/reach/config.json --targets urls
 ```
 
 One JSON score object: mean bounded English Flesch improvement minus 100 per failed URL. Tunables live in `fixer/reach/config.json`: model, selection budgets, languages, generation cap, threads, cache and Whisper model. `semanticAccuracy` stays explicitly unmeasured. Do not hill-climb readability as a substitute for preserving meaning or testing held-out sites. Cache reuse avoids quota/model churn; changing model/prompt/options changes the cache key. Tests: `nice -n 15 npm run test:unit -- --maxWorkers=2`; all browser flows serial, one recording at a time.
+
+## H3: Hindi meaning gate (automated, measured, still OFF)
+
+`fixer/reach/hindi-gate.ts` checks every AI-simplified Hindi output against its English source with deterministic checks (numbers, dates, currency, negations, named entities, instruction verbs, broken or truncated output). `fixer/reach/hindi-pipeline.ts` adds a blind back-translation, an LLM judge (1–5), and an independent audit that measures leaks. Models come from `fixer/reach/hindi.config.json` (free Gemini/Gemma ids, disk-cached under the ops folder; 429/503 fall through to the next model). Run `npm run eval:h3 -- --targets <passages.json>`.
+
+Result on 16 of 35 public Indian passages (2026-11-29): 6 passed, 5 were unevaluated because the free quota ran out, and the rest failed. The 90% bar is unreachable even if every remaining passage passed. Hindi therefore stays OFF and is not wired into the reach runtime. Known limits: the judge scored every row 5, including rows the gate rejected, so it is not a reliable check on its own; the verb list over-triggers on descriptive words; no bilingual reviewer has verified any output. See `proofs/h3/PROOF.md` in the ops folder.

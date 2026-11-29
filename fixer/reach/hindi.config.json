@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "roles": {
+    "simplify": { "models": ["gemma-4-26b-a4b-it", "gemma-4-31b-it", "gemini-3.1-flash-lite"] },
+    "backTranslate": { "models": ["gemini-2.5-flash-lite", "gemini-3.1-flash-lite"] },
+    "judge": { "models": ["gemini-3.1-flash-lite", "gemma-4-31b-it"] },
+    "audit": { "models": ["gemma-4-31b-it", "gemma-4-26b-a4b-it"] }
+  },
+  "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/h3",
+  "timeoutMs": 120000,
+  "maxOutputTokens": 4000,
+  "minJudgeScore": 4
+}

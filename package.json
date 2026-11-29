@@ -59,7 +59,8 @@
     "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2",
     "passport:build": "node passport/build.mjs",
     "eval:s5": "tsx fixer/cli.ts agent-ready",
-    "s5:proof": "tsx scripts/s5/proof.ts"
+    "s5:proof": "tsx scripts/s5/proof.ts",
+    "eval:h3": "tsx scripts/h3-hindi-eval.ts"
   },
   "engines": {
     "node": ">=20"

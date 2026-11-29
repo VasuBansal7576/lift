@@ -658,3 +658,19 @@ it("cognitive token preflight uses the bounded prompt rather than untransmitted 
   expect(JSON.stringify(observation).length / 4).toBeGreaterThan(9000);
   expect(estimate).toBeLessThan(1000);
 });
+
+it("optional fitness retains statistical selection unless every eligible candidate is measured", async () => {
+  const { completePanelFitness } = await import("../../panel/fitness.ts");
+  const fitness = [
+    {
+      label: "SIMULATED" as const,
+      specId: "a",
+      score: 1,
+      perPersona: { blind: 1 },
+      reportPath: "a.json",
+    },
+  ];
+  expect(completePanelFitness([{ id: "a" }, { id: "b" }], fitness)).toBe(false);
+  expect(completePanelFitness([{ id: "a" }], fitness)).toBe(true);
+  expect(completePanelFitness([], fitness)).toBe(false);
+});

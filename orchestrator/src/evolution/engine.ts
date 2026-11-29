@@ -1,4 +1,4 @@
-import { measurePanelFitness, panelParents } from "../../../panel/fitness.ts";
+import { measurePanelFitness, panelParents, PanelFitnessUnavailableError, completePanelFitness } from "../../../panel/fitness.ts";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -362,11 +362,16 @@ export async function runEvolution(
         record.panelFitness = [];
         for (const candidate of passed) {
           log.emit("conductor", "info", `SIMULATED Persona Panel fitness: ${candidate.spec.id}; no conversion events emitted`);
-          record.panelFitness.push(await measurePanelFitness({
-            url: target.url, task: c.panelFitness.task, spec: candidate.spec,
-            seed: c.seed, outputDir: resolve(dataDir(), "panel", `g${generation}`, candidate.spec.id),
-            config: c.panelFitness.config,
-          }));
+          try {
+            record.panelFitness.push(await measurePanelFitness({
+              url: target.url, task: c.panelFitness.task, spec: candidate.spec,
+              seed: c.seed, outputDir: resolve(dataDir(), "panel", `g${generation}`, candidate.spec.id),
+              config: c.panelFitness.config,
+            }));
+          } catch (error) {
+            if (!(error instanceof PanelFitnessUnavailableError)) throw error;
+            log.emit("conductor", "info", `SIMULATED panel not yet measurable: ${candidate.spec.id}; statistical selection retained`);
+          }
         }
       }
       writePassedSpecs(passed, champion);
@@ -423,8 +428,9 @@ export async function runEvolution(
         passed.map((p) => p.spec),
         champion,
       );
-      if (record.panelFitness?.length) {
-        selection.parents = panelParents(selection.parents, passed.map(p => p.spec).filter(p => !selection.killed.includes(p.id)), record.panelFitness);
+      const panelEligible = passed.map(p => p.spec).filter(p => !selection.killed.includes(p.id));
+      if (record.panelFitness && completePanelFitness(panelEligible, record.panelFitness)) {
+        selection.parents = panelParents(selection.parents, panelEligible, record.panelFitness);
         log.emit("conductor", "info", "SIMULATED panel completion used for mutation-parent fitness only; Flagsmith statistical winner unchanged");
       }
       record.recommendation = selection.recommendation;

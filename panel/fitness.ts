@@ -15,6 +15,7 @@ export interface PanelFitnessResult {
   perPersona: Record<string, number>;
   reportPath: string;
 }
+export class PanelFitnessUnavailableError extends Error {}
 /** Call only on axe-gated specs. No Flagsmith writes or real conversion events. */
 export async function measurePanelFitness(input: {
   url: string;
@@ -46,7 +47,7 @@ export async function measurePanelFitness(input: {
   });
   const measured = report.after!;
   if (measured.results.some(unmeasurable))
-    throw new Error(
+    throw new PanelFitnessUnavailableError(
       "SIMULATED panel fitness unavailable: incomplete measurement or search budget unknown; no barrier score inferred",
     );
   return {
@@ -79,4 +80,15 @@ export function panelParents<T extends { id: string }>(
   ]
     .sort((a, b) => (scores.get(b.id) ?? -1) - (scores.get(a.id) ?? -1))
     .slice(0, count);
+}
+
+/** Unknown measurements must not penalize one candidate relative to another. */
+export function completePanelFitness(
+  candidates: { id: string }[],
+  fitness: PanelFitnessResult[],
+): boolean {
+  return (
+    candidates.length > 0 &&
+    candidates.every((c) => fitness.some((f) => f.specId === c.id))
+  );
 }

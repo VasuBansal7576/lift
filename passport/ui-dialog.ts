@@ -75,6 +75,7 @@ export function openDialog(doc: Document, options: DialogOptions): DialogShell |
   const restoreTo = doc.activeElement as HTMLElement | null;
   const host = doc.createElement("div");
   host.id = options.id;
+  host.lang = "en"; // Fixed diagnostic chrome; generated native content must declare its own language.
   host.setAttribute("data-lift-passport-ui", "");
   const root = host.attachShadow({ mode: "open" });
   adopt(root, DIALOG_CSS);

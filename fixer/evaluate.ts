@@ -3,7 +3,7 @@ import {
   readLibrary,
   writeLibrary,
 } from "./fingerprints.ts";
-import { renderTreeAudio, captureReading } from "./hear.ts";
+import { renderTreeAudioPair, captureReading } from "./hear.ts";
 import { profile, timed } from "./profile.ts";
 import {
   chromium,
@@ -23,7 +23,7 @@ import {
   navigateHtml,
   stableAxe,
   sameAxe,
-  findingKey,
+  newAxeFindings,
   controlledVisualDiff,
   nodeInventory,
   newFindingOnNewNode,
@@ -54,15 +54,9 @@ export function barrierCounts(findings: Finding[]) {
   return a;
 }
 export function newViolations(before: Finding[], after: Finding[]): number {
-  const keys = new Set(
-    before
-      .filter((f) => f.source === "axe")
-      .map((f) => `${f.rule}|${f.selector}`),
-  );
-  return after.filter(
-    (f) => f.source === "axe" && !keys.has(`${f.rule}|${f.selector}`),
-  ).length;
+  return newAxeFindings(before, after).length;
 }
+
 export function visualDiff(
   a: Buffer,
   b: Buffer,
@@ -232,7 +226,10 @@ async function evaluateUrlImpl(
     for (let i = 1; i < c.baselineSamples; i++) {
       await timed("navigation", () => navigateHtml(page, url, c));
       const stable = await stableAxe(page, c);
-      axeStable = axeStable && stable.stable;
+      axeStable =
+        axeStable &&
+        stable.stable &&
+        sameAxe(freshBefore.findings, stable.snapshot.findings);
       freshBefore = stable.snapshot;
       baselines.push(
         await page.screenshot({
@@ -241,8 +238,8 @@ async function evaluateUrlImpl(
         }),
       );
     }
-    // Repeated-load changes get one further untreated sample; a moving axe target is
-    // not evidence of a patch regression, but cannot approve traffic either.
+    // Retain the additional untreated sample for diagnosis. Any observed change
+    // stays latched as unstable, even if later untreated loads converge.
     if (!sameAxe(response.findings, freshBefore.findings)) {
       const previous = freshBefore;
       await timed("navigation", () => navigateHtml(page, url, c));
@@ -341,6 +338,7 @@ async function evaluateUrlImpl(
       finalControl.stable &&
       sameAxe(freshBefore.findings, finalControl.snapshot.findings);
     freshBefore = finalControl.snapshot;
+    const untreatedAxeStable = axeStable;
     baselines.push(
       await page.screenshot({
         path: join(output, "fresh-baseline.png"),
@@ -397,9 +395,9 @@ async function evaluateUrlImpl(
       join(output, "visual-diff.png"),
     );
     const change = visual.change;
-    const baselineKeys = new Set(freshBefore.findings.map(findingKey));
-    const newFindings = afterResponse.findings.filter(
-      (f) => f.source === "axe" && !baselineKeys.has(findingKey(f)),
+    const newFindings = newAxeFindings(
+      freshBefore.findings,
+      afterResponse.findings,
     );
     const dynamicNodes = await newFindingOnNewNode(page, newFindings);
     const unstable =
@@ -431,6 +429,10 @@ async function evaluateUrlImpl(
     if (newCount) reasons.push(`${newCount} new axe node/rule violations`);
     if (change > c.maxVisualChange)
       reasons.push("Screenshot change exceeds configured visual gate");
+    if (unstable && newFindings.length)
+      reasons.push(
+        `${newFindings.length} additional axe node/rule findings observed; causality not attributed on unstable page`,
+      );
     if (unstable)
       reasons.push(
         "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required",
@@ -519,6 +521,8 @@ async function evaluateUrlImpl(
         maskedPixels: visual.maskedPixels,
         samples: baselines.length,
         axeStable,
+        untreatedAxeStable,
+        observedNewAxeFindings: newFindings.length,
       },
       score,
       artifacts,
@@ -558,20 +562,9 @@ async function evaluateUrlImpl(
         : undefined;
       result.before.reading = beforeReading;
       if (afterReading) result.after.reading = afterReading;
-      const beforeClip = await timed("audio", () =>
-        renderTreeAudio(beforeReading, output, "before"),
+      result.hear = await timed("audio", () =>
+        renderTreeAudioPair(beforeReading, afterReading, output),
       );
-      const afterClip = result.gate.passed
-        ? await timed("audio", () =>
-            renderTreeAudio(afterReading!, output, "after"),
-          )
-        : undefined;
-      result.hear = {
-        label:
-          "Synthetic screen-reader reading of this page's accessibility tree",
-        before: beforeClip,
-        after: afterClip,
-      };
     }
     // CPU estimate is deliberately a lower-bound model (patch work happens in-browser), NOT measured Worker CPU.
     result.metrics.worker_cpu_ms_est =

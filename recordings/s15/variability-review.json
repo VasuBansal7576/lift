@@ -1,0 +1,484 @@
+{
+  "scope": "Explicitly synthetic Chromium fault-injection tests. Actual axe scans, DOM identities and production evaluate gate. Fault candidate removes an accessible name downstream of runtime guards; no claim runtime permits it. Timer is independently tested untreated. No publisher sites or visitor traffic changed.",
+  "baselineHead": "9e1c70ff7f4bb2ce7d357e3dbfe210fdf9177ea6",
+  "sourceFiles": {
+    "fixer/stability.ts": "9b5b238b595945703b844f55dd21ba694fb7edca5eafce318948a9ffaf3cddf1",
+    "fixer/evaluate.ts": "f02e09a41de6983ab6ae3c47065c9264db57287fd033aed342603a78e6b2aff3",
+    "fixer/types.ts": "205479503f44319f6fec87750cc9c700e5bae5dbbb280606bd0e38da20589075",
+    "tests/unit/fixer-variability.test.ts": "6eb02ffa6deae46884056e287f50966fa9d8582c070e676e6db676652ca893c4"
+  },
+  "before": {
+    "at": "2026-11-29T13:41:08.452Z",
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 1,
+    "candidatePatchCount": 1,
+    "score": -1900,
+    "attributedNewViolations": 0,
+    "observedNameLoss": false,
+    "afterCommandNameFindings": 20,
+    "stability": {
+      "baselineDrift": 0,
+      "maskedPixels": 0,
+      "samples": 4,
+      "axeStable": true
+    }
+  },
+  "after": {
+    "converged-untreated": {
+      "at": "2026-11-29T13:43:04.424Z",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required"
+        ],
+        "status": "unstable"
+      },
+      "patches": 0,
+      "candidatePatchCount": 0,
+      "score": 0,
+      "attributedNewViolations": 0,
+      "observedNameLoss": false,
+      "afterCommandNameFindings": 20,
+      "stability": {
+        "baselineDrift": 0,
+        "maskedPixels": 0,
+        "samples": 4,
+        "axeStable": false,
+        "untreatedAxeStable": false,
+        "observedNewAxeFindings": 0
+      }
+    },
+    "name-loss-with-timer": {
+      "at": "2026-11-29T13:43:07.851Z",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "20 additional axe node/rule findings observed; causality not attributed on unstable page",
+          "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required"
+        ],
+        "status": "unstable"
+      },
+      "patches": 0,
+      "candidatePatchCount": 1,
+      "score": 0,
+      "attributedNewViolations": 0,
+      "observedNameLoss": true,
+      "afterCommandNameFindings": 21,
+      "stability": {
+        "baselineDrift": 0,
+        "maskedPixels": 0,
+        "samples": 3,
+        "axeStable": true,
+        "untreatedAxeStable": true,
+        "observedNewAxeFindings": 20
+      }
+    },
+    "name-loss-stable": {
+      "at": "2026-11-29T13:43:11.687Z",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "1 new axe node/rule violations"
+        ],
+        "status": "blocked"
+      },
+      "patches": 0,
+      "candidatePatchCount": 1,
+      "score": -112,
+      "attributedNewViolations": 1,
+      "observedNameLoss": true,
+      "afterCommandNameFindings": 2,
+      "stability": {
+        "baselineDrift": 0,
+        "maskedPixels": 0,
+        "samples": 3,
+        "axeStable": true,
+        "untreatedAxeStable": true,
+        "observedNewAxeFindings": 1
+      }
+    }
+  },
+  "publicRecheck": {
+    "scope": "Separate retained public production replay, same source responses for main ba96bb7 and the follow-up. Models/OCR disabled equally; other production gates active. Source failures retained.",
+    "at": "2026-11-29T13:49:27.594Z",
+    "baselineRef": "ba96bb7",
+    "sourceDigest": "2c72ddfe9948544c5350311823e180114ec3545d3de746801e459308031872b9",
+    "summary": {
+      "score": 1,
+      "metrics": {
+        "attempted": 13,
+        "compared": 11,
+        "regressions": 0,
+        "mainGated": 10,
+        "branchGated": 11,
+        "failures": [],
+        "blocked": [
+          {
+            "url": "https://info.cern.ch/hypertext/WWW/TheProject.html",
+            "error": "Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: fetch failed"
+          },
+          {
+            "url": "https://www.gnu.org/gnu/gnu.html",
+            "error": "Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: Source returned 429"
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "url": "https://info.cern.ch/hypertext/WWW/TheProject.html",
+        "status": "blocked",
+        "failures": [],
+        "sourceSha256": null,
+        "main": {
+          "gate": null,
+          "labels": null,
+          "alts": null,
+          "patches": null,
+          "newViolations": null
+        },
+        "branch": {
+          "gate": null,
+          "labels": null,
+          "alts": null,
+          "patches": null,
+          "newViolations": null
+        }
+      },
+      {
+        "url": "https://www.berkshirehathaway.com/",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 1,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 1,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://example.com/",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 0,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 0,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.iana.org/help/example-domains",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 2,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 3,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 4,
+          "alts": 1,
+          "patches": 8,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 4,
+          "alts": 1,
+          "patches": 8,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/survey.html",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 8,
+          "alts": 1,
+          "patches": 10,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 8,
+          "alts": 1,
+          "patches": 10,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/tickets.html",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 1,
+          "alts": 3,
+          "patches": 13,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 1,
+          "alts": 3,
+          "patches": 13,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.w3.org/WAI/demos/bad/before/news.html",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 1,
+          "alts": 1,
+          "patches": 3,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 1,
+          "alts": 1,
+          "patches": 3,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.gnu.org/gnu/gnu.html",
+        "status": "blocked",
+        "failures": [],
+        "sourceSha256": null,
+        "main": {
+          "gate": null,
+          "labels": null,
+          "alts": null,
+          "patches": null,
+          "newViolations": null
+        },
+        "branch": {
+          "gate": null,
+          "labels": null,
+          "alts": null,
+          "patches": null,
+          "newViolations": null
+        }
+      },
+      {
+        "url": "https://www.isro.gov.in/",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 4,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 4,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.hindwi.org/",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006",
+        "main": {
+          "gate": {
+            "passed": false,
+            "reasons": [
+              "1 new axe node/rule violations"
+            ],
+            "status": "blocked"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 0,
+          "newViolations": 1
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 5,
+          "alts": 5,
+          "patches": 45,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.hindisamay.com/",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 1,
+          "alts": 0,
+          "patches": 23,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 1,
+          "alts": 0,
+          "patches": 23,
+          "newViolations": 0
+        }
+      },
+      {
+        "url": "https://www.iana.org/domains/reserved",
+        "status": "compared",
+        "failures": [],
+        "sourceSha256": "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5",
+        "main": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 1,
+          "newViolations": 0
+        },
+        "branch": {
+          "gate": {
+            "passed": true,
+            "reasons": [],
+            "status": "passed"
+          },
+          "labels": 0,
+          "alts": 0,
+          "patches": 1,
+          "newViolations": 0
+        }
+      }
+    ]
+  }
+}

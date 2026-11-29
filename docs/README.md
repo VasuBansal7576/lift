@@ -8,6 +8,7 @@ Start with the [live demo](demo.md) or [local setup](setup.md). The [evidence in
 | Deliver an approved spec | [Edge Worker](edge.md) |
 | Generate and test new variants | [Gated evolution](evolution.md) |
 | Offer reversible session support | [Cognitive and interaction support](l3.md) |
+| Keep repairs and narration in the page language | [Language and speech support](languages.md) |
 | Save visitor preferences | [Accessibility passport](passport.md) |
 | Check an agent's task and watch deploys | [Agent readiness and deploy guard](agent-readiness.md) |
 | Describe an image on request | [Ask image](ask-image.md) |

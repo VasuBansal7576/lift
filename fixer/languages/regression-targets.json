@@ -1,0 +1,67 @@
+[
+  {
+    "url": "https://info.cern.ch/hypertext/WWW/TheProject.html",
+    "expected": "en",
+    "signal": "Original World Wide Web English project page, missing language"
+  },
+  {
+    "url": "https://www.berkshirehathaway.com/",
+    "expected": "en",
+    "signal": "English corporate homepage, classic HTML"
+  },
+  {
+    "url": "https://example.com/",
+    "expected": "multilingual",
+    "signal": "Retained live capture contains Arabic, Chinese, French, Russian, Spanish and English translations; document ID may abstain."
+  },
+  {
+    "url": "https://www.iana.org/help/example-domains",
+    "expected": "en",
+    "signal": "English IANA documentation"
+  },
+  {
+    "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+    "expected": "en",
+    "signal": "Public WAI intentionally inaccessible demo, English"
+  },
+  {
+    "url": "https://www.w3.org/WAI/demos/bad/before/survey.html",
+    "expected": "en",
+    "signal": "Public WAI intentionally inaccessible forms demo, English"
+  },
+  {
+    "url": "https://www.w3.org/WAI/demos/bad/before/tickets.html",
+    "expected": "en",
+    "signal": "Public WAI intentionally inaccessible tickets demo, English"
+  },
+  {
+    "url": "https://www.w3.org/WAI/demos/bad/before/news.html",
+    "expected": "en",
+    "signal": "Public WAI intentionally inaccessible news demo, English"
+  },
+  {
+    "url": "https://www.gnu.org/gnu/gnu.html",
+    "expected": "en",
+    "signal": "English GNU project documentation"
+  },
+  {
+    "url": "https://www.isro.gov.in/",
+    "expected": "mixed",
+    "signal": "Indian government homepage; verify live Latin and Devanagari text"
+  },
+  {
+    "url": "https://www.hindwi.org/",
+    "expected": "mixed",
+    "signal": "Hindi literature with English navigation/footer passages"
+  },
+  {
+    "url": "https://www.hindisamay.com/",
+    "expected": "mixed",
+    "signal": "Hindi literature homepage with English publisher metadata"
+  },
+  {
+    "url": "https://www.iana.org/domains/reserved",
+    "expected": "en",
+    "signal": "English IANA reserved-domain documentation"
+  }
+]

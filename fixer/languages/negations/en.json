@@ -1,0 +1,15 @@
+{
+  "tokens": [
+    "no",
+    "not",
+    "never",
+    "without",
+    "cannot",
+    "can't",
+    "don't",
+    "mustn't",
+    "won't"
+  ],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

@@ -1,0 +1,5 @@
+{
+  "tokens": ["nicht", "kein", "keine", "keinen", "niemals", "ohne"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

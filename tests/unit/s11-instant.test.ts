@@ -65,7 +65,7 @@ describe("serial reusable audit context", () => {
       expect(result.timing?.calls.axe).toBeGreaterThanOrEqual(8);
       if (result.hear) {
         expect(
-          readFileSync(join(dir, "two", result.hear.before.audio))
+          readFileSync(join(dir, "two", result.hear.before!.audio))
             .subarray(0, 4)
             .toString(),
         ).toBe("RIFF");

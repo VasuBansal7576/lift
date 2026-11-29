@@ -1,0 +1,5 @@
+{
+  "tokens": ["不", "没", "无", "禁止", "未"],
+  "mode": "substring",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

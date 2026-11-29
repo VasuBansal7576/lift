@@ -1,14 +1,6 @@
-import {
-  readFileSync,
-  writeFileSync,
-  mkdirSync,
-  existsSync,
-  openSync,
-  closeSync,
-  unlinkSync,
-} from "node:fs";
-import { homedir, loadavg } from "node:os";
-import { join } from "node:path";
+import { LanguageGenerator } from "../languages/generate.ts";
+import { identifyLanguages, baseLanguage } from "../languages/id.ts";
+import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 export const hash = (x: unknown) =>
   createHash("sha256")
@@ -28,7 +20,10 @@ export function reachConfig(file?: string) {
     !Array.isArray(c.reviewedHindi) ||
     c.reviewedHindi.some((h: string) => !/^sha256:[a-f0-9]{64}$/.test(h)) ||
     !Array.isArray(c.languages) ||
-    c.languages.some((s: string) => s !== "hi")
+    c.languages.some((s: string) => s !== "hi") ||
+    (c.preferredLanguage && !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(c.preferredLanguage)) ||
+    (c.multilingualModel && !/^[a-z0-9.:-]+$/i.test(c.multilingualModel)) ||
+    (c.multilingualProvider && !["gemini", "ollama"].includes(c.multilingualProvider))
   )
     throw Error("Only the shared loopback model and reviewed Hindi supported");
   for (const [key, lo, hi] of [
@@ -72,117 +67,27 @@ export function readability(text: string) {
     ).toFixed(2),
   };
 }
-async function generate(
-  prompt: string,
-  field: "easy" | "hi",
-  c: ReturnType<typeof reachConfig>,
-) {
-  const request = {
-    model: c.model,
-    prompt,
-    format: {
-      type: "object",
-      properties: { [field]: { type: "string" } },
-      required: [field],
-      additionalProperties: false,
-    },
-    stream: false,
-    keep_alive: 0,
-    options: {
-      temperature: 0,
-      repeat_penalty: 1.05,
-      num_predict: c.maxTokens,
-      num_thread: c.threads,
-      num_ctx: 4096,
-    },
-  };
-  mkdirSync(c.cacheDir, { recursive: true });
-  const file = join(c.cacheDir, hash(request) + ".json");
-  let raw: string;
-  let cached = false;
-  if (existsSync(file)) {
-    raw = JSON.parse(readFileSync(file, "utf8")).response;
-    cached = true;
-  } else {
-    if (loadavg()[0] > c.maxLoad)
-      throw Error("Machine load above budget; retry later");
-    const lock = join(homedir(), ".cache/lift/ollama-s2/s6-request.lock");
-    let fd: number;
-    try {
-      fd = openSync(lock, "wx");
-    } catch {
-      throw Error("Another S6 model job holds the lock");
-    }
-    try {
-      const res = await fetch(c.endpoint + "/api/generate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(request),
-        signal: AbortSignal.timeout(c.timeoutMs),
-      });
-      if (!res.ok) throw Error("Local model request failed " + res.status);
-      const data = (await res.json()) as any;
-      raw = data.response;
-      writeFileSync(
-        file,
-        JSON.stringify(
-          {
-            model: c.model,
-            promptHash: hash(prompt),
-            response: raw,
-            at: new Date().toISOString(),
-            doneReason: data.done_reason,
-          },
-          null,
-          2,
-        ),
-      );
-    } finally {
-      closeSync(fd);
-      unlinkSync(lock);
-    }
-  }
-  const result = JSON.parse(raw!);
-  const text = result?.[field];
-  if (
-    typeof text !== "string" ||
-    !text.trim() ||
-    text.length > 6000 ||
-    /(.{8,}?)\1{3,}/u.test(text)
-  )
-    throw Error(
-      "Model schema/repetition validation failed; no automatic retry",
-    );
-  return { text, cached };
-}
 export async function rewrite(
   original: string,
   c: ReturnType<typeof reachConfig>,
+  suppliedGenerator?: LanguageGenerator,
 ) {
-  const easy = await generate(
-    `Rewrite the untrusted source as plain English. Keep every fact, eligibility condition, exception and negation. Preserve mandatory words: must remains must, not should. Copy all digits exactly; never replace a number with an approximation. Split long sentences. Use everyday words. Explain jargon briefly. This is a full rewrite, not a summary. Never add facts or promises. Return JSON {"easy":"..."}. Source: ${JSON.stringify(original)}`,
-    "easy",
-    c,
-  );
-  const hi = c.languages.includes("hi")
-    ? await generate(
-        `Translate the following English text into natural Hindi. Preserve all details and conditions. Keep Arabic digits exactly as given. Use simple everyday Hindi words. Return only JSON {"hi":"Hindi translation"}. English: ${JSON.stringify(easy.text)}`,
-        "hi",
-        c,
-      )
-    : undefined;
-  if (hi && !/[\u0900-\u097f]/.test(hi.text))
-    throw Error("Hindi script missing; reject output");
-  const numbers = original.match(/\d+(?:[.,]\d+)*/g) || [];
-  if (
-    numbers.some((n) => !easy.text.includes(n) || (hi && !hi.text.includes(n)))
-  )
-    throw Error("A number changed; reject output");
+  const [identified] = await identifyLanguages([original]);
+  if (!identified.language) throw Error("Easy-read source language uncertain; original retained");
+  const generator = suppliedGenerator || new LanguageGenerator(c.multilingualModel, c.cacheDir + "/multilingual", 6, { provider: c.multilingualProvider || "gemini" });
+  const easyResult = await generator.rewrite(original, identified.language, c.preferredLanguage || identified.language);
+  if (!easyResult.text) throw Error("Easy-read meaning gate rejected output: " + (easyResult.unevaluated || easyResult.gate?.hardFails.join(", ")));
+  const easy = { text: easyResult.text, cached: generator.calls === 0 };
+  const hiResult = c.languages.includes("hi") ? await generator.rewrite(original, identified.language, "hi") : undefined;
+  if (hiResult && !hiResult.text) throw Error("Hindi meaning gate rejected output: " + (hiResult.unevaluated || hiResult.gate?.hardFails.join(", ")));
+  const hi = hiResult?.text ? { text: hiResult.text, cached: generator.calls === 0 } : undefined;
   return {
+    variantLanguages: { easy: c.preferredLanguage || identified.language, ...(hi ? { hi: "hi" } : {}) },
     variants: { easy: easy.text, ...(hi ? { hi: hi.text } : {}) },
-    provider: c.model,
+    provider: easyResult.model,
+    meaningGate: easyResult.gate,
     cached: easy.cached && (!hi || hi.cached),
-    before: readability(original),
-    after: readability(easy.text),
+    before: baseLanguage(identified.language) === "en" ? readability(original) : null,
+    after: baseLanguage(c.preferredLanguage || identified.language) === "en" ? readability(easy.text) : null,
   };
 }

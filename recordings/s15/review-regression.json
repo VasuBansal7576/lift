@@ -1,0 +1,828 @@
+{
+  "at": "2026-11-29T13:11:20.690Z",
+  "baselineRef": "ba96bb7",
+  "sourceDigest": "1ab2fe3c9dd0d9000f2391dbf1418d64a13432aea8d9535cc050b7cccad35b94",
+  "scope": "Live public HTTP capture replayed identically to both production fixers; model/OCR disabled. Source scripts and gates remain active. No source website changed.",
+  "summary": {
+    "score": 1,
+    "metrics": {
+      "attempted": 13,
+      "compared": 11,
+      "regressions": 0,
+      "mainGated": 10,
+      "branchGated": 11,
+      "failures": [],
+      "blocked": [
+        {
+          "url": "https://info.cern.ch/hypertext/WWW/TheProject.html",
+          "error": "Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: fetch failed"
+        },
+        {
+          "url": "https://www.gnu.org/gnu/gnu.html",
+          "error": "Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: Source returned 429"
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "url": "https://info.cern.ch/hypertext/WWW/TheProject.html",
+      "expected": "en",
+      "at": "2026-11-29T13:06:19.176Z",
+      "status": "blocked",
+      "error": "Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: fetch failed",
+      "failures": []
+    },
+    {
+      "url": "https://www.berkshirehathaway.com/",
+      "expected": "en",
+      "at": "2026-11-29T13:06:19.177Z",
+      "status": "compared",
+      "sourceSha256": "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 1,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d",
+          "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d",
+          "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 1,
+        "lang": "en",
+        "language": {
+          "language": "en",
+          "candidate": "en",
+          "reliable": true,
+          "score": 0.9997530579566956,
+          "margin": 0.7962613329291344,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d",
+          "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d",
+          "83787ba050e4e57a56f0579b47382d8f7bde30d055705fd17a9b14f859229f0d"
+        ]
+      }
+    },
+    {
+      "url": "https://example.com/",
+      "expected": "multilingual",
+      "at": "2026-11-29T13:06:41.840Z",
+      "status": "compared",
+      "sourceSha256": "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+      "originalLang": "en",
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 0,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 0,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+          "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+          "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 0,
+        "lang": "en",
+        "language": {
+          "language": null,
+          "candidate": "mk-Cyrl",
+          "reliable": false,
+          "score": 0.2833712697029114,
+          "margin": 0.0660134106874466,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic",
+            "Cyrillic",
+            "Han"
+          ],
+          "reason": "Short or low-confidence GlotLID result"
+        },
+        "scripts": [
+          "Latin",
+          "Arabic",
+          "Cyrillic",
+          "Han"
+        ],
+        "beforeHtmlHasLang": 0,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+          "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484",
+          "25ddf2c883e0d1958ea971d279a7e4f0fd446724ee3db7db19dadabd4a62e484"
+        ]
+      }
+    },
+    {
+      "url": "https://www.iana.org/help/example-domains",
+      "expected": "en",
+      "at": "2026-11-29T13:07:01.952Z",
+      "status": "compared",
+      "sourceSha256": "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 2,
+        "lang": "",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 1,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+          "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+          "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 3,
+        "lang": "en",
+        "language": {
+          "language": "en",
+          "candidate": "en",
+          "reliable": true,
+          "score": 0.9999160766601562,
+          "margin": 0.8809234211221337,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+          "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f",
+          "3b8669627aee51b99102e51348e1d9c0b17fe949a481f3272b8f350b2a075c5f"
+        ]
+      }
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+      "expected": "en",
+      "at": "2026-11-29T13:07:23.603Z",
+      "status": "compared",
+      "sourceSha256": "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 4,
+        "alts": 1,
+        "patches": 8,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187",
+          "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187",
+          "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 4,
+        "alts": 1,
+        "patches": 8,
+        "lang": "en-Latn",
+        "language": {
+          "language": "en-Latn",
+          "candidate": "en-Latn",
+          "reliable": true,
+          "score": 0.9273406267166138,
+          "margin": 0.9172349786385894,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin"
+          ]
+        },
+        "scripts": [
+          "Latin"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187",
+          "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187",
+          "70ff29e98abe405d61e952979df308b2b7556827945b7369468db28bca1e3187"
+        ]
+      }
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/survey.html",
+      "expected": "en",
+      "at": "2026-11-29T13:07:47.186Z",
+      "status": "compared",
+      "sourceSha256": "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 8,
+        "alts": 1,
+        "patches": 10,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff",
+          "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff",
+          "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 8,
+        "alts": 1,
+        "patches": 10,
+        "lang": "en",
+        "language": {
+          "language": "en",
+          "candidate": "en",
+          "reliable": true,
+          "score": 0.9998302459716797,
+          "margin": 0.8212288413196802,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff",
+          "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff",
+          "473d7ab9803d84c47391c02ed56ff8b9e9fca953a905a93c479b8111d0a552ff"
+        ]
+      }
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/tickets.html",
+      "expected": "en",
+      "at": "2026-11-29T13:08:14.600Z",
+      "status": "compared",
+      "sourceSha256": "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 1,
+        "alts": 3,
+        "patches": 13,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2",
+          "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2",
+          "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 1,
+        "alts": 3,
+        "patches": 13,
+        "lang": "en",
+        "language": {
+          "language": "en",
+          "candidate": "en",
+          "reliable": true,
+          "score": 0.9999656677246094,
+          "margin": 0.7250989675521851,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2",
+          "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2",
+          "e4b42767d8dc8608d0d14462681c199ca442d69a187c0ce360c5b461f08229d2"
+        ]
+      }
+    },
+    {
+      "url": "https://www.w3.org/WAI/demos/bad/before/news.html",
+      "expected": "en",
+      "at": "2026-11-29T13:08:38.535Z",
+      "status": "compared",
+      "sourceSha256": "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 1,
+        "alts": 1,
+        "patches": 3,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc",
+          "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc",
+          "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 1,
+        "alts": 1,
+        "patches": 3,
+        "lang": "en-Latn",
+        "language": {
+          "language": "en-Latn",
+          "candidate": "en-Latn",
+          "reliable": true,
+          "score": 0.9708843231201172,
+          "margin": 0.9669520477764308,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin"
+          ]
+        },
+        "scripts": [
+          "Latin"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc",
+          "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc",
+          "9ec3dcb495bf107ad8e1dbc21adfea71e7591c8aa9bb8ba35719e49b719499cc"
+        ]
+      }
+    },
+    {
+      "url": "https://www.gnu.org/gnu/gnu.html",
+      "expected": "en",
+      "at": "2026-11-29T13:09:02.198Z",
+      "status": "blocked",
+      "error": "Retained source failure; no new request: Retained source failure; no new request: Retained source failure; no new request: Source returned 429",
+      "failures": []
+    },
+    {
+      "url": "https://www.isro.gov.in/",
+      "expected": "mixed",
+      "at": "2026-11-29T13:09:02.198Z",
+      "status": "compared",
+      "sourceSha256": "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3",
+      "originalLang": "en",
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 4,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 0,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3",
+          "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3",
+          "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 4,
+        "lang": "en",
+        "language": {
+          "language": "en",
+          "candidate": "en",
+          "reliable": true,
+          "score": 0.9966905117034912,
+          "margin": 0.6892765406519175,
+          "provider": "cld3",
+          "scripts": [
+            "Latin",
+            "Devanagari"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin",
+          "Devanagari"
+        ],
+        "beforeHtmlHasLang": 0,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3",
+          "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3",
+          "f9e2882c6ab23e3cf794e5c0a0c9a69f353f871d745f9b057d68eabe79e2c0e3"
+        ]
+      }
+    },
+    {
+      "url": "https://www.hindwi.org/",
+      "expected": "mixed",
+      "at": "2026-11-29T13:10:04.716Z",
+      "status": "compared",
+      "sourceSha256": "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006",
+      "originalLang": "hi",
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": false,
+          "reasons": [
+            "1 new axe node/rule violations"
+          ],
+          "status": "blocked"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 0,
+        "lang": "hi",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 0,
+        "afterHtmlHasLang": 0,
+        "newViolations": 1,
+        "visualChange": 0,
+        "htmlDigests": [
+          "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006",
+          "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006",
+          "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 5,
+        "alts": 5,
+        "patches": 45,
+        "lang": "hi",
+        "language": {
+          "language": "hi",
+          "candidate": "hi",
+          "reliable": true,
+          "score": 0.9999103546142578,
+          "margin": 0.8319630958139896,
+          "provider": "cld3",
+          "scripts": [
+            "Latin",
+            "Devanagari"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin",
+          "Devanagari"
+        ],
+        "beforeHtmlHasLang": 0,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006",
+          "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006",
+          "8fb872baf8b50bc075129af4d2e5ffca18cbc384025e08a8aad16c1293d47006"
+        ]
+      }
+    },
+    {
+      "url": "https://www.hindisamay.com/",
+      "expected": "mixed",
+      "at": "2026-11-29T13:10:33.300Z",
+      "status": "compared",
+      "sourceSha256": "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 1,
+        "alts": 0,
+        "patches": 23,
+        "lang": "hi",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0.00032565294393195127,
+        "htmlDigests": [
+          "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a",
+          "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a",
+          "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 1,
+        "alts": 0,
+        "patches": 23,
+        "lang": "hi-Deva",
+        "language": {
+          "language": "hi-Deva",
+          "candidate": "hi-Deva",
+          "reliable": true,
+          "score": 0.9611724019050598,
+          "margin": 0.9400384109467268,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari"
+          ]
+        },
+        "scripts": [
+          "Latin",
+          "Devanagari"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0.0003608671373260821,
+        "htmlDigests": [
+          "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a",
+          "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a",
+          "669e901d7aac4ebcb7dbacf47d8050c9a140b125b5f5d736b82754e32d1db22a"
+        ]
+      }
+    },
+    {
+      "url": "https://www.iana.org/domains/reserved",
+      "expected": "en",
+      "at": "2026-11-29T13:10:58.022Z",
+      "status": "compared",
+      "sourceSha256": "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5",
+      "originalLang": null,
+      "failures": [],
+      "main": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 1,
+        "lang": "en",
+        "language": null,
+        "scripts": [],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5",
+          "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5",
+          "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5"
+        ]
+      },
+      "branch": {
+        "gate": {
+          "passed": true,
+          "reasons": [],
+          "status": "passed"
+        },
+        "labels": 0,
+        "alts": 0,
+        "patches": 1,
+        "lang": "en",
+        "language": {
+          "language": "en",
+          "candidate": "en",
+          "reliable": true,
+          "score": 0.9969909191131592,
+          "margin": 0.7387441731989384,
+          "provider": "cld3",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Tamil",
+            "Arabic",
+            "Cyrillic",
+            "Han",
+            "Katakana",
+            "Hangul",
+            "Hebrew",
+            "Greek"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "scripts": [
+          "Latin",
+          "Devanagari",
+          "Tamil",
+          "Arabic",
+          "Cyrillic",
+          "Han",
+          "Katakana",
+          "Hangul",
+          "Hebrew",
+          "Greek"
+        ],
+        "beforeHtmlHasLang": 1,
+        "afterHtmlHasLang": 0,
+        "newViolations": 0,
+        "visualChange": 0,
+        "htmlDigests": [
+          "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5",
+          "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5",
+          "8ad94dccca7e95dba690cbe380960e923b4ff1e5196b045fa90fdab0905996d5"
+        ]
+      }
+    }
+  ],
+  "sparseProduction": {
+    "at": "2026-11-29T12:57:45.200Z",
+    "scope": "Synthetic static contact form, real production fixers; filenames remain unverified owner-review evidence, not a visual semantic claim.",
+    "main": {
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "labels": 10,
+      "alts": 2,
+      "lang": "",
+      "newViolations": 0,
+      "htmlHasLang": 1
+    },
+    "branch": {
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "labels": 10,
+      "alts": 2,
+      "lang": "en",
+      "newViolations": 0,
+      "htmlHasLang": 0
+    }
+  }
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "url": "https://www.pmindia.gov.in/hi/",
+    "expected": "hi",
+    "signal": "Hindi edition, publisher lang and Devanagari headings"
+  },
+  {
+    "url": "https://www.india.gov.in/hi",
+    "expected": "hi",
+    "signal": "Hindi portal, Hindi navigation"
+  },
+  {
+    "url": "https://bn.wikipedia.org/wiki/প্রধান_পাতা",
+    "expected": "bn",
+    "signal": "Bengali edition and native headings"
+  },
+  {
+    "url": "https://www.anandabazar.com/",
+    "expected": "bn",
+    "signal": "Bengali newspaper and native headlines"
+  },
+  {
+    "url": "https://ta.wikipedia.org/wiki/முதற்_பக்கம்",
+    "expected": "ta",
+    "signal": "Tamil edition and native headings"
+  },
+  {
+    "url": "https://www.dinamani.com/",
+    "expected": "ta",
+    "signal": "Tamil newspaper"
+  },
+  {
+    "url": "https://te.wikipedia.org/wiki/మొదటి_పేజీ",
+    "expected": "te",
+    "signal": "Telugu edition and native headings"
+  },
+  {
+    "url": "https://www.eenadu.net/",
+    "expected": "te",
+    "signal": "Telugu newspaper"
+  },
+  {
+    "url": "https://mr.wikipedia.org/wiki/मुखपृष्ठ",
+    "expected": "mr",
+    "signal": "Marathi edition and native headings"
+  },
+  {
+    "url": "https://www.loksatta.com/",
+    "expected": "mr",
+    "signal": "Marathi newspaper"
+  },
+  {
+    "url": "https://ur.wikipedia.org/wiki/صفحۂ_اول",
+    "expected": "ur",
+    "signal": "Urdu edition and native headings"
+  },
+  {
+    "url": "https://www.bbc.com/urdu",
+    "expected": "ur",
+    "signal": "BBC Urdu edition"
+  },
+  {
+    "url": "https://ar.wikipedia.org/wiki/الصفحة_الرئيسية",
+    "expected": "ar",
+    "signal": "Arabic edition and native headings"
+  },
+  {
+    "url": "https://www.who.int/ar",
+    "expected": "ar",
+    "signal": "WHO Arabic edition"
+  },
+  {
+    "url": "https://www3.nhk.or.jp/",
+    "expected": "ja",
+    "signal": "NHK Japanese news"
+  },
+  {
+    "url": "https://ja.wikipedia.org/wiki/メインページ",
+    "expected": "ja",
+    "signal": "Japanese edition and native headings"
+  },
+  {
+    "url": "https://www.who.int/zh",
+    "expected": "zh",
+    "signal": "WHO Chinese edition"
+  },
+  {
+    "url": "https://zh.wikipedia.org/wiki/Wikipedia:首页",
+    "expected": "zh",
+    "signal": "Chinese edition and native headings"
+  },
+  {
+    "url": "https://id.wikipedia.org/wiki/Halaman_Utama",
+    "expected": "id",
+    "signal": "Indonesian edition and native headings"
+  },
+  {
+    "url": "https://www.kompas.com/",
+    "expected": "id",
+    "signal": "Indonesian newspaper"
+  },
+  {
+    "url": "https://www.who.int/es",
+    "expected": "es",
+    "signal": "WHO Spanish edition"
+  },
+  {
+    "url": "https://www.rtve.es/",
+    "expected": "es",
+    "signal": "Spanish broadcaster"
+  },
+  {
+    "url": "https://pt.wikipedia.org/wiki/Wikipédia:Página_principal",
+    "expected": "pt",
+    "signal": "Portuguese edition and native headings"
+  },
+  {
+    "url": "https://www.gov.br/pt-br",
+    "expected": "pt",
+    "signal": "Brazil government Portuguese portal"
+  },
+  {
+    "url": "https://www.who.int/ru",
+    "expected": "ru",
+    "signal": "WHO Russian edition"
+  },
+  {
+    "url": "https://ru.wikipedia.org/wiki/Заглавная_страница",
+    "expected": "ru",
+    "signal": "Russian edition and native headings"
+  },
+  {
+    "url": "https://sw.wikipedia.org/wiki/Mwanzo",
+    "expected": "sw",
+    "signal": "Swahili edition and native headings"
+  },
+  {
+    "url": "https://www.bbc.com/swahili",
+    "expected": "sw",
+    "signal": "BBC Swahili edition"
+  },
+  {
+    "url": "https://hi.wikipedia.org/wiki/मुखपृष्ठ",
+    "expected": "hi",
+    "signal": "Hindi edition and native headings"
+  },
+  {
+    "url": "https://www.bbc.com/hindi",
+    "expected": "hi",
+    "signal": "BBC Hindi edition"
+  }
+]

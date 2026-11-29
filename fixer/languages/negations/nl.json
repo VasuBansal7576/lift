@@ -1,0 +1,5 @@
+{
+  "tokens": ["niet", "geen", "nooit", "zonder"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

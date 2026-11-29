@@ -1,0 +1,5 @@
+{
+  "tokens": ["لا", "ليس", "لن", "لم", "بدون", "غير"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

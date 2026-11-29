@@ -21,8 +21,9 @@ describe("S5 safety boundaries", () => {
     expect(p.largerText).toBe(true);
     expect(p.contrast).toBe("original");
     expect(p.shareSessionTraits).toBe(false);
-    const traits = sessionTraits(p);
-    expect(traits).toHaveLength(7);
+    const traits = sessionTraits(p, ["en-US"]);
+    expect(traits).toHaveLength(8);
+    expect(traits).toContainEqual({ trait_key: "lift_lang", trait_value: "en", transient: true });
     expect(traits.every((t) => t.transient)).toBe(true);
     expect(JSON.stringify(traits)).not.toMatch(
       /private|email|identifier|shareSessionTraits/,

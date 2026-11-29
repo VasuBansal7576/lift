@@ -1,0 +1,5 @@
+{
+  "tokens": ["ない", "ません", "禁止", "不可", "ず"],
+  "mode": "substring",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

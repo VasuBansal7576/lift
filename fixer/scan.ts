@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import { analyseLanguages } from "./languages/id.ts";
 import {
   startProbeWatch,
   beginProbeTab,
@@ -5,7 +7,11 @@ import {
   rememberProbeFocus,
   stopProbeWatch,
 } from "./probe-watch.ts";
-import { treeTranscript, type TreeReading } from "./hear.ts";
+import {
+  treeTranscript,
+  annotateReadingLanguages,
+  type TreeReading,
+} from "./hear.ts";
 import { timed } from "./profile.ts";
 import { collectDom } from "./dom.ts";
 import { AxeBuilder } from "@axe-core/playwright";
@@ -46,6 +52,55 @@ export async function collect(
       groups: groupsFor(v.id),
     })),
   );
+  // Attribute repairs can change axe's selector spelling. Track real nodes without
+  // mutating their attributes; replacement nodes receive new identities.
+  const keys = await page.evaluate(
+    ({selectors, documentId}) => {
+      const win = window as any;
+      const state = (win.__liftAxeIdentity ||= {
+        document: documentId,
+        nodes: new WeakMap<Element, number>(),
+        next: 0,
+      });
+      const seed = (root: Document | ShadowRoot) => {
+        for (const el of root.querySelectorAll("*")) {
+          if (!state.nodes.has(el)) state.nodes.set(el, ++state.next);
+          if (el.shadowRoot) seed(el.shadowRoot);
+        }
+      };
+      seed(document);
+      return selectors.map((selector) => {
+        try {
+          let root: Document | ShadowRoot = document,
+            el: Element | null = null;
+          const parts = selector.split(" >>> ");
+          for (let i = 0; i < parts.length; i++) {
+            el = root.querySelector(parts[i]);
+            if (!el) return null;
+            if (i < parts.length - 1) {
+              const next: Document | ShadowRoot | null =
+                el.shadowRoot || (el as HTMLIFrameElement).contentDocument;
+              if (!next) return null;
+              root = next;
+              seed(root);
+            }
+          }
+          return el
+            ? { key: `dom:${state.nodes.get(el)}`, document: state.document }
+            : null;
+        } catch {
+          return null;
+        } // Unsupported frame targets retain the conservative selector comparison.
+      });
+    },
+    {selectors:findings.map((f) => f.selector),documentId:randomUUID()},
+  );
+  findings.forEach((f, i) => {
+    if (keys[i]) {
+      f.nodeKey = keys[i]!.key;
+      f.nodeDocument = keys[i]!.document;
+    }
+  });
   if (options.evidence === false)
     return {
       findings,
@@ -73,8 +128,12 @@ export async function collectEvidence(
       groups: groupsFor(f.rule),
     })),
   );
+  const language = await timed("language_id", () => analyseLanguages(dom));
   return {
     findings,
+    documentText: dom.documentText,
+    languageSample: dom.languageSample,
+    language,
     elements: dom.elements,
     axeIncomplete,
     lang: dom.lang,
@@ -95,6 +154,7 @@ export async function taskProbe(
   // CDP's Accessibility domain exposes Chromium's actual accessibility tree. This is not NVDA/JAWS/VoiceOver.
   const session = await page.context().newCDPSession(page);
   const ax = await session.send("Accessibility.getFullAXTree");
+  const readingNodes = await annotateReadingLanguages(session, ax.nodes);
   const nodes = ax.nodes.filter((n) => !n.ignored);
   const main = nodes.find((n) => n.role?.value === "main");
   const heading = nodes.find(
@@ -302,7 +362,7 @@ export async function taskProbe(
     findings,
     reading: {
       source: "Chromium CDP Accessibility.getFullAXTree",
-      nodes: ax.nodes,
+      nodes: readingNodes,
       transcript: treeTranscript(ax.nodes),
     },
   };

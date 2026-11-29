@@ -1,0 +1,5 @@
+{
+  "tokens": ["नहीं", "नही", "न", "मत", "बिना"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

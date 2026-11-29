@@ -1,3 +1,7 @@
+const languageTag = (value) => {
+  if (typeof value !== "string" || !/^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(value)) return false;
+  try { return !!Intl.getCanonicalLocales(value)[0] && !/^(und|zxx|mul)(-|$)/.test(value); } catch { return false; }
+};
 /** A reach payload is content-addressed to its audited scope and complete variant set.
  * This is integrity, not an owner approval signature: KV write access is trusted. */
 export async function reachDigest(value) {
@@ -23,6 +27,7 @@ export async function validateReach(value) {
       return false;
     if (!value.blocks.length && !value.captions.length) return false;
     for (const b of value.blocks) {
+      if (b.languages && (!Object.keys(b.variants || {}).every(k => languageTag(b.languages[k])) || Object.keys(b.languages).some(k => !["easy", "hi"].includes(k)) || (b.languages.hi && b.languages.hi !== "hi"))) return false;
       if (
         typeof b.selector !== "string" ||
         b.selector.length > 1500 ||
@@ -48,7 +53,7 @@ export async function validateReach(value) {
       if (
         typeof c.source !== "string" ||
         !/^https?:/.test(c.source) ||
-        !["en", "hi"].includes(c.lang) ||
+        !languageTag(c.lang) ||
         typeof c.vtt !== "string" ||
         !c.vtt.startsWith("WEBVTT\n") ||
         c.vtt.length > 200000 ||
@@ -62,7 +67,7 @@ export async function validateReach(value) {
         return false;
     }
     const { gate, ...content } = value;
-    if (value.blocks.some((b) => b.variants.hi) && gate?.hindiReviewed !== true)
+    if (value.blocks.some((b) => b.variants.hi || b.languages?.easy?.split("-")[0] === "hi") && gate?.hindiReviewed !== true)
       return false;
     const variants = [
       "original",

@@ -1,3 +1,12 @@
+import { LanguageGenerator } from "./languages/generate.ts";
+import {
+  analyseLanguages,
+  identifyLanguages,
+  identifyLanguage,
+  elementLanguage,
+  baseLanguage,
+  repairLanguageMatches,
+} from "./languages/id.ts";
 import { readLibrary, instantiateFingerprints } from "./fingerprints.ts";
 import { timed } from "./profile.ts";
 import { createHash } from "node:crypto";
@@ -33,6 +42,7 @@ import {
   imageName,
   destinationName,
   limitRepairOps,
+  knownEnglishCaption,
 } from "./rules.ts";
 export async function writeSpec(
   page: Page,
@@ -43,6 +53,7 @@ export async function writeSpec(
 ) {
   loadSecrets();
   const key = process.env.GEMINI_API_KEY;
+  scan.language ??= await analyseLanguages(scan);
   const reused = c.fingerprints?.enabled
     ? instantiateFingerprints(
         scan,
@@ -51,7 +62,16 @@ export async function writeSpec(
         new URL(page.url()).origin,
       )
     : undefined;
-  const fallback = fallbackOps(scan, c, reused?.satisfied);
+  const fallback = fallbackOps(scan, c, reused?.satisfied, {
+    deferLanguageGate: true,
+  });
+  // Preserve the exact provenance before any provider replaces an operation.
+  const englishRuleKeys = new Set(
+    (reused
+      ? fallbackOps(scan, c, undefined, { deferLanguageGate: true })
+      : fallback
+    ).ops.map((op) => JSON.stringify(op)),
+  );
   const ops = [...(reused?.ops || []), ...fallback.ops],
     evidence = [...(reused?.evidence || []), ...fallback.evidence],
     pending = fallback.pending;
@@ -188,6 +208,13 @@ export async function writeSpec(
   const samples: NonNullable<import("./types.ts").SiteResult["visionSamples"]> =
     [];
   const local = new OllamaVisionProvider(c, join(cacheDir, "local"));
+  const localImageLimit = Math.min(c.vision.maxImages, 6);
+  const translation = new LanguageGenerator(
+    "qwen2.5:3b",
+    join(cacheDir, "local-translation"),
+    Math.max(0, 20 - c.gemini.maxCalls - localImageLimit),
+    { provider: "ollama" },
+  );
   const captures = new Map<string, Promise<Buffer>>();
   const imageBytes = (e: ElementEvidence) => {
     if (!captures.has(e.selector))
@@ -223,7 +250,7 @@ export async function writeSpec(
           !imageName(e, c)?.source.startsWith("decorative:") &&
           shouldTry(e, "local"),
       )
-      .slice(0, c.vision.maxImages)) {
+      .slice(0, localImageLimit)) {
       try {
         const image = await imageBytes(e);
         const ocr =
@@ -239,8 +266,48 @@ export async function writeSpec(
           local.describe(image, {
             ocr,
             ...imageContext(e, e.href ? destinationName(e.href) : null),
+            language: elementLanguage(e, scan) || undefined,
           }),
         );
+        const targetLanguage = elementLanguage(e, scan);
+        if (
+          description.text &&
+          targetLanguage &&
+          baseLanguage(targetLanguage) !== "en"
+        ) {
+          const [sourceLanguage] = await identifyLanguages(
+            [description.text],
+            12,
+          );
+          if (
+            sourceLanguage.language &&
+            baseLanguage(sourceLanguage.language) !==
+              baseLanguage(targetLanguage)
+          ) {
+            const translated = await translation.rewrite(
+              description.text,
+              sourceLanguage.language,
+              targetLanguage,
+            );
+            if (translated.text) {
+              const quality = gateModelAlt(translated.text, c, ocr, {
+                ...imageContext(e, e.href ? destinationName(e.href) : null),
+                language: targetLanguage,
+              });
+              description.text = quality.text || "";
+              description.rejection = quality.reason;
+              description.source += ` + ${translated.model} meaning-gated translation`;
+              description.altSource = description.source;
+            } else {
+              description.proposal = description.text;
+              description.text = "";
+              description.rejection =
+                "Native caption translation withheld: " +
+                (translated.unevaluated ||
+                  translated.gate?.hardFails.join(", "));
+            }
+          }
+        }
         const file =
           "alt-sample-" + description.imageHash.slice(0, 20) + ".png";
         if (sampleDir) writeFileSync(join(sampleDir, file), image);
@@ -321,36 +388,38 @@ export async function writeSpec(
                     context: e.context,
                     placeholder: e.placeholder,
                     title: e.title,
+                    targetLanguage: elementLanguage(e, scan),
+                    iconSemantic:
+                      e.icon?.match(
+                        /(?:^|[-_# ])(search|menu|cart|close|next|previous|download|user|home|play|pause|expand|collapse)(?:$|[-_ ])/i,
+                      )?.[1] || null,
                   })),
                 }),
               },
             ],
-            c.gemini.contextPrompt,
+            c.gemini.contextPrompt +
+              " Each control includes its own targetLanguage. Copy author text in that language; for an explicit iconSemantic, a short translation of that action is also permitted. Unknown/unsupported language: omit the label. Never default to English.",
           ),
         );
-        if (!scan.lang && c.rules.lang && raw.lang)
-          set(
-            "html",
-            "lang",
-            raw.lang,
-            `${c.gemini.model}: page text language`,
-            true,
-          );
         if (c.rules.labels)
           for (const label of raw.labels) {
             const e = candidates[Number(label.selector)];
             if (
               e &&
-              [e.title, e.placeholder, e.context]
+              ([e.title, e.placeholder, e.context]
                 .join(" ")
                 .toLowerCase()
-                .includes(label.text.toLowerCase())
+                .includes(label.text.toLowerCase()) ||
+                (label.text.length <= 80 &&
+                  /(?:^|[-_# ])(search|menu|cart|close|next|previous|download|user|home|play|pause|expand|collapse)(?:$|[-_ ])/i.test(
+                    e.icon || "",
+                  )))
             )
               set(
                 e,
                 "aria-label",
                 label.text,
-                `${c.gemini.model}: copied visible context`,
+                `${c.gemini.model}: author context or translated explicit icon action`,
                 true,
               );
           }
@@ -390,7 +459,7 @@ export async function writeSpec(
                   context: e.figcaption || e.context,
                   link: e.href,
                   src: e.src,
-                  lang: scan.lang,
+                  lang: elementLanguage(e, scan),
                   width: e.naturalWidth,
                   height: e.naturalHeight,
                 }),
@@ -408,7 +477,12 @@ export async function writeSpec(
         if (!sent.size) continue;
         try {
           const raw = await timed("llm", () =>
-            call("imageBatch", parts, c.gemini.prompt),
+            call(
+              "imageBatch",
+              parts,
+              c.gemini.prompt +
+                " Each image has its own target lang. Write its alt ONLY in that language. If unknown or unsupported, return alt null. Never fall back to English.",
+            ),
           );
           const seen = new Set<string>();
           for (const item of raw.images) {
@@ -441,8 +515,10 @@ export async function writeSpec(
                 .match(/[\p{L}\p{M}]+/gu)
                 ?.some(
                   (t: string) =>
-                    t.length >= 3 &&
-                    !c.altQualityPolicy.genericWords.includes(t),
+                    t.length >=
+                      (baseLanguage(elementLanguage(e, scan)) === "en"
+                        ? 3
+                        : 1) && !c.altQualityPolicy.genericWords.includes(t),
                 )
             ) {
               pending.push(
@@ -458,12 +534,10 @@ export async function writeSpec(
                 )?.value ||
                 (await readImageText(page, e, c, true)) ||
                 "";
-              const quality = gateModelAlt(
-                item.alt,
-                c,
-                ocr,
-                imageContext(e, e.href ? destinationName(e.href) : null),
-              );
+              const quality = gateModelAlt(item.alt, c, ocr, {
+                ...imageContext(e, e.href ? destinationName(e.href) : null),
+                language: elementLanguage(e, scan) || undefined,
+              });
               if (quality.text === null) {
                 pending.push(
                   `${e.selector}: cloud caption rejected (${quality.reason}); next provider or needs description`,
@@ -500,6 +574,81 @@ export async function writeSpec(
           ? "Model service returned HTTP 503; remaining calls skipped, labelled rules retained. No paid fallback."
           : "Model response failed JSON/schema validation; remaining calls skipped, labelled rules retained.",
     );
+  const spoken = ops.filter(
+    (o): o is Extract<PatchOp, { op: "setAttribute" }> =>
+      o.op === "setAttribute" &&
+      ["alt", "aria-label", "title"].includes(o.name) &&
+      !!o.value.trim(),
+  );
+  const languages = await identifyLanguages(
+    spoken.map((o) => o.value),
+    12,
+  );
+  for (const [i, op] of spoken.entries()) {
+    const e = scan.elements.find((e) => e.selector === op.selector);
+    const target = e ? elementLanguage(e, scan) : null;
+    const copied =
+      !!e &&
+      [
+        e.title,
+        e.placeholder,
+        e.context,
+        e.text,
+        e.figcaption,
+        e.purposeText,
+        e.linkText,
+        e.productName,
+        e.title && e.text ? e.title + " " + e.text : "",
+      ].some((t) => t && t.includes(op.value));
+    if (
+      !repairLanguageMatches(
+        op.value,
+        target,
+        languages[i],
+        copied ||
+          (baseLanguage(target) === "en" &&
+            /^[\x20-\x7e]+$/.test(op.value) &&
+            sourceProvider(
+              evidence.find(
+                (p) => p.selector === op.selector && p.attribute === op.name,
+              )?.source || "",
+            ) === "rules" &&
+            englishRuleKeys.has(JSON.stringify(op))),
+      ) &&
+      !(op.name === "alt" && knownEnglishCaption(op.value, target, c))
+    ) {
+      ops.splice(ops.indexOf(op), 1);
+      const record = evidence.findIndex(
+        (p) => p.selector === op.selector && p.attribute === op.name,
+      );
+      if (record >= 0) evidence.splice(record, 1);
+      pending.push(
+        `${op.selector}: ${op.name} withheld; output language ${languages[i].candidate || "unknown"} is unverified for ${target || "unknown"}`,
+      );
+      for (const sample of samples.filter((s) => s.selector === op.selector)) {
+        sample.accepted = false;
+        sample.reason = "Output language gate rejected caption";
+      }
+    } else if (
+      target &&
+      baseLanguage(target) !==
+        baseLanguage(scan.language?.language || scan.lang) &&
+      !ops.some(
+        (o) =>
+          o.op === "setAttribute" &&
+          o.selector === op.selector &&
+          o.name === "lang",
+      )
+    ) {
+      set(
+        op.selector,
+        "lang",
+        target,
+        "language of verified repair differs from document",
+        false,
+      );
+    }
+  }
   const rank = (o: PatchOp) =>
     o.op === "setAttribute"
       ? 0
@@ -511,7 +660,12 @@ export async function writeSpec(
         : o.op === "injectCSS"
           ? 3
           : 2;
-  ops.sort((a, b) => rank(a) - rank(b));
+  ops.sort(
+    (a, b) =>
+      rank(a) - rank(b) ||
+      (a.op === "setAttribute" && a.name === "lang" ? -1 : 0) -
+        (b.op === "setAttribute" && b.name === "lang" ? -1 : 0),
+  );
   const unique = [
     ...new Map(ops.map((op) => [JSON.stringify(op), op])).values(),
   ];
@@ -519,7 +673,39 @@ export async function writeSpec(
     pending.push(
       `${unique.length - c.maxPatches} candidate operations exceed configured/runtime patch budget`,
     );
-  const budgeted = limitRepairOps(unique, c.maxPatches, pending);
+  // A page can have hundreds of foreign-language passages. Pair a required scope
+  // with each functional name before spending the remaining budget on passages.
+  const ordered: PatchOp[] = [],
+    seen = new Set<PatchOp>();
+  const push = (op: PatchOp) => {
+    if (!seen.has(op)) {
+      ordered.push(op);
+      seen.add(op);
+    }
+  };
+  for (const op of unique)
+    if (
+      op.op === "setAttribute" &&
+      op.selector === "html" &&
+      op.name === "lang"
+    )
+      push(op);
+  for (const op of unique)
+    if (
+      op.op === "setAttribute" &&
+      ["alt", "aria-label", "title"].includes(op.name)
+    ) {
+      const scope = unique.find(
+        (o) =>
+          o.op === "setAttribute" &&
+          o.selector === op.selector &&
+          o.name === "lang",
+      );
+      if (scope) push(scope);
+      push(op);
+    }
+  for (const op of unique) push(op);
+  const budgeted = limitRepairOps(ordered, c.maxPatches, pending);
   const spec: PatchSpec = {
     id: `url-${digest({ url: page.url(), ops: budgeted }).slice(0, 20)}`,
     version: 0,
@@ -544,7 +730,7 @@ export async function writeSpec(
     rejected,
     evidence,
     visionSamples: samples,
-    llmCalls: calls + local.calls,
+    llmCalls: calls + local.calls + translation.calls,
     fingerprints,
     writer:
       [
@@ -557,7 +743,11 @@ export async function writeSpec(
             )
             .map((e) =>
               e.source.startsWith("model (local)")
-                ? "local VLM " + c.vision.local.model
+                ? "local VLM " +
+                  c.vision.local.model +
+                  (e.source.includes("meaning-gated translation")
+                    ? " + qwen2.5:3b native translation"
+                    : "")
                 : c.gemini.model,
             ),
         ),

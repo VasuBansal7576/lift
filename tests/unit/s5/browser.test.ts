@@ -33,7 +33,7 @@ describe("shared browser rules and runtime", () => {
       await page.goto(url);
       const a = await collect(page, config),
         b = await page.evaluate(collectDom, { ...config, findings: a.findings.filter(f => f.source === "axe") });
-      expect(b.elements).toEqual(a.elements);
+      expect(b.elements).toEqual(a.elements.map(({ language, ...domEvidence }) => domEvidence));
       const task = {
         name: "Open basket",
         url,

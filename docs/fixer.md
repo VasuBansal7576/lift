@@ -152,8 +152,9 @@ and owner approval, and the live recheck repeats the control protocol.
 Each capture context requests reduced motion, disables CSS animations/transitions,
 pauses Web Animations and autoplay media, and blocks service workers. Untreated pages
 are captured on at least two loads plus the final load immediately before applying the
-combined spec. Axe is repeated until two consecutive results match, within the attempt
-budget. Baseline differences trigger another untreated load. Pages that keep varying
+combined spec. Axe is repeated within the attempt budget. Any observed change in untreated axe
+findings stays unstable, even if later samples agree. Baseline differences may trigger
+another diagnostic untreated load. Pages with observed untreated variability
 are **unstable, not judged**, score zero gain in the full target denominator, have no
 regression penalty, and cannot receive approval. Their delivered spec contains zero
 operations. Any candidate preview is saved separately as `candidate-spec.json`, is

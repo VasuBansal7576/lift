@@ -1,0 +1,5 @@
+{
+  "tokens": ["không", "chưa", "đừng"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

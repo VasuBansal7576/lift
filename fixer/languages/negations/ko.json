@@ -1,0 +1,5 @@
+{
+  "tokens": ["않", "없", "안", "못", "금지"],
+  "mode": "substring",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

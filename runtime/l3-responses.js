@@ -41,10 +41,18 @@ export function extractSummary(doc) {
   );
 }
 /** Speaks text with the browser's speech synthesis, replacing anything already speaking. */
-export function speakText(win, text) {
+export function speakText(win, text, language = "en") {
   if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) return false;
+  let lang;
+  try { lang = Intl.getCanonicalLocales(language)[0]; } catch { return false; }
+  if (!lang || ["und", "mul", "zxx"].includes(lang.split("-")[0])) return false;
+  const voices = win.speechSynthesis.getVoices?.() || [];
+  const voice = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.split("-")[0].toLowerCase() === lang.split("-")[0].toLowerCase());
+  if (!voice) return false;
   win.speechSynthesis.cancel();
-  win.speechSynthesis.speak(new win.SpeechSynthesisUtterance(text));
+  const utterance = new win.SpeechSynthesisUtterance(text);
+  utterance.lang = lang; utterance.voice = voice;
+  win.speechSynthesis.speak(utterance);
   return true;
 }
 /** @param {any} doc
@@ -66,6 +74,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   const userPlayback = new WeakSet();
   const own = (el) => {
     el.setAttribute("data-lift-l3-ui", "");
+    el.lang = "en";
     nodes.push(el);
     return el;
   };
@@ -118,6 +127,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   }
   const banner = make("section");
   banner.id = "lift-l3-banner";
+  banner.lang = "en";
   banner.setAttribute("data-lift-l3-ui", "");
   banner.setAttribute("aria-label", "Page adaptations");
   banner.hidden = true;
@@ -215,11 +225,11 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
     if (states.reading_difficulty) {
       const support = own(make("section"));
       support.setAttribute("aria-label", "Reading support");
-      const summary = make(
-        "p",
-        `Extractive fallback summary · ${extractSummary(doc)}`,
-      );
-      support.append(make("h2", "Reading support"), summary);
+      const sourceLabel = make("p", "Extractive fallback summary (source excerpt)");
+      sourceLabel.lang = "en";
+      const summary = make("p", extractSummary(doc));
+      summary.lang = doc.documentElement.lang || "und";
+      support.append(make("h2", "Reading support"), sourceLabel, summary);
       if (summarize)
         support.append(
           make(
@@ -230,21 +240,29 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
       if (summarize)
         support.append(
           button("Request plain-language summary", async () => {
-            summary.textContent = "Preparing summary…";
+            sourceLabel.textContent = "Preparing summary…";
             try {
               const result = await summarize(extractSummary(doc));
-              if (support.isConnected)
-                summary.textContent = `${result.source} · ${result.text}`;
+              if (support.isConnected) {
+                if (!result.extractive && !result.gate?.pass) throw new Error("Ungated summary");
+                summary.textContent = result.text;
+                summary.lang = result.language || doc.documentElement.lang || "und";
+                sourceLabel.textContent = result.source;
+              }
             } catch {
-              if (support.isConnected)
-                summary.textContent = `Extractive fallback summary · ${extractSummary(doc)}`;
+              if (support.isConnected) {
+                summary.textContent = extractSummary(doc);
+                summary.lang = doc.documentElement.lang || "und";
+                sourceLabel.textContent = "Extractive fallback summary (source excerpt retained)";
+              }
             }
           }),
         );
       if (win.speechSynthesis && win.SpeechSynthesisUtterance)
         support.append(
           button("Read summary aloud", () => {
-            speakText(win, summary.textContent);
+            if (!speakText(win, summary.textContent, summary.lang))
+              sourceLabel.textContent = `No installed voice for ${summary.lang}; text retained.`;
           }),
           button("Stop reading", () => win.speechSynthesis.cancel()),
         );
@@ -530,7 +548,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   return {
     apply,
     restore: () => apply({}),
-    speak: (text) => speakText(win, text),
+    speak: (text, language = "en") => speakText(win, text, language),
     destroy() {
       observer.disconnect();
       restore();

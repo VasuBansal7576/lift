@@ -1,0 +1,5 @@
+{
+  "tokens": ["இல்லை", "கூடாது", "வேண்டாம்", "இன்றி"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

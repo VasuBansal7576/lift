@@ -32,6 +32,7 @@ export async function mountReach(reach, doc = document) {
     return e;
   };
   const panel = make("section");
+  panel.lang = "en";
   panel.setAttribute("data-lift-reach", "");
   panel.setAttribute("aria-label", "Reading and captions");
   panel.style.cssText =
@@ -86,7 +87,7 @@ export async function mountReach(reach, doc = document) {
     for (const t of targets) {
       t.applied = t.b.variants[mode];
       t.el.textContent = t.applied;
-      t.el.lang = mode === "hi" ? "hi" : "en";
+      t.el.lang = t.b.languages?.[mode] || (mode === "hi" ? "hi" : "en");
     }
   };
   label.append(select);

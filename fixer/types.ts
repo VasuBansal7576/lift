@@ -57,11 +57,6 @@ export interface FixerConfig {
     descriptiveNouns: string[];
     minNouns: number;
   };
-  languageDetection: {
-    minMatches: number;
-    minMargin: number;
-    lexicons: Record<string, string[]>;
-  };
   rules: {
     labels: boolean;
     alt: boolean;
@@ -83,13 +78,12 @@ export interface FixerConfig {
   };
 }
 export type Barrier =
-  | "blind_sr"
-  | "low_vision"
-  | "keyboard_motor"
-  | "cognitive";
+  "blind_sr" | "low_vision" | "keyboard_motor" | "cognitive";
 export interface Finding {
   rule: string;
   selector: string;
+  nodeDocument?: string;
+  nodeKey?: string; // actual DOM node identity, independent of axe selector spelling
   help: string;
   source: "axe" | "heuristic";
   groups: Barrier[];
@@ -114,6 +108,9 @@ export interface ElementEvidence {
   placeholder: string;
   title: string;
   lang: string;
+  langIsDocument?: boolean;
+  languageContext?: string;
+  language?: import("./languages/id.ts").LanguageResult;
   alt: string | null;
   image: boolean;
   imageLoaded?: boolean;
@@ -164,6 +161,9 @@ export interface ScanSnapshot {
   tasks: { keyboard: TaskResult; screen_reader: TaskResult };
   tree: string;
   lang: string;
+  documentText?: string;
+  languageSample?: string;
+  language?: import("./languages/id.ts").LanguageResult;
   languageHint: string;
   title: string;
 }
@@ -181,11 +181,7 @@ export interface SiteResult {
     "matchedOps"
   > & { learnedEntries: number; gatedHits: number };
   timing?: import("./profile.ts").PipelineProfile;
-  hear?: {
-    label: string;
-    before: import("./hear.ts").AudioClip;
-    after?: import("./hear.ts").AudioClip;
-  };
+  hear?: import("./hear.ts").PageAudio;
   agentReadiness?: import("../agent-readiness/tasks.ts").AgentReadyScore & {
     specDigest: string;
   };
@@ -246,6 +242,10 @@ export interface SiteResult {
     maskedPixels: number;
     samples: number;
     axeStable: boolean;
+    /** False once any untreated sample disagrees; later convergence cannot reset it. */
+    untreatedAxeStable?: boolean;
+    /** Raw final-control-to-candidate additions, including unattributed unstable findings. */
+    observedNewAxeFindings?: number;
   };
   score: number;
   artifacts: Record<string, string>;

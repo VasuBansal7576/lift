@@ -1,0 +1,5 @@
+{
+  "tokens": ["não", "nunca", "sem", "nenhum", "nem"],
+  "mode": "token",
+  "scope": "Lexical tripwire; morphology and negation scope remain incomplete"
+}

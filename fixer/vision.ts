@@ -59,10 +59,12 @@ export function gateModelAlt(
     composed.source?.startsWith("caption:")
   )
     return { text, source: composed.source };
-  const words = text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || [];
+  const words = context.language && !/^en(?:-|$)/i.test(context.language)
+    ? [...new Intl.Segmenter(context.language, { granularity: "word" }).segment(text)].filter(s => s.isWordLike).map(s => s.segment.toLowerCase())
+    : text.toLowerCase().match(/[\p{L}\p{M}]+/gu) || [];
   const meaningful = words.filter(
     (w) =>
-      w.length >= 3 &&
+      (context.language && !/^en(?:-|$)/i.test(context.language) ? w.length >= 1 : w.length >= 3) &&
       !c.altQualityPolicy.genericWords.includes(w) &&
       !c.vision.genericWords.includes(w),
   );
@@ -176,6 +178,7 @@ export class OllamaVisionProvider implements VisionProvider {
           modelDigest +
             JSON.stringify({
               prompt: this.c.vision.local.prompt,
+              language: context.language,
               maxTokens: this.c.vision.local.maxTokens,
               stop: this.c.vision.local.stop,
             }),
@@ -208,7 +211,7 @@ export class OllamaVisionProvider implements VisionProvider {
             signal: AbortSignal.timeout(this.c.vision.local.timeoutMs),
             body: JSON.stringify({
               model: this.c.vision.local.model,
-              prompt: this.c.vision.local.prompt,
+              prompt: this.c.vision.local.prompt + (context.language ? ` Write only in language ${context.language}. Return an empty string if unsupported.` : ""),
               images: [image.toString("base64")],
               stream: false,
               keep_alive: this.c.vision.local.keepAlive,

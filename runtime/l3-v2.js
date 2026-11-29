@@ -1,3 +1,4 @@
+import { languageTrait } from "./language.js";
 import { readSessionCookie } from "./l3-session.js";
 import {
   NEEDS,
@@ -180,7 +181,7 @@ export function createBalancer({
         new win.CustomEvent("lift:l3-evaluated", {
           detail: {
             identity: id,
-            traits: transientPayload(id, sent).traits,
+            traits: [...transientPayload(id, sent).traits, ...languageTrait()],
             flags: payload.flags,
             rules,
             transient: true,
@@ -405,8 +406,8 @@ export function createBalancer({
             const res = await fetchImpl(connection.summaryUrl, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ text }),
-              signal: AbortSignal.timeout(config.requestTimeoutMs * 3),
+              body: JSON.stringify({ text, preferredLanguage: languageTrait()[0]?.trait_value || "" }),
+              signal: AbortSignal.timeout(180000),
             });
             if (!res.ok) throw new Error("Summary unavailable");
             return res.json();

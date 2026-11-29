@@ -49,6 +49,22 @@ export function languageCode(raw?: string | null): string | null {
 }
 export const baseLanguage = (raw?: string | null) =>
   languageCode(raw)?.split("-")[0] || null;
+/** Regions do not identify prose. An explicit declared writing system still must match. */
+export function languageMatches(
+  declared: string | null | undefined,
+  identified: string | null | undefined,
+): boolean {
+  const target = languageCode(declared),
+    actual = languageCode(identified);
+  if (!target || !actual || baseLanguage(target) !== baseLanguage(actual))
+    return false;
+  try {
+    const wanted = new Intl.Locale(target).script;
+    return !wanted || wanted === new Intl.Locale(actual).maximize().script;
+  } catch {
+    return false;
+  }
+}
 const scriptNames = [
   "Latin",
   "Devanagari",
@@ -172,8 +188,7 @@ export function repairLanguageMatches(
     englishActions.includes(text.trim().toLowerCase())
   )
     return false;
-  if (result.reliable)
-    return baseLanguage(result.language) === baseLanguage(target);
+  if (result.reliable) return languageMatches(target, result.language);
   // Literal author text may be short. Require the same script and no confident contradiction.
   if (!copied) return false;
   const targetScripts: Record<string, string[]> = {
@@ -198,7 +213,7 @@ export function repairLanguageMatches(
   if (baseLanguage(result.candidate) === baseLanguage(target)) return true;
   try {
     const script = new Intl.Locale(target).maximize().script;
-    return !!script && new RegExp(`\p{Script=${script}}`, "u").test(text);
+    return !!script && new RegExp(`\\p{Script=${script}}`, "u").test(text);
   } catch {
     return false;
   }

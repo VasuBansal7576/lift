@@ -67,6 +67,34 @@ describe("multilingual provider safety (mock provider and embeddings, real langu
       "wrong-or-unknown-output-language",
     );
   });
+  it("rejects a copied ellipsis instead of treating it as generated content", async () => {
+    const generator = new LanguageGenerator("gemma-unit-test", cache(), 1, {
+      fetchImpl: cloud([{ text: "..." }]),
+      apiKey: "test-only",
+    });
+    await expect(
+      generator.text("Write the complete requested passage"),
+    ).rejects.toThrow("text schema");
+  });
+  it("preserves the earlier English-to-Hindi instruction gate even when the generic judge approves", async () => {
+    const original =
+      "You must submit the application through the official website. Keep the original documents with you. Read all the conditions carefully before you apply for assistance. This service is available to every citizen of the country.";
+    const hindi =
+      "आधिकारिक वेबसाइट पर आवेदन के बारे में पढ़ें। अपने मूल दस्तावेज़ अपने पास रखें। सहायता के लिए आवेदन करने से पहले सभी शर्तों को ध्यान से पढ़ें। यह सेवा देश के प्रत्येक नागरिक के लिए उपलब्ध है।";
+    const changed =
+      "You can read about the application through the official website. Keep the original documents with you. Read all the conditions carefully before you apply for assistance. This service is available to every citizen of the country.";
+    const generator = new LanguageGenerator("gemma-unit-test", cache(), 3, {
+      fetchImpl: cloud([
+        { text: hindi },
+        { text: changed },
+        { score: 5, reason: "Mistaken approval" },
+      ]),
+      apiKey: "test-only",
+    });
+    const result = await generator.rewrite(original, "en", "hi");
+    expect(result.text).toBeNull();
+    expect(result.gate?.hardFails).toContain("hindi:instruction-lost");
+  });
   it("stops on quota failure and never emits an English rewrite fallback", async () => {
     const fetchImpl = vi.fn(async () => new Response("", { status: 429 }));
     const generator = new LanguageGenerator("gemma-unit-test", cache(), 9, {

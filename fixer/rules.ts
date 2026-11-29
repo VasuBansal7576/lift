@@ -2,6 +2,7 @@ import {
   identifyLanguage,
   languageCode,
   baseLanguage,
+  languageMatches,
   elementLanguage,
   repairLanguageMatches,
 } from "./languages/core.ts";
@@ -276,7 +277,7 @@ export function fallbackOps(
     );
   if (c.rules.lang) {
     const inferred = documentLanguage.language;
-    if (inferred && baseLanguage(inferred) !== baseLanguage(scan.lang))
+    if (inferred && !languageMatches(scan.lang, inferred))
       attr(
         "html",
         "lang",
@@ -296,10 +297,10 @@ export function fallbackOps(
         !["html", "body", "div", "main", "article", "section"].includes(
           e.tag,
         ) &&
-        baseLanguage(lang) !==
-          baseLanguage(
-            e.langIsDocument === false ? e.lang : inferred || scan.lang,
-          )
+        !languageMatches(
+          e.langIsDocument === false ? e.lang : inferred || scan.lang,
+          lang,
+        )
       )
         attr(
           e.selector,
@@ -314,8 +315,16 @@ export function fallbackOps(
         );
     }
   }
-  if (c.rules.lang && !documentLanguage.reliable && documentLanguage.candidate && scan.lang && baseLanguage(documentLanguage.candidate) !== baseLanguage(scan.lang))
-    pending.push(`Declared page language ${scan.lang} disagrees with uncertain ${documentLanguage.provider} candidate ${documentLanguage.candidate}; owner review required.`);
+  if (
+    c.rules.lang &&
+    !documentLanguage.reliable &&
+    documentLanguage.candidate &&
+    scan.lang &&
+    baseLanguage(documentLanguage.candidate) !== baseLanguage(scan.lang)
+  )
+    pending.push(
+      `Declared page language ${scan.lang} disagrees with uncertain ${documentLanguage.provider} candidate ${documentLanguage.candidate}; owner review required.`,
+    );
   let keyboardRepairs = 0;
   for (const e of scan.elements) {
     // A non-native click target can become a named control only with explicit

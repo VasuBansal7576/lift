@@ -1,5 +1,10 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { baseLanguage, languageConfig, type LanguageResult } from "./id.ts";
+import {
+  baseLanguage,
+  languageMatches,
+  languageConfig,
+  type LanguageResult,
+} from "./id.ts";
 const negations: Record<string, { tokens: string[]; mode: string }> =
   Object.fromEntries(
     readdirSync(new URL("./negations/", import.meta.url))
@@ -30,6 +35,11 @@ export function normaliseDigits(text: string): string {
 }
 export function numericTokens(text: string): string[] {
   return normaliseDigits(text).match(/\d+(?:[.,٫٬]\d+)*/g) || [];
+}
+export function numberUnitPairs(text: string): string[] {
+  return [
+    ...normaliseDigits(text).matchAll(/(\d+(?:[.,]\d+)*)\s*([\p{L}\p{M}]+)/gu),
+  ].map((m) => `${m[1]}:${m[2].toLowerCase()}`);
 }
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function negationCount(text: string, lang: string): number | null {
@@ -113,14 +123,12 @@ export function meaningGate(input: MeaningInput) {
     fails.push("empty-or-repeated");
   if (
     !input.outputLanguage.reliable ||
-    baseLanguage(input.outputLanguage.language) !==
-      baseLanguage(input.targetLanguage)
+    !languageMatches(input.targetLanguage, input.outputLanguage.language)
   )
     fails.push("wrong-or-unknown-output-language");
   if (
     !input.backLanguage.reliable ||
-    baseLanguage(input.backLanguage.language) !==
-      baseLanguage(input.sourceLanguage)
+    !languageMatches(input.sourceLanguage, input.backLanguage.language)
   )
     fails.push("wrong-or-unknown-back-language");
   compare(
@@ -133,13 +141,20 @@ export function meaningGate(input: MeaningInput) {
     numericTokens(source),
     numericTokens(back),
   );
+  compare(
+    "number-unit-changed-in-back-translation",
+    numberUnitPairs(source),
+    numberUnitPairs(back),
+  );
   const urls = (t: string) => t.match(/https?:\/\/[^\s<>"')]+/giu) || [];
   compare("urls-changed-in-output", urls(source), urls(output));
   compare("urls-changed-in-back-translation", urls(source), urls(back));
-  const currency = (t: string) =>
-    t.match(
-      /\p{Sc}|\b(?:USD|EUR|INR|GBP|JPY|CNY|RUB|AED|SAR|BRL|IDR|KES|TZS)\b|[%٪]/gu,
-    ) || [];
+  const codes = Intl.supportedValuesOf("currency");
+  const currencyPattern = new RegExp(
+    "\\p{Sc}|\\b(?:" + codes.join("|") + ")\\b|[%٪]",
+    "gu",
+  );
+  const currency = (t: string) => t.match(currencyPattern) || [];
   compare("currency-changed-in-output", currency(source), currency(output));
   compare(
     "currency-changed-in-back-translation",
@@ -201,6 +216,7 @@ export function meaningGate(input: MeaningInput) {
     hardFails: fails,
     checked: {
       numbers: numericTokens(source),
+      numberUnits: numberUnitPairs(source),
       negations: srcNeg,
       entities: [
         ...new Set([

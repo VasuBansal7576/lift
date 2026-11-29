@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   languageCode,
+  languageMatches,
   identifyLanguage,
   scriptsIn,
   repairLanguageMatches,
@@ -132,6 +133,16 @@ describe("multilingual meaning tripwires", () => {
   it("passes complete evidence, then blocks a judge's 5 when 50 changes to 500", () => {
     expect(meaningGate(good).pass).toBe(true);
     expect(
+      meaningGate({
+        ...good,
+        source: "Do not pay 50 rupees.",
+        output: "50 रुपये का भुगतान नहीं करें।",
+        backTranslation: "Do not pay 50 dollars.",
+        protectedEntities: [],
+        protectedDates: [],
+      }).hardFails,
+    ).toContain("number-unit-changed-in-back-translation");
+    expect(
       meaningGate({ ...good, output: good.output.replace("₹50", "₹500") })
         .hardFails,
     ).toContain("numbers-changed-in-output");
@@ -187,4 +198,10 @@ describe("voices and coarse preferences", () => {
       ),
     ).not.toContain("IN");
   });
+});
+
+it("rejects an explicit wrong writing system without inventing a region correction", () => {
+  expect(languageMatches("hi-Latn", "hi-Deva")).toBe(false);
+  expect(languageMatches("hi-IN", "hi-Deva")).toBe(true);
+  expect(languageMatches("zh-Hant", "zh-Hans")).toBe(false);
 });

@@ -1,3 +1,4 @@
+import { treeSpeechSegments, renderTreeAudioPair } from "../../fixer/hear.ts";
 import { describe, it, expect } from "vitest";
 import { treeTranscript, pcmWaveform, type AxNode } from "../../fixer/hear.ts";
 import { profile, timed } from "../../fixer/profile.ts";
@@ -117,4 +118,52 @@ it("binary contrast search chooses the same nearest integer-step colour as exhau
             : null,
         );
       }
+});
+
+it("keeps native names with their language and isolates unnamed English role diagnostics", () => {
+  const reading = {
+    source: "Chromium CDP Accessibility.getFullAXTree" as const,
+    transcript: "real node names",
+    nodes: [
+      node("r", "RootWebArea", "", ["hi", "ar", "empty"]),
+      { ...node("hi", "image", "नीले रंग की सूती कमीज़"), language: "hi" },
+      { ...node("ar", "textbox", "الاسم الكامل"), language: "ar" },
+      { ...node("empty", "button", ""), language: "hi" },
+    ],
+  };
+  expect(treeSpeechSegments(reading)).toEqual([
+    { text: "नीले रंग की सूती कमीज़", language: "hi" },
+    { text: "الاسم الكامل", language: "ar" },
+    { text: "button", language: "en" },
+  ]);
+});
+
+it("omits punctuation and empty text nodes from the bounded native excerpt", () => {
+  const nodes = [
+    node("r", "RootWebArea", "", ["empty", "punct", "text"]),
+    { ...node("empty", "StaticText", ""), language: "hi" },
+    { ...node("punct", "StaticText", "·".repeat(500)), language: "hi" },
+    { ...node("text", "StaticText", "समाचार पढ़ें"), language: "hi" },
+  ];
+  expect(
+    treeSpeechSegments({
+      source: "Chromium CDP Accessibility.getFullAXTree",
+      nodes,
+      transcript: "",
+    }),
+  ).toEqual([{ text: "समाचार पढ़ें", language: "hi" }]);
+});
+it("retains per-side failure reasons without inventing an English voice", async () => {
+  const reading = {
+    source: "Chromium CDP Accessibility.getFullAXTree" as const,
+    nodes: [
+      { ...node("one", "heading", "Unknown language text"), language: "und" },
+    ],
+    transcript: "Unknown language text",
+  };
+  const result = await renderTreeAudioPair(reading, undefined, "/unused");
+  expect(result.before).toBeUndefined();
+  expect(result.after).toBeUndefined();
+  expect(result.unavailable).toHaveLength(2);
+  expect(result.unavailable.join(" ")).toMatch(/unknown|requires macOS/i);
 });

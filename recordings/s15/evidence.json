@@ -1,0 +1,1637 @@
+{
+  "scope": "Observed evidence; no bilingual semantic review, compliance or source-site changes. Bulk audit was captured before the S11 merge. Product scans and recordings use the merged implementation. Failed stages remain explicit.",
+  "bulk": {
+    "at": "2026-11-29T11:20:59.112Z",
+    "metrics": {
+      "attempted": 30,
+      "measured": 25,
+      "languages": 14,
+      "idMeasured": 26,
+      "candidateCorrect": 26,
+      "decided": 25,
+      "correctDecisions": 25,
+      "abstained": 1,
+      "byLanguage": {
+        "hi": {
+          "attempted": 4,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 2,
+          "failures": [
+            {
+              "url": "https://www.pmindia.gov.in/hi/",
+              "reason": "HTTP 403"
+            },
+            {
+              "url": "https://www.india.gov.in/hi",
+              "reason": "HTTP 403"
+            }
+          ]
+        },
+        "bn": {
+          "attempted": 2,
+          "measured": 1,
+          "idMeasured": 1,
+          "candidateCorrect": 1,
+          "decided": 1,
+          "correctDecisions": 1,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 1,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://www.anandabazar.com/",
+              "reason": "HTTP 403"
+            }
+          ]
+        },
+        "ta": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://www.dinamani.com/",
+              "reason": "New axe findings; candidate blocked"
+            }
+          ]
+        },
+        "te": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 14,
+          "outputIDVerified": 14,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 2,
+          "failures": []
+        },
+        "mr": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://www.loksatta.com/",
+              "reason": "New axe findings; candidate blocked"
+            }
+          ]
+        },
+        "ur": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 2,
+          "outputIDVerified": 2,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://www.bbc.com/urdu",
+              "reason": "New axe findings; candidate blocked"
+            }
+          ]
+        },
+        "ar": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 13,
+          "outputIDVerified": 2,
+          "outputIDUncertain": 11,
+          "gateMeasured": 2,
+          "gatePassed": 2,
+          "failures": [
+            {
+              "url": "https://ar.wikipedia.org/wiki/الصفحة_الرئيسية",
+              "reason": "Output ID uncertain or mismatched; inspect literal-copy provenance"
+            }
+          ]
+        },
+        "ja": {
+          "attempted": 2,
+          "measured": 1,
+          "idMeasured": 1,
+          "candidateCorrect": 1,
+          "decided": 1,
+          "correctDecisions": 1,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 1,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://www3.nhk.or.jp/",
+              "reason": "page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www3.nhk.or.jp/\nCall log:\n\u001b[2m  - navigating to \"https://www3.nhk.or.jp/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+            }
+          ]
+        },
+        "zh": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 2,
+          "failures": []
+        },
+        "id": {
+          "attempted": 2,
+          "measured": 1,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 1,
+          "correctDecisions": 1,
+          "abstained": 1,
+          "langFixMeasured": 1,
+          "correctLangFixes": 1,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 1,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://id.wikipedia.org/wiki/Halaman_Utama",
+              "reason": "ID abstained"
+            },
+            {
+              "url": "https://www.kompas.com/",
+              "reason": "Runtime rejected patch: lost visible name"
+            }
+          ]
+        },
+        "es": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 4,
+          "outputIDVerified": 4,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://www.rtve.es/",
+              "reason": "New axe findings; candidate blocked"
+            }
+          ]
+        },
+        "pt": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 4,
+          "outputIDVerified": 2,
+          "outputIDUncertain": 2,
+          "gateMeasured": 2,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://pt.wikipedia.org/wiki/Wikipédia:Página_principal",
+              "reason": "Output ID uncertain or mismatched; inspect literal-copy provenance"
+            },
+            {
+              "url": "https://www.gov.br/pt-br",
+              "reason": "New axe findings; candidate blocked"
+            }
+          ]
+        },
+        "ru": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 0,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 0,
+          "gateMeasured": 2,
+          "gatePassed": 2,
+          "failures": []
+        },
+        "sw": {
+          "attempted": 2,
+          "measured": 2,
+          "idMeasured": 2,
+          "candidateCorrect": 2,
+          "decided": 2,
+          "correctDecisions": 2,
+          "abstained": 0,
+          "langFixMeasured": 0,
+          "correctLangFixes": 0,
+          "spokenRepairs": 2,
+          "outputIDVerified": 0,
+          "outputIDUncertain": 2,
+          "gateMeasured": 2,
+          "gatePassed": 1,
+          "failures": [
+            {
+              "url": "https://sw.wikipedia.org/wiki/Mwanzo",
+              "reason": "Output ID uncertain or mismatched; inspect literal-copy provenance"
+            },
+            {
+              "url": "https://www.bbc.com/swahili",
+              "reason": "New axe findings; candidate blocked"
+            }
+          ]
+        }
+      }
+    },
+    "score": 0.6,
+    "pages": [
+      {
+        "url": "https://www.pmindia.gov.in/hi/",
+        "expected": "hi",
+        "signal": "Hindi edition, publisher lang and Devanagari headings",
+        "at": "2026-11-29T11:17:42.702Z",
+        "status": "blocked",
+        "declared": null,
+        "detected": null,
+        "languageCorrect": null,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": null,
+        "newAxe": null,
+        "error": "HTTP 403",
+        "unverifiedShortRepairs": null
+      },
+      {
+        "url": "https://www.india.gov.in/hi",
+        "expected": "hi",
+        "signal": "Hindi portal, Hindi navigation",
+        "at": "2026-11-29T11:17:43.054Z",
+        "status": "blocked",
+        "declared": null,
+        "detected": null,
+        "languageCorrect": null,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": null,
+        "newAxe": null,
+        "error": "HTTP 403",
+        "unverifiedShortRepairs": null
+      },
+      {
+        "url": "https://bn.wikipedia.org/wiki/প্রধান_পাতা",
+        "expected": "bn",
+        "signal": "Bengali edition and native headings",
+        "at": "2026-11-29T11:17:43.368Z",
+        "status": "measured",
+        "declared": "bn",
+        "detected": {
+          "language": "bn-Beng",
+          "candidate": "bn-Beng",
+          "reliable": true,
+          "score": 0.9992825984954834,
+          "margin": 0.9989102077670395,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Bengali",
+            "Tamil",
+            "Telugu",
+            "Kannada",
+            "Malayalam",
+            "Gujarati",
+            "Gurmukhi",
+            "Arabic",
+            "Cyrillic",
+            "Han",
+            "Hangul"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.anandabazar.com/",
+        "expected": "bn",
+        "signal": "Bengali newspaper and native headlines",
+        "at": "2026-11-29T11:17:48.465Z",
+        "status": "blocked",
+        "declared": null,
+        "detected": null,
+        "languageCorrect": null,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": null,
+        "newAxe": null,
+        "error": "HTTP 403",
+        "unverifiedShortRepairs": null
+      },
+      {
+        "url": "https://ta.wikipedia.org/wiki/முதற்_பக்கம்",
+        "expected": "ta",
+        "signal": "Tamil edition and native headings",
+        "at": "2026-11-29T11:17:48.739Z",
+        "status": "measured",
+        "declared": "ta",
+        "detected": {
+          "language": "ta-Taml",
+          "candidate": "ta-Taml",
+          "reliable": true,
+          "score": 1.0000782012939453,
+          "margin": 1.0000673665708746,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Bengali",
+            "Tamil",
+            "Telugu",
+            "Kannada",
+            "Malayalam",
+            "Gujarati",
+            "Gurmukhi",
+            "Arabic",
+            "Cyrillic",
+            "Han",
+            "Hangul",
+            "Hebrew",
+            "Thai",
+            "Greek"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.dinamani.com/",
+        "expected": "ta",
+        "signal": "Tamil newspaper",
+        "at": "2026-11-29T11:17:53.418Z",
+        "status": "measured",
+        "declared": "ta",
+        "detected": {
+          "language": "ta-Taml",
+          "candidate": "ta-Taml",
+          "reliable": true,
+          "score": 1.000078558921814,
+          "margin": 1.0000682005893395,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Tamil"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": false,
+        "newAxe": 2,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://te.wikipedia.org/wiki/మొదటి_పేజీ",
+        "expected": "te",
+        "signal": "Telugu edition and native headings",
+        "at": "2026-11-29T11:17:59.199Z",
+        "status": "measured",
+        "declared": "te",
+        "detected": {
+          "language": "te-Telu",
+          "candidate": "te-Telu",
+          "reliable": true,
+          "score": 1.0000866651535034,
+          "margin": 1.000074077883255,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Bengali",
+            "Tamil",
+            "Telugu",
+            "Kannada",
+            "Malayalam",
+            "Gujarati",
+            "Gurmukhi",
+            "Arabic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": true,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.eenadu.net/",
+        "expected": "te",
+        "signal": "Telugu newspaper",
+        "at": "2026-11-29T11:18:04.415Z",
+        "status": "measured",
+        "declared": "te",
+        "detected": {
+          "language": "te-Telu",
+          "candidate": "te-Telu",
+          "reliable": true,
+          "score": 1.0000722408294678,
+          "margin": 1.0000486780627398,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Telugu"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://mr.wikipedia.org/wiki/मुखपृष्ठ",
+        "expected": "mr",
+        "signal": "Marathi edition and native headings",
+        "at": "2026-11-29T11:18:11.263Z",
+        "status": "measured",
+        "declared": "mr",
+        "detected": {
+          "language": "mr-Deva",
+          "candidate": "mr-Deva",
+          "reliable": true,
+          "score": 0.9988551735877991,
+          "margin": 0.9984664401854388,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Cyrillic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.loksatta.com/",
+        "expected": "mr",
+        "signal": "Marathi newspaper",
+        "at": "2026-11-29T11:18:17.177Z",
+        "status": "measured",
+        "declared": "mr",
+        "detected": {
+          "language": "mr-Deva",
+          "candidate": "mr-Deva",
+          "reliable": true,
+          "score": 0.9969865679740906,
+          "margin": 0.9957050151424482,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Bengali",
+            "Tamil",
+            "Malayalam",
+            "Gujarati"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": false,
+        "newAxe": 11,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://ur.wikipedia.org/wiki/صفحۂ_اول",
+        "expected": "ur",
+        "signal": "Urdu edition and native headings",
+        "at": "2026-11-29T11:18:25.380Z",
+        "status": "measured",
+        "declared": "ur",
+        "detected": {
+          "language": "ur-Arab",
+          "candidate": "ur-Arab",
+          "reliable": true,
+          "score": 0.9927541017532349,
+          "margin": 0.9860282950103283,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": true,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.bbc.com/urdu",
+        "expected": "ur",
+        "signal": "BBC Urdu edition",
+        "at": "2026-11-29T11:18:30.338Z",
+        "status": "measured",
+        "declared": "ur",
+        "detected": {
+          "language": "ur-Arab",
+          "candidate": "ur-Arab",
+          "reliable": true,
+          "score": 0.9916094541549683,
+          "margin": 0.984131601639092,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": false,
+        "newAxe": 1,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://ar.wikipedia.org/wiki/الصفحة_الرئيسية",
+        "expected": "ar",
+        "signal": "Arabic edition and native headings",
+        "at": "2026-11-29T11:18:36.207Z",
+        "status": "measured",
+        "declared": "ar",
+        "detected": {
+          "language": "ar-Arab",
+          "candidate": "ar-Arab",
+          "reliable": true,
+          "score": 0.9948968291282654,
+          "margin": 0.9919261578470469,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": false,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 11
+      },
+      {
+        "url": "https://www.who.int/ar",
+        "expected": "ar",
+        "signal": "WHO Arabic edition",
+        "at": "2026-11-29T11:18:41.933Z",
+        "status": "measured",
+        "declared": "ar",
+        "detected": {
+          "language": "ar-Arab",
+          "candidate": "ar-Arab",
+          "reliable": true,
+          "score": 0.9960799813270569,
+          "margin": 0.9931848137639463,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic",
+            "Cyrillic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www3.nhk.or.jp/",
+        "expected": "ja",
+        "signal": "NHK Japanese news",
+        "at": "2026-11-29T11:18:47.317Z",
+        "status": "blocked",
+        "declared": null,
+        "detected": null,
+        "languageCorrect": null,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": null,
+        "newAxe": null,
+        "error": "page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://www3.nhk.or.jp/\nCall log:\n\u001b[2m  - navigating to \"https://www3.nhk.or.jp/\", waiting until \"domcontentloaded\"\u001b[22m\n",
+        "unverifiedShortRepairs": null
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/メインページ",
+        "expected": "ja",
+        "signal": "Japanese edition and native headings",
+        "at": "2026-11-29T11:18:49.048Z",
+        "status": "measured",
+        "declared": "ja",
+        "detected": {
+          "language": "ja-Jpan",
+          "candidate": "ja-Jpan",
+          "reliable": true,
+          "score": 1.0000793933868408,
+          "margin": 1.0000793933868408,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic",
+            "Cyrillic",
+            "Han",
+            "Hiragana",
+            "Katakana",
+            "Hangul"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.who.int/zh",
+        "expected": "zh",
+        "signal": "WHO Chinese edition",
+        "at": "2026-11-29T11:18:54.772Z",
+        "status": "measured",
+        "declared": "zh",
+        "detected": {
+          "language": "zh-Hani",
+          "candidate": "zh-Hani",
+          "reliable": true,
+          "score": 0.9994160532951355,
+          "margin": 0.998831910721492,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic",
+            "Cyrillic",
+            "Han"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://zh.wikipedia.org/wiki/Wikipedia:首页",
+        "expected": "zh",
+        "signal": "Chinese edition and native headings",
+        "at": "2026-11-29T11:18:59.824Z",
+        "status": "measured",
+        "declared": "zh",
+        "detected": {
+          "language": "zh-Hani",
+          "candidate": "zh-Hani",
+          "reliable": true,
+          "score": 0.9263800978660583,
+          "margin": 0.8590366989374161,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Han"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://id.wikipedia.org/wiki/Halaman_Utama",
+        "expected": "id",
+        "signal": "Indonesian edition and native headings",
+        "at": "2026-11-29T11:19:06.278Z",
+        "status": "measured",
+        "declared": "id",
+        "detected": {
+          "language": null,
+          "candidate": "id-Latn",
+          "reliable": false,
+          "score": 0.870033323764801,
+          "margin": 0.8095326162874699,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Short or low-confidence GlotLID result"
+        },
+        "languageCorrect": false,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.kompas.com/",
+        "expected": "id",
+        "signal": "Indonesian newspaper",
+        "at": "2026-11-29T11:19:11.423Z",
+        "status": "blocked",
+        "declared": "en",
+        "detected": {
+          "language": "id",
+          "candidate": "id",
+          "reliable": true,
+          "score": 0.9082295298576355,
+          "margin": 0.6776167452335358,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "languageCorrect": true,
+        "langFixCorrect": true,
+        "repairLanguageCorrect": null,
+        "gatePass": null,
+        "newAxe": null,
+        "error": "Runtime rejected patch: lost visible name",
+        "unverifiedShortRepairs": null
+      },
+      {
+        "url": "https://www.who.int/es",
+        "expected": "es",
+        "signal": "WHO Spanish edition",
+        "at": "2026-11-29T11:19:20.192Z",
+        "status": "measured",
+        "declared": "es",
+        "detected": {
+          "language": "es",
+          "candidate": "es",
+          "reliable": true,
+          "score": 0.9999942779541016,
+          "margin": 0.8658630400896072,
+          "provider": "cld3",
+          "scripts": [
+            "Latin",
+            "Arabic",
+            "Cyrillic"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.rtve.es/",
+        "expected": "es",
+        "signal": "Spanish broadcaster",
+        "at": "2026-11-29T11:19:26.008Z",
+        "status": "measured",
+        "declared": "es",
+        "detected": {
+          "language": "es",
+          "candidate": "es",
+          "reliable": true,
+          "score": 0.9999885559082031,
+          "margin": 0.7626627497375011,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": true,
+        "gatePass": false,
+        "newAxe": 1,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://pt.wikipedia.org/wiki/Wikipédia:Página_principal",
+        "expected": "pt",
+        "signal": "Portuguese edition and native headings",
+        "at": "2026-11-29T11:19:40.121Z",
+        "status": "measured",
+        "declared": "pt",
+        "detected": {
+          "language": "pt-Latn",
+          "candidate": "pt-Latn",
+          "reliable": true,
+          "score": 0.9834282994270325,
+          "margin": 0.9802934462204576,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": false,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 2
+      },
+      {
+        "url": "https://www.gov.br/pt-br",
+        "expected": "pt",
+        "signal": "Brazil government Portuguese portal",
+        "at": "2026-11-29T11:19:47.440Z",
+        "status": "measured",
+        "declared": "pt-br",
+        "detected": {
+          "language": "pt-Latn",
+          "candidate": "pt-Latn",
+          "reliable": true,
+          "score": 0.9983079433441162,
+          "margin": 0.9980304348864593,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": true,
+        "gatePass": false,
+        "newAxe": 2,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.who.int/ru",
+        "expected": "ru",
+        "signal": "WHO Russian edition",
+        "at": "2026-11-29T11:20:09.732Z",
+        "status": "measured",
+        "declared": "ru",
+        "detected": {
+          "language": "ru-Cyrl",
+          "candidate": "ru-Cyrl",
+          "reliable": true,
+          "score": 0.9989745020866394,
+          "margin": 0.9985204995318782,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Arabic",
+            "Cyrillic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://ru.wikipedia.org/wiki/Заглавная_страница",
+        "expected": "ru",
+        "signal": "Russian edition and native headings",
+        "at": "2026-11-29T11:20:18.380Z",
+        "status": "measured",
+        "declared": "ru",
+        "detected": {
+          "language": "ru-Cyrl",
+          "candidate": "ru-Cyrl",
+          "reliable": true,
+          "score": 0.9949238300323486,
+          "margin": 0.9930129847489297,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Cyrillic"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://sw.wikipedia.org/wiki/Mwanzo",
+        "expected": "sw",
+        "signal": "Swahili edition and native headings",
+        "at": "2026-11-29T11:20:27.672Z",
+        "status": "measured",
+        "declared": "sw",
+        "detected": {
+          "language": "sw",
+          "candidate": "sw",
+          "reliable": true,
+          "score": 0.9999637603759766,
+          "margin": 0.6517756953835487,
+          "provider": "cld3",
+          "scripts": [
+            "Latin",
+            "Cyrillic",
+            "Han"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": false,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 2
+      },
+      {
+        "url": "https://www.bbc.com/swahili",
+        "expected": "sw",
+        "signal": "BBC Swahili edition",
+        "at": "2026-11-29T11:20:35.690Z",
+        "status": "measured",
+        "declared": "sw",
+        "detected": {
+          "language": "sw",
+          "candidate": "sw",
+          "reliable": true,
+          "score": 0.9999923706054688,
+          "margin": 0.6144384890794754,
+          "provider": "cld3",
+          "scripts": [
+            "Latin"
+          ],
+          "reason": "Low-confidence GlotLID corroborated by reliable CLD3 agreement"
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": false,
+        "newAxe": 1,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://hi.wikipedia.org/wiki/मुखपृष्ठ",
+        "expected": "hi",
+        "signal": "Hindi edition and native headings",
+        "at": "2026-11-29T11:20:44.907Z",
+        "status": "measured",
+        "declared": "hi",
+        "detected": {
+          "language": "hi",
+          "candidate": "hi",
+          "reliable": true,
+          "score": 0.9999961853027344,
+          "margin": 0,
+          "provider": "cld3",
+          "scripts": [
+            "Latin",
+            "Devanagari",
+            "Bengali",
+            "Tamil",
+            "Telugu",
+            "Kannada",
+            "Malayalam",
+            "Gujarati",
+            "Gurmukhi",
+            "Arabic",
+            "Cyrillic",
+            "Han",
+            "Hangul",
+            "Hebrew",
+            "Thai",
+            "Greek"
+          ],
+          "reason": "GlotLID unavailable; CLD3 fallback"
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      },
+      {
+        "url": "https://www.bbc.com/hindi",
+        "expected": "hi",
+        "signal": "BBC Hindi edition",
+        "at": "2026-11-29T11:20:53.804Z",
+        "status": "measured",
+        "declared": "hi",
+        "detected": {
+          "language": "hi-Deva",
+          "candidate": "hi-Deva",
+          "reliable": true,
+          "score": 0.9787319302558899,
+          "margin": 0.971149227116257,
+          "provider": "glotlid-v4-small",
+          "scripts": [
+            "Latin",
+            "Devanagari"
+          ]
+        },
+        "languageCorrect": true,
+        "langFixCorrect": null,
+        "repairLanguageCorrect": null,
+        "gatePass": true,
+        "newAxe": 0,
+        "error": null,
+        "unverifiedShortRepairs": 0
+      }
+    ]
+  },
+  "production": {
+    "hi": {
+      "url": "https://www.hindisamay.com/",
+      "scannedAt": "2026-11-29T11:53:04.139Z",
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "metrics": {
+        "violations_before": {
+          "color-contrast": 21,
+          "html-has-lang": 1,
+          "image-alt": 1,
+          "landmark-one-main": 1,
+          "link-name": 1,
+          "marquee": 1,
+          "page-has-heading-one": 1,
+          "region": 50,
+          "small-target": 11
+        },
+        "violations_after": {
+          "color-contrast": 21,
+          "image-alt": 1,
+          "landmark-one-main": 1,
+          "marquee": 1,
+          "page-has-heading-one": 1,
+          "region": 50,
+          "small-target": 11
+        },
+        "barriers_before": {
+          "blind_sr": 56,
+          "low_vision": 32,
+          "keyboard_motor": 11,
+          "cognitive": 0
+        },
+        "barriers_after": {
+          "blind_sr": 54,
+          "low_vision": 32,
+          "keyboard_motor": 11,
+          "cognitive": 0
+        },
+        "new_violations_introduced": 0,
+        "task_completion": 0.5,
+        "patch_count": 7,
+        "worker_cpu_ms_est": 0.55,
+        "llm_calls": 0,
+        "visual_change": 0.0003990383957091636
+      },
+      "timing": {
+        "scope": "audit",
+        "totalMs": 16760.406959,
+        "stagesMs": {
+          "navigation": 4940.009542,
+          "axe": 2904.2656240000033,
+          "heuristics_dom": 167.01474999999846,
+          "language_id": 443.6322080000009,
+          "heuristics_hover": 24.724875000001703,
+          "task_probes": 2109.211792,
+          "spec_building": 94.94725000000108,
+          "gate_rescan": 1376.9152079999985,
+          "audio": 2534.1314999999977
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "language_id": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1,
+          "audio": 1
+        }
+      },
+      "hear": {
+        "after": {
+          "voice": "Lekha",
+          "languageVoices": [
+            {
+              "language": "hi-Deva",
+              "voice": "Lekha"
+            }
+          ],
+          "durationSeconds": 17.29886621315193
+        }
+      }
+    },
+    "ar": {
+      "url": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D8%A9",
+      "scannedAt": "2026-11-29T11:56:30.471Z",
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "Page unstable, not judged: untreated variability, asynchronous probe changes or newly inserted live nodes; repeat scan required"
+        ],
+        "status": "unstable"
+      },
+      "metrics": {
+        "violations_before": {
+          "aria-allowed-role": 3,
+          "color-contrast": 1,
+          "image-alt": 15,
+          "label-content-name-mismatch": 1,
+          "link-name": 2,
+          "page-has-heading-one": 1,
+          "small-target": 277,
+          "keyboard-unreachable": 11,
+          "probe-semantics-changing": 1
+        },
+        "violations_after": {
+          "aria-allowed-role": 3,
+          "color-contrast": 1,
+          "image-alt": 15,
+          "label-content-name-mismatch": 1,
+          "link-name": 2,
+          "page-has-heading-one": 1,
+          "small-target": 277,
+          "keyboard-unreachable": 11,
+          "probe-semantics-changing": 1
+        },
+        "barriers_before": {
+          "blind_sr": 34,
+          "low_vision": 278,
+          "keyboard_motor": 289,
+          "cognitive": 0
+        },
+        "barriers_after": {
+          "blind_sr": 34,
+          "low_vision": 278,
+          "keyboard_motor": 289,
+          "cognitive": 0
+        },
+        "new_violations_introduced": 0,
+        "task_completion": 0,
+        "patch_count": 0,
+        "worker_cpu_ms_est": 0.5,
+        "llm_calls": 0,
+        "visual_change": 0
+      },
+      "timing": {
+        "scope": "audit",
+        "totalMs": 26280.022167,
+        "stagesMs": {
+          "navigation": 5276.914292000003,
+          "axe": 8434.878873999998,
+          "heuristics_dom": 967.9577930000014,
+          "language_id": 836.4849170000016,
+          "heuristics_hover": 563.1485840000023,
+          "task_probes": 2333.7075409999998,
+          "gate_rescan": 3611.6041250000017,
+          "audio": 3628.671875
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "language_id": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "gate_rescan": 1,
+          "audio": 1
+        }
+      },
+      "hear": {
+        "before": {
+          "voice": "Majed",
+          "languageVoices": [
+            {
+              "language": "ar",
+              "voice": "Majed"
+            }
+          ],
+          "durationSeconds": 14.713333333333333
+        }
+      }
+    }
+  },
+  "proseFinalProtocol": {
+    "scope": "Native-language names + strict JSON + complete-content instruction; previous protocol failures retained privately, not counted as final successes",
+    "attempted": 14,
+    "completeMeaningChecks": 1,
+    "passed": 0,
+    "results": [
+      {
+        "url": "https://www.bbc.com/hindi",
+        "language": "hi",
+        "at": "2026-11-29T11:46:39.907Z",
+        "elapsedMs": 51928,
+        "generationCalls": 3,
+        "embeddingSimilarity": 0.936536431312561,
+        "judge": {
+          "score": 3,
+          "reason": "The translation maintains the core meaning and structure of the original text, but there are some minor changes in wording and phrasing that slightly alter the meaning. For instance, 'या नहीं' (or not) is changed to 'पर है' (only), which slightly changes the emphasis. Additionally, 'या नहीं इस गणित में' is changed to 'यह गणित में', which is a minor adjustment but still alters the meaning slightly. These changes do not significantly impact the overall message, but they are noticeable."
+        },
+        "gate": {
+          "pass": false,
+          "hardFails": [
+            "negation-changed-in-back-translation",
+            "negation-changed-in-output",
+            "judge-unavailable-or-rejected"
+          ],
+          "checked": {
+            "numbers": [],
+            "numberUnits": [],
+            "negations": 1,
+            "entities": [],
+            "dates": [],
+            "embeddingSimilarity": 0.936536431312561
+          },
+          "scope": "Automatic lexical + embedding + back-translation checks; not bilingual human verification"
+        },
+        "unevaluated": null
+      },
+      {
+        "url": "https://bn.wikipedia.org/wiki/প্রধান_পাতা",
+        "language": "bn",
+        "at": "2026-11-29T11:46:58.681Z",
+        "elapsedMs": 18770,
+        "generationCalls": 3,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://www.who.int/es",
+        "language": "es",
+        "at": "2026-11-29T11:49:21.021Z",
+        "elapsedMs": 21,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://pt.wikipedia.org/wiki/Wikipédia:Página_principal",
+        "language": "pt",
+        "at": "2026-11-29T11:49:21.022Z",
+        "elapsedMs": 0,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://ru.wikipedia.org/wiki/Заглавная_страница",
+        "language": "ru",
+        "at": "2026-11-29T11:49:31.354Z",
+        "elapsedMs": 23,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://sw.wikipedia.org/wiki/Mwanzo",
+        "language": "sw",
+        "at": "2026-11-29T11:49:31.355Z",
+        "elapsedMs": 0,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://ta.wikipedia.org/wiki/முதற்_பக்கம்",
+        "language": "ta",
+        "at": "2026-11-29T11:47:09.243Z",
+        "elapsedMs": 36,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://te.wikipedia.org/wiki/మొదటి_పేజీ",
+        "language": "te",
+        "at": "2026-11-29T11:47:09.244Z",
+        "elapsedMs": 0,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://mr.wikipedia.org/wiki/मुखपृष्ठ",
+        "language": "mr",
+        "at": "2026-11-29T11:47:19.930Z",
+        "elapsedMs": 29,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://ur.wikipedia.org/wiki/صفحۂ_اول",
+        "language": "ur",
+        "at": "2026-11-29T11:47:19.931Z",
+        "elapsedMs": 0,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://ar.wikipedia.org/wiki/الصفحة_الرئيسية",
+        "language": "ar",
+        "at": "2026-11-29T11:49:00.322Z",
+        "elapsedMs": 20,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://ja.wikipedia.org/wiki/メインページ",
+        "language": "ja",
+        "at": "2026-11-29T11:49:00.323Z",
+        "elapsedMs": 0,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://zh.wikipedia.org/wiki/Wikipedia:首页",
+        "language": "zh",
+        "at": "2026-11-29T11:49:10.658Z",
+        "elapsedMs": 21,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      },
+      {
+        "url": "https://www.kompas.com/",
+        "language": "id",
+        "at": "2026-11-29T11:49:10.660Z",
+        "elapsedMs": 1,
+        "generationCalls": 0,
+        "embeddingSimilarity": null,
+        "judge": null,
+        "gate": null,
+        "unevaluated": "fetch failed"
+      }
+    ]
+  },
+  "voiceCoverage": {
+    "hi": {
+      "name": "Lekha",
+      "language": "hi-IN"
+    },
+    "bn": {
+      "name": "Piya",
+      "language": "bn-IN"
+    },
+    "ta": {
+      "name": "Vani",
+      "language": "ta-IN"
+    },
+    "te": {
+      "name": "Geeta",
+      "language": "te-IN"
+    },
+    "mr": null,
+    "ur": null,
+    "ar": {
+      "name": "Majed",
+      "language": "ar-001"
+    },
+    "ja": {
+      "name": "Eddy (Japanese (Japan))",
+      "language": "ja-JP"
+    },
+    "zh": {
+      "name": "Eddy (Chinese (China mainland))",
+      "language": "zh-CN"
+    },
+    "id": {
+      "name": "Damayanti",
+      "language": "id-ID"
+    },
+    "es": {
+      "name": "Eddy (Spanish (Spain))",
+      "language": "es-ES"
+    },
+    "pt": {
+      "name": "Eddy (Portuguese (Brazil))",
+      "language": "pt-BR"
+    },
+    "ru": {
+      "name": "Milena",
+      "language": "ru-RU"
+    },
+    "sw": null
+  },
+  "voiceInventoryAt": "2026-11-29T11:53:54.849Z",
+  "labseSmoke": {
+    "at": "2026-11-29T11:27:55.873Z",
+    "label": "Synthetic contrastive probe, real LaBSE inference; similarity alone is not a meaning guarantee",
+    "pairs": [
+      [
+        "Do not pay 50 rupees before applying.",
+        "आवेदन करने से पहले 50 रुपये का भुगतान नहीं करें।"
+      ],
+      [
+        "Do not pay 50 rupees before applying.",
+        "आवेदन करने से पहले 500 रुपये का भुगतान करें।"
+      ]
+    ],
+    "scores": [
+      0.9264252185821533,
+      0.8025289177894592
+    ]
+  },
+  "passport": {
+    "at": "2026-11-29T12:00:11.434Z",
+    "scope": "Real unpacked extension, simulated same-origin Flagsmith proxy; no cloud call",
+    "sharingOffRequests": 0,
+    "payload": {
+      "transient": true,
+      "traits": [
+        {
+          "trait_key": "lift_passport_reducedMotion",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_passport_largerText",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_passport_largerTargets",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_passport_contrast",
+          "trait_value": "original",
+          "transient": true
+        },
+        {
+          "trait_key": "lift_passport_plainLanguage",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_passport_readingSupport",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_passport_focusBoost",
+          "trait_value": false,
+          "transient": true
+        },
+        {
+          "trait_key": "lift_lang",
+          "trait_value": "hi",
+          "transient": true
+        }
+      ]
+    }
+  }
+}

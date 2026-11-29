@@ -3,6 +3,7 @@ import type { PatchSpec } from "../../shared/patch-spec.ts";
 import {
   identifyLanguages,
   baseLanguage,
+  languageMatches,
   repairLanguageMatches,
   languageCode,
 } from "./id.ts";
@@ -71,8 +72,7 @@ export async function checkPageRepairLanguages(
   const metadataLanguages = await identifyLanguages(metadataText);
   const metadataIssues = metadata.flatMap((change, i) =>
     metadataLanguages[i].reliable &&
-    baseLanguage(metadataLanguages[i].language) ===
-      baseLanguage(change.language)
+    languageMatches(change.language, metadataLanguages[i].language)
       ? []
       : [
           `language:${change.selector}: metadata change is unsupported by high-confidence text evidence`,

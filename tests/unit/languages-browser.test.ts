@@ -101,6 +101,7 @@ describe("language metadata and output fences in Chromium (synthetic fixtures)",
           } as ScanSnapshot;
           const result = await writeSpec(page, scan, c, cache);
           expect(baseLanguage(scan.language?.language)).toBe("ar");
+          expect(scan.elements.every(e => e.langIsDocument)).toBe(true);
           expect(
             await checkPageRepairLanguages(page, {
               id: "wrong-language-evolution",

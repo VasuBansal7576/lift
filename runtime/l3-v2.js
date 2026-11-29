@@ -407,7 +407,7 @@ export function createBalancer({
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ text, preferredLanguage: languageTrait()[0]?.trait_value || "" }),
-              signal: AbortSignal.timeout(config.requestTimeoutMs * 3),
+              signal: AbortSignal.timeout(180000),
             });
             if (!res.ok) throw new Error("Summary unavailable");
             return res.json();

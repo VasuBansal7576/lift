@@ -79,7 +79,7 @@ export async function handleL3Request(req: IncomingMessage, res: ServerResponse)
     if (req.headers.origin && req.headers.origin !== `http://127.0.0.1:${port}`) {res.writeHead(403);res.end();return;}
     let body="";
     for await (const chunk of req) {body+=String(chunk);if(body.length>8192){res.writeHead(413);res.end();return;}}
-    try {const {text,preferredLanguage}=JSON.parse(body);if(typeof text!=="string")throw new Error();const result=await plainSummary(text,{preferredLanguage:typeof preferredLanguage === "string" ? preferredLanguage : ""});res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(result));}catch{res.writeHead(400);res.end();}return;
+    try {const {text,preferredLanguage}=JSON.parse(body);if(typeof text!=="string")throw new Error();const result=await plainSummary(text,{preferredLanguage:typeof preferredLanguage === "string" ? preferredLanguage : "",provider:process.env.LIFT_SUMMARY_PROVIDER === "ollama" ? "ollama" : "gemini"});res.writeHead(200,{"Content-Type":"application/json","Cache-Control":"no-store"});res.end(JSON.stringify(result));}catch{res.writeHead(400);res.end();}return;
   }
   const resolved = resolveL3PublicPath(url.pathname);
   if (resolved.status !== 200 || !resolved.filePath) {

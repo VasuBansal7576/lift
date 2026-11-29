@@ -31,8 +31,18 @@ const generator = new LanguageGenerator(
 );
 const rows = [];
 for (const t of targets) {
+  const started = Date.now(),
+    previousCalls = generator.calls;
   const result = await generator.rewrite(t.text, t.language, t.language);
-  rows.push({ ...t, at: new Date().toISOString(), ...result });
+  rows.push({
+    ...t,
+    at: new Date().toISOString(),
+    protocol:
+      "native-language names + strict JSON + complete-content instruction",
+    elapsedMs: Date.now() - started,
+    generationCalls: generator.calls - previousCalls,
+    ...result,
+  });
   writeFileSync(
     join(out, `results-${offset}.json`),
     JSON.stringify(rows, null, 2),

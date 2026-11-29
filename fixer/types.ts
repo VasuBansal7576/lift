@@ -78,10 +78,7 @@ export interface FixerConfig {
   };
 }
 export type Barrier =
-  | "blind_sr"
-  | "low_vision"
-  | "keyboard_motor"
-  | "cognitive";
+  "blind_sr" | "low_vision" | "keyboard_motor" | "cognitive";
 export interface Finding {
   rule: string;
   selector: string;
@@ -179,11 +176,7 @@ export interface SiteResult {
     "matchedOps"
   > & { learnedEntries: number; gatedHits: number };
   timing?: import("./profile.ts").PipelineProfile;
-  hear?: {
-    label: string;
-    before: import("./hear.ts").AudioClip;
-    after?: import("./hear.ts").AudioClip;
-  };
+  hear?: import("./hear.ts").PageAudio;
   agentReadiness?: import("../agent-readiness/tasks.ts").AgentReadyScore & {
     specDigest: string;
   };

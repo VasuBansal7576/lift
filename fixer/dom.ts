@@ -292,7 +292,7 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
             : ""),
         title: el.getAttribute("title") || "",
         lang: el.closest("[lang]")?.getAttribute("lang") || "",
-        langIsDocument: el.closest("[lang]") === document.documentElement,
+        langIsDocument: !el.closest("[lang]") || el.closest("[lang]") === document.documentElement,
         src: image
           ? (el as HTMLImageElement).currentSrc ||
             (el as HTMLImageElement).src

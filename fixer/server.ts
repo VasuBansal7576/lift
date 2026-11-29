@@ -137,7 +137,8 @@ export async function serveReport(
         "before.png",
         "after.png",
         "visual-diff.png",
-        ...(result.hear ? [result.hear.before.audio,result.hear.before.transcript,...(result.hear.after ? [result.hear.after.audio,result.hear.after.transcript] : [])] : []),
+        ...(result.hear?.before ? [result.hear.before.audio, result.hear.before.transcript] : []),
+        ...(result.hear?.after ? [result.hear.after.audio, result.hear.after.transcript] : []),
         result.artifacts.recording,
         ...(result.visionSamples || []).map((s) => s.image),
       ]);

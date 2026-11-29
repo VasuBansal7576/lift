@@ -1,4 +1,5 @@
 import { fallbackOps } from "../fixer/rules.ts";
+import { captureReading, renderTreeAudioPair } from "../fixer/hear.ts";
 import { createHash } from "node:crypto";
 import { languageResults } from "../fixer/languages/results.ts";
 import { chromium } from "@playwright/test";
@@ -179,6 +180,16 @@ try {
               baseLanguage(o.value) === baseLanguage(target.expected),
           )
         : null;
+      const speechOp = generated.spec.ops.find(
+        (o) =>
+          o.op === "setAttribute" &&
+          ["alt", "aria-label"].includes(o.name) &&
+          o.value,
+      );
+      const beforeReading =
+        process.argv.includes("--audio") && speechOp?.op === "setAttribute"
+          ? await captureReading(page, speechOp.selector)
+          : null;
       const applied = await applyRuntime(page, generated.spec);
       if (!applied.ok) throw Error("Runtime rejected patch: " + applied.error);
       const after = await collect(page, c);
@@ -225,6 +236,16 @@ try {
         : null;
       row.unverifiedShortRepairs = detections.filter((d) => !d.reliable).length;
       await page.screenshot({ path: join(dir, "proposal.png") });
+      if (process.argv.includes("--audio") && row.gatePass && beforeReading) {
+        row.hear = await renderTreeAudioPair(
+          beforeReading,
+          await captureReading(
+            page,
+            speechOp?.op === "setAttribute" ? speechOp.selector : undefined,
+          ),
+          dir,
+        );
+      }
       if (!row.gatePass)
         await page.reload({
           waitUntil: "domcontentloaded",

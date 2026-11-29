@@ -137,7 +137,12 @@ export function treeSpeechSegments(
       name = String(n.name?.value || "")
         .replace(/\s+/g, " ")
         .trim();
-    if (started && !n.ignored && spoken.has(role)) {
+    if (
+      started &&
+      !n.ignored &&
+      spoken.has(role) &&
+      (name ? /[\p{L}\p{N}]/u.test(name) : role !== "StaticText")
+    ) {
       const language = languageCode(n.language) || "und";
       const text = name
         ? baseLanguage(language) === "en"
@@ -224,6 +229,7 @@ export interface AudioClip {
   voice: string;
   wordsPerMinute: number;
   languageVoices?: { language: string; voice: string }[];
+  segments?: SpeechSegment[];
 }
 export function pcmWaveform(data: Buffer, buckets = 80): number[] {
   const samples = Math.floor(data.length / 2);
@@ -265,6 +271,10 @@ export async function renderTreeAudio(
       voice: chooseVoice(segment.language, voices),
     }));
     const unavailable = selected.filter((s) => !s.voice).map((s) => s.language);
+    if (unavailable.includes("und"))
+      throw new Error(
+        "Passage language is unknown; no audio or English fallback",
+      );
     if (unavailable.length)
       throw new Error(
         "No installed voice for " +
@@ -328,6 +338,7 @@ export async function renderTreeAudio(
         durationSeconds,
         voice: [...new Set(selected.map((s) => s.voice!.name))].join(" / "),
         wordsPerMinute: wpm,
+        segments: selected.map(({ text, language }) => ({ text, language })),
         languageVoices: selected.map((s) => ({
           language: s.language,
           voice: s.voice!.name,
@@ -339,4 +350,40 @@ export async function renderTreeAudio(
   throw new Error(
     "Native voice excerpt exceeded the duration budget; no audio claimed",
   );
+}
+
+export interface PageAudio {
+  label: string;
+  before?: AudioClip;
+  after?: AudioClip;
+  unavailable: string[];
+}
+/** An unknown original language must not suppress a correctly repaired native reading. */
+export async function renderTreeAudioPair(
+  before: TreeReading,
+  after: TreeReading | undefined,
+  dir: string,
+): Promise<PageAudio> {
+  const result: PageAudio = {
+    label:
+      "Synthesised reading of the real Chromium accessibility tree; not VoiceOver/NVDA",
+    unavailable: [],
+  };
+  for (const [prefix, reading] of [
+    ["before", before],
+    ["after", after],
+  ] as const) {
+    if (!reading) {
+      result.unavailable.push(
+        `${prefix}: candidate did not pass the full safety gate`,
+      );
+      continue;
+    }
+    try {
+      result[prefix] = await renderTreeAudio(reading, dir, prefix);
+    } catch (e) {
+      result.unavailable.push(`${prefix}: ${(e as Error).message}`);
+    }
+  }
+  return result;
 }

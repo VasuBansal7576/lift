@@ -1,3 +1,4 @@
+import { elementLanguage } from "./languages/core.ts";
 import type { SiteResult } from "./types.ts";
 import { digest } from "./writer.ts";
 import { LAWS, LAW_LABELS, statementBundle } from "./statement.ts";
@@ -40,13 +41,19 @@ export function renderReport(
   options: { controls?: boolean } = {},
 ): string {
   const h = escapeHtml;
+  const repairLang = (selector: string) => {
+    const e = r.before.elements.find((e) => e.selector === selector);
+    return e
+      ? elementLanguage(e, r.before)
+      : r.before.language?.language || r.before.lang || "und";
+  };
   const statement = statementSection(r);
   const agent =
     r.agentReadiness?.specDigest === digest(r.spec)
       ? r.agentReadiness
       : undefined;
   const audio = (clip: import("./hear.ts").AudioClip, title: string) =>
-    `<figure><figcaption><strong>${h(title)}</strong> · ${clip.durationSeconds.toFixed(1)}s</figcaption><svg role="img" aria-label="Audio amplitude waveform" viewBox="0 0 400 64" width="100%" height="64">${clip.waveform.map((v, i) => `<rect x="${i * 5}" y="${32 - Math.max(1, v * 30)}" width="3" height="${Math.max(2, v * 60)}" fill="currentColor"/>`).join("")}</svg><audio id="listen-${title.toLowerCase()}" controls preload="metadata" src="${h(clip.audio)}"></audio><details><summary>Exact tree transcript</summary><pre style="white-space:pre-wrap">${h(title === "Before" ? r.before.reading?.transcript || "" : r.after.reading?.transcript || "")}</pre><a href="${h(clip.transcript)}" download>Download transcript</a> · <a href="${h(clip.audio)}" download>Download audio</a></details></figure>`;
+    `<figure><figcaption><strong>${h(title)}</strong> · ${clip.durationSeconds.toFixed(1)}s · Voice: ${h(clip.voice)}${clip.languageVoices ? " · " + h([...new Set(clip.languageVoices.map((v) => v.language))].join(", ")) : ""}</figcaption><svg role="img" aria-label="Audio amplitude waveform" viewBox="0 0 400 64" width="100%" height="64">${clip.waveform.map((v, i) => `<rect x="${i * 5}" y="${32 - Math.max(1, v * 30)}" width="3" height="${Math.max(2, v * 60)}" fill="currentColor"/>`).join("")}</svg><audio id="listen-${title.toLowerCase()}" controls preload="metadata" src="${h(clip.audio)}"></audio><details><summary>Exact tree transcript</summary><pre style="white-space:pre-wrap">${clip.segments ? clip.segments.map((s) => `<span lang="${h(s.language)}">${h(s.text)}</span>`).join("; ") : `<span lang="${h(clip.languageVoices?.[0]?.language || "und")}">${h(title === "Before" ? r.before.reading?.transcript || "" : r.after.reading?.transcript || "")}</span>`}</pre><a href="${h(clip.transcript)}" download>Download transcript</a> · <a href="${h(clip.audio)}" download>Download audio</a></details></figure>`;
   const rules = [
     ...new Set([
       ...Object.keys(r.metrics.violations_before),
@@ -60,7 +67,7 @@ export function renderReport(
   </style>
   <body><p class="badge">Lift · owner review · 0% traffic until approval</p><h1>Make your next visitor’s path easier.</h1><p class="url">${h(r.finalUrl)}</p><p>${r.spec.ops.length} guarded repairs prepared · ${h(r.writer)} · scanned ${h(r.scannedAt)}</p>
   ${r.timing ? `<p><strong>${r.gate.passed ? "Gated preview ready" : "Scan finished; rollout withheld"} in ${(r.timing.totalMs / 1000).toFixed(1)} seconds.</strong> ${r.timing.scope === "request" ? "Measured from the local scan request, including browser setup and report creation" : "Measured audit wall time (a supplied batch browser may already be warm)"}, navigation, probes, complete final axe gate, artifacts${r.hear ? " and audio export" : ""}. Network and model time vary.</p>` : ""}
-  ${r.hear ? `<section aria-labelledby="hear-title"><h2 id="hear-title">Hear your page</h2><p>${h(r.hear.label)} · macOS say, 300 words per minute. The excerpt follows the real tree's reading order, starting at the first proposed label/image repair when available; roles and names are not invented. This is synthetic speech, not a recording of VoiceOver or a disabled tester.</p><button id="hear-page" aria-expanded="false" aria-controls="hear-clips">Hear your page ▶</button><div id="hear-clips" hidden><div class="pair">${audio(r.hear.before, "Before")}${r.hear.after ? audio(r.hear.after, "After") : "<p>After audio withheld: candidate did not pass the full safety gate.</p>"}</div></div>${r.spec.ops.length === 0 ? "<p>No approved repairs in this result. Listen for the page's actual existing structure; no improvement is claimed.</p>" : ""}</section>` : ""}
+  ${r.hear ? `<section aria-labelledby="hear-title"><h2 id="hear-title">Hear your page</h2><p>${h(r.hear.label)} · macOS say, 300 words per minute. The excerpt follows the real tree's reading order, starting at the first proposed label/image repair when available; roles and names are not invented. This is synthetic speech, not a recording of VoiceOver or a disabled tester.</p><button id="hear-page" aria-expanded="false" aria-controls="hear-clips">Hear your page ▶</button><div id="hear-clips" hidden><div class="pair">${r.hear.before ? audio(r.hear.before, "Before") : "<p>Before audio unavailable: source language or voice could not be verified.</p>"}${r.hear.after ? audio(r.hear.after, "After") : "<p>After audio unavailable: gate, language or installed voice did not permit narration.</p>"}</div></div>${r.hear.unavailable?.length ? `<p>${h(r.hear.unavailable.join("; "))}</p>` : ""}${r.spec.ops.length === 0 ? "<p>No approved repairs in this result. Listen for the page's actual existing structure; no improvement is claimed.</p>" : ""}</section>` : ""}
   ${r.fingerprints ? `<p>${r.fingerprints.hits}/${r.fingerprints.eligible} safe candidate operations matched structural templates from a previously gated library (${r.fingerprints.crossOriginHits} from other origins). Values were rebound from this page's current evidence; ${r.fingerprints.gatedHits} survived this page's full gate. ${r.fingerprints.learnedEntries} new templates learned after this site's gate. A structural match never transfers approval or image semantics.</p>` : ""}
   ${r.native ? `<p>Native edge bundle: ${r.native.gate.passed ? "passed its additional native gate" : "withheld"}. Declarative repairs can arrive in the HTML for the exact gated document and policy. Changed source fails open. Dynamic CSS and unsupported guard-dependent operations remain in the ordinary client route.</p>` : ""}
   <section><h2>What we found</h2><p>${r.before.findings.filter((f) => f.source === "axe").length} automated rule/node findings before → ${r.after.findings.filter((f) => f.source === "axe").length} after. These are detected barriers, not a compliance percentage. Humans must still test your main customer journeys.</p><p><strong>${r.gate.passed ? "Ready for owner review" : "Rollout blocked by safety gate"}</strong> ${h(r.gate.reasons.join("; "))}</p><p>Keyboard probe: ${h(r.before.tasks.keyboard.status)} → ${h(r.after.tasks.keyboard.status)}. Accessibility-tree probe: ${h(r.before.tasks.screen_reader.status)} → ${h(r.after.tasks.screen_reader.status)}.</p><details><summary>Exactly what these tasks prove</summary><p>${h(r.after.tasks.keyboard.task)}. ${h(r.after.tasks.screen_reader.task)}. They do not prove purchase completion or compatibility with a real screen reader.</p></details></section>
@@ -85,7 +92,7 @@ export function renderReport(
   )
     .map(
       ([source, group]) =>
-        `<tr><td>${h(source)}</td><td>${group.count}</td><td>${group.samples.map((e) => h(e.alt || "(empty alt: decorative)")).join("<br>")}</td></tr>`,
+        `<tr><td>${h(source)}</td><td>${group.count}</td><td>${group.samples.map((e) => (e.alt ? `<span lang="${h(repairLang(e.selector))}">${h(e.alt)}</span>` : "(empty alt: decorative)")).join("<br>")}</td></tr>`,
     )
     .join(
       "",
@@ -99,7 +106,7 @@ export function renderReport(
         `<figure><img src="${h(s.image)}" alt="Actual source image crop for quality review"><figcaption>${h(s.source)} · ${s.accepted ? "Prepared for review" : "Rejected: " + h(s.reason)}<br>${h(s.alt || "(no accepted caption)")}</figcaption></figure>`,
     )
     .join("")}</div></section>
-  <section><h2>Where each name came from</h2><details><summary>Inspect alt text and labels with their evidence sources</summary><table><tr><th>Value</th><th>Source</th><th>Owner review</th></tr>${(r.patchEvidence || []).map((e) => `<tr><td>${h(e.attribute)}: ${h(e.value || "(decorative: empty alt)")}</td><td>${h(e.source)}</td><td>${e.review ? "Required" : "Recommended"}</td></tr>`).join("")}</table></details></section>
+  <section><h2>Where each name came from</h2><details><summary>Inspect alt text and labels with their evidence sources</summary><table><tr><th>Value</th><th>Source</th><th>Owner review</th></tr>${(r.patchEvidence || []).map((e) => `<tr><td>${h(e.attribute)}: ${e.value ? `<span lang="${h(repairLang(e.selector))}">${h(e.value)}</span>` : "(decorative: empty alt)"}</td><td>${h(e.source)}</td><td>${e.review ? "Required" : "Recommended"}</td></tr>`).join("")}</table></details></section>
   ${statement.html}
   <section><h2>Still needs attention</h2><table><tr><th>Residual rule</th><th>Count</th><th>Why it remains</th></tr>${(r.residuals || []).map((x) => `<tr><td>${h(x.rule)}</td><td>${x.count}</td><td>${h(x.reason)}</td></tr>`).join("")}</table><ul>${[...r.pending, ...r.rejected].map((x) => `<li>${h(x)}</li>`).join("") || "<li>Automated queue empty. Human journey testing still required.</li>"}</ul><p>Screenshot change: ${(r.metrics.visual_change * 100).toFixed(2)}%. New automated node/rule violations: ${r.metrics.new_violations_introduced}. Worker CPU estimate ${r.metrics.worker_cpu_ms_est}ms is an unmeasured model, not billing telemetry.</p></section>
   <script>

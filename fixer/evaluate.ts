@@ -3,7 +3,7 @@ import {
   readLibrary,
   writeLibrary,
 } from "./fingerprints.ts";
-import { renderTreeAudio, captureReading } from "./hear.ts";
+import { renderTreeAudioPair, captureReading } from "./hear.ts";
 import { profile, timed } from "./profile.ts";
 import {
   chromium,
@@ -558,20 +558,9 @@ async function evaluateUrlImpl(
         : undefined;
       result.before.reading = beforeReading;
       if (afterReading) result.after.reading = afterReading;
-      const beforeClip = await timed("audio", () =>
-        renderTreeAudio(beforeReading, output, "before"),
+      result.hear = await timed("audio", () =>
+        renderTreeAudioPair(beforeReading, afterReading, output),
       );
-      const afterClip = result.gate.passed
-        ? await timed("audio", () =>
-            renderTreeAudio(afterReading!, output, "after"),
-          )
-        : undefined;
-      result.hear = {
-        label:
-          "Synthetic screen-reader reading of this page's accessibility tree",
-        before: beforeClip,
-        after: afterClip,
-      };
     }
     // CPU estimate is deliberately a lower-bound model (patch work happens in-browser), NOT measured Worker CPU.
     result.metrics.worker_cpu_ms_est =

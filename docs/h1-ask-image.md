@@ -3,8 +3,10 @@
 Part of the passport extension (`passport/`). Both features work on any site, with no
 hostname-specific logic and no site-owner involvement.
 
-> Image answers come from a small local AI model and are wrong about 1 time in 15 in our tests
-> (6 of 90 answers across describe, text and colour questions, measured on 30 real images; in-sample).
+> Image answers come from a small local AI model and are wrong about 1 time in 18 in our held-out tests so far
+> (3 of 54 answers across describe, text and colour questions, on 18 new real images that were not used to choose the design;
+> the full 30-image held-out set is not finished). The earlier "1 in 15" (6 of 90) was measured on the 30 images used to choose
+> the design, so it was in-sample.
 > Check anything important. Colour answers also show a pixel check measured from the image itself.
 
 ## Ask this image (Alt+I)

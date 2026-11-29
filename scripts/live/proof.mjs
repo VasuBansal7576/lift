@@ -21,7 +21,7 @@ try {
  await page.screenshot({path:`${out}/02-cloud-control.png`,fullPage:true});await page.waitForTimeout(1500);
  await page.getByRole('button',{name:'Lift on',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled);
  if(await page.locator('#variant').innerText()!=='treatment')throw new Error('Cloud did not return treatment');
- await page.screenshot({path:`${out}/03-cloud-treatment.png`,fullPage:true});await page.waitForTimeout(1500);
+ await page.screenshot({path:`${out}/03-cloud-treatment.png`,fullPage:true});await page.locator('#returned').scrollIntoViewIfNeeded();await page.screenshot({path:`${out}/03b-live-readout.png`,fullPage:true});await page.waitForTimeout(1500);await page.locator('#calm').scrollIntoViewIfNeeded();
  await page.getByRole('button',{name:'Try L3 calm mode'}).click();await page.screenshot({path:`${out}/04-calm-consent.png`,fullPage:true});await page.waitForTimeout(1000);
  await page.getByRole('button',{name:'Allow calm mode'}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled);
  await page.screenshot({path:`${out}/05-calm.png`,fullPage:true});

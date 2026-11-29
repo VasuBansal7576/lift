@@ -16,7 +16,7 @@ test('consent, actual flag response, sticky identity, reversible runtime and cal
  await expect(shop.locator('#email')).not.toHaveAttribute('aria-label');expect(ids).toHaveLength(0);
  await page.getByRole('button',{name:'Start live demo',exact:true}).click();await expect(page.locator('#returned')).toContainText('control');
  await page.getByRole('button',{name:'Lift on',exact:true}).click();await expect(page.locator('#variant')).toHaveText('treatment');
- await expect(shop.getByRole('button',{name:'Place order'})).toBeVisible();await expect(shop.getByLabel('Email',{exact:true})).toBeVisible();
+ await expect(shop.getByRole('button',{name:'Place order'})).toBeVisible();await shop.getByRole('button',{name:'Shop',exact:true}).focus();await page.keyboard.press('Enter');await expect(shop.getByRole('button',{name:'Shop',exact:true})).toHaveAttribute('aria-expanded','true');await expect(shop.getByLabel('Email',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Try L3 calm mode'}).click();await expect(shop.locator('html')).not.toHaveAttribute('data-lift-l3-overload');
  await page.getByRole('button',{name:'Allow calm mode'}).click();await expect(shop.locator('html')).toHaveAttribute('data-lift-l3-overload','');
  await page.getByRole('button',{name:'Undo all changes'}).click();await expect(page.locator('#variant')).toHaveText('control');await expect(shop.locator('#place-order')).toHaveJSProperty('tagName','DIV');

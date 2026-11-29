@@ -180,7 +180,7 @@ The public demo is a static client-runtime demonstration, with no Worker or Admi
 | --- | ---: | ---: | --- |
 | axe violation rules, checkout visible | 3 | 0 | [Build gate evidence](demo/live/audio/evidence.json); [actual before tree](demo/live/audio/before.txt), [after tree](demo/live/audio/after.txt) |
 
-These are fixture measurements, not results about disabled users. The audio is generated at build time from those real Chromium accessibility trees using local speech synthesis, not a screen-reader recording. Audio uses `preload="none"`; the shop and drawer render without waiting for Flagsmith or audio downloads.
+These are fixture measurements, not results about disabled users. The audio is generated at build time from those real Chromium accessibility trees using local speech synthesis, not a screen-reader recording. Audio uses `preload="none"`; the shop and drawer render without waiting for Flagsmith or audio downloads. A fresh local tab under Fast 3G emulation painted in **1.232 seconds** against a 10-second target ([measurement](recordings/s14/cold-paint.json)); public Pages performance still needs an after-merge check.
 
 ## Limits & guardrails
 
@@ -189,7 +189,7 @@ These are fixture measurements, not results about disabled users. The audio is g
 - Human approval governs production flag changes and rollouts. This demo only changes visitor traits on dedicated demo flags. Admin credentials stay local; the public bundle contains only a client environment key.
 - Fail-open: consent is required before any Cloud evaluation. Missing/invalid/unreachable Flagsmith restores the original shop. Undo reverses repairs and calm mode; Stop clears demo consent. Previously created Cloud identity data is not deleted by stopping.
 - L3 here is a consented manual demonstration using the existing response module, not passive disability inference. Only a coarse boolean goes to Flagsmith.
-- Public availability and public-host performance must be verified after the orchestrator merges. The PR build uploads an artifact; only main deploys to Pages. Recheck the live URL within 24 hours of submission.
+- Public availability and public-host performance must be verified after the orchestrator merges. The PR build uploads an artifact; only main deploys to Pages. After the main deployment succeeds, run `npm run demo:verify-live` and open a fresh tab to verify Cloud, audio and Undo. Recheck the live URL within 24 hours of submission.
 
 Reproduce the public artifact: `npm ci && npm run demo:build && npm run demo:audio && npm run demo:scan && npm run test:demo` (Chromium and `espeak-ng` required for the build-time gate/audio job). The local one-command launcher uses the committed narration and does not require Chromium or speech tools. Full proof: [S14 evidence](recordings/s14/README.md).
 <!-- S14 DEMO DETAILS END -->

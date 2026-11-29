@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-29T09:50:05.124Z",
+  "sourceCommit": "7696844422f357a89b968f45d68a26b01b2edc67",
+  "command": "npm run demo",
+  "dependenciesAbsentInitially": true,
+  "keysAbsent": true,
+  "emptyHome": true,
+  "provider": "LOCAL / OFFLINE · SIMULATED flag provider",
+  "remoteRequests": 0,
+  "variant": "treatment",
+  "result": "PASS"
+}

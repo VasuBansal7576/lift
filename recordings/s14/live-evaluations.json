@@ -1,0 +1,82 @@
+[
+  {
+    "at": "2026-11-29T09:48:17.903Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "treatment"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T09:48:18.893Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "control"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T09:48:21.004Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "treatment"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T09:48:24.205Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "treatment"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": true,
+        "value": "calm"
+      }
+    ]
+  },
+  {
+    "at": "2026-11-29T09:48:25.287Z",
+    "status": 200,
+    "flags": [
+      {
+        "name": "lift_s14_simulated_demo",
+        "enabled": true,
+        "value": "control"
+      },
+      {
+        "name": "lift_s14_simulated_calm",
+        "enabled": false,
+        "value": "calm"
+      }
+    ]
+  }
+]

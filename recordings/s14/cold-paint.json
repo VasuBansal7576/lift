@@ -1,0 +1,9 @@
+{
+  "at": "2026-11-29T09:48:17.414Z",
+  "url": "local build /demo/",
+  "profile": "Fast 3G: 1.6 Mbps down, 750 Kbps up, 562.5 ms latency, cache disabled, fresh context",
+  "firstContentfulPaintMs": 1232,
+  "targetMs": 10000,
+  "passed": true,
+  "limit": "Local HTTP build under CDP throttling; public Pages performance must be rechecked after merge."
+}

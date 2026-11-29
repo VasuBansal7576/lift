@@ -65,7 +65,8 @@
     "demo:build": "node scripts/live/build.mjs",
     "demo:audio": "node scripts/live/audio.mjs",
     "demo:scan": "node scripts/live/scan.mjs",
-    "test:demo": "playwright test -c playwright.live.config.ts --workers=1"
+    "test:demo": "playwright test -c playwright.live.config.ts --workers=1",
+    "demo:verify-live": "node scripts/live/verify-public.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -10,7 +10,11 @@ import { installRuntime, applyRuntime } from "../fixer/runtime.ts";
 import type { PanelConfig, PanelTask } from "./types.ts";
 import type { PatchSpec } from "../shared/patch-spec.ts";
 loadSecrets();
-const out = "/Users/vasu/Desktop/lift-ops/proofs/s12";
+const outAt = process.argv.indexOf("--out");
+const out =
+  outAt >= 0
+    ? process.argv[outAt + 1]
+    : "/Users/vasu/Desktop/lift-ops/proofs/s12";
 const which = process.argv[2] ?? "demo";
 const configAt = process.argv.indexOf("--config");
 const config: Partial<PanelConfig> =

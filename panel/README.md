@@ -95,3 +95,9 @@ For approved free-tier runs set `model` to an available free model, e.g. `gemma-
 ## Unknown measurements
 
 Budget exhaustion, infrastructure errors, incomplete motor cohorts, and failed motor rollouts censored by search budgets are **not yet measurable** for barrier inference. `PanelRun.unmeasured` reports this count; `completed` / `failed` and the headline count only sufficiently measured representative outcomes. Raw completion facts and within-budget motor rates remain in `results`. Owner reports group these personas under “Not yet measurable on this page”; the main title uses the measurable count whenever any persona is unknown. They must never be presented as measured accessibility failures.
+
+## Current measured limits
+
+On the recorded shop, the final Gemma4 run completed motor20/20 and cognitive tasks before and after the same gated accessible-name patch; a matched heuristic run reached motor0/20 and remained budget-unknown for cognitive. Low vision stayed unknown in both. At400% the cart is visible, but OCR/contrast-filtered candidates and bounded ranking do not reliably ground that icon/menu route. Do not classify that as a measured low-vision barrier. CSS-root zoom is a magnification/reflow approximation, not a complete browser-zoom or screen-magnifier model. The owner title uses measurable counts while any persona is unknown.
+
+The cart's34×31px target and the revealed checkout link's roughly145×33px target are unchanged by the accessible-name patch. The heuristic did not aim at either control, so its zero completion rate cannot establish a pointing-size failure. These are assessor-only rectangle measurements, never planner input or conformance findings. Local Qwen remains the default; the full final provider comparison used opt-in Gemma4 versus heuristic, and the separate10-seed keyboard audit used Qwen with labelled fallbacks.

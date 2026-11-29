@@ -73,7 +73,7 @@ Optional session sharing sends seven transient needs through an owner-declared s
 
 ## Ask image and quick support
 
-With the passport loaded, focus/hover an image and press Alt+I. Describe/text questions use local `qwen2.5vl:3b`; answers say “AI description, may be wrong”. Colour questions also show an independent whole-image pixel check. The in-sample evaluation found 6 wrong answers among 90 answers on 30 images. Only img elements and wrapping links/buttons are supported, not SVG, CSS backgrounds or video frames.
+With the passport loaded, focus/hover an image and press Alt+I. Describe/text questions use local `qwen2.5vl:3b`; answers say “AI description, may be wrong”. Colour questions also show an independent whole-image pixel check. On 18 new images, 3 of 54 answers were wrong (about 1 in 18); the earlier 6 of 90 came from the 30 images used to choose the design. Only img elements and wrapping links/buttons are supported, not SVG, CSS backgrounds or video frames.
 
 The local Ollama endpoint is `http://127.0.0.1:4148`; allow `chrome-extension://*` in `OLLAMA_ORIGINS`. Cross-origin image fetches omit cookies/referrer, time out after 8 seconds and cap content at 6 MB; images downscale to 768px. Output is capped at 80 tokens and two sentences; invented questions, structured junk and empty output become plain errors. The first answer after loading takes several seconds.
 

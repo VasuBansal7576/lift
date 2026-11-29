@@ -1,0 +1,202 @@
+{
+  "label": "SIMULATED",
+  "at": "2026-11-29T11:42:46.644Z",
+  "source": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-heuristic-final",
+  "scope": "Assessor-only DOM rectangles compared with recorded motor clicks. This is not planner input or a WCAG conformance assessment.",
+  "jitterRadius": 24,
+  "patchOps": [
+    {
+      "op": "setAttribute",
+      "selector": "#cart-icon",
+      "name": "aria-label",
+      "value": "Shop"
+    }
+  ],
+  "stages": [
+    {
+      "stage": "before",
+      "completed": 0,
+      "total": 20,
+      "reasons": {
+        "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted": 20
+      },
+      "allPointerActions": 240,
+      "firstRecordedClick": {
+        "requested": {
+          "x": 193,
+          "y": 14
+        },
+        "actual": {
+          "x": 213.70824821302432,
+          "y": 4.772795264053457
+        },
+        "offset": {
+          "dx": 20.70824821302431,
+          "dy": -9.227204735946543
+        }
+      },
+      "revealedTargets": [
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "name": "Northline Market",
+          "width": 133.6875,
+          "height": 22,
+          "x": 24,
+          "y": 50.28125,
+          "tabIndex": 0
+        },
+        {
+          "tag": "BUTTON",
+          "id": "cart-icon",
+          "role": null,
+          "name": "",
+          "width": 34,
+          "height": 31,
+          "x": 966,
+          "y": 45.78125,
+          "tabIndex": 0
+        }
+      ],
+      "targets": [
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "name": "Northline Market",
+          "width": 133.6875,
+          "height": 22,
+          "x": 24,
+          "y": 50.28125,
+          "tabIndex": 0,
+          "containsCalibratedJitterDisk": false,
+          "requestsInside": 0,
+          "landingsInside": 0
+        },
+        {
+          "tag": "BUTTON",
+          "id": "cart-icon",
+          "role": null,
+          "name": "",
+          "width": 34,
+          "height": 31,
+          "x": 966,
+          "y": 45.78125,
+          "tabIndex": 0,
+          "containsCalibratedJitterDisk": false,
+          "requestsInside": 0,
+          "landingsInside": 0
+        }
+      ]
+    },
+    {
+      "stage": "after",
+      "completed": 0,
+      "total": 20,
+      "reasons": {
+        "FAIL: budget exhausted (1 states, 81 unexplored): Candidate budget exhausted": 20
+      },
+      "allPointerActions": 240,
+      "firstRecordedClick": {
+        "requested": {
+          "x": 193,
+          "y": 14
+        },
+        "actual": {
+          "x": 213.70824821302432,
+          "y": 4.772795264053457
+        },
+        "offset": {
+          "dx": 20.70824821302431,
+          "dy": -9.227204735946543
+        }
+      },
+      "revealedTargets": [
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "name": "Northline Market",
+          "width": 133.6875,
+          "height": 22,
+          "x": 24,
+          "y": 50.28125,
+          "tabIndex": 0
+        },
+        {
+          "tag": "BUTTON",
+          "id": "cart-icon",
+          "role": null,
+          "name": "Shop",
+          "width": 34,
+          "height": 31,
+          "x": 966,
+          "y": 45.78125,
+          "tabIndex": 0
+        }
+      ],
+      "zoomAudit": {
+        "geometry": {
+          "viewport": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 2803
+        },
+        "targets": [
+          {
+            "tag": "A",
+            "id": "",
+            "role": null,
+            "name": "Northline Market",
+            "width": 298.5625,
+            "height": 174,
+            "x": 96,
+            "y": 255.1875,
+            "tabIndex": 0
+          },
+          {
+            "tag": "BUTTON",
+            "id": "cart-icon",
+            "role": null,
+            "name": "Shop",
+            "width": 125,
+            "height": 109,
+            "x": 806.5625,
+            "y": 287.6875,
+            "tabIndex": 0
+          }
+        ]
+      },
+      "targets": [
+        {
+          "tag": "A",
+          "id": "",
+          "role": null,
+          "name": "Northline Market",
+          "width": 133.6875,
+          "height": 22,
+          "x": 24,
+          "y": 50.28125,
+          "tabIndex": 0,
+          "containsCalibratedJitterDisk": false,
+          "requestsInside": 0,
+          "landingsInside": 0
+        },
+        {
+          "tag": "BUTTON",
+          "id": "cart-icon",
+          "role": null,
+          "name": "Shop",
+          "width": 34,
+          "height": 31,
+          "x": 966,
+          "y": 45.78125,
+          "tabIndex": 0,
+          "containsCalibratedJitterDisk": false,
+          "requestsInside": 0,
+          "landingsInside": 0
+        }
+      ]
+    }
+  ]
+}

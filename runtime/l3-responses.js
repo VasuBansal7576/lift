@@ -40,6 +40,13 @@ export function extractSummary(doc) {
     "No article text found. Follow the headings and the main task on this page."
   );
 }
+/** Speaks text with the browser's speech synthesis, replacing anything already speaking. */
+export function speakText(win, text) {
+  if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) return false;
+  win.speechSynthesis.cancel();
+  win.speechSynthesis.speak(new win.SpeechSynthesisUtterance(text));
+  return true;
+}
 /** @param {any} doc
  * @param {{undo?:Function, keep?:Function, summarize?:Function, uiPlacement?:string, uiHost?:Element, allowContentHiding?:boolean}} [options]
  */
@@ -237,10 +244,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
       if (win.speechSynthesis && win.SpeechSynthesisUtterance)
         support.append(
           button("Read summary aloud", () => {
-            win.speechSynthesis.cancel();
-            win.speechSynthesis.speak(
-              new win.SpeechSynthesisUtterance(summary.textContent),
-            );
+            speakText(win, summary.textContent);
           }),
           button("Stop reading", () => win.speechSynthesis.cancel()),
         );
@@ -526,6 +530,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   return {
     apply,
     restore: () => apply({}),
+    speak: (text) => speakText(win, text),
     destroy() {
       observer.disconnect();
       restore();

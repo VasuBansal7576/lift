@@ -4,16 +4,78 @@ import config from "../fixer/config.json" with { type: "json" };
 import { applyPatchSpec } from "../runtime/runtime.js";
 import { applyPresentation } from "./presentation.ts";
 import { readingAid } from "./plain-language.ts";
-import { createResponses, extractSummary } from "../runtime/l3-responses.js";
+import {
+  createResponses,
+  extractSummary,
+  speakText,
+} from "../runtime/l3-responses.js";
+import {
+  ERROR_TEXT,
+  type AskRequest,
+  type AskResult,
+} from "./ask-core.ts";
+import { openAskImage } from "./ask-image.ts";
+import { openQuickPanel } from "./quick-panel.ts";
 import { preferences, sessionTraits } from "./preferences.ts";
 import axe from "axe-core";
 import type { ScanSnapshot, FixerConfig } from "../fixer/types.ts";
 declare const chrome: any;
 let message = "Passport is starting.";
 let rollback: (() => void) | undefined;
+// The response controller the Alt+L panel drives. Passport's own controller replaces it when it runs.
+let shared: ReturnType<typeof createResponses> | undefined;
+function sharedResponses() {
+  shared ??= createResponses(document, {
+    undo: () => {
+      shared?.destroy();
+      shared = undefined;
+    },
+    uiPlacement: "append",
+    uiHost: document.body,
+    allowContentHiding: false,
+  });
+  return shared;
+}
 chrome.runtime.onMessage.addListener((req: any, _sender: any, reply: any) => {
   if (req.type === "lift-passport-status") reply({ message });
 });
+// "Ask this image" and the Alt+L panel. Each is idempotent, so the browser command path and
+// the page keydown path can both fire without opening anything twice.
+function sendToWorker(request: AskRequest): Promise<AskResult> {
+  return chrome.runtime
+    .sendMessage(request)
+    .catch(() => ({ ok: false, code: "bad-request", error: ERROR_TEXT["bad-request"] }));
+}
+function openAsk() {
+  openAskImage({ doc: document, send: sendToWorker, speak: (t) => speakText(window, t) });
+}
+function openPanel() {
+  openQuickPanel({
+    doc: document,
+    active: () => shared?.active ?? {},
+    apply: (states) => sharedResponses().apply(states),
+    speakSummary: () => speakText(window, extractSummary(document)),
+  });
+}
+function runCommand(command: string) {
+  if (document.querySelector("[data-lift-passport-ui]")) return;
+  if (command === "ask-image") openAsk();
+  if (command === "quick-panel") openPanel();
+}
+chrome.runtime.onMessage.addListener((req: any) => {
+  if (req.type === "lift-passport-command") runCommand(req.command);
+});
+window.addEventListener(
+  "keydown",
+  (event) => {
+    if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.repeat) return;
+    if (event.code === "KeyI" || event.code === "KeyL") {
+      event.preventDefault();
+      runCommand(event.code === "KeyI" ? "ask-image" : "quick-panel");
+    }
+  },
+  true,
+);
 async function start() {
   const p = preferences(
     (await chrome.storage.local.get("preferences")).preferences,
@@ -138,9 +200,12 @@ async function start() {
     undoButton?.remove();
     extra.remove();
     responses.destroy();
+    if (shared === responses) shared = undefined;
     applied.undo?.();
     message = "Passport undone for this page. Refresh to reapply.";
   };
+  // Passport owns the page's response controller while it is active.
+  shared?.destroy();
   const responses = createResponses(document, {
     undo: stop,
     uiPlacement: "append",
@@ -153,6 +218,7 @@ async function start() {
   // Shared rules may use positional fallback paths. Keep extension UI after site content.
   const banner = document.getElementById("lift-l3-banner");
   if (banner) document.body.append(banner);
+  shared = responses;
   rollback = stop;
   responses.apply({
     overload: p.reducedMotion,

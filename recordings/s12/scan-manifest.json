@@ -1,0 +1,4219 @@
+{
+  "at": "2026-11-29T12:02:22.116462+00:00",
+  "method": "strings plus serial Tesseract at approximately2fps and scene-change frames; screenshots full OCR. No raw recognized text or credential values retained.",
+  "files": [
+    {
+      "file": "PROOF.md",
+      "sha256": "9bc4b11963c97c442601f53463fedfc1bc84f0ddbb08e0bbdb9608a5fb0e630e",
+      "bytes": 28957,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 41
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/adversarial-ranker/before/blind/final.png",
+      "sha256": "cb3ca396ada2bf144f8b7d9fbc457d4b69787764e881403b7ef76be2432aa75e",
+      "bytes": 8571,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/adversarial-ranker/before/blind/page@5040bfd9657298b85a01f32f4df89d74.webm",
+      "sha256": "f0ec5bafc64627dcf1212799649d60d74ca5bdac8157f03a0b50a4dd6a7dcf67",
+      "bytes": 20593,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "browser-verified/adversarial-ranker/before/blind/trace.json",
+      "sha256": "c0e1e3019bb83cb88f1b7642f18a9c0e406293803cef81c845e42698c3917c45",
+      "bytes": 4891,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/adversarial-ranker/panel.json",
+      "sha256": "2f9cd26814da8b4ab3bc176a98ee66982e7a5a9fff7066dd6a4b12e714872eec",
+      "bytes": 1787,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/boundary/after/blind/final.png",
+      "sha256": "994b8d642e8518fe16124c12416ff90ae9939ce2b03f25a6d7cbed6caeed3808",
+      "bytes": 7848,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/boundary/after/blind/trace.json",
+      "sha256": "582677947a2f4c3958e3100319a866fe04b39c419d619c83509e3dac52b2fccd",
+      "bytes": 2768,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/boundary/after/keyboard/final.png",
+      "sha256": "b48c28adce148845077212906e1091e84ba66b19c714dec0720467faf44e181b",
+      "bytes": 7862,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/boundary/after/keyboard/trace.json",
+      "sha256": "a007ec030396363c528bf11ca788f60c08f23e0bc99ac6f6d1389c2ceb8246ae",
+      "bytes": 2955,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/boundary/before/blind/final.png",
+      "sha256": "8182cd3b7ceba55d2b8e189d66350d02a170ede3329fbf00a985f4763b2637be",
+      "bytes": 5394,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/boundary/before/blind/trace.json",
+      "sha256": "db5d8e418830997283b8a9c03ccb466dd251e0d3f724cd2255f3060663adeb13",
+      "bytes": 2095,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/boundary/before/keyboard/final.png",
+      "sha256": "8182cd3b7ceba55d2b8e189d66350d02a170ede3329fbf00a985f4763b2637be",
+      "bytes": 5394,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/boundary/before/keyboard/trace.json",
+      "sha256": "e84210227b518ffa6bc41b9c993b1ad762e3df239dbf4aa1d5d37326495528e2",
+      "bytes": 3636,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/boundary/panel.json",
+      "sha256": "21bf2e0fd7aac556ac009098b774586e61d80138f96d30a51ea4bf9856bfd465",
+      "bytes": 3770,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 4
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/checks.json",
+      "sha256": "6bf3806dec46f3b685a67451f4da46aba9c1bc062276ba899c19a7478b38f5a1",
+      "bytes": 647,
+      "findings": []
+    },
+    {
+      "file": "browser-verified/cognitive/before/cognitive/final.png",
+      "sha256": "9efe463e8069a09c386333eb4dc66a629add0e2a3813669229532beb76dba7a9",
+      "bytes": 5494,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/cognitive/before/cognitive/trace.json",
+      "sha256": "0b5da5c77d0e7b4934bd97b9e6002109e600e6492610f708c20aa5d2dbd0096d",
+      "bytes": 2520,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/cognitive/panel.json",
+      "sha256": "851961b7c877a4704127a9b8074479a25a601b2f33f1fa0064971c0cd6133e21",
+      "bytes": 1815,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/read-only/before/blind/final.png",
+      "sha256": "c4dd2a599d0937758fd47c6b327601256ef3869a1911331389a2e3ae78a97397",
+      "bytes": 5222,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "browser-verified/read-only/before/blind/trace.json",
+      "sha256": "1c6cb4ec0ac99161fe1baf8e85b49ad8237810111e48d9fd47a14a39ffec023a",
+      "bytes": 3835,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "browser-verified/read-only/panel.json",
+      "sha256": "2376d299a1451ee06cad2c766ecaca72b169630fd09d3525df9fb0dcacdc03d4",
+      "bytes": 1716,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-example-cognitive/before/cognitive/final.png",
+      "sha256": "81e381e1101d89c74aaf172fed707584559a55aba5e65afaa1be2d865defd464",
+      "bytes": 104100,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "cognitive-final/public-example-cognitive/before/cognitive/page@b3d5eed6400141b0b718e47e77ba9af0.webm",
+      "sha256": "17ac83d2df025ca6ec006edd9224d40935825d480421deb70444902f75cc4a8f",
+      "bytes": 666495,
+      "findings": [],
+      "ocrFrames": 15
+    },
+    {
+      "file": "cognitive-final/public-example-cognitive/before/cognitive/trace.json",
+      "sha256": "485224a5dd1db6a207aba35917988fd582940fad61160e5f9bbaebcf52fec247",
+      "bytes": 72946,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-example-cognitive/panel.json",
+      "sha256": "8fe72331c941af0cecf947b8ebdcf9f532c36acae86c27e84a5bda5b422128fd",
+      "bytes": 1838,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-example-cognitive/report.html",
+      "sha256": "f4ecc42b5be5629f3fb02eb87973c56aaa20498cb9d88056f77af1f057232246",
+      "bytes": 1985,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-mdn-cognitive/before/cognitive/final.png",
+      "sha256": "0d9bd257aebffc2df470900872c55b6f0077af33dd4eb192cea5fde47a79a304",
+      "bytes": 148923,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "cognitive-final/public-mdn-cognitive/before/cognitive/page@a5244adbf3f36bc089745968b8e6311c.webm",
+      "sha256": "1c606282332df036186480a7bb044968da1c0e82e4084038ef31a50cd476a243",
+      "bytes": 991856,
+      "findings": [],
+      "ocrFrames": 13
+    },
+    {
+      "file": "cognitive-final/public-mdn-cognitive/before/cognitive/trace.json",
+      "sha256": "c89c0a8d35670499fd1e841d87c8bee4efd7568a366f494c27e98984a646918a",
+      "bytes": 71198,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-mdn-cognitive/panel.json",
+      "sha256": "0167b2cfcf4c6047e49884d726551bef33033d42bd015d7686a24228561a1140",
+      "bytes": 1828,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-mdn-cognitive/report.html",
+      "sha256": "cb32df136bf8e534e12e50bf72aa55e2dac5f3d492ef7783b2e07c38454ccfc6",
+      "bytes": 1975,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-python-cognitive/before/cognitive/final.png",
+      "sha256": "71a7122b963d262c9cdca25e3312709ea2b0b80b5d7e853be4353d594cfdb4ce",
+      "bytes": 222702,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "cognitive-final/public-python-cognitive/before/cognitive/page@460dc3334854c70517a5a7df371f8dbb.webm",
+      "sha256": "4a08db79b4336f64dfeb3209612277e3bc6fa180b0b9a1dc55aa50f1bf88f843",
+      "bytes": 1503145,
+      "findings": [],
+      "ocrFrames": 20
+    },
+    {
+      "file": "cognitive-final/public-python-cognitive/before/cognitive/trace.json",
+      "sha256": "5d32a3f69ff92dec22b8fa322e643616874afe8ccb713bb968460ae5c4312a20",
+      "bytes": 83520,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-python-cognitive/panel.json",
+      "sha256": "2137458c8a3cf1d0674761a3c11a2b29c60616b3ff5e1200efb66375aa08080b",
+      "bytes": 1822,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-python-cognitive/report.html",
+      "sha256": "8d0716f385201289c62fe44ad630d0fc316cb581e701f45348530e021dc2d37c",
+      "bytes": 1967,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-wikipedia-cognitive/before/cognitive/final.png",
+      "sha256": "5ae3ed92b3e76ac451653d17eac19295bd2ee3363b635f5f4c89573de44e8fbb",
+      "bytes": 237230,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "cognitive-final/public-wikipedia-cognitive/before/cognitive/page@cecf36cf0bda636b9c55403b1687bafc.webm",
+      "sha256": "81b11cefb48745868a4f447c7277eaf5f0e6831b3ed69f04023db1e73c087ab0",
+      "bytes": 1701330,
+      "findings": [],
+      "ocrFrames": 21
+    },
+    {
+      "file": "cognitive-final/public-wikipedia-cognitive/before/cognitive/trace.json",
+      "sha256": "26daee119c2d1aae39914226e6879265b2f2f2bbdfeef27045c0ad597ae417e7",
+      "bytes": 94183,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-wikipedia-cognitive/panel.json",
+      "sha256": "7636ea02e06737cf9f6fd160e8efe3aa9942abab2f79b1a9be2a4c59ea8ceb3d",
+      "bytes": 1850,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "cognitive-final/public-wikipedia-cognitive/report.html",
+      "sha256": "07936c9964902dda47fce3caa3e0a0840d0a95987ca9ffd9c60215821cff1002",
+      "bytes": 1977,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "config-api.json",
+      "sha256": "dceaed4df7ca1d295766ff19060d7654cf4bf5a22822f60187cc840ea77403ea",
+      "bytes": 654,
+      "findings": []
+    },
+    {
+      "file": "config-api31b.json",
+      "sha256": "291b3b7494a54c5aa9b15e90891ac818d5b67f2e6f35986c33dcd6756580dbc6",
+      "bytes": 650,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/blind/fixed/before/blind/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/blind/fixed/before/blind/page@0e39b6ed6a270b64802035097e2876e9.webm",
+      "sha256": "9b928de8fad0a82dcd2bc4f2576254e77916ec01fd1fb6f2afd191f5377e7abc",
+      "bytes": 14316,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/blind/fixed/before/blind/trace.json",
+      "sha256": "754eeb53ae3d95494779a60379dab1954f1b644a11a82f196a8d9d23e969595f",
+      "bytes": 2980,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/blind/fixed/panel.json",
+      "sha256": "0c8dbc6f2db77f12a712d9a4b9895e30ae0ee78d57937cc4c15ab376f2772bd8",
+      "bytes": 1639,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/blind/negative/before/blind/final.png",
+      "sha256": "8e00591b92e0923f9e392f5f3a8bbc04c9dc1182f4b577f7facfd9e25b5d2294",
+      "bytes": 8066,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/blind/negative/before/blind/page@87a43d815e43d677c6b6097a92ae22fc.webm",
+      "sha256": "ee70e66ddca574f54f0b92700067171519d151421120e05836233c81e69653b0",
+      "bytes": 13446,
+      "findings": [],
+      "ocrFrames": 3
+    },
+    {
+      "file": "controls-verified/blind/negative/before/blind/trace.json",
+      "sha256": "6230fde5c4cd7e9c5ba87add1b6bba333e4a6fd47b32c09f0e0f6b493b4c1bf4",
+      "bytes": 2121,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/blind/negative/panel.json",
+      "sha256": "18bd6f971a0e60fa21fc0c4c0ef6643d26192bb61cec0a34fd40f87f188ab56e",
+      "bytes": 1774,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/blind/plain/before/blind/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/blind/plain/before/blind/page@416c2b46fd575f3f8dfab20377fc8722.webm",
+      "sha256": "6942348c31e2b5228618ad3788a01242ea011a435e719a295ab42d771b2a053e",
+      "bytes": 14316,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/blind/plain/before/blind/trace.json",
+      "sha256": "757e6c2aa978c3fcbdd01de8a4b8e8f029b5e29719ab8c88cf01a6b48be05be3",
+      "bytes": 2980,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/blind/plain/panel.json",
+      "sha256": "81202be1f4cd97f01869cf82fca9cbb85ea0127ea0ce7fc9da785930ed075396",
+      "bytes": 1639,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/cognitive/fixed/before/cognitive/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/cognitive/fixed/before/cognitive/page@963573f04a69316106daf0fe52d95d1c.webm",
+      "sha256": "9b10d422b4b8052d8bfe701b15ee9ba80e3dce17851cc9e5063d80705f9821b8",
+      "bytes": 32989,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "controls-verified/cognitive/fixed/before/cognitive/trace.json",
+      "sha256": "9c57d109d1987379820fba078f21498faaabac7af35ee8947064877d9368161b",
+      "bytes": 15903,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/cognitive/fixed/panel.json",
+      "sha256": "7ebd7ed20ec21f64edd0214508478956cdfe588b6f9fa7b733a864d16ad8677d",
+      "bytes": 1672,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/cognitive/negative/before/cognitive/final.png",
+      "sha256": "fb9e0d9445a813ae67154984fca7ce66e400fed6ec8c0b01342fc44d0649ffd1",
+      "bytes": 13710,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/cognitive/negative/before/cognitive/page@130bcda7c686a8bb3dbc84c48dea7d7b.webm",
+      "sha256": "011237e6f8b4ba04c1883ef1892ab3acd52f8bf7db496d3d78ee6e05d8485b6d",
+      "bytes": 48107,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "controls-verified/cognitive/negative/before/cognitive/trace.json",
+      "sha256": "29aba413d56f2179024078226254ba53bbbe1b0446d904851c3c6efdac09130b",
+      "bytes": 11166,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/cognitive/negative/panel.json",
+      "sha256": "17f5b895da7daee52a3854324d2e30cb202ff87ced78903069e26426e69056e0",
+      "bytes": 1777,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/cognitive/plain/before/cognitive/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/cognitive/plain/before/cognitive/page@362e717efc1ce4c01d38dd188143f607.webm",
+      "sha256": "8f1073fc5abfa37ef19d45f61999f2e15b43534c388d8bb6005fd1ac68a06198",
+      "bytes": 15763,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/cognitive/plain/before/cognitive/trace.json",
+      "sha256": "b32f0ae3ac37efa264c60c4c28c0780f4352190cd47b2676260c2259ef4d5eb1",
+      "bytes": 4250,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/cognitive/plain/panel.json",
+      "sha256": "cfd05b80d3ff8719ada1bd565e7939edd19e04d6dd93b32a66f6d84960dd501c",
+      "bytes": 1672,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/keyboard/fixed/before/keyboard/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/keyboard/fixed/before/keyboard/page@3096ccf09d511381f34c038feb62569c.webm",
+      "sha256": "159bd6d47b33f1664a10992b7c1b104723c40924e68179978cb94d809085214d",
+      "bytes": 19537,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/keyboard/fixed/before/keyboard/trace.json",
+      "sha256": "862031731b755eff47d84928d85db250dcc745daf34d6277fcfacbd13665118f",
+      "bytes": 2972,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/keyboard/fixed/panel.json",
+      "sha256": "b982a5ad98af59297bb6ccfc361b6004af370f8bd19c6fb2cd64d3df91a1b72b",
+      "bytes": 1663,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/keyboard/negative/before/keyboard/final.png",
+      "sha256": "c3ab67634a87ea6385b08c167181e1084c2a388feaf4e8f30941fbecaf938b41",
+      "bytes": 9510,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/keyboard/negative/before/keyboard/page@361768028d513dc6548a25cb5b981952.webm",
+      "sha256": "b6709be1538b682ac449559822889098de2db94a31d956ac7815bf58a6a91ba6",
+      "bytes": 36823,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "controls-verified/keyboard/negative/before/keyboard/trace.json",
+      "sha256": "908b62a21c5cff6a7983a2a2c2a032e4824203ea8b4d7cd87e3014b4846397c7",
+      "bytes": 3826,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/keyboard/negative/panel.json",
+      "sha256": "e70fa917edabda05ddd6938009e42d3ec3e5f0c602dfc0b9a0ab78f142418af9",
+      "bytes": 1798,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/keyboard/plain/before/keyboard/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/keyboard/plain/before/keyboard/page@1d25670d2720659bce8135d28a9aa327.webm",
+      "sha256": "3d4015a07216856b5773a663af973fb66a5584ad6936189800e1a42a04e25e7c",
+      "bytes": 19537,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/keyboard/plain/before/keyboard/trace.json",
+      "sha256": "6bb63bced21d5784fbc481f314e38410e1197c3fa12dee950606b86b61c16d48",
+      "bytes": 2972,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/keyboard/plain/panel.json",
+      "sha256": "3d143edd993f11e9262e76db00f572b9e0cee10635c8631212d0f5a88c304bd7",
+      "bytes": 1663,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/low-vision/fixed/before/low-vision/final.png",
+      "sha256": "b9660c7b65dcd4f481e74f6f43bdd21bb0982756faf2c341ecee4ab6a8c6570d",
+      "bytes": 24348,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/low-vision/fixed/before/low-vision/page@ef40e7dca7c7a205b7cbbb1731dd1a93.webm",
+      "sha256": "2b4b82bef1bb2bec742af450eabe894ce0c2d18cc2706d1a77a1d2dd59bf8d34",
+      "bytes": 58887,
+      "findings": [],
+      "ocrFrames": 6
+    },
+    {
+      "file": "controls-verified/low-vision/fixed/before/low-vision/trace.json",
+      "sha256": "7a0383a04d4195909c8cc398c61e9080015085c9aa3ab59653cadc7844e78fda",
+      "bytes": 3234,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/low-vision/fixed/panel.json",
+      "sha256": "29bf461762fa24d7909a9fa02c613e63bb49e16f8a98a44396a7b6404ec01558",
+      "bytes": 1679,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/low-vision/negative/before/low-vision/final.png",
+      "sha256": "3fdfe09a2a43f1cfdd20a115b55dc0634db4b8dff09d4801fbaec9410c0aae71",
+      "bytes": 39440,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/low-vision/negative/before/low-vision/page@084fdcc7970207e5d6c95249482da9b8.webm",
+      "sha256": "d36192bf58ddaacf241457112b31c9a09105c6d5b708066ed4491d0816e2fcda",
+      "bytes": 144568,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "controls-verified/low-vision/negative/before/low-vision/trace.json",
+      "sha256": "d0046ae4160e07ab34a31dabd5fa3714111d2cc5730678e2232e3dedc051cfe3",
+      "bytes": 8232,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/low-vision/negative/panel.json",
+      "sha256": "c97f72bfcd811799ec91273b9a596e01273dd6d87d39964837d9b8b271f3ac7d",
+      "bytes": 1783,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/low-vision/plain/before/low-vision/final.png",
+      "sha256": "b9660c7b65dcd4f481e74f6f43bdd21bb0982756faf2c341ecee4ab6a8c6570d",
+      "bytes": 24348,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/low-vision/plain/before/low-vision/page@d39ebccc081774e056f7d824f2774aea.webm",
+      "sha256": "f90b397956c52f81cb733d299a2ad2cd19a3069aa9fa94aa58c903a2ed8e854e",
+      "bytes": 40450,
+      "findings": [],
+      "ocrFrames": 6
+    },
+    {
+      "file": "controls-verified/low-vision/plain/before/low-vision/trace.json",
+      "sha256": "e73df83181054e97deafe45ef541d1fbaf2768f4097afabd14b3d0c583f11ebb",
+      "bytes": 3234,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/low-vision/plain/panel.json",
+      "sha256": "b0e9d7ea8c3fc272b699bbec865732be70815f9c680487ad68dd18dfccf324b5",
+      "bytes": 1679,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/summary.json",
+      "sha256": "6cfda8f43dd46586bd5473dd64b4b20a43e28186d4601d5737e1cbfe48f68b9d",
+      "bytes": 5775,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/representative-success/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/representative-success/page@f850e3b3e3b5a306d5e3c18e02c76696.webm",
+      "sha256": "9fb3e7fbe26d59a5f8eb836f983359a571674f9fcaec803811f44fcca9953341",
+      "bytes": 15635,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/representative-success/trace.json",
+      "sha256": "6ce4a11e93fca7e9997ae4ff4e0bb9764e14ae42c23b5065fbbcfd8862ef045c",
+      "bytes": 6239,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/12/trace.json",
+      "sha256": "33bd43ff88e8deb7784658194f43b1ee02c8088b68a537ff80c9a8ca2bf21bcd",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/13/trace.json",
+      "sha256": "ab04d6b63693966dc2565f2be7dbd5ce36734f7ba933b108586ac84b29374b29",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/14/trace.json",
+      "sha256": "118bc4a171920832ad67ac975039f1d645c97336dbc093be52045d23cd99b996",
+      "bytes": 5966,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/15/trace.json",
+      "sha256": "c7a6b686589f09640f83054def91d5c10a6dbc117e7bfbe4296765d5e4bf3df6",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/16/trace.json",
+      "sha256": "18e81b58f327f275e5cf80c4cb19cdac295a3d4ae3e5a7badee84fa7b08be8a9",
+      "bytes": 5967,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/17/trace.json",
+      "sha256": "1442bf0adae7d5d3924d004e03cc79b37b8d20621159e9def379eb43bc96f3d8",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/18/trace.json",
+      "sha256": "9861f43eec4d92909e8f9f22e1573c679e94573b6a5159e99972c38dc89bb610",
+      "bytes": 5967,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/19/trace.json",
+      "sha256": "d7f42d782f1e03ab5e82f55d964218b09a623fb9d8677addc73ea699b382168a",
+      "bytes": 5962,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/20/trace.json",
+      "sha256": "7e057f425dfcd2c5c03b7c49fccc4466e8e0c67de4f8a45f92e3ceb03aaa64bd",
+      "bytes": 5964,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/21/trace.json",
+      "sha256": "f864bdd6b757aa421a41eaeb719e47fae49c635b04c89e506149259202cd9982",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/22/trace.json",
+      "sha256": "2752bb8bad370f4491d600056291978d93d1e838e087848dc07be06475c65fee",
+      "bytes": 5967,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/23/trace.json",
+      "sha256": "5b5403bfacd02579c3a88bad06770885caf9ebad6ad9f54af9793d8ba99a8ee2",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/24/trace.json",
+      "sha256": "c32a817c5f8ea55b8714dcafbb2a0fdfc6bb8ec12c6cfea5e79742ce7ec0cf76",
+      "bytes": 5963,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/25/trace.json",
+      "sha256": "58ad3cfcf81572d0be71b250ae8bf0bae5966ca1f6fe773aa5458bb52fd4aef6",
+      "bytes": 5967,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/26/trace.json",
+      "sha256": "7fe69d2c031bc91e436f32185ad368e9e6e9a06077d6f213cb050dcc2f37c7d1",
+      "bytes": 5965,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/27/trace.json",
+      "sha256": "802ab605de032e122d3d38bf4db25e37fd61f90a88225bbcdbedaf9134faad1a",
+      "bytes": 5966,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/28/trace.json",
+      "sha256": "59497e3c6e5448fd0f81eb1c992a2bd5927f8dd93f71fcfe5f4fd6d01e1011b6",
+      "bytes": 5967,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/29/trace.json",
+      "sha256": "12f6f50198f6d1ce4675f3fc354284b7ab64d596badf98dea91d59e02a13139d",
+      "bytes": 5964,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/30/trace.json",
+      "sha256": "4beda9a5ed942d0db7470bc67a50afa2b18e62a7e5b35ce52e97eea43d48975f",
+      "bytes": 5966,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/before/tremor/rollouts/31/trace.json",
+      "sha256": "b7774af51bbb9d1f29d8a661cfa312066f9da9b4062482fc899e58f738a25711",
+      "bytes": 5966,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/fixed/panel.json",
+      "sha256": "12c7d3ec60424d5e1aebf08e2d15c013718cc727b9fade212f2161ad61496883",
+      "bytes": 9799,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 2
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/representative-failure/final.png",
+      "sha256": "866742fb02dfc4793903cefad8cf45db4597a8d6bb6ea3f1fe0f2c50e19db4f1",
+      "bytes": 9900,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/representative-failure/page@16d39776dd93dfb485932213c7c03d9b.webm",
+      "sha256": "e01e7a7a09392f156a068b20bf33b3a88fe8c8b0a2c78581162c5f3f6fcac2ff",
+      "bytes": 20861,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/representative-failure/trace.json",
+      "sha256": "f7f7f5e60ace979e264b675bc0a7d498ceadfd8b24026bd5908512b5a8b1d91c",
+      "bytes": 16595,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/12/trace.json",
+      "sha256": "572ac228409dc8ec13c647f9eb2cf0953401c5de83949e8ee0edd01cc415109c",
+      "bytes": 16315,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/13/trace.json",
+      "sha256": "708ada03d8b62bbf4416f58c7300b899ed7b7d41ca7d11c1b619c287ddb329ec",
+      "bytes": 16315,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/14/trace.json",
+      "sha256": "1293d99165d419617de777dec8cfbf3f6b097efc90f03cae34bb219628592f68",
+      "bytes": 16312,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/15/trace.json",
+      "sha256": "04edd7d7cf9ea3abeeb56b4bb1819cb2fb72b576f98d571cb9a78c77489d5930",
+      "bytes": 16312,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/16/trace.json",
+      "sha256": "cc36c334a0d31f5f728845809f0b547d033a5af85731b93841c070c1a27432a8",
+      "bytes": 16317,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/17/trace.json",
+      "sha256": "ddd217c843539a1ac638af2f710a94b016cf5261c0bf9c059eb379bfbb7684e7",
+      "bytes": 16312,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/18/trace.json",
+      "sha256": "18a7a703f1cdd88ec1e58d3a7540827708ea983765500388f1cbfcddb648a869",
+      "bytes": 16319,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/19/trace.json",
+      "sha256": "ec73a13297342d7905ad0ac51acf2877bb9749a5303020813d89e830c490bf43",
+      "bytes": 16304,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/20/trace.json",
+      "sha256": "43b17678d0a818041cb53fb50d9745caf42abe78c470124d0654e18d35d2f0a3",
+      "bytes": 16323,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/21/trace.json",
+      "sha256": "0e1387014df99b90b77eb6b0e74ffe34b541fbf6e07c6289fd45c8ed91ae8061",
+      "bytes": 16326,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/22/trace.json",
+      "sha256": "9a9ca2dff1150bb98473050b31baa34f10e4e4c20d938adf06e152b82727e45c",
+      "bytes": 16311,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/23/trace.json",
+      "sha256": "08d32ccbe8e8db628904fab9d40490df97bd9d0bf732442b874f072ed7e7ab9c",
+      "bytes": 16313,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/24/trace.json",
+      "sha256": "837dc1dc31ce4e4b45e9d39c929cce5ea20ed8ab06f28215bfcc2247ebb6d248",
+      "bytes": 16314,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/25/trace.json",
+      "sha256": "215bd719cfc1469be15da9eabb837c353d26839c488405d601dc57011f702e3e",
+      "bytes": 16318,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/26/trace.json",
+      "sha256": "6db6cd8caa596564f7fd338f09bec18755619f341177c61e1301b59ee3607d92",
+      "bytes": 16317,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/27/trace.json",
+      "sha256": "2add81d9cbbe02cfdc9dfa4de3db86bb369aa0bb5e7f22908dbee2f33176399a",
+      "bytes": 16312,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/28/trace.json",
+      "sha256": "b6d9875f73d1ce012cbb815998c15eaea247e6686dc085238028b59658f11db7",
+      "bytes": 16328,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/29/trace.json",
+      "sha256": "a604b94d490592d0b7a56b5aa42336609d6cf2f096ca1b117fca815ded0997b8",
+      "bytes": 16319,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/30/trace.json",
+      "sha256": "76b7352af9368f0914a5bc315f2c5c25290037dc680b2e2886c35514ed5c1d17",
+      "bytes": 16320,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/before/tremor/rollouts/31/trace.json",
+      "sha256": "1569b8064a4858257cad3e7eeb0bdc4b150fe1e366c5a528f37740f3be951637",
+      "bytes": 16316,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/negative/panel.json",
+      "sha256": "43a7f09adff44c8948115a285ca9c7480824cb7ea0dc9009b0c715e4d15ca2fd",
+      "bytes": 11484,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 2
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/representative-success/final.png",
+      "sha256": "fe1d3e2e29a584aedf533b099d8aec6fcef187c10fad5687758c3e2519dbee58",
+      "bytes": 6757,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/representative-success/page@857d46ee628fd1216624600b60eaa8f1.webm",
+      "sha256": "a5713d1bd3f6f8e9256b9d32ceee2263599702add9bf276bc253843dae6f18f1",
+      "bytes": 14262,
+      "findings": [],
+      "ocrFrames": 5
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/representative-success/trace.json",
+      "sha256": "d583acaa915be55fb9f5307c127915f56e4a2ad825481df466781c4e2a9e44a2",
+      "bytes": 4368,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/12/trace.json",
+      "sha256": "d5c0a08faaea473711ddb6165b87199b453fd3798dbc74de8c39bb6c57a55b6c",
+      "bytes": 4094,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/13/trace.json",
+      "sha256": "917dec02b836132b5f583cdced06ffef742a16fedbe5bd71bb5740dd7bab31f8",
+      "bytes": 4095,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/14/trace.json",
+      "sha256": "7944639e3fd6cf0eabaed2e57d8bd3818b0055b6c4555e5263667033b4689d14",
+      "bytes": 4096,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/15/trace.json",
+      "sha256": "1c7f939477c7c543884bd376ad3fe3ea84b53395a2d02e6fe46125a61e9bfd95",
+      "bytes": 4095,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/16/trace.json",
+      "sha256": "760a464d64e0935d62b48d22bd017359ec21327a39e7cd9569532ddb6168a617",
+      "bytes": 4097,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/17/trace.json",
+      "sha256": "7140d02c92990e538fb23436d53e50e0d732c3e347e3f4d17314a202703c95a2",
+      "bytes": 4094,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/18/trace.json",
+      "sha256": "c6ee273d4ff3137db42394852245ae4174891f4fd2241aa998fb6dd9e35dd25e",
+      "bytes": 4096,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/19/trace.json",
+      "sha256": "e120945d9dfe43b8b24f0d288ef56af667e9304ad2ae846bbf645518c8092ae0",
+      "bytes": 4092,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/20/trace.json",
+      "sha256": "c0134016d40812139d83961e8a97d3427aa87af4f2809c7cad43e43c1fb3754d",
+      "bytes": 4094,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/21/trace.json",
+      "sha256": "8732ce89ca9dc9514d9eab4e187b5f3464257d9529d8364358a48558db46d21f",
+      "bytes": 4096,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/22/trace.json",
+      "sha256": "328e1760a797561a95c21be6c16aca44f65f09a73e6738e4d12b802ac13d9843",
+      "bytes": 4096,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/23/trace.json",
+      "sha256": "f2e51fe1674cfe76da2c2ab9053570003976994a951eb0bb6e066295b915fac8",
+      "bytes": 4095,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/24/trace.json",
+      "sha256": "ec0ae7c50f8152d7b0ef82075c287e0b46f8a48c6f78f941d9d2403f2ba081da",
+      "bytes": 4094,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/25/trace.json",
+      "sha256": "65a2b70c89afdf91e255e00df11811bedb6565f718c07a025f98ced807d99cb3",
+      "bytes": 4097,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/26/trace.json",
+      "sha256": "b15faad29b607b9aa4d91cc39f776e9589efbee2726f71b4bb0ccd970143c642",
+      "bytes": 4095,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/27/trace.json",
+      "sha256": "8093b6c19099c551ec916932598be45a0338ef70f68840201711a195d1f64db1",
+      "bytes": 4097,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/28/trace.json",
+      "sha256": "b7cf9122b34f75a470ac867c4d0d2be13e8e1eb61271e877fcac4317d7e3453a",
+      "bytes": 4098,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/29/trace.json",
+      "sha256": "de9ef7dc168f737f41116994ad59b4dc3ce35e353802e687e646b10c7ebbbc50",
+      "bytes": 4094,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/30/trace.json",
+      "sha256": "097f0fa5690a870b7b9785e4653b0c39d0c513a6abc3c345ed418ae1b5f9dbfa",
+      "bytes": 4095,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/before/tremor/rollouts/31/trace.json",
+      "sha256": "654dfd38aad83d6688509e362a88d89bc26578d00c8cdb3af1888870f880d161",
+      "bytes": 4096,
+      "findings": []
+    },
+    {
+      "file": "controls-verified/tremor/plain/panel.json",
+      "sha256": "d5350d7883dd8d5fe4c716ebc0484230bb606eff56719e0a7a86cb2f58f636b1",
+      "bytes": 9799,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 2
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "eval-config.json",
+      "sha256": "1dc7064d556c1f47253fa3ab395ba15d7a42c44b202ba64296a89ac9ecc6562b",
+      "bytes": 29,
+      "findings": []
+    },
+    {
+      "file": "eval-targets.json",
+      "sha256": "a4c3e241c19d37ada58b7ad56fbc11e5d3e3ffde1cfc89e3eb2ff3d1298bc495",
+      "bytes": 328,
+      "findings": []
+    },
+    {
+      "file": "eval.json",
+      "sha256": "50a082b4d22c8513441e23aa82767d9cb09b62a201dec3278abdc522f3e1ad90",
+      "bytes": 195,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/100/before/keyboard/trace.json",
+      "sha256": "5a51ae5f7612927455f643f47247d2eab9c3bd362fdbf5c80c00c6d730f90ad2",
+      "bytes": 3671,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/100/panel.json",
+      "sha256": "9aed8fe6ffaef690ed1dca6174848f84e42561b210adef596b6878ad6b31bde1",
+      "bytes": 1275,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/101/before/keyboard/trace.json",
+      "sha256": "2ba3a19e4c340e9cf91df5fe711cd5c948ecfe07380d5181ad3b996f504de6ee",
+      "bytes": 9154,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/101/panel.json",
+      "sha256": "97be78b4bbfe0741257bc895747aa64604079c65e07a55973c46894597074299",
+      "bytes": 1276,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/102/before/keyboard/trace.json",
+      "sha256": "5e8dda08b8e5e690258dda44df929985e735cc1959421d7a9dbaf110995ad5d3",
+      "bytes": 9274,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/102/panel.json",
+      "sha256": "42c26bfef16b484111e0447bd164582c7360776af34bf17adfc074b26ebf9644",
+      "bytes": 1280,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/103/before/keyboard/trace.json",
+      "sha256": "0dfc059e072d947314d5784f741a24d26ba276da64c5a2f9357046e15ddae21d",
+      "bytes": 3729,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/103/panel.json",
+      "sha256": "435f3bb254f7f8346655a5dac266f49e3d10893e0e7830762da71be46879bf7a",
+      "bytes": 1275,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/104/before/keyboard/trace.json",
+      "sha256": "179ecc82047dcb5ca56227800ab04e69649b689f49e4e71aa71c67d1faa086ab",
+      "bytes": 9212,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/104/panel.json",
+      "sha256": "9a43969466b0d6dee2d9becbe6ec291994784a753330bc07578a1257ccefac67",
+      "bytes": 1276,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/105/before/keyboard/trace.json",
+      "sha256": "98490f0dbb0deb7024729303681087fceb61843d00c075fade7f1be3c91f98ae",
+      "bytes": 9154,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/105/panel.json",
+      "sha256": "8d39d0e7b6e7c906b08c68eb46b90bc9a3fb286d1f4ac8e174d8ad019247d57a",
+      "bytes": 1276,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/106/before/keyboard/trace.json",
+      "sha256": "5d59aa5dc29a3c07083cfc6bd5176939fd65240499d8d21cb7f97787c4bf248d",
+      "bytes": 3729,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/106/panel.json",
+      "sha256": "095f439d4eaac3d3f8e9cb20084b0537110e11b3d767ad7ff1e7536fe28b58d2",
+      "bytes": 1275,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/107/before/keyboard/trace.json",
+      "sha256": "00333488f49d6af9fc7753edc91d43c79cb64d24e7f118bf54a7ec4f806508cd",
+      "bytes": 9154,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/107/panel.json",
+      "sha256": "4bd8736c97c737787350f276801da9b8ce0940c8f75b69b4f88e4a9171351142",
+      "bytes": 1276,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/108/before/keyboard/trace.json",
+      "sha256": "460c4741d538d47b3d28ae2ef044b7a70f755eba406b5f04d81e10537a0faab3",
+      "bytes": 3729,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/108/panel.json",
+      "sha256": "5b9e925a5ffb042655cadc2a52d53e30cb36b2c408326b55f5a37798c92b587a",
+      "bytes": 1275,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/109/before/keyboard/trace.json",
+      "sha256": "65ebdfcab5dcbc9cf9683814541be1d6df4e21fbe8c3d2739be6acba677a4fe9",
+      "bytes": 9154,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/109/panel.json",
+      "sha256": "d820e86faba622537d506982f82b8f3616ecae6027d5438512ad38c8487d8d61",
+      "bytes": 1276,
+      "findings": []
+    },
+    {
+      "file": "keyboard-grammar/summary.json",
+      "sha256": "78932a3f44332af2f955f80563c2057f88491103d8fcf4bc20b67563207d8ae0",
+      "bytes": 5094,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/after.png",
+      "sha256": "4831eb5a880fbd1d08a2d3d8d55f9a706fa5386db0251ac1939243bfa7dedd04",
+      "bytes": 44673,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/before.png",
+      "sha256": "4831eb5a880fbd1d08a2d3d8d55f9a706fa5386db0251ac1939243bfa7dedd04",
+      "bytes": 44673,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/owner-report.png",
+      "sha256": "d1db29314c8468fae17da5a63ad08fa74bb3eec5b989fd841f2d62e511eb4820",
+      "bytes": 793618,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-blind.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-blind.webm",
+      "sha256": "f1e69c81ffde9b5bd093991297275db84331c1c19c4851d165fda0b51c0abe02",
+      "bytes": 129669,
+      "findings": [],
+      "ocrFrames": 9
+    },
+    {
+      "file": "owner-gemma-final/panel-after-cognitive.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-cognitive.webm",
+      "sha256": "3a201dc496934f352ea32af86d284e9d259bac2cdb2345593876d7777231b71e",
+      "bytes": 113029,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-gemma-final/panel-after-keyboard.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-keyboard.webm",
+      "sha256": "895bd39d75ed56e5c99f64b3303b7c5f5f2dc66b04ed3e2771826c30b96119d6",
+      "bytes": 281244,
+      "findings": [],
+      "ocrFrames": 20
+    },
+    {
+      "file": "owner-gemma-final/panel-after-low-vision.png",
+      "sha256": "55c12b213d002e5f09254a5949df9b1b3117529d2c9fbb68535918ee23bdfa31",
+      "bytes": 130070,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-low-vision.webm",
+      "sha256": "168b66e19b81dbbb70404753a818a2ecb4d17738d7dfc4a16ecc71851d848b6a",
+      "bytes": 2340860,
+      "findings": [],
+      "ocrFrames": 55
+    },
+    {
+      "file": "owner-gemma-final/panel-after-tremor-success.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-tremor-success.webm",
+      "sha256": "6a386fd98282c57502d06a2fcc7d69500adaee02ca232cd2728a9561dfb982d7",
+      "bytes": 113004,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-gemma-final/panel-after-tremor.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-after-tremor.webm",
+      "sha256": "6a386fd98282c57502d06a2fcc7d69500adaee02ca232cd2728a9561dfb982d7",
+      "bytes": 113004,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-gemma-final/panel-before-blind.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-before-blind.webm",
+      "sha256": "bd4867a23bdfc6e1824e888a27603c43310cb0687bd099643a733dfcb48f234f",
+      "bytes": 106222,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "owner-gemma-final/panel-before-cognitive.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-before-cognitive.webm",
+      "sha256": "460d2ffc13b6006216541363b7232978f2b0183a9cc118e80f584dec8d9f89e7",
+      "bytes": 217672,
+      "findings": [],
+      "ocrFrames": 15
+    },
+    {
+      "file": "owner-gemma-final/panel-before-keyboard.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-before-keyboard.webm",
+      "sha256": "e3a0abb0eb592864634a92c019b9f62f4d48ecd22f0db1c2f72ad95354324e5c",
+      "bytes": 114387,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-gemma-final/panel-before-low-vision.png",
+      "sha256": "55c12b213d002e5f09254a5949df9b1b3117529d2c9fbb68535918ee23bdfa31",
+      "bytes": 130070,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-before-low-vision.webm",
+      "sha256": "defbf3843ee9660474ded00b438972f580b821fae0b7d907b89da292090bd5ed",
+      "bytes": 3096670,
+      "findings": [
+        {
+          "source": "strings",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive inside compressed video packet bytes, not readable metadata or OCR text. Public/demo content only."
+        }
+      ],
+      "ocrFrames": 89
+    },
+    {
+      "file": "owner-gemma-final/panel-before-tremor-success.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-before-tremor-success.webm",
+      "sha256": "53cbd6e60b21b846a895e79b9e5401bc89b2fa3e7a5ad98698e009d55f530901",
+      "bytes": 113004,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-gemma-final/panel-before-tremor.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-gemma-final/panel-before-tremor.webm",
+      "sha256": "53cbd6e60b21b846a895e79b9e5401bc89b2fa3e7a5ad98698e009d55f530901",
+      "bytes": 113004,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-gemma-final/report.html",
+      "sha256": "976f7eec5615699c811d2c869f44d63cc9e81f9778976ddb7bdbb38632774a33",
+      "bytes": 63517,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/summary.json",
+      "sha256": "57819eed6cc1e634ae4c6f3518a9598b7a274dc0ec781fd0840efe4f1b9c497c",
+      "bytes": 35451,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/blind/trace.json",
+      "sha256": "66ba40528016a03bab0d89022608186bdc861cbe3428b7e8f56ba9e90417797a",
+      "bytes": 6942,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/after/cognitive/trace.json",
+      "sha256": "9a2e334b2cc9c072332a42e11ccfe7a6dde2147511fc2387655f83304c75a018",
+      "bytes": 26244,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/after/keyboard/trace.json",
+      "sha256": "adf9114e90533fcf5ba0fc67376174e342371029d77bc8e317226dc34dc81d1e",
+      "bytes": 11100,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/after/low-vision/trace.json",
+      "sha256": "0f3db4fcd06af4671f9ca786d54dc9ddf99a0fd0958b45bcb8db41ee101531bc",
+      "bytes": 134598,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/representative-success/trace.json",
+      "sha256": "97fb662341cbb00d93eca6858cab619827eb466ec547f4f11f287aaf67f6b2a0",
+      "bytes": 26417,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/12/trace.json",
+      "sha256": "4eca70676f8d94b98cba1b7b6ee2e68527a69959a37ffb4ea7876ce74bd3f264",
+      "bytes": 26143,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/13/trace.json",
+      "sha256": "5a3f77798a052280445bb07588c8539c0aaa964a1d0c207e3d316a6cefe6a555",
+      "bytes": 26142,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/14/trace.json",
+      "sha256": "048b20b0bc3ec70f909f2f27d7fa93e82a31f387249e43ec7f7fe463e2829649",
+      "bytes": 26143,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/15/trace.json",
+      "sha256": "9a43615c550558619a9c8239c80cce92d72cf91b130a5db1198dce7fd978930f",
+      "bytes": 26144,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/16/trace.json",
+      "sha256": "d9d752e1435d404d0ef108a9525ccd64556c5c0daba9b92e1c13a0fbff9e8b29",
+      "bytes": 26146,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/17/trace.json",
+      "sha256": "14308f306ffefb7df5b4e4d103bdd879fe10834769f2c4816c0d48dbddc4286d",
+      "bytes": 26139,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/18/trace.json",
+      "sha256": "e320874d71a9f8eda4e7370201b5e85dc7f792c1f7dbb24a79bd243be679d5f1",
+      "bytes": 26145,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/19/trace.json",
+      "sha256": "88fd40e888f5899c0f051b79faa486770494295226fbf2078530fd9cf09a4e29",
+      "bytes": 32221,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/20/trace.json",
+      "sha256": "45f2de4d4593503ddaea13c892829a988f649cad07c3fda37e7d5bb2093ad78d",
+      "bytes": 38446,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/21/trace.json",
+      "sha256": "b118a0e99b65bcc0a72802dc7eb0a7c4a5a19901fa348e64196c2ae120a602d0",
+      "bytes": 32355,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/22/trace.json",
+      "sha256": "ae1ddc222999da2113e3d9d231ae5d9fdf3236f8c0ca9bf9d00933fbf6ead219",
+      "bytes": 26145,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/23/trace.json",
+      "sha256": "92dac4e0c8722a02119cfed94daccb8598560c9a2d49fb7825d6f4660e6454cc",
+      "bytes": 32350,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/24/trace.json",
+      "sha256": "225fc74261371eed01245b866cdc7c69906a51ed09ef539d4b2f0d54cbf4ced4",
+      "bytes": 26142,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/25/trace.json",
+      "sha256": "e2d92c90271640311ce75802b2919eb44ab38f012b0f6cba059ee37d62779281",
+      "bytes": 32233,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/26/trace.json",
+      "sha256": "38db83c8ab94079fbe13e6d78600b57e6d484ca43a9f9954c3ff42cc42165980",
+      "bytes": 26143,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/27/trace.json",
+      "sha256": "bc3a3c9f0111cd4f448b6ce462773ded3b5545031be587a5d53edf55b190ebf9",
+      "bytes": 26146,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/28/trace.json",
+      "sha256": "60aeba0f8981a5cb517b432ddfb6c37472f2bf05a3b526976d7a02f71a5d7a05",
+      "bytes": 32356,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/29/trace.json",
+      "sha256": "46277f10bdf83fe8d20b09d707eed2172b85f8fc99fa8cb8000f7b04e7daa455",
+      "bytes": 63289,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/30/trace.json",
+      "sha256": "d23684ea581eb771945d739de13ecc72c4970d39fcecd5f1b0eeabfcb02a5bb2",
+      "bytes": 32229,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/after/tremor/rollouts/31/trace.json",
+      "sha256": "032fd3afee8703cbcae5ee8dd0bcf28d623bfbb804656d8f1be7c60dc7ee1e57",
+      "bytes": 26146,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/blind/trace.json",
+      "sha256": "714ccaf79c7299e6b2d676035c22ddf0e5d016e2844906bc64b0be3668c03d28",
+      "bytes": 7003,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/before/cognitive/trace.json",
+      "sha256": "a0d5e50877c9c810aa4cff3c703a0647a43dbbe66d99d8c1226f1ef063b8014e",
+      "bytes": 26215,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/before/keyboard/trace.json",
+      "sha256": "db4133b77326b601ff9325ae3003ace60baa19a51ab4e2ce46bc541c24a57e1d",
+      "bytes": 4214,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/before/low-vision/trace.json",
+      "sha256": "3a22fabe372f29f99cc87866f3eedde16f7e42e8e2431d4c57497149bc12c757",
+      "bytes": 130283,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/representative-success/trace.json",
+      "sha256": "8b4cba8cb0dd5b6fe32c694c9a12c7ae20a87603b8f1c81ed11f3338c07da5bd",
+      "bytes": 26384,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/12/trace.json",
+      "sha256": "21f0910f74619a2a49bf89d054c1469b7ed2cbe5ba00804997bf3031685be7f9",
+      "bytes": 26110,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/13/trace.json",
+      "sha256": "99556cf22ea81ccc10267ccb2de31427a07fd378ab0a393d36a03c1a6eca1857",
+      "bytes": 26107,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/14/trace.json",
+      "sha256": "f0d597fd46ddaf16153569ba58a8dd7c1db96bc69cad4135eef0a1dbcad7dd5f",
+      "bytes": 26108,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/15/trace.json",
+      "sha256": "f853fe93a953b65cd05ec1ac954a57459bd441d2eeb3226cb38486e2a8a716f8",
+      "bytes": 26109,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/16/trace.json",
+      "sha256": "11ddab9714e4222f57bdb451473c1314232517bb0e9b7f6b5471d52ef3f68325",
+      "bytes": 26111,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/17/trace.json",
+      "sha256": "a06862abe9e5798b261923ad5d1d00424ac34af7795f0520780dc894776c3472",
+      "bytes": 26104,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/18/trace.json",
+      "sha256": "580af027e26209025bd8e3b4a91d2f950fea34c5cbb08ea34329a2d87b8ef974",
+      "bytes": 26110,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/19/trace.json",
+      "sha256": "00ef4aaadfd5a0d88a03e6d7cf638f9e9b1cfdba35ea12ea22661a6692e70ae3",
+      "bytes": 32186,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/20/trace.json",
+      "sha256": "2726e92de26f21e4dee6cd3bc5a8751bcaad448520a57957f5923dcb3d7dbb57",
+      "bytes": 38410,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/21/trace.json",
+      "sha256": "424b1a183e18ede06267a41a7c917d4c8743eb525bcc42e7e9cc5c63b8400eb4",
+      "bytes": 32319,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/22/trace.json",
+      "sha256": "6f1cc813be5743ab7c76166736a9a4da51614ebeea4d79a1d3de7fdd185101c8",
+      "bytes": 26110,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/23/trace.json",
+      "sha256": "7a52b761003608faf23138e8e9e252180e96c36b285f5e6b23eed6d53b0b9038",
+      "bytes": 32314,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/24/trace.json",
+      "sha256": "f21db6d747c50c150be67e031317629a8ed26aae4482ad8b6da9868a99b787b4",
+      "bytes": 26107,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/25/trace.json",
+      "sha256": "8a0d25fe113f098095e18caa133186284f907b4f9fdd36ce990d2b6d35c946b0",
+      "bytes": 32197,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/26/trace.json",
+      "sha256": "e57e9da992f6abbde59d6fd55d2359b9574b763588aeb287cfd0c39b1612cb55",
+      "bytes": 26108,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/27/trace.json",
+      "sha256": "93834fbe1befdb84d5cccf4df1b6d9fb4a1f926c119658faec525453dd6dc7bf",
+      "bytes": 26111,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/28/trace.json",
+      "sha256": "75397499b8a8c74c7146a86914b0d30cd7c6c930aa61d2534ffca8db4584b6b7",
+      "bytes": 32320,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/29/trace.json",
+      "sha256": "b7559494b75fac7976647a90cfa068de853667dd27dd772cd11deb8a1c605701",
+      "bytes": 63252,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/30/trace.json",
+      "sha256": "3f7fef1897a55efaa1f75b7e8641eafd5c8c1ec88236db403fb3da0b9965399b",
+      "bytes": 32193,
+      "findings": []
+    },
+    {
+      "file": "owner-gemma-final/traces/before/tremor/rollouts/31/trace.json",
+      "sha256": "761cc31907a7d54e8e9eb7fb80e2c18c7aa2ae764f211da6a502048852a9047e",
+      "bytes": 26111,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/after.png",
+      "sha256": "4831eb5a880fbd1d08a2d3d8d55f9a706fa5386db0251ac1939243bfa7dedd04",
+      "bytes": 44673,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/before.png",
+      "sha256": "4831eb5a880fbd1d08a2d3d8d55f9a706fa5386db0251ac1939243bfa7dedd04",
+      "bytes": 44673,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/owner-report.png",
+      "sha256": "ad7a4caaa3dd0054db37ebe1e1f68c07e8c724e270ce7466bf433d0db4664d90",
+      "bytes": 787306,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-blind.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-blind.webm",
+      "sha256": "7dfed6a941365bb56c938e96ab62244cf6d27890c7b83b6de289072c5da7639c",
+      "bytes": 113302,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-cognitive.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-cognitive.webm",
+      "sha256": "0802cac969c5249047f929b26871915820956f8cf36ad8142e749bae65b7e74c",
+      "bytes": 134919,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-keyboard.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-keyboard.webm",
+      "sha256": "bbebf116756a0156b9787ad4d8dc4c30aea044888969bfc9bd6da116b87db4a2",
+      "bytes": 228946,
+      "findings": [],
+      "ocrFrames": 16
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-low-vision.png",
+      "sha256": "55c12b213d002e5f09254a5949df9b1b3117529d2c9fbb68535918ee23bdfa31",
+      "bytes": 130070,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-low-vision.webm",
+      "sha256": "b6fe568bd2140e8c85d68bf2c62e907f3b6828ade8100936ededa724d70fe45e",
+      "bytes": 1970171,
+      "findings": [],
+      "ocrFrames": 46
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-tremor-failure.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-tremor-failure.webm",
+      "sha256": "3e92b73d6e2e8f2440f4602eb6e1ff37ec4084e5445a16df98c2344671bd0036",
+      "bytes": 119990,
+      "findings": [],
+      "ocrFrames": 10
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-tremor.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-after-tremor.webm",
+      "sha256": "3e92b73d6e2e8f2440f4602eb6e1ff37ec4084e5445a16df98c2344671bd0036",
+      "bytes": 119990,
+      "findings": [],
+      "ocrFrames": 10
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-blind.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-blind.webm",
+      "sha256": "d778fa438d7be1d5948036671d49e703d480b923691c0cec98dec8fe3688d809",
+      "bytes": 107892,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-cognitive.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-cognitive.webm",
+      "sha256": "77874fd6a8ce678b124c44bf7d899dbd6c5fb8a349e85f2c4c3748a968c5aa45",
+      "bytes": 175700,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-keyboard.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-keyboard.webm",
+      "sha256": "1a14eba4934bbde49a29e36d58574441723d21f8a7745cbc79cdda9dec0d94a2",
+      "bytes": 118789,
+      "findings": [],
+      "ocrFrames": 8
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-low-vision.png",
+      "sha256": "55c12b213d002e5f09254a5949df9b1b3117529d2c9fbb68535918ee23bdfa31",
+      "bytes": 130070,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-low-vision.webm",
+      "sha256": "855791a85f6e979549debdc5412d7bb4a3a47376e53ab405576501d171446c13",
+      "bytes": 2008542,
+      "findings": [
+        {
+          "source": "strings",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive inside compressed video packet bytes, not readable metadata or OCR text. Public/demo content only."
+        }
+      ],
+      "ocrFrames": 47
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-tremor-failure.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-tremor-failure.webm",
+      "sha256": "6d79131a51c3958b52dd4d92134dab7396155d573410eca2c33f1900a928376a",
+      "bytes": 112337,
+      "findings": [],
+      "ocrFrames": 9
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-tremor.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "owner-heuristic-final/panel-before-tremor.webm",
+      "sha256": "6d79131a51c3958b52dd4d92134dab7396155d573410eca2c33f1900a928376a",
+      "bytes": 112337,
+      "findings": [],
+      "ocrFrames": 9
+    },
+    {
+      "file": "owner-heuristic-final/report.html",
+      "sha256": "ecfac6feffd567d2243d07d4d7efd02b29d36137c89881ddb8cbbaaf3aeb2cd2",
+      "bytes": 63922,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/summary.json",
+      "sha256": "3269865b71657849c81854e86ee26ffc29103e9d879a4b35561325f332250a48",
+      "bytes": 38092,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/blind/trace.json",
+      "sha256": "ad5f85facdce1bba56e256a75ec26e7a528093253ca164251dd4e52cec7e90f1",
+      "bytes": 9587,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/cognitive/trace.json",
+      "sha256": "452f142847ee7f68d052168cac5d7d6504aa2b343d5390c5de4e82205a8ced3a",
+      "bytes": 69096,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/keyboard/trace.json",
+      "sha256": "a01a72a26e5c7a3b92c96fcdbd8e38f00ca5560b5e7f893ef92be504c958ad7c",
+      "bytes": 10648,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/low-vision/trace.json",
+      "sha256": "c239b017d1a7b63dbe6701b66136435877c20601894534975ce16b1dda10a1ab",
+      "bytes": 140029,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/representative-failure/trace.json",
+      "sha256": "e09df823630f310314df51b33388f0004c81063c3290e7306b91653cdf6c93b8",
+      "bytes": 80771,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/12/trace.json",
+      "sha256": "ba2266b185e6e01054dd38184311fe0230b9ebe331d0cf311b5943dc5514db51",
+      "bytes": 80489,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/13/trace.json",
+      "sha256": "eec06a913b83f7b0ab784d524a7fe0ebfae5102426c98b736baa9e4167ab544c",
+      "bytes": 80487,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/14/trace.json",
+      "sha256": "5c41a05320e21a3f5169189bc6620cc7b6663c93b67a7aba8a36cb091a50c7ec",
+      "bytes": 80494,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/15/trace.json",
+      "sha256": "b605d65ba321056e24fd4aefe758b6e61de3f434259ea1fba0350380bf27bab6",
+      "bytes": 80490,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/16/trace.json",
+      "sha256": "a7722b813ba0548e82873adebdba41a4f826d3ede34f92249ec8c01edd5a36a5",
+      "bytes": 80494,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/17/trace.json",
+      "sha256": "1288265690d42ac9bddcc5224795cc7b4c21def8b1ef2103af88ce09dc27f6bf",
+      "bytes": 80492,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/18/trace.json",
+      "sha256": "2602c47afd3978861571c591fe285fd2321c6d2d3700f188abe74f74254e5fde",
+      "bytes": 80500,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/19/trace.json",
+      "sha256": "b9827e880bf64c4e104bc57341250bb387bc3073c4b238e7b922b2f9a87262ff",
+      "bytes": 80483,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/20/trace.json",
+      "sha256": "38ddd95cc91cddeb9e5e4567c13198ac106474f11c43865e8fb323c24c25a74b",
+      "bytes": 80487,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/21/trace.json",
+      "sha256": "6d5dd0aeffd22fb1b589ff4ac8e8bf2b85d1fb4b1ecf2ef7420cb1ae943319db",
+      "bytes": 80496,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/22/trace.json",
+      "sha256": "bb2ac71045e4935b3c6a4ab3242dfb6b9c3f38a40be4bcf04b5e33046c1402c9",
+      "bytes": 80485,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/23/trace.json",
+      "sha256": "5c717bf23a5082d050c275f2ffe69af5b50d958926658e48e9a197c1ea8df47f",
+      "bytes": 80485,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/24/trace.json",
+      "sha256": "079a4ee2114858a727eb055d79dcb066d6503d406f7155fa258b6d5d32454181",
+      "bytes": 80490,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/25/trace.json",
+      "sha256": "48873c98d70d094fe8cebfd1457a42ac49d2ca23dfe9e2dd9c0550e29b210b1d",
+      "bytes": 80489,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/26/trace.json",
+      "sha256": "95c9db853d1b7229bf52c73cd9210d384869732813b793bfbf0429354745df00",
+      "bytes": 80492,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/27/trace.json",
+      "sha256": "90ee42d13b42982abf6fc3285ae32bab7cb48aad127915c01a2a8d3508247e5e",
+      "bytes": 80486,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/28/trace.json",
+      "sha256": "b173c5539a63ef4e85cd110e83de11c6257211cc2f74221c0fee7588626a8f35",
+      "bytes": 80507,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/29/trace.json",
+      "sha256": "1faadafd8ba6e48bba8e9b4405c7d23f25e8c1fd02c1971f46caf9b0d2149250",
+      "bytes": 80486,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/30/trace.json",
+      "sha256": "a3ffe4cf7a90b1cc94978a76ff8c9c0339f06158288755f9083a9b0cfc6bd85c",
+      "bytes": 80492,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/after/tremor/rollouts/31/trace.json",
+      "sha256": "97308a6939ce957d9668026e9ece4dd38188a92e85e839bab27392ed772e46da",
+      "bytes": 80493,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/blind/trace.json",
+      "sha256": "651ce03b71baa6e4d603cebbed74efec711d6a0d1951e852c54657f11385dc76",
+      "bytes": 6751,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/cognitive/trace.json",
+      "sha256": "9a50f26a0da978beb9dd1243c4710d01165eff40e65ab03527ab5adbc613562c",
+      "bytes": 69133,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/keyboard/trace.json",
+      "sha256": "e50b4662c2804fa17535d5a77025e44b7c0e7df3910729e143e367e3c1976b57",
+      "bytes": 3918,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/low-vision/trace.json",
+      "sha256": "c4568981f147c8171098d0a09db0c5fcce323ce5e60e491024c8477e38206fd2",
+      "bytes": 140003,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/representative-failure/trace.json",
+      "sha256": "72ea2007b69f9736d260b187c592809b1e88902b3bacd1af133041a257ddd14e",
+      "bytes": 80738,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/12/trace.json",
+      "sha256": "0caea407ad32fa49bc9567a686c80eefcd553528d28527045243d9aa2ac0d468",
+      "bytes": 80454,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/13/trace.json",
+      "sha256": "1f0f386001c778fa800fa68951ea2ab0f2a2539c543698cbe277e0081937bc44",
+      "bytes": 80452,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/14/trace.json",
+      "sha256": "bef5e9cd2788fe56588311484833312e822f462b55f4699b89274f9f92279ac7",
+      "bytes": 80458,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/15/trace.json",
+      "sha256": "378ff496b8d4337ce07b69e2864644099273dabde8322878feedbd5dc5a4eb15",
+      "bytes": 80455,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/16/trace.json",
+      "sha256": "108802c47753c01443d56e5ab704019b1a912732de163740f397ae5865b2bab6",
+      "bytes": 80458,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/17/trace.json",
+      "sha256": "91c36c9e1ddd3b30125ee34010c21455763403f1756c8122d52ef3214818e4df",
+      "bytes": 80456,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/18/trace.json",
+      "sha256": "c02c3d4e65ed8293c4ce5388004899684aa87ec8494ee2e61727d497816b2651",
+      "bytes": 80464,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/19/trace.json",
+      "sha256": "17f2cf76d6aa4880d778fce235beb855ea264d44e94443f7ed124ae1c2003e34",
+      "bytes": 80448,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/20/trace.json",
+      "sha256": "12976c245183efb992482e7953172785d2b555197ac0afa4e3c3ef63c295b17b",
+      "bytes": 80452,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/21/trace.json",
+      "sha256": "c0bbed76d67740f355810381b77ed668d249095ad420eef7150131fc653f76df",
+      "bytes": 80461,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/22/trace.json",
+      "sha256": "d71b9970e9e0ea52f5aedbd46ee72354a0c9b59546f0d4a68f66f814c47cdbb1",
+      "bytes": 80449,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/23/trace.json",
+      "sha256": "bc04538ac7614fc912a1e2940f0308f5ea9fb8e9bae2f1a232e4a28b67447ac4",
+      "bytes": 80449,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/24/trace.json",
+      "sha256": "b0a2548f7902d7a80d5991ab0c799560a4e54bbc50f4823cc030304b703c6820",
+      "bytes": 80454,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/25/trace.json",
+      "sha256": "04b02337e39011f4553fc95dc410bf9767f6b1cdca782368e0cbc0ab118e88bb",
+      "bytes": 80454,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/26/trace.json",
+      "sha256": "41e5f627009b514c4a85881172be5353f1cbdec2b841be351df6dd8dfa7ca0e0",
+      "bytes": 80457,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/27/trace.json",
+      "sha256": "d129c6c83b08595d90ad0f35bb1795975e2dcf7095ba6d358913bdeec7bf1748",
+      "bytes": 80452,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/28/trace.json",
+      "sha256": "69b824480f2cd6c1a89899926f22754f5d9af3c78a47ccc55924c8cc72a6fe6d",
+      "bytes": 80473,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/29/trace.json",
+      "sha256": "0042dec1d491b0a5be5332b0a9ee94421cabaa717cbd057290718a7ce539a947",
+      "bytes": 80452,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/30/trace.json",
+      "sha256": "82aff266c1fadd37c1900dd5870b4be88d331086de23959c52715152bf4f9d3a",
+      "bytes": 80458,
+      "findings": []
+    },
+    {
+      "file": "owner-heuristic-final/traces/before/tremor/rollouts/31/trace.json",
+      "sha256": "484a81723b782a53ea6a9794b8e4f319e53c0d3fb1b890bcd30790eec31ab40c",
+      "bytes": 80458,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/blind/final.png",
+      "sha256": "81e381e1101d89c74aaf172fed707584559a55aba5e65afaa1be2d865defd464",
+      "bytes": 104100,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-example/before/blind/page@51048a5c106691ca362a7057f6f79d9c.webm",
+      "sha256": "ac029a1f2e21ac884db415c9bf80ca2b33a4986c6374a19a64e92c178c4aaf4f",
+      "bytes": 897665,
+      "findings": [],
+      "ocrFrames": 36
+    },
+    {
+      "file": "public-example/before/blind/trace.json",
+      "sha256": "f64138385236400f79c0e706f671c6c8c5d7591314cb7abca07c6cd0239aaba7",
+      "bytes": 10870,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/before/cognitive/final.png",
+      "sha256": "81e381e1101d89c74aaf172fed707584559a55aba5e65afaa1be2d865defd464",
+      "bytes": 104100,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-example/before/cognitive/page@03a60bcd173389c180e2d0dc20da9514.webm",
+      "sha256": "d4ee4a08ac7ad45529a77c18c44ec00d3640998855bb9265af769123e36f09ca",
+      "bytes": 592745,
+      "findings": [],
+      "ocrFrames": 11
+    },
+    {
+      "file": "public-example/before/cognitive/trace.json",
+      "sha256": "09a1baeaefb7ac89bc33af5c77ba93f4ca27f4c4e3fd16665a1f443058e3497d",
+      "bytes": 31373,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/before/keyboard/final.png",
+      "sha256": "19d2fb57a31c83b16dc59cfed23da15da9fc912e072dcb4425777027a2594a3b",
+      "bytes": 104507,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-example/before/keyboard/page@b51fb5132bbb805a59dff0264e243620.webm",
+      "sha256": "663783d6988f7cf5a582bd8b25113284607d5fec166dbc723cf44b989e02d64e",
+      "bytes": 1502867,
+      "findings": [],
+      "ocrFrames": 67
+    },
+    {
+      "file": "public-example/before/keyboard/trace.json",
+      "sha256": "5428022be96a9f583de9ddc4544218e1cc2dd0fd634b311078cf7147ed227b3d",
+      "bytes": 4018,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/before/low-vision/final.png",
+      "sha256": "5b27bdfbf36be975b8a50240c99b09c8d6d905455c40902d2de294c86c6524a3",
+      "bytes": 11846,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-example/before/low-vision/page@a43fe0daf1a3105ff1273be733d04f2a.webm",
+      "sha256": "db372b4e72a61e35b231947c5f82b59b26aa31fe64e1f8443da2048645a35d66",
+      "bytes": 1723927,
+      "findings": [],
+      "ocrFrames": 78
+    },
+    {
+      "file": "public-example/before/low-vision/trace.json",
+      "sha256": "30083095e246741719fb73966a3f0b8d6086b0f8ee345ddde909922bb2649de1",
+      "bytes": 88793,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/before/tremor/representative-failure/final.png",
+      "sha256": "b8d11c838beb2bf8f609ca99d6b62fe3352296d4a6558f73345345877b6b931e",
+      "bytes": 128014,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-example/before/tremor/representative-failure/page@879ca31798b7643ffa8d344fafbda907.webm",
+      "sha256": "9d6c124491f148c1e689405fd87c0b7fcf47b5344dd442f053dc02ea775088c2",
+      "bytes": 838853,
+      "findings": [],
+      "ocrFrames": 11
+    },
+    {
+      "file": "public-example/before/tremor/representative-failure/trace.json",
+      "sha256": "057333cabb19a8fae51951641a57323c861fa44db1113680c51fe8ea53e9f807",
+      "bytes": 73068,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/before/tremor/representative-success/final.png",
+      "sha256": "b8d11c838beb2bf8f609ca99d6b62fe3352296d4a6558f73345345877b6b931e",
+      "bytes": 128014,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-example/before/tremor/representative-success/page@352edf62dd71c712023f34446fa14227.webm",
+      "sha256": "e008b45941225fd4a4b11ca65329fbee173ea7afa0aed32b617c6d3edd692c6b",
+      "bytes": 858164,
+      "findings": [],
+      "ocrFrames": 12
+    },
+    {
+      "file": "public-example/before/tremor/representative-success/trace.json",
+      "sha256": "93bed13053c872811f678a5f8d2fb6f7bc286855c6f37d758b5ad843dbc2ea8a",
+      "bytes": 73045,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/12/trace.json",
+      "sha256": "6f7ba05f39f22abffd5f76a6467dfa2eb4933b0c5bacb349d822dadb78e03375",
+      "bytes": 52099,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/13/trace.json",
+      "sha256": "f08d41fc4d00697ae45feccf37f50e97ec8c546db4892a4416917d36f938e26b",
+      "bytes": 72804,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/14/trace.json",
+      "sha256": "4f2cef12e27abc73bd1445b38a088935833fe8c301670dac24ecc5fbab5646c0",
+      "bytes": 163261,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/15/trace.json",
+      "sha256": "0b75dd582faff975f47360e3e4f75c17db030c1031a39210b452ffc634a93215",
+      "bytes": 72493,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/16/trace.json",
+      "sha256": "33f0103dbbb6f80fee87e70ab2f970c16b6381e202b02ab57228a7e9558257e1",
+      "bytes": 137082,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/17/trace.json",
+      "sha256": "f8d3d668adfded411ae107920acf8ad6bd867cc38c98119379621fb6e8d41942",
+      "bytes": 87879,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/18/trace.json",
+      "sha256": "d530e4e7282b368b6537e8e112eb1e7c1464206e6d8e53ca8b2f1bc8aeb5ccae",
+      "bytes": 87884,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/19/trace.json",
+      "sha256": "0c6850cea48560e712e50a28cd3376411fc04ffac19828baccbe36107582e4ba",
+      "bytes": 87852,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/20/trace.json",
+      "sha256": "6de4d8e6fb6a5cd17f6b4d3794e049d5c8dd357b7419b4c331b0faaa1789d149",
+      "bytes": 178322,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/21/trace.json",
+      "sha256": "092268a9f82329aa6db2fe853fb15966dfb06316ff3ab4ccbbf76512440ab4c5",
+      "bytes": 72836,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/22/trace.json",
+      "sha256": "8992a6441ae2d39d35d6b2792305b27505fccc5ff9dde81328e95747deac3e90",
+      "bytes": 163265,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/23/trace.json",
+      "sha256": "8ec5fa0647e4d5eaa77db639e5b90e0655528bc26b1c385f5f1aeee404f36fe5",
+      "bytes": 72831,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/24/trace.json",
+      "sha256": "d56aa11087d820f8fc3fc3219bb5ffbd390bb9dd54ba792c8dfc903d50130507",
+      "bytes": 72828,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/25/trace.json",
+      "sha256": "44d2c1939136d11c69c5a95170a000adeb889171dcc8e7d590970b41d6971781",
+      "bytes": 87878,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/26/trace.json",
+      "sha256": "0f3a23e1d538d37db752f734171c4e037e1f9ccf9f41b204969f73de09338308",
+      "bytes": 137078,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/27/trace.json",
+      "sha256": "3d6202216fc555215762dbc23043b8084e43cba185aa5201009b5ddd6cd36292",
+      "bytes": 137078,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/28/trace.json",
+      "sha256": "51b4b13f59f878d85310e5cf6da8759dc5c1d0c640d4c7c7a0f7b73b792d459b",
+      "bytes": 72838,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/29/trace.json",
+      "sha256": "28e5b5490f278982ca15567940133bbd5addbfe695a62aebb81a4a576537102e",
+      "bytes": 163276,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/30/trace.json",
+      "sha256": "d96597aa39d0d48ed24f248458d7215e83f56389f951add2945e9a82df5dc775",
+      "bytes": 87883,
+      "findings": []
+    },
+    {
+      "file": "public-example/before/tremor/rollouts/31/trace.json",
+      "sha256": "6c554c6389bc8c3546957f2b9db595f511403786ea7bed8674d0c7efc91d6ee8",
+      "bytes": 87858,
+      "findings": []
+    },
+    {
+      "file": "public-example/panel.json",
+      "sha256": "5db91efacc711336ea6d742d8ac1e7a17c4cae64067f3745e56fe7da09d6bb57",
+      "bytes": 13402,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 7
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-example/report.html",
+      "sha256": "1e31610731d1cf716434df67108f0e158d7fd712c02335238d335c3c18731b90",
+      "bytes": 3983,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 6
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn/assembly.json",
+      "sha256": "42a506389355a3b75f830c4e1afb7fe4bb3ef40bccab781376d941a9b67fdd6b",
+      "bytes": 2850,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/blind/final.png",
+      "sha256": "0d9bd257aebffc2df470900872c55b6f0077af33dd4eb192cea5fde47a79a304",
+      "bytes": 148923,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-mdn/before/blind/page@8e107df1648020c7cab5a96055813b06.webm",
+      "sha256": "6084dbb1a2b9b373deb64478c17f5de84387bfe92f7758cd5dc3549197909f08",
+      "bytes": 428245,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "public-mdn/before/blind/trace.json",
+      "sha256": "ddcc1447c518c6f488203579297ff15fd6e8093c828233cf40fbfde00fae4512",
+      "bytes": 23827,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn/before/keyboard/final.png",
+      "sha256": "1c13185c1da24c73ed60f5dfb3094482cf1374a5666e6b675e5c6954c3b1a401",
+      "bytes": 95896,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-mdn/before/keyboard/page@e7b799d306fc791f9913b3aabc391672.webm",
+      "sha256": "0572c241e680815c523ddec4ce28342427189caf81ebccecb58b688f88c9f87a",
+      "bytes": 1064784,
+      "findings": [],
+      "ocrFrames": 25
+    },
+    {
+      "file": "public-mdn/before/keyboard/trace.json",
+      "sha256": "75073f543af083160a5f72b3da6d13f6af7201157aab20209a5647a4540f713e",
+      "bytes": 22181,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn/before/tremor/representative-failure/final.png",
+      "sha256": "5ceef5f49e462e4b4534f82b47323133315bda87640f1ecaf0633b8917539c99",
+      "bytes": 6934,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-mdn/before/tremor/representative-failure/page@ecf431dbd04a77128a8a6346f15e2aa1.webm",
+      "sha256": "77c352eef11a195305d15be919774233de2d522acf36c119c81c26d73c65895c",
+      "bytes": 3440842,
+      "findings": [],
+      "ocrFrames": 120
+    },
+    {
+      "file": "public-mdn/before/tremor/representative-failure/trace.json",
+      "sha256": "7aa91945e1acd744823f584c82a493883f366d56594f363a62e3d95f04e3259b",
+      "bytes": 302725,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn/before/tremor/representative-success/final.png",
+      "sha256": "0d9bd257aebffc2df470900872c55b6f0077af33dd4eb192cea5fde47a79a304",
+      "bytes": 148923,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-mdn/before/tremor/representative-success/page@bc951114e67f72a74225f71af5bc2fa4.webm",
+      "sha256": "1a4e2b634d11daf32bf1409ae1bf1a59039e8df5449596438ff00d01e8d0ce75",
+      "bytes": 1063702,
+      "findings": [],
+      "ocrFrames": 17
+    },
+    {
+      "file": "public-mdn/before/tremor/representative-success/trace.json",
+      "sha256": "0f5f405701514307077e914d9961d5190cc6b71c5a65b651fd33a3a1ae4d7ae4",
+      "bytes": 164188,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/12/trace.json",
+      "sha256": "909794a2032a48b30325e58fcae39975ae9ad0ac499f7d51bd84838ded0e2d24",
+      "bytes": 195514,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/13/trace.json",
+      "sha256": "80fd44383f2807c7148a36bd17b6a85338e8a3481c9eed6eb2c2e8f4c8c9735c",
+      "bytes": 28481,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/14/trace.json",
+      "sha256": "6178501f17455a3300deba52cd0d913e87c9a130cb7d18c80f021abf83703b86",
+      "bytes": 91600,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/15/trace.json",
+      "sha256": "9b6a5320761ab7b14f3e48735245c5a815f76ba8d00b2b62b06e02c42e1ac90d",
+      "bytes": 28483,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/16/trace.json",
+      "sha256": "da4d3c834900267486cf9196cc6f7777c3255c9874eb9e65bc2087635a34d332",
+      "bytes": 28486,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/17/trace.json",
+      "sha256": "4f602f2135f3b2e7e2c07db832a75f4f714fcec39e7f7b0855b5b20b20ebdec4",
+      "bytes": 535515,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/18/trace.json",
+      "sha256": "58d9ff296ec9265791185983cbf24037d33cd8cd86199f856aa63390c8d28525",
+      "bytes": 462260,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/19/trace.json",
+      "sha256": "17368ede73277a244f41773d9705c29e79fb5c1b1d1b9530e82059921a2a3b30",
+      "bytes": 156482,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/20/trace.json",
+      "sha256": "17912432e3fb6ed994f306dd5e9417cde0630d41e8a7db39dfcaa0405b112252",
+      "bytes": 127711,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/21/trace.json",
+      "sha256": "569253f011c875cfae98c20f403b7a17f8e7a65f07e0c42668e1a9f46c619587",
+      "bytes": 28484,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/22/trace.json",
+      "sha256": "77834a645e38da5cc9d0bab1e0edcbaff4473aea4dbd3596217a43d4a1378b70",
+      "bytes": 28484,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/23/trace.json",
+      "sha256": "c976c7257ed0dcffb1063820a2883e6369eed81f875cd3115de9b998c84099eb",
+      "bytes": 114297,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/24/trace.json",
+      "sha256": "4486dc4bba3fe2b2bf1a2e9f4ba0c8c0320e50cebe453b865e4b4fa11a977f66",
+      "bytes": 28483,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/25/trace.json",
+      "sha256": "8c61178752a7f4a552e17ded9b9217e640d2d6f30d6179a7faa29ed2178bb94d",
+      "bytes": 481419,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/26/trace.json",
+      "sha256": "ba1e80071d191d1f1efe2f5df73acd862f868d0439b9dc285fe33da2ab16232d",
+      "bytes": 28482,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/27/trace.json",
+      "sha256": "31af8b33f2d808c0b3d98246ad05218a13b203047c3cdd14cb2de8506d6a3ea7",
+      "bytes": 28485,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/28/trace.json",
+      "sha256": "8f8be8ba9223e6defdd54b2a2ec1a99cdfb34a3bac8586ffab6973c1dca37b0f",
+      "bytes": 28484,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/29/trace.json",
+      "sha256": "385fde6749d601c663665108431ceff4e44af715ae6cd587c1eb6f1c6b44bb6b",
+      "bytes": 172223,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/30/trace.json",
+      "sha256": "e380bd1630709d36ddb1b6fe7a2ff6e0f33580aed1f98363393d95af48ca830a",
+      "bytes": 156488,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/before/tremor/rollouts/31/trace.json",
+      "sha256": "9f91b71d34cfdc4dbc645ec77f6707e694b9ad247c51ce8c8a254bfed8a0b97c",
+      "bytes": 42107,
+      "findings": []
+    },
+    {
+      "file": "public-mdn/panel.json",
+      "sha256": "3326d8d7be518100c8fff1026dbc2e892366c56645b3755497602fe01fe14249",
+      "bytes": 13320,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 7
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn/report.html",
+      "sha256": "ca88d58b1329e49531281c36b7f3be5ff599bea0738795c0cc0bcfe3abe84f4c",
+      "bytes": 4719,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 6
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn-cognitive/before/cognitive/final.png",
+      "sha256": "aae0ead2ac57686e4c767da78ad7f78b5dc313491e89f6d1bd5efe405af88df7",
+      "bytes": 146611,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-mdn-cognitive/before/cognitive/page@9ef9dc66955efbec3e9450434fc2dd30.webm",
+      "sha256": "57d055a7901d4eedb5cd370d0ac52911fc9ace29ba3459f39f93be5f7e0cbe08",
+      "bytes": 738620,
+      "findings": [],
+      "ocrFrames": 18
+    },
+    {
+      "file": "public-mdn-cognitive/before/cognitive/trace.json",
+      "sha256": "47b55cc10ac773f312e5eb2248edff2ecd2195608f81aa33fe5d02c3e5b74f92",
+      "bytes": 33059,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn-cognitive/panel.json",
+      "sha256": "f12256c8f6fedf3935c29039486db0560db468fd01c3bff5609ff28dde485b67",
+      "bytes": 1871,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn-cognitive/report.html",
+      "sha256": "af21aa8a7bcade9732e27e316727506dece32ba4f3627fa55d641d5a20bedd7c",
+      "bytes": 2477,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn-low-vision/before/low-vision/final.png",
+      "sha256": "29f42f1a73b345a80835b38f56a4075a6632394e394c2b6096f02cb1f947e86c",
+      "bytes": 140700,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-mdn-low-vision/before/low-vision/page@81adc5c6b2d2380d6d9d48bd817932d1.webm",
+      "sha256": "48239506cfecdea1e1923bc61235fa814c90d4e567d8cd5f073227a3462dbeff",
+      "bytes": 1869503,
+      "findings": [],
+      "ocrFrames": 77
+    },
+    {
+      "file": "public-mdn-low-vision/before/low-vision/trace.json",
+      "sha256": "7fe24c55e54fd9f333b3460704d521bba277b6c4927bbfd08ad9db97856a5e9a",
+      "bytes": 35910,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn-low-vision/panel.json",
+      "sha256": "35bc830a35901cf74fb111337eb38510d709963e60b17a73bd2f8fc637476a13",
+      "bytes": 1774,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-mdn-low-vision/report.html",
+      "sha256": "fa8c0a8a8046cccd4329870a1c82e615dd2c113fd9a90834b93b04fee662bfd3",
+      "bytes": 1981,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/before/blind/final.png",
+      "sha256": "71a7122b963d262c9cdca25e3312709ea2b0b80b5d7e853be4353d594cfdb4ce",
+      "bytes": 222702,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-python/before/blind/page@e847fa83a36d95dbe910ab2cfb37acc3.webm",
+      "sha256": "428dd9bcb3d9746af8216ed1005c2bd55000d90431bdb70582bf415810ed02f8",
+      "bytes": 896632,
+      "findings": [],
+      "ocrFrames": 13
+    },
+    {
+      "file": "public-python/before/blind/trace.json",
+      "sha256": "0b9c8c705ea15d2ae63e9d3d1b7ef2b6ede0937ab3df0252dd34b0d7a776d5b3",
+      "bytes": 22411,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/before/cognitive/final.png",
+      "sha256": "0f149522ca67aa0a8229ce56cebdd8cd5db6057142098ac27cd9e5d7dac95149",
+      "bytes": 251064,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-python/before/cognitive/page@70af636cc3b1773e2a55fef7bd3717c3.webm",
+      "sha256": "097aa59fda5ff370fd725b805c64e4124fbfb535739c459d88394dc9005ebee5",
+      "bytes": 1117436,
+      "findings": [],
+      "ocrFrames": 16
+    },
+    {
+      "file": "public-python/before/cognitive/trace.json",
+      "sha256": "f99a52ae35244871f9eaadad05e6b6d9e750639dd9f9252b2e0d091b91e34a8e",
+      "bytes": 42404,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/before/keyboard/final.png",
+      "sha256": "71a7122b963d262c9cdca25e3312709ea2b0b80b5d7e853be4353d594cfdb4ce",
+      "bytes": 222702,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-python/before/keyboard/page@1246582f1eb06fd5299a06d46ee41a9d.webm",
+      "sha256": "83864e5fabc3e97262e45f63778be246afef121d5a2fc3753b33ee6c6b76a255",
+      "bytes": 2883536,
+      "findings": [
+        {
+          "source": "strings",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive inside compressed video packet bytes, not readable metadata or OCR text. Public/demo content only."
+        }
+      ],
+      "ocrFrames": 42
+    },
+    {
+      "file": "public-python/before/keyboard/trace.json",
+      "sha256": "056be40c2025632dd4340909d19e5748ace2d6af96090067b1ddf6a78ed7515b",
+      "bytes": 15202,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/before/low-vision/final.png",
+      "sha256": "3a2aaece4f2aa7178b5fcd3e6cfe4530396a0ef2b057f96634127ba00748df3f",
+      "bytes": 146420,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-python/before/low-vision/page@0f06efa2ef53eb0ff783bf5618bf63b4.webm",
+      "sha256": "1a90be4862c23c8feefbb4d9abd1f418a3e6802ee0cdc425a703bb415bdf1b78",
+      "bytes": 3903711,
+      "findings": [],
+      "ocrFrames": 133
+    },
+    {
+      "file": "public-python/before/low-vision/trace.json",
+      "sha256": "bbedb51863d0898616e152a2fbaf0e64b2a28609a4ce01ae811101673212abac",
+      "bytes": 60388,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/before/tremor/representative-success/final.png",
+      "sha256": "71a7122b963d262c9cdca25e3312709ea2b0b80b5d7e853be4353d594cfdb4ce",
+      "bytes": 222702,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-python/before/tremor/representative-success/page@dccdf495534c84f859a11872fbfb9b93.webm",
+      "sha256": "83c85f1c2e7b9b31371869edc064069b8796015ccb48fb70d991c64c9e196569",
+      "bytes": 3499840,
+      "findings": [],
+      "ocrFrames": 52
+    },
+    {
+      "file": "public-python/before/tremor/representative-success/trace.json",
+      "sha256": "a186844810d9693baf34395ef0196fa2033de705657ad98588cd8d6b09193741",
+      "bytes": 84004,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/12/trace.json",
+      "sha256": "c02c3d3623d49f46400960f2799f421a38df6f2a10a390ff715371c6fa2ad6b3",
+      "bytes": 38515,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/13/trace.json",
+      "sha256": "807abac9afa4ab8c585599bed95b27710d12529ac2a53bd512523107de438be6",
+      "bytes": 45937,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/14/trace.json",
+      "sha256": "59fba0949b01fc37e37ab76c8b056f51cc366cdd86372b61ff3a98c53936120a",
+      "bytes": 38511,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/15/trace.json",
+      "sha256": "ba4e1a3c1aa0b65ac599da1416462727479ed00dcd12864e8f7223dfeeef400a",
+      "bytes": 38511,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/16/trace.json",
+      "sha256": "69351b10d9183685ef85f544e4751f15845e27f9ec41f431913229e7d0726046",
+      "bytes": 38513,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/17/trace.json",
+      "sha256": "9c9ef279197b993952c01aad5b8affd16155ad73e398db3298e053d0ce18521c",
+      "bytes": 38509,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/18/trace.json",
+      "sha256": "2d1f93f0400a0a41c5799c434cab73134e9e148e43bbb9365f8cb10ddfc8a2f0",
+      "bytes": 38515,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/19/trace.json",
+      "sha256": "c3d947b436ad8c8d3de8f4923b903886a37e1d92cf4efcf73d18c5a572e79a59",
+      "bytes": 38736,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/20/trace.json",
+      "sha256": "6a7f60522eca9cfec5b556131272c7351adfd9ce247ceeaee9af13954f23f8a3",
+      "bytes": 38513,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/21/trace.json",
+      "sha256": "fbcc9b0069e8c5d964ccde68c2d1e63b03253f5fc99839cbfc9e0e4e5c91a3ee",
+      "bytes": 46107,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/22/trace.json",
+      "sha256": "9b37711b922b0c70fbf6a46f6d193d0049b48fe9fc18c85dbaf370f90748b99c",
+      "bytes": 38742,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/23/trace.json",
+      "sha256": "e52c507ede981dfa70547b43a577d41bb28af58236e38eaad6a05d55a9ece0b3",
+      "bytes": 38508,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/24/trace.json",
+      "sha256": "b28baf0d1518aef7f7cb1da79f2e888337474a1e3a11a067f1618fb737ec633d",
+      "bytes": 38510,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/25/trace.json",
+      "sha256": "c828e393e8aae9d2de75c21f530187155c714d46709c67e613ebf4f408469b5d",
+      "bytes": 38742,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/26/trace.json",
+      "sha256": "ce93ac776b4aab1de57161290bec77cd6b16a4a8eb8f2c813a35ae2a8cb613a9",
+      "bytes": 38512,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/27/trace.json",
+      "sha256": "0794f8590039d48b87c8d36f58f95bac7389e716be7e2d78685ed183d0e2c4a4",
+      "bytes": 38515,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/28/trace.json",
+      "sha256": "b64084986bad489725a2d86e185f35e84163c6f787c5c10ef60fce08bafe1c26",
+      "bytes": 38742,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/29/trace.json",
+      "sha256": "4dcf35b14c34a78ca75653e7002891d8ca461dccf2cf77aa1b028e51f04e5d48",
+      "bytes": 38511,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/30/trace.json",
+      "sha256": "1b9ff8662562e7c0751452e8151c5e1c04dd68672eaf7bf64e17b60da04eb81e",
+      "bytes": 38512,
+      "findings": []
+    },
+    {
+      "file": "public-python/before/tremor/rollouts/31/trace.json",
+      "sha256": "891e8e31222f5ba9b12827885de189229d7040f3713fc5355e81d68d0a7f4f5e",
+      "bytes": 38743,
+      "findings": []
+    },
+    {
+      "file": "public-python/panel.json",
+      "sha256": "c8dcfa9659e1ab351b330c266f123c8529ebd8637d0850a8960fd7b2af3bf2c8",
+      "bytes": 12486,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 6
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-python/report.html",
+      "sha256": "0d82c528c126db4621c40519268aa0a944cff84c08329c36678d4c6046ac5c6f",
+      "bytes": 4300,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 5
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/before/blind/final.png",
+      "sha256": "2cd599ac21be21ead01cb2d9674f37004193b745ead54f7282d7ee40dd97397e",
+      "bytes": 229966,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-wikipedia/before/blind/page@15fed94b0a22542bd40928a93134a59f.webm",
+      "sha256": "2a1a93e25c0b6a5cee83b7b4739d4f52d600ace35a7985dc17a042ea973e9795",
+      "bytes": 714169,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "public-wikipedia/before/blind/trace.json",
+      "sha256": "e8bd86058d62b16cc383b9bef9c6cdd34fef6e59e73f285776c4e3f806251e04",
+      "bytes": 22894,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/before/cognitive/final.png",
+      "sha256": "9813f7b6ee0e2dbe3b12fd888ad5a2af22e46af405bd567bbb99400d663006fe",
+      "bytes": 208672,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-wikipedia/before/cognitive/page@a0365d590f47b782a85c7bccb379cb84.webm",
+      "sha256": "409df54a284572a1b2d121313414ea88a1a53c4271448a631c1f02074f721943",
+      "bytes": 349912,
+      "findings": [],
+      "ocrFrames": 13
+    },
+    {
+      "file": "public-wikipedia/before/cognitive/trace.json",
+      "sha256": "0453ad425a58e6e6c50cb8fe572d5af2b8bf696fc3e5596cc5bbc6b8422293a1",
+      "bytes": 51079,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/before/keyboard/final.png",
+      "sha256": "32bff936da8989c39b72c0bf3b884ae8616dc14ab08c6c634ed0bb20802c7d47",
+      "bytes": 136808,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-wikipedia/before/keyboard/page@45bb5165dc88c2dd16539cfc02732006.webm",
+      "sha256": "40e05019f682e6b25df9845b29a11fd7911fc934a86b728058a4b45bf9fae13c",
+      "bytes": 681828,
+      "findings": [],
+      "ocrFrames": 13
+    },
+    {
+      "file": "public-wikipedia/before/keyboard/trace.json",
+      "sha256": "0408842a3a771557f7145af54b4a90601ef1435d101c0a754f2aaed667d395e8",
+      "bytes": 22101,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/before/low-vision/final.png",
+      "sha256": "e11b4fdda181e8095fff0c311d05c5f7a0f3a8b247c18444ea737d56caa3b1ea",
+      "bytes": 109408,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-wikipedia/before/low-vision/page@4c7fc24f9bb4be3842814cba65dc2307.webm",
+      "sha256": "c649b02922dfdb29d39663e21788dcef81976d3e00597fc99fcc28dfa79f810c",
+      "bytes": 359980,
+      "findings": [],
+      "ocrFrames": 12
+    },
+    {
+      "file": "public-wikipedia/before/low-vision/trace.json",
+      "sha256": "7ab7ffe499bca52ca018205ff21bdbada058270ee1027d2a4a771d6e053f27b7",
+      "bytes": 5550,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/before/tremor/representative-success/final.png",
+      "sha256": "ab0894ffe28fb5ea1f4c4b41ba080dfbce8a9bf5fefa5879c7afbef943c087af",
+      "bytes": 233476,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "public-wikipedia/before/tremor/representative-success/page@66436714ea4084d2727cd98ab85d71ac.webm",
+      "sha256": "40f1c1b34ac009b9cffdc893600da5fdbd8a8004330e963e66ee12e7f7409aca",
+      "bytes": 1151607,
+      "findings": [],
+      "ocrFrames": 7
+    },
+    {
+      "file": "public-wikipedia/before/tremor/representative-success/trace.json",
+      "sha256": "5ecb001c9921fb002108a88b401ef49feccb979d20f8a5c4f2063af9bc1c29fa",
+      "bytes": 69305,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/12/trace.json",
+      "sha256": "3f9227aabd460541b1e6e6b490d0a3d355077ee2a409ef51402fec780283dde2",
+      "bytes": 68980,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/13/trace.json",
+      "sha256": "5145354f12cc25618ad073d32b8d520baa6bf23341f372663919e2b11115f8d1",
+      "bytes": 69138,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/14/trace.json",
+      "sha256": "1d50e40af3465faaea3b7b4a2385190e54b4b3726dac65869a13bae7859ec66a",
+      "bytes": 68973,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/15/trace.json",
+      "sha256": "e94184d8f0bfccb9c3a09becb0731356d78634bb21e58366d58b2b7291e3d5fd",
+      "bytes": 69055,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/16/trace.json",
+      "sha256": "ef5b931408be9e08706bbea94595f178a83bf2529409397268ef469004ac436d",
+      "bytes": 50944,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/17/trace.json",
+      "sha256": "f139b3427f74e8b19f28f6f9e572a321a0ed4edfd6f113b5ed9ff3c25dd3ed97",
+      "bytes": 50939,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/18/trace.json",
+      "sha256": "cf27de3d8393844ad9c0e6f0fcf489e1eeb672d0a9d6618964d7044b7b518e29",
+      "bytes": 50944,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/19/trace.json",
+      "sha256": "623a39a9a9a1d5a798e403f9c75e1792d57174abd639313199f6d811d16929e8",
+      "bytes": 25800,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/20/trace.json",
+      "sha256": "33bd88b6abad427d5b3edc65f503d10734ca3d7dbfc07a59d868fb6dec34dd92",
+      "bytes": 88503,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/21/trace.json",
+      "sha256": "4a2207d1597231786b7829530a91403538feea30cd67da945175be377428bec2",
+      "bytes": 51010,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/22/trace.json",
+      "sha256": "e4ac0991760946f9607ca756ff59bf0f5b1d3a490b6a1552e3243caffdfefd50",
+      "bytes": 51011,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/23/trace.json",
+      "sha256": "cbbe6f2743418ab80db6e80fee30ca96d73acbcdfc1fe86fad2158c97ec4e7ee",
+      "bytes": 51006,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/24/trace.json",
+      "sha256": "74bcb7283a9a1e74c05421be29324a399cab58cb8b9bb9da39c5cde8a6eaa525",
+      "bytes": 26012,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/25/trace.json",
+      "sha256": "517b7b360b7388af17f963a34cdbf1ff27d95638cdd2533bfb56fc702bf64f55",
+      "bytes": 51011,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/26/trace.json",
+      "sha256": "045381b7098db541daabefce1f5b24fa203cf3b9791c344514cb04c571786c63",
+      "bytes": 26012,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/27/trace.json",
+      "sha256": "9d975b0a6a01ecc18957f9ba5f5722607ec53fd63bd5cfbd680bffc053d45a1a",
+      "bytes": 88494,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/28/trace.json",
+      "sha256": "050355fb687d75ee8ac2f6618152a264a5587022132d1601e893653d61408d7d",
+      "bytes": 26015,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/29/trace.json",
+      "sha256": "0f5ef7abb556e3658844bf4a3a38e62cce37d8b45643112279696e947b792f6e",
+      "bytes": 68972,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/30/trace.json",
+      "sha256": "de0575989f2cf3afaa52f1af15f9ba7b0a9b99f460af76a62f2a60f0356c9678",
+      "bytes": 51008,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/before/tremor/rollouts/31/trace.json",
+      "sha256": "08c24bbe2694fff3fca4f59b659bbd6c8c6884b1f80f6f9e03c1ec5fa6cb2f55",
+      "bytes": 51013,
+      "findings": []
+    },
+    {
+      "file": "public-wikipedia/panel.json",
+      "sha256": "96af29aa9913352d913b4176198b7ed9ddf378638b29d3687258f39c292f9b08",
+      "bytes": 16314,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 6
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "public-wikipedia/report.html",
+      "sha256": "da262598f942955080fb0f938aa44c7884a4150e8d68b7f3379b7ad16c9f4f0f",
+      "bytes": 4123,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 5
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "replay-audit/audit.json",
+      "sha256": "8896b9d3411456f34faa62765ac12b8ff29a294da4832aa5bc5bd78458f0ac21",
+      "bytes": 1718,
+      "findings": [
+        {
+          "source": "text",
+          "categories": {
+            "email": 1
+          },
+          "review": "False positive: canonical Playwright page@hash.webm media filename, not a mailbox."
+        }
+      ]
+    },
+    {
+      "file": "replay-audit/final.png",
+      "sha256": "66ee8e192fb3e28ecd62d581f4a9d118b81fe0d27c1f392afefa8b547aad3a85",
+      "bytes": 31491,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "replay-audit/page@448c24f8722b2cc461e3da5013f647c7.webm",
+      "sha256": "99c07f794a43b363cc164602fb20f799885e4238dd32fd4ff8d2625345a287dd",
+      "bytes": 109864,
+      "findings": [],
+      "ocrFrames": 6
+    },
+    {
+      "file": "target-audit-gemma/after-first-recorded-click.png",
+      "sha256": "52a570e6d28332e827eade155b821ddd73987b93739c30ed9c6cd60e4ce79bd0",
+      "bytes": 45159,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-gemma/after-zoom.png",
+      "sha256": "444a2090095928834d5b617444e70939e417c997e601cc414e0696da2dbbd760",
+      "bytes": 107253,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-gemma/after.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-gemma/audit.json",
+      "sha256": "2976230c8ce4e12d1bb3d64a3a380008e1b933ac366024847021d9d0fe416497",
+      "bytes": 6217,
+      "findings": []
+    },
+    {
+      "file": "target-audit-gemma/before-first-recorded-click.png",
+      "sha256": "52a570e6d28332e827eade155b821ddd73987b93739c30ed9c6cd60e4ce79bd0",
+      "bytes": 45159,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-gemma/before.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-heuristic/after-first-recorded-click.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-heuristic/after-zoom.png",
+      "sha256": "444a2090095928834d5b617444e70939e417c997e601cc414e0696da2dbbd760",
+      "bytes": 107253,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-heuristic/after.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-heuristic/audit.json",
+      "sha256": "72cda4837c6ffdea7f5a9880788008080b61ea5b074b617105db655bed9649db",
+      "bytes": 4779,
+      "findings": []
+    },
+    {
+      "file": "target-audit-heuristic/before-first-recorded-click.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "target-audit-heuristic/before.png",
+      "sha256": "f1676d0501167fa5aff9193cd387bc57d064993a48a0cf6d51eb0e19bfd94e69",
+      "bytes": 43758,
+      "findings": [],
+      "ocrFrames": 1
+    },
+    {
+      "file": "unit-results.txt",
+      "sha256": "7afecf7cebd3a2ed04c4b8fdd1b92965f687d1a01d7a1dd01a23993042c8f9db",
+      "bytes": 586,
+      "findings": []
+    },
+    {
+      "file": "verification.json",
+      "sha256": "3e505631fc8a6597b5e1e567dc737678365df905b21d558b3e3f162c7cb252a1",
+      "bytes": 1060,
+      "findings": []
+    }
+  ],
+  "review": {
+    "at": "2026-11-29T12:02:23.170128+00:00",
+    "reviewer": "S12 agent pattern review",
+    "status": "passed",
+    "credentialPatternMatches": 0,
+    "ocrMailMatches": 0,
+    "metadataFilenamePatterns": 195,
+    "compressedVideoReviews": [
+      {
+        "file": "owner-gemma-final/panel-before-low-vision.webm",
+        "patterns": 1,
+        "withinCompressedVideoPackets": true,
+        "ocrMailMatches": 0
+      },
+      {
+        "file": "owner-heuristic-final/panel-before-low-vision.webm",
+        "patterns": 1,
+        "withinCompressedVideoPackets": true,
+        "ocrMailMatches": 0
+      },
+      {
+        "file": "public-python/before/keyboard/page@1246582f1eb06fd5299a06d46ee41a9d.webm",
+        "patterns": 1,
+        "withinCompressedVideoPackets": true,
+        "ocrMailMatches": 0
+      }
+    ],
+    "unresolved": []
+  }
+}

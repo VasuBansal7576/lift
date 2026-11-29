@@ -37,6 +37,9 @@ export interface PanelConfig {
   zoom: number;
   blurPx: number;
   lowVisionMinContrast?: number;
+  /** Explicit opt-in. Remote planning is limited to public pages and listed loopback demos. */
+  allowRemoteVision?: boolean;
+  remoteDemoUrls?: string[];
   plannerTimeoutMs?: number;
   maxStates?: number;
   maxCandidatesPerState?: number;
@@ -62,6 +65,8 @@ export interface RunPanelInput {
   /** Baseline always runs; variant runs in fresh contexts with matching persona seeds. */
   variant?: PanelInjection;
   outputDir?: string;
+  /** Headless calibration can disable recording; normal runs record attempts. */
+  recordVideo?: boolean;
   config?: Partial<PanelConfig>;
   personas?: PersonaId[];
 }
@@ -78,6 +83,9 @@ export interface PersonaResult {
   planner: "llm" | "heuristic" | "mixed";
   error?: string;
   entryUrl?: string;
+  remoteVisionUsed?: boolean;
+  providersUsed?: string[];
+  fallbacks?: string[];
   exploration?: {
     status: "success" | "unreachable" | "budget" | "infrastructure";
     states: number;
@@ -119,6 +127,8 @@ export interface PanelRun {
   headline: string;
   completed: number;
   failed: number;
+  /** Budget/infrastructure-censored personas are excluded from completed/failed headline counts. */
+  unmeasured?: number;
   results: PersonaResult[];
 }
 export interface PanelReport {
@@ -128,6 +138,11 @@ export interface PanelReport {
   task: PanelTask;
   startedAt: string;
   config: PanelConfig;
+  dataHandling?: {
+    remoteVisionUsed: boolean;
+    notice: string;
+    providers: string[];
+  };
   before: PanelRun;
   after?: PanelRun;
   jsonPath: string;

@@ -20,6 +20,14 @@ export async function main(argv = process.argv.slice(2)) {
   };
   loadSecrets();
   const c = loadConfig(arg("--config"));
+  if (command === "panel") {
+    if (!subject || !arg("--task-file")) throw new Error("Usage: lift panel result.json --task-file task.json [--panel-config config.json]");
+    const { attachPanel } = await import("../panel/owner.ts");
+    const task = JSON.parse(readFileSync(arg("--task-file")!, "utf8"));
+    const config = arg("--panel-config") ? JSON.parse(readFileSync(arg("--panel-config")!, "utf8")) : undefined;
+    console.log(JSON.stringify(await attachPanel(subject, task, config)));
+    return;
+  }
   if (command === "instant") {
     const { serveInstant } = await import("./instant.ts");
     process.env.LIFT_LLM_CACHE ||= arg(

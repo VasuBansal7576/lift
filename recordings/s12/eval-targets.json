@@ -1,0 +1,18 @@
+[
+  {
+    "url": "http://127.0.0.1:4340/checkout/",
+    "task": {
+      "description": "Open cart and reach checkout",
+      "success": {
+        "kind": "accessibility",
+        "role": "heading",
+        "name": "Checkout"
+      }
+    },
+    "personas": [
+      "keyboard"
+    ],
+    "recordVideo": false,
+    "seed": 12
+  }
+]

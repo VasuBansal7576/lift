@@ -1,0 +1,12 @@
+
+ RUN  v5.1.2 /Users/vasu/.t3/worktrees/scratch/t3-f5563508-62c6911682a9671a/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift
+
+[35m[mutator   ] START[0m Gemini gemini-3.1-flash-lite: generating generation 1 (2 variants)
+[35m[mutator   ] DONE [0m 2 distinct candidates, source=gemini; Gemini calls=1
+[35m[mutator   ] DONE [0m 2 distinct candidates, source=gemini-cache; Gemini calls=1
+results poll identities=150 min=500 ready=false
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  17:15:07
+   Duration  860ms (import 86%, transform 7%, tests 5%, worker 1%)

@@ -126,11 +126,7 @@ try {
   globalThis.fetch = async () =>
     new Response(
       JSON.stringify({
-        response: JSON.stringify({
-          type: "activate",
-          role: "link",
-          name: "Home",
-        }),
+        response: JSON.stringify({ order: [1, 0] }),
       }),
       { status: 200 },
     );

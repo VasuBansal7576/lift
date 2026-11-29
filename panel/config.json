@@ -20,5 +20,7 @@
   "stochasticTimeBudgetMs": 180000,
   "maxStates": 40,
   "maxCandidatesPerState": 12,
-  "plannerTimeoutMs": 8000
+  "plannerTimeoutMs": 8000,
+  "allowRemoteVision": false,
+  "remoteDemoUrls": []
 }

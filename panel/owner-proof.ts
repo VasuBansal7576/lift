@@ -1,10 +1,12 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { loadConfig } from "../fixer/config.ts";
+import { loadConfig, loadSecrets } from "../fixer/config.ts";
 import { evaluateUrl } from "../fixer/evaluate.ts";
 import { attachPanel } from "./owner.ts";
 import { chromium } from "@playwright/test";
-const out = "/Users/vasu/Desktop/lift-ops/proofs/s12/owner";
+loadSecrets();
+const out =
+  process.argv[2] ?? "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-final";
 await mkdir(out, { recursive: true });
 const c = loadConfig();
 c.allowLocal = true;
@@ -20,12 +22,19 @@ const scanned = await evaluateUrl(
   undefined,
   { record: false },
 );
+await writeFile(resolve(out, "config.json"), JSON.stringify(c, null, 2));
 if (!scanned.gate.passed)
   throw new Error("Owner proof blocked by actual Lift safety gate");
-const report = await attachPanel(resolve(out, "result.json"), {
-  description: "Open cart and reach checkout",
-  success: { kind: "accessibility", role: "heading", name: "Checkout" },
-});
+const report = await attachPanel(
+  resolve(out, "result.json"),
+  {
+    description: "Open cart and reach checkout",
+    success: { kind: "accessibility", role: "heading", name: "Checkout" },
+  },
+  process.argv[3]
+    ? JSON.parse(await readFile(process.argv[3], "utf8"))
+    : undefined,
+);
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({

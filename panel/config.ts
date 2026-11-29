@@ -107,6 +107,18 @@ export function panelConfig(input: Partial<PanelConfig> = {}): PanelConfig {
     (c.plannerTimeoutMs ?? 8000) > 30000
   )
     throw new Error("plannerTimeoutMs must be500..30000");
+  if (
+    typeof c.allowRemoteVision !== "boolean" ||
+    !Array.isArray(c.remoteDemoUrls) ||
+    !c.remoteDemoUrls.every(
+      (v) =>
+        typeof v === "string" &&
+        /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\])(?::\d+)?\//.test(v),
+    )
+  )
+    throw new Error(
+      "Remote vision requires explicit consent boolean and loopback demo URL list",
+    );
   return c;
 }
 export function random(seed: number): () => number {

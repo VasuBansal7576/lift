@@ -3,17 +3,31 @@ import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { resolve, relative } from "node:path";
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { loadSecrets } from "../fixer/config.ts";
 import { runPanel } from "./index.ts";
 import { renderPanelReport } from "./report.ts";
 import { installRuntime, applyRuntime } from "../fixer/runtime.ts";
 import type { PanelConfig, PanelTask } from "./types.ts";
 import type { PatchSpec } from "../shared/patch-spec.ts";
+loadSecrets();
 const out = "/Users/vasu/Desktop/lift-ops/proofs/s12";
 const which = process.argv[2] ?? "demo";
-const config: Partial<PanelConfig> = process.argv.includes("--heuristic")
-  ? { provider: "heuristic" }
-  : {};
+const configAt = process.argv.indexOf("--config");
+const config: Partial<PanelConfig> =
+  configAt >= 0
+    ? JSON.parse(await readFile(process.argv[configAt + 1], "utf8"))
+    : process.argv.includes("--heuristic")
+      ? { provider: "heuristic" }
+      : {};
+const targetDir = resolve(out, which === "demo" ? "demo" : `public-${which}`);
 const targets: Record<string, { url: string; task: PanelTask }> = {
+  example: {
+    url: "https://example.com/",
+    task: {
+      description: "Learn more about example domains",
+      success: { kind: "url", includes: "iana.org" },
+    },
+  },
   cern: {
     url: "https://info.cern.ch/",
     task: {
@@ -43,7 +57,7 @@ const targets: Record<string, { url: string; task: PanelTask }> = {
     },
   },
 };
-await mkdir(resolve(out, which), { recursive: true });
+await mkdir(targetDir, { recursive: true });
 if (which === "demo") {
   const spec = JSON.parse(
     await readFile(
@@ -71,7 +85,7 @@ if (which === "demo") {
         ["button-name", "label", "color-contrast"].includes(v.id),
       );
     await writeFile(
-      resolve(out, which, "gate.json"),
+      resolve(targetDir, "gate.json"),
       JSON.stringify(
         {
           passed,
@@ -109,13 +123,13 @@ if (which === "demo") {
     },
     seed: 12,
     config,
-    outputDir: resolve(out, which),
+    outputDir: targetDir,
   });
   const view = structuredClone(report);
   for (const run of [view.before, view.after])
     for (const r of run?.results ?? [])
-      if (r.videoPath) r.videoPath = relative(resolve(out, which), r.videoPath);
-  await writeFile(resolve(out, which, "report.html"), renderPanelReport(view));
+      if (r.videoPath) r.videoPath = relative(targetDir, r.videoPath);
+  await writeFile(resolve(targetDir, "report.html"), renderPanelReport(view));
   console.log(
     JSON.stringify({
       target: which,
@@ -144,13 +158,25 @@ if (which === "demo") {
   const report = await runPanel({
     ...target,
     seed: 12,
-    config,
-    outputDir: resolve(out, which),
+    config: {
+      ...config,
+      maxSteps: 40,
+      maxStates: 20,
+      maxCandidatesPerState: 8,
+      maxTimeMs: 60000,
+    },
+    outputDir: targetDir,
   });
   const view = structuredClone(report);
   for (const r of view.before.results)
-    if (r.videoPath) r.videoPath = relative(resolve(out, which), r.videoPath);
-  await writeFile(resolve(out, which, "report.html"), renderPanelReport(view));
+    for (const asset of [
+      r,
+      r.rates?.representativeSuccess,
+      r.rates?.representativeFailure,
+    ])
+      if (asset?.videoPath)
+        asset.videoPath = relative(targetDir, asset.videoPath);
+  await writeFile(resolve(targetDir, "report.html"), renderPanelReport(view));
   console.log(
     JSON.stringify({
       target: which,

@@ -8,6 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { wilson95, sampleIdentity } from "./stats.ts";
 import { resolve } from "node:path";
 import { loadavg } from "node:os";
+import { remotePageAllowed } from "./privacy.ts";
 import { panelConfig, random, jitter } from "./config.ts";
 import { accessibility, observe } from "./observe.ts";
 import {
@@ -470,24 +471,48 @@ async function attempt(
               config: c,
               seed: options.plannerSeed ?? input.seed ?? 12,
               remainingMs: budget.maxTimeMs - (Date.now() - started),
+              remoteAllowed:
+                c.provider === "gemini"
+                  ? await remotePageAllowed(page!.url(), c)
+                  : false,
               candidates: choices.map(({ action, label }) => ({
                 action,
                 label,
               })),
             });
             tokens += ranked.tokens;
+            result.remoteVisionUsed ||= ranked.remoteVisionSent === true;
+            if (ranked.fallbackReason)
+              result.fallbacks = [
+                ...new Set([
+                  ...(result.fallbacks ?? []),
+                  ranked.fallbackReason,
+                ]),
+              ];
+            result.providersUsed = [
+              ...new Set([
+                ...(result.providersUsed ?? []),
+                `${ranked.providerUsed ?? c.provider}/${ranked.modelUsed ?? c.model}`,
+              ]),
+            ];
             sources.add(ranked.source);
             ranking = {
               source: ranked.source,
               cacheHit: ranked.cacheHit,
               reason: ranked.reason,
               proposed: ranked.action,
+              provider: ranked.providerUsed ?? c.provider,
+              model: ranked.modelUsed ?? c.model,
+              fallback: ranked.fallbackReason,
+              remoteVisionSent: ranked.remoteVisionSent === true,
             };
-            const preferred = matchCandidate(ranked.action, choices);
-            if (preferred >= 0) {
-              const [top] = choices.splice(preferred, 1);
-              choices.unshift(top);
+            const prioritized: Candidate[] = [];
+            for (const proposed of ranked.rankedActions ?? [ranked.action]) {
+              const preferred = matchCandidate(proposed, choices);
+              if (preferred >= 0)
+                prioritized.push(...choices.splice(preferred, 1));
             }
+            choices = [...prioritized, ...choices];
           } else {
             sources.add("heuristic");
             if (c.provider !== "heuristic" && loadavg()[0] > 8)
@@ -574,6 +599,10 @@ async function attempt(
       };
       if (!result.completion)
         result.failureReason = `${status === "unreachable" ? "FAIL: no reachable route" : "FAIL: budget exhausted"} (${visited.size} states, ${result.exploration.unexplored} unexplored): ${reason}`;
+      if (timer) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
       if (options.recordVideo === false) return;
       await page.waitForTimeout(800);
       result.screenshotPath = resolve(dir, "final.png");
@@ -609,6 +638,22 @@ async function attempt(
         : "Unknown browser error";
   } finally {
     if (timer) clearTimeout(timer);
+    const ownedPage = page?.context() === context ? page : context.pages()[0];
+    if (
+      options.recordVideo !== false &&
+      !result.screenshotPath &&
+      ownedPage &&
+      !ownedPage.isClosed()
+    ) {
+      const path = resolve(dir, "final.png");
+      if (
+        await ownedPage
+          .screenshot({ path, timeout: 1500 })
+          .then(() => true)
+          .catch(() => false)
+      )
+        result.screenshotPath = path;
+    }
     video ??= context.pages()[0]?.video() ?? null;
     await context.close().catch(() => {});
     if (video)
@@ -727,6 +772,18 @@ async function stochasticAttempt(
   return {
     ...(representative ?? first),
     timeMs: Date.now() - started,
+    remoteVisionUsed:
+      trials.some((t) => t.result.remoteVisionUsed) ||
+      Object.values(representatives).some((r) => r?.remoteVisionUsed),
+    providersUsed: [
+      ...new Set([
+        ...trials.flatMap((t) => t.result.providersUsed ?? []),
+        ...Object.values(representatives).flatMap(
+          (r) => r?.providersUsed ?? [],
+        ),
+      ]),
+    ],
+    fallbacks: [...new Set(trials.flatMap((t) => t.result.fallbacks ?? []))],
     rates: {
       completed,
       total: valid.length,
@@ -810,6 +867,23 @@ export async function runPanel(input: RunPanelInput): Promise<PanelReport> {
       task: input.task,
       startedAt,
       config: c,
+      dataHandling: {
+        remoteVisionUsed: [...before.results, ...(after?.results ?? [])].some(
+          (r) => r.remoteVisionUsed,
+        ),
+        notice: [...before.results, ...(after?.results ?? [])].some(
+          (r) => r.remoteVisionUsed,
+        )
+          ? "page screenshots sent to Google Gemini API"
+          : "No page screenshots sent to a remote vision provider",
+        providers: [
+          ...new Set(
+            [...before.results, ...(after?.results ?? [])].flatMap(
+              (r) => r.providersUsed ?? [],
+            ),
+          ),
+        ],
+      },
       before,
       ...(after ? { after } : {}),
       jsonPath: resolve(dir, "panel.json"),

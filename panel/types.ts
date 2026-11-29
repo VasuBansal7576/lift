@@ -37,6 +37,9 @@ export interface PanelConfig {
   zoom: number;
   blurPx: number;
   lowVisionMinContrast?: number;
+  /** Explicit opt-in. Remote planning is limited to public pages and listed loopback demos. */
+  allowRemoteVision?: boolean;
+  remoteDemoUrls?: string[];
   plannerTimeoutMs?: number;
   maxStates?: number;
   maxCandidatesPerState?: number;
@@ -80,6 +83,9 @@ export interface PersonaResult {
   planner: "llm" | "heuristic" | "mixed";
   error?: string;
   entryUrl?: string;
+  remoteVisionUsed?: boolean;
+  providersUsed?: string[];
+  fallbacks?: string[];
   exploration?: {
     status: "success" | "unreachable" | "budget" | "infrastructure";
     states: number;
@@ -130,6 +136,11 @@ export interface PanelReport {
   task: PanelTask;
   startedAt: string;
   config: PanelConfig;
+  dataHandling?: {
+    remoteVisionUsed: boolean;
+    notice: string;
+    providers: string[];
+  };
   before: PanelRun;
   after?: PanelRun;
   jsonPath: string;

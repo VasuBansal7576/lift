@@ -345,3 +345,164 @@ it("planner preference cannot remove other candidates from systematic search", a
     name: "Continue",
   });
 });
+it("ranker bounds large perceptions to4K-context input and accepts only offered IDs", async () => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "lift-rank-cache-"));
+  let prompt = "";
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (_url: string, init: RequestInit) => {
+      prompt = JSON.parse(String(init.body)).prompt;
+      return new Response(
+        JSON.stringify({ response: JSON.stringify({ order: [2, 0] }) }),
+        { status: 200 },
+      );
+    }),
+  );
+  const choices = Array.from({ length: 160 }, (_, i) => ({
+    action: { type: "click" as const, x: 20 + i, y: 30 },
+    label: "A long but visible label ".repeat(8) + i,
+  }));
+  try {
+    const ranked = await plan({
+      persona: "cognitive",
+      task: "Continue",
+      observation: {
+        kind: "screenshot-ocr",
+        width: 1024,
+        height: 768,
+        words: Array.from({ length: 160 }, () => ({
+          text: "Lots of actual visible content ".repeat(20),
+          x: 1,
+          y: 1,
+          width: 10,
+          height: 10,
+        })),
+      },
+      history: [],
+      candidates: choices,
+      config: panelConfig({ cacheDir }),
+      seed: 1,
+      remainingMs: 5000,
+    });
+    expect(prompt.length).toBeLessThan(12000);
+    expect(ranked.source).toBe("llm");
+    expect(ranked.action).toEqual(choices[2].action);
+    expect(ranked.rankedActions).toHaveLength(2);
+  } finally {
+    vi.unstubAllGlobals();
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});
+it("remote vision is opt-in and private pages are refused except explicit loopback demos", async () => {
+  const { remotePageAllowed } = await import("../../panel/privacy.ts");
+  const c = panelConfig({
+    allowRemoteVision: true,
+    remoteDemoUrls: ["http://127.0.0.1:4340/checkout/"],
+  });
+  expect(await remotePageAllowed("http://8.8.8.8/", panelConfig())).toBe(false);
+  expect(await remotePageAllowed("http://8.8.8.8/", c)).toBe(true);
+  expect(await remotePageAllowed("http://192.168.1.2/", c)).toBe(false);
+  expect(await remotePageAllowed("http://127.0.0.1:8000/", c)).toBe(false);
+  expect(await remotePageAllowed("http://127.0.0.1:4340/checkout/", c)).toBe(
+    true,
+  );
+  expect(
+    await remotePageAllowed("http://127.0.0.1:4340/checkout-private/", c),
+  ).toBe(false);
+});
+it("Gemini429 is cached and falls back to local Qwen with upload disclosure", async () => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "lift-quota-"));
+  const calls: string[] = [];
+  vi.stubEnv("GEMINI_API_KEY", "test-key");
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      calls.push(String(url));
+      return String(url).includes("googleapis.com")
+        ? new Response("{}", { status: 429 })
+        : new Response(
+            JSON.stringify({ response: JSON.stringify({ order: [0] }) }),
+            { status: 200 },
+          );
+    }),
+  );
+  try {
+    const input = {
+      persona: "tremor" as const,
+      task: "Continue",
+      observation: {
+        kind: "screenshot-ocr" as const,
+        width: 100,
+        height: 100,
+        words: [{ text: "Continue", x: 10, y: 10, width: 80, height: 40 }],
+      },
+      png: Buffer.from("synthetic fixture"),
+      history: [],
+      candidates: [
+        { action: { type: "click" as const, x: 50, y: 30 }, label: "Continue" },
+      ],
+      config: panelConfig({
+        provider: "gemini",
+        model: "gemma-4-26b-a4b-it",
+        allowRemoteVision: true,
+        cacheDir,
+      }),
+      seed: 1,
+      remainingMs: 5000,
+      remoteAllowed: true,
+    };
+    const first = await plan(input),
+      second = await plan(input);
+    expect(first.providerUsed).toBe("ollama");
+    expect(first.modelUsed).toBe("qwen2.5:3b");
+    expect(first.fallbackReason).toMatch(/429/);
+    expect(first.remoteVisionSent).toBe(true);
+    expect(second.cacheHit).toBe(true);
+    expect(calls).toHaveLength(2);
+  } finally {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});
+it("private remote requests never call Google and use labelled local fallback", async () => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "lift-private-"));
+  const calls: string[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      calls.push(String(url));
+      return new Response(
+        JSON.stringify({ response: JSON.stringify({ order: [0] }) }),
+        { status: 200 },
+      );
+    }),
+  );
+  try {
+    const result = await plan({
+      persona: "keyboard",
+      task: "Continue",
+      observation: { kind: "focus", items: [] },
+      history: [],
+      candidates: [
+        { action: { type: "key", key: "Tab" }, label: "Next focus" },
+      ],
+      config: panelConfig({
+        provider: "gemini",
+        model: "gemma-4-26b-a4b-it",
+        allowRemoteVision: true,
+        cacheDir,
+      }),
+      seed: 1,
+      remainingMs: 5000,
+      remoteAllowed: false,
+    });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toContain("127.0.0.1:4148");
+    expect(result.fallbackReason).toMatch(/privacy/);
+    expect(result.remoteVisionSent).toBe(false);
+  } finally {
+    vi.unstubAllGlobals();
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});

@@ -4,17 +4,25 @@
 
 ```ts
 const report = await runPanel({
-  url: 'https://example.org', // OR pageFactory: async (context, persona) => context.newPage()
-  task: { description: 'Find the documentation', success: { kind: 'url', includes: '/docs' } },
+  url: "https://example.org", // OR pageFactory: async (context, persona) => context.newPage()
+  task: {
+    description: "Find the documentation",
+    success: { kind: "url", includes: "/docs" },
+  },
   seed: 12,
-  outputDir: '/tmp/lift-panel',
-  variant: { id: 'candidate-123', apply: async (page) => { /* inject gated patch */ } },
+  outputDir: "/tmp/lift-panel",
+  variant: {
+    id: "candidate-123",
+    apply: async (page) => {
+      /* inject gated patch */
+    },
+  },
 });
 ```
 
 The factory receives a fresh video-recording BrowserContext for each persona/variant and must return a page in it, already navigated. The runner closes every context and its own browser. An injection runs after each document navigation and before observations. It must be idempotent. The panel applies no patch itself; L2 must axe-gate candidates before calling it.
 
-Baseline always runs. A supplied variant runs in independent contexts with matching seeds. `before` and `after` contain persona results, each with completion, step count, elapsed wall time, failure reason, trace JSON path, screenshot path, and video path (null only if browser/recording creation failed). Planner provenance is `llm`, `heuristic`, or `mixed`. Failures are results, not fabricated passes. Infrastructure errors are identified separately. Output is JSON-serializable and saved at `jsonPath`.
+Baseline always runs. A supplied variant runs in independent contexts with matching seeds. `before` and `after` contain persona results, each with completion, step count, elapsed wall time, failure reason, trace JSON path, screenshot path, and video path (null when recording is disabled or recording creation failed). Planner provenance is `llm`, `heuristic`, or `mixed`. Failures are results, not fabricated passes. Infrastructure errors are identified separately. Output is JSON-serializable and saved at `jsonPath`.
 
 Five persona IDs: `blind`, `keyboard`, `tremor`, `low-vision`, `cognitive`. Every report carries `label: 'SIMULATED'`; these agents approximate access barriers and are not disabled user research or compliance testing. Headline: `5 of your customers tried to buy; N could not` (task description remains visible).
 
@@ -32,7 +40,7 @@ Tunables live in `panel/config.json`: provider/model, jitter radius, zoom/blur, 
 - Sighted personas get the actual viewport screenshot. Gemma receives pixels plus OCR; text-only Qwen receives Tesseract OCR with viewport coordinates. This is a limited vision approximation that misses icons/unread text; it never substitutes DOM targets. Install the free `tesseract` CLI for OCR (`OMP_THREAD_LIMIT=1`).
 - Tremor offsets every pointer click with a seeded uniform-disk displacement. Failed clicks consume a step; there is no guaranteed target click after a miss. Low vision sets the root to 400% CSS zoom/reflow plus configured blur; observations and clicks stay in that viewport.
 - Cognitive load has a smaller step, prompt-token estimate and wall-time budget. Visible running animations/media, modal dialogs and timer elements consume extra step budget. These are approximations; arbitrary JavaScript countdowns, distracting static content and semantic difficulty are not fully detected.
-- Model actions are validated against a closed action set. Invalid JSON, errors and HTTP 429 get a labelled deterministic fallback with no blind retry. Every model attempt caches either its validated action or a safe error under the configured S12 cache. The cache key includes model, provider, prompt, screenshot digest and seed. A cached response repeats the plan; live websites and timings are not deterministic.
+- Model actions are validated against a closed action set. Invalid JSON/errors get a labelled deterministic ranking fallback. Google HTTP 429 switches to cached/local Qwen, then to the labelled heuristic if local planning also fails; there is no blind retry. Every model attempt caches either its validated action or a safe error under the configured S12 cache. The cache key includes model, provider, prompt, screenshot digest and seed. A cached response repeats the plan; live websites and timings are not deterministic.
 - A stop action cannot claim success. Only the independent success predicate marks completion. The task text must describe its destination accurately; a URL condition that is true at entry is a trivial task and should not be used as journey evidence.
 - Runs are sequential (one recording at a time). Invoke with `nice -n 15`. The runner defers at load >8 and closes its own contexts/browser. It uses an existing shared Ollama server and never stops a server owned by another stream.
 - Default read-only guards block form submissions, non-GET/HEAD/OPTIONS requests, service workers and `window.open`. They can break some sites. GET links can still have server-side effects; use public informational/navigation tasks. Page factories and injections are trusted integration code, outside the planner action boundary.
@@ -54,7 +62,7 @@ Default is disabled. Only axe-gated candidates are measured, serially. Persisted
 
 ## Generic calibration controls
 
-`nice -n 15 npx tsx tests/panel/controls.ts /tmp/lift-panel-controls [--llm]` records negative, repaired and plain baseline pages for every persona. They use an independent local route fixture; production perception, action, success and fitness code contains no fixture/hostname branch. The motor control uses seed 12 and real neighbouring destinations: seeded pointer error can miss a 16px control and enter a neighbour, while a larger control catches the same offset. This is not a universal assertion that motor users can never hit 16px controls. Model/seed changes require re-calibration, not invented failures.
+`nice -n 15 npx tsx tests/panel/controls.ts /tmp/lift-panel-controls [--llm]` records negative, repaired and plain baseline pages for every persona. They use an independent local route fixture; production perception, action, success and fitness code contains no fixture/hostname branch. The motor control uses reproducible seeds12–31 and real neighbouring destinations: seeded pointer error can miss a 16px control and enter a neighbour, while a larger control catches the same offset. This is not a universal assertion that motor users can never hit 16px controls. Model/seed changes require re-calibration, not invented failures.
 
 Sighted perception runs two serial OCR passes: the actual viewport, and a pixel-derived atlas of inverted dark regions, mapped back to viewport coordinates. It detects white-on-dark button text without querying DOM targets. Low vision retains individual OCR words meeting the configured rendered-pixel contrast floor (`lowVisionMinContrast`), and clicks must fall on a retained word. This approximates contrast sensitivity; it is not a medical model of visual acuity. OCR can still miss icons, stylized text, or unfamiliar scripts.
 
@@ -77,3 +85,9 @@ The LLM ranks a closed candidate set; it cannot stop the search or invent naviga
 `maxStates`, `maxCandidatesPerState`, step/time and cognitive budgets bound this search. `PersonaResult.exploration` reports `status`, `states`, `unexplored` and `backtracks`. `unreachable` means no route in the fully explored constrained/perceived state graph, not proof that no human or other assistive technology can use the site. `budget` means the search was censored; untried states/candidates or a drifting checkpoint remain. Guardrails must not treat a deterministic persona's search-budget outcome as evidence of an inaccessible variant. Stochastic rates remain rates of reaching the stated goal within the configured simulation budget; per-sample exploration status is retained for policy decisions. Infrastructure failure remains separate.
 
 Checkpoint restoration requires an HTTP(S) entry URL and a replayable read-only journey. Dynamic state, authentication, irreversible steps and nondeterministic pages can invalidate a checkpoint; this is reported as budget/unknown rather than inventing an unreachable result. Quoted task text can be typed into a perceived control; a keyboard-only persona remains restricted to its specified key set.
+
+## Remote vision privacy and quota
+
+Local `ollama` / `qwen2.5:3b` is the default. Remote Google planning requires both `provider: "gemini"` and `allowRemoteVision: true`. Only HTTP(S) public pages pass the remote policy; private/reserved network destinations stay local. Local demo pages require an explicit loopback origin/path in `remoteDemoUrls` (default empty). Redirect destinations are checked before each remote call. This is a provider policy, never a site-specific scoring branch. Use fresh unauthenticated public-page contexts; do not opt private/customer sessions into a public-page proof.
+
+For approved free-tier runs set `model` to an available free model, e.g. `gemma-4-26b-a4b-it`, and load `GEMINI_API_KEY` solely from `~/.config/lift/lift.env`. Sighted screenshots can be sent to Google; blind and keyboard never supply pixels. Reports say **"page screenshots sent to Google Gemini API"** whenever that occurred, including an attempted request that returned429 or a cached result derived from a previous upload. Every attempt is cached by provider/model/prompt/image/seed. A cached429 goes directly to labelled local Qwen. Report and trace provenance retain configured and actual providers/models, fallbacks and cache hits. `recordVideo:false` enables headless consistency checks without recording.

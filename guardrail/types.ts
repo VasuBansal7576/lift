@@ -128,6 +128,7 @@ export interface Report {
   label: "SIMULATED";
   createdAt: string;
   snapshot: Snapshot;
+  panelRevision?: string;
   config: GuardrailConfig;
   control: string;
   gates: GateEvidence[];

@@ -21,6 +21,7 @@ import {
   validate,
 } from "../../guardrail/proposals.ts";
 import { forcedFlags, scan } from "../../guardrail/scan.ts";
+import { panelSourceRevision } from "../../guardrail/panel-revision.ts";
 import type {
   Counts,
   Snapshot,
@@ -32,7 +33,7 @@ import {
   type PanelConfig,
   type PersonaResult,
 } from "../../panel/types.ts";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 function fixture(): Snapshot {
@@ -296,7 +297,7 @@ describe("S12 contract consumer with an explicitly typed test double", () => {
       );
     const runPanel: RunPanel = async (input) => {
       calls.push(input);
-      const candidate = calls.length === 2;
+      const candidate = calls.length % 2 === 0;
       const results: PersonaResult[] = PERSONAS.map((persona) => ({
         persona,
         variant: "baseline",
@@ -334,15 +335,17 @@ describe("S12 contract consumer with an explicitly typed test double", () => {
         description: "Finish task",
         success: { kind: "text" as const, includes: "Done" },
       };
-      const r = await scan({
+      const input = {
         snapshot: s,
         url: "https://target.example",
         task,
         evaluationUrl: "https://evaluation.example/api/v1",
         config: config(),
         runPanel,
+        panelRevision: "source-v1",
         outputDir: dir,
-      });
+      };
+      const r = await scan(input);
       expect(calls.map((c) => c.seed)).toEqual([1300, 1300]);
       expect(
         calls.every(
@@ -360,8 +363,33 @@ describe("S12 contract consumer with an explicitly typed test double", () => {
       expect(
         r.cards.every((c) => c.decision.status === "not_enough_data"),
       ).toBe(true);
+      const changed = await scan({ ...input, panelRevision: "source-v2" });
+      expect(r.panelRevision).toBe("source-v1");
+      expect(changed.panelRevision).toBe("source-v2");
+      expect(calls[0].sampleScope).not.toBe(calls[2].sampleScope);
+      expect(calls[1].sampleScope).not.toBe(calls[3].sampleScope);
     } finally {
       globalThis.fetch = oldFetch;
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("Panel source cohort identity", () => {
+  it("separates uncommitted policy corrections even when config is unchanged", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "s13-source-"));
+    try {
+      const entry = join(dir, "index.ts");
+      await writeFile(entry, 'export { policy } from "./policy.ts";');
+      await writeFile(join(dir, "config.json"), '{"provider":"heuristic"}');
+      await writeFile(join(dir, "policy.ts"), 'export const policy = "full OCR";');
+      const before = await panelSourceRevision(entry);
+      await writeFile(join(dir, "policy.ts"), 'export const policy = "bounded prompt";');
+      expect(await panelSourceRevision(entry)).not.toBe(before);
+      const after = await panelSourceRevision(entry);
+      await writeFile(join(dir, "README.md"), "Documentation only");
+      expect(await panelSourceRevision(entry)).toBe(after);
+    } finally {
       await rm(dir, { recursive: true, force: true });
     }
   });

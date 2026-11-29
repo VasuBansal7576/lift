@@ -58,6 +58,7 @@ export async function scan(input: {
   evaluationUrl: string;
   config: GuardrailConfig;
   runPanel: RunPanel;
+  panelRevision: string;
   outputDir: string;
   evaluateIdentity?: (
     identifier: string,
@@ -68,6 +69,8 @@ export async function scan(input: {
   ) => Promise<EvaluationFlag[]>;
   panelConfig?: Parameters<RunPanel>[0]["config"];
 }): Promise<Report> {
+  if (!input.panelRevision?.trim())
+    throw new Error("Panel source revision is required for cohort identity");
   const { snapshot, config: c } = input,
     base = new URL(
       input.evaluationUrl.endsWith("/")
@@ -102,7 +105,7 @@ export async function scan(input: {
   // Sequential by design: the Panel owns one browser and constrained personas at a time.
   const ledgers = new Map<string, Ledger>();
   for (const variant of snapshot.variants) {
-    const sampleScope = `guardrail:${digest({ url: input.url, project: snapshot.scope.project, flag: snapshot.feature.id, variant: variant.key, revision: snapshot.fingerprint })}`;
+    const sampleScope = `guardrail:${digest({ url: input.url, project: snapshot.scope.project, flag: snapshot.feature.id, variant: variant.key, revision: snapshot.fingerprint, panelRevision: input.panelRevision })}`;
     const payload = forcedFlags(flags, snapshot, variant);
     for (let trial = 0; trial < c.trials; trial++) {
       const forcingErrors = new Set<PersonaId>();
@@ -320,6 +323,7 @@ export async function scan(input: {
     label: "SIMULATED",
     createdAt: new Date().toISOString(),
     snapshot,
+    panelRevision: input.panelRevision,
     config: c,
     control: "$control",
     gates,

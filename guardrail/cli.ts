@@ -12,6 +12,7 @@ import { Admin, snapshot, digest } from "./admin.ts";
 import { config, thompsonWeights } from "./stats.ts";
 import { localEvaluation } from "./evaluation.ts";
 import { scan } from "./scan.ts";
+import { panelSourceRevision } from "./panel-revision.ts";
 import { applyProposal, propose } from "./proposals.ts";
 import type { PanelTask } from "../panel/types.ts";
 import type { Proposal, Report, RunPanel, Scope } from "./types.ts";
@@ -266,6 +267,7 @@ export async function main() {
     );
   }
   if (typeof runPanel !== "function") throw new Error("Invalid Panel runtime");
+  const panelRevision = await panelSourceRevision(fileURLToPath(modulePath));
   const evaluationUrl =
     v["evaluation-url"] ??
     process.env[prefix + "API_URL"] ??
@@ -296,6 +298,7 @@ export async function main() {
       evaluateIdentity: evaluator?.evaluate,
       config: c,
       runPanel,
+      panelRevision,
       outputDir: out,
       panelConfig: v["panel-config"]
         ? JSON.parse(await readFile(v["panel-config"], "utf8"))

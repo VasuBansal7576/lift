@@ -9,7 +9,25 @@
   },
   "typecheck": "passed",
   "link_checker_negative_control": "Four deliberate missing-file/fragment/reference/same-repository targets detected.",
-  "readme_render": "GitHub Markdown API output prepared locally; screenshot pair pending shared-machine priority window.",
+  "readme_render": "Complete: official GitHub Markdown API output displayed locally with identical styling; before, after and rendered diagram captured and full-still scanned.",
   "large_unreferenced_media": 0,
-  "film_compositions_changed": false
+  "film_compositions_changed": false,
+  "markdown_files_before_followup": 56,
+  "markdown_files_after_followup": 18,
+  "source_folders": "Unchanged physical video, video-v2 and video-v3 paths; one video/README.md index.",
+  "screenshot_scan": "media-scan.json",
+  "film_verifiers": [
+    {
+      "script": "video/verify-delivery.py",
+      "exit_code": 0
+    },
+    {
+      "script": "video-v2/verify-v2.py",
+      "exit_code": 1
+    },
+    {
+      "script": "video-v3/verify-source.py",
+      "exit_code": 0
+    }
+  ]
 }

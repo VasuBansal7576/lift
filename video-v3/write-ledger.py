@@ -13,7 +13,7 @@ lines+=['','## Limits and deferred work','', 'A human listening approval and a f
 text='\n'.join(lines);(P/'PROOF.md').write_text(text)
 # Local deliveries have a different folder depth from the repository source.
 shutil.copytree(P/'evidence',V/'evidence',dirs_exist_ok=True)
-shutil.copy2(P/'CREDITS.md',O/'CREDITS-v3.md')
+shutil.copy2(P.parent/'video/README.md',O/'CREDITS-v3.md')
 local=text.replace('(evidence/','(v3/evidence/').replace('(CREDITS.md)','(CREDITS-v3.md)')
 (O/'PROOF-v3.md').write_text(local)
 proof=O.parent/'proofs/s17';proof.mkdir(parents=True,exist_ok=True)

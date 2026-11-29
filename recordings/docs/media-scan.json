@@ -1,0 +1,52 @@
+{
+  "captured_at_utc": "2026-11-29T14:23:21.751095+00:00",
+  "source": "Official GitHub Markdown API (GFM) output displayed locally with identical styling, Chromium 1280x800 CSS pixels, DPR 2. Mermaid source rendered locally. No content substitutions.",
+  "before_commit": "ba96bb7c122aaa77ee745dbd10ee6db20d5a2be2",
+  "after_readme_sha256": "35f5dae80f7a8e08295794a051feb2e6f9255f163e35ca25b75de000223e3950",
+  "private_values_checked": 12,
+  "files": [
+    {
+      "file": "readme-before.png",
+      "sha256": "782660a3d1e14e46d012a477158f1fc42729d685c61021bc846e74c6168b87e0",
+      "bytes": 336065,
+      "ocr": "Tesseract; one process/thread; full still",
+      "patterns": {
+        "server_key": 0,
+        "api_key_header": 0,
+        "google_key": 0,
+        "email": 0
+      },
+      "private_exact_hits": 0,
+      "passed": true
+    },
+    {
+      "file": "readme-after.png",
+      "sha256": "4e41d91a45a73460563585026db6222fc219249eb913df06dc9406114a7f2f19",
+      "bytes": 319686,
+      "ocr": "Tesseract; one process/thread; full still",
+      "patterns": {
+        "server_key": 0,
+        "api_key_header": 0,
+        "google_key": 0,
+        "email": 0
+      },
+      "private_exact_hits": 0,
+      "passed": true
+    },
+    {
+      "file": "readme-diagram.png",
+      "sha256": "18e5f3870702591fc7f65d59a205ba1a382616e77b7655def2ff31e37b406b47",
+      "bytes": 302507,
+      "ocr": "Tesseract; one process/thread; full still",
+      "patterns": {
+        "server_key": 0,
+        "api_key_header": 0,
+        "google_key": 0,
+        "email": 0
+      },
+      "private_exact_hits": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

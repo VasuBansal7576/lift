@@ -345,6 +345,8 @@ export async function plan(input: {
         format: input.candidates ? "indexed-schema-v1" : "action-json",
         model: c.model,
         provider: c.provider,
+        generation:
+          c.provider === "gemini" ? "minimal-thought-filter-v1" : undefined,
         prompt,
         seed: input.seed,
         image:
@@ -404,6 +406,21 @@ export async function plan(input: {
       remoteVisionSent:
         cached.remoteVisionSent ?? (c.provider === "gemini" && !!input.png),
     };
+  const quotaPath = resolve(
+    c.cacheDir,
+    `google-quota-${createHash("sha256").update(c.model).digest("hex").slice(0, 16)}.json`,
+  );
+  if (c.provider === "gemini") {
+    try {
+      const quota = JSON.parse(await readFile(quotaPath, "utf8"));
+      if (quota.until > Date.now())
+        return localFallback(
+          "Google Gemini HTTP 429 cooldown; labelled local Qwen fallback",
+        );
+    } catch {
+      /* no active quota cooldown */
+    }
+  }
   let action: unknown;
   let remoteAttempted = false;
   let rankedActions: PanelAction[] | undefined;
@@ -476,18 +493,46 @@ export async function plan(input: {
           },
           body: JSON.stringify({
             contents: [{ parts }],
-            generationConfig: { temperature: 0, maxOutputTokens: 180 },
+            generationConfig: {
+              temperature: 0,
+              maxOutputTokens: 180,
+              ...(/^gemma-4-/.test(c.model)
+                ? {
+                    thinkingConfig: {
+                      thinkingLevel: "minimal",
+                      includeThoughts: false,
+                    },
+                  }
+                : {}),
+            },
           }),
           signal,
         },
       );
+      if (res.status === 429) {
+        const header = res.headers.get("retry-after");
+        const seconds = header && /^\d+$/.test(header) ? Number(header) : 60;
+        await mkdir(c.cacheDir, { recursive: true });
+        await writeFile(
+          quotaPath,
+          JSON.stringify({
+            model: c.model,
+            status: 429,
+            until: Date.now() + Math.min(86400, Math.max(60, seconds)) * 1000,
+          }),
+          { mode: 0o600 },
+        );
+      }
       if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
       const data = (await res.json()) as {
-        candidates?: { content?: { parts?: { text?: string }[] } }[];
+        candidates?: {
+          content?: { parts?: { text?: string; thought?: boolean }[] };
+        }[];
       };
       raw =
         data.candidates?.[0]?.content?.parts
-          ?.map((p) => p.text ?? "")
+          ?.filter((p) => !p.thought)
+          .map((p) => p.text ?? "")
           .join("") ?? "";
     }
     const payload = JSON.parse(

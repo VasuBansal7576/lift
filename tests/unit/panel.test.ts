@@ -459,6 +459,10 @@ it("Gemini429 is cached and falls back to local Qwen with upload disclosure", as
     expect(first.remoteVisionSent).toBe(true);
     expect(second.cacheHit).toBe(true);
     expect(calls).toHaveLength(2);
+    const next = await plan({ ...input, task: "Continue to next page" });
+    expect(next.fallbackReason).toMatch(/429 cooldown/);
+    expect(next.remoteVisionSent).toBe(false);
+    expect(calls.filter((u) => u.includes("googleapis.com"))).toHaveLength(1);
   } finally {
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
@@ -503,6 +507,63 @@ it("private remote requests never call Google and use labelled local fallback", 
     expect(result.remoteVisionSent).toBe(false);
   } finally {
     vi.unstubAllGlobals();
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});
+
+it("Gemma4 disables thinking and never parses thought-channel text as actions", async () => {
+  const cacheDir = await mkdtemp(join(tmpdir(), "lift-gemma-"));
+  vi.stubEnv("GEMINI_API_KEY", "test-only");
+  let body: any;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (_url, init) => {
+      body = JSON.parse(init.body);
+      return new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [
+                  { thought: true, text: "Untrusted internal channel" },
+                  { text: '{"order":[0]}' },
+                ],
+              },
+            },
+          ],
+        }),
+        { status: 200 },
+      );
+    }),
+  );
+  try {
+    const result = await plan({
+      persona: "blind",
+      task: "Continue",
+      observation: ax,
+      history: [],
+      candidates: [
+        {
+          action: { type: "activate", role: "button", name: "Continue" },
+          label: "Continue",
+        },
+      ],
+      config: panelConfig({
+        provider: "gemini",
+        model: "gemma-4-26b-a4b-it",
+        allowRemoteVision: true,
+        cacheDir,
+      }),
+      seed: 7,
+      remainingMs: 5000,
+      remoteAllowed: true,
+    });
+    expect(result.source).toBe("llm");
+    expect(result.remoteVisionSent).toBe(false);
+    expect(body.generationConfig.thinkingConfig.thinkingLevel).toBe("minimal");
+  } finally {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
     await rm(cacheDir, { recursive: true, force: true });
   }
 });

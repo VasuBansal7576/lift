@@ -1,0 +1,12 @@
+{
+  "completionThreshold": 0.8,
+  "maxDrop": 0.2,
+  "minBreachSamples": 1,
+  "minWinnerSamples": 20,
+  "winnerProbability": 0.95,
+  "credibleMass": 0.95,
+  "draws": 8000,
+  "maxStepPoints": 10,
+  "seed": 1300,
+  "trials": 1
+}

@@ -67,7 +67,10 @@
     "demo:audio": "node scripts/live/audio.mjs",
     "demo:scan": "node scripts/live/scan.mjs",
     "test:demo": "playwright test -c playwright.live.config.ts --workers=1",
-    "demo:verify-live": "node scripts/live/verify-public.mjs"
+    "demo:verify-live": "node scripts/live/verify-public.mjs",
+    "guardrail": "tsx guardrail/cli.ts",
+    "eval:guardrail": "tsx guardrail/eval.ts",
+    "guardrail:demo": "tsx guardrail/demo.ts"
   },
   "engines": {
     "node": ">=20"

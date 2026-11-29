@@ -46,3 +46,7 @@ tests/e2e/.dev.vars
 
 orchestrator/data/evolution/
 orchestrator/data/llm-cache/
+
+# Local guardrail runs contain browser traces and audit artifacts.
+guardrail/output/
+dashboard/guardrail.json

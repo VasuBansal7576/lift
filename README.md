@@ -194,3 +194,6 @@ These are fixture measurements, not results about disabled users. The audio is g
 
 Reproduce the public artifact: `npm ci && npm run demo:build && npm run demo:audio && npm run demo:scan && npm run test:demo` (Chromium and `espeak-ng` required for the build-time gate/audio job). The local one-command launcher uses the committed narration and does not require Chromium or speech tools. Full proof: [S14 evidence](recordings/s14/README.md).
 <!-- S14 DEMO DETAILS END -->
+### Per-need experiment guardrail (SIMULATED Panel)
+
+[Guardrail CLI and dashboard](guardrail/README.md) scan existing Flagsmith multivariate flags for per-need task lockouts, report Bayesian sample sizes and intervals, and propose audited segment overrides or bounded Thompson allocation changes. Scans are read-only; every write needs a content-bound `APPROVE` phrase at a real TTY. Depends on the S12 Persona Panel runtime.

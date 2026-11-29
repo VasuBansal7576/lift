@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lift Guardrail · SIMULATED Panel</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 1180px;
+        margin: 40px auto;
+        padding: 0 24px;
+        background: #f4f6f9;
+        color: #152034;
+        line-height: 1.55;
+      }
+      h1 {
+        font-size: 40px;
+        letter-spacing: -1px;
+        margin-bottom: 8px;
+      }
+      table {
+        border-collapse: collapse;
+        background: white;
+        width: 100%;
+        margin: 24px 0;
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 10px 14px;
+        text-align: left;
+        border-bottom: 1px solid #dbe1e8;
+      }
+      th {
+        background: #e6ecf5;
+      }
+      section {
+        overflow: auto;
+      }
+      .guardrail-breach {
+        color: #a02220;
+        background: #fff0ed;
+        border-left: 5px solid #b62828;
+        padding: 12px 18px;
+      }
+      li {
+        margin-bottom: 12px;
+      }
+      code {
+        background: #e8edf4;
+        padding: 2px 5px;
+      }
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #155eef;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a href="index.html">Lift dashboard</a> / Experiment guardrail</p>
+    <h1>No experiment may average away a need.</h1>
+    <p>Review each variant, then protect the people it leaves behind.</p>
+    <label for="guardrail-file">Load a local SIMULATED report JSON </label
+    ><input type="file" id="guardrail-file" accept="application/json" />
+    <section id="guardrail-scorecard" aria-live="polite">
+      Loading SIMULATED panel…
+    </section>
+    <script type="module" src="guardrail.js"></script>
+  </body>
+</html>

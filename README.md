@@ -10,7 +10,7 @@ A redesign can win on average and still block a keyboard user. [Lift's guardrail
 
 With Node 22+, run `npm run demo` and open `http://127.0.0.1:4440/demo/`. No keys are required; the provider is labelled LOCAL / OFFLINE without credentials. [Setup and details](docs/setup.md).
 
-**Experiments run on SIMULATED visitors through Flagsmith's real assignment, event and results pipeline.** Real customer gains and disabled-user benefit remain unmeasured. No compliance claim.
+Experiments run on simulated visitors, as the hackathon allows, through Flagsmith's real assignment, event and results pipeline. Next: real users and paid disabled testers.
 
 ## What you can try
 

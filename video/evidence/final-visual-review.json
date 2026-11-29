@@ -1,0 +1,288 @@
+[
+  {
+    "composition": "A",
+    "sourceVideoSHA256": "9725b950c94f556792f8a0983daa60f7a5418bb16a2b95ccf03f4a86d87c3e28",
+    "fullContactSheetsVisuallyInspected": true,
+    "scope": "Every 1fps and cut-neighbour sheet; main also all300 numeric-frame detail crops. Pixel visual review, not a human auditory review.",
+    "reviewReport": {
+      "video": "/Users/vasu/Desktop/lift-ops/launch/lift-launch-A.mp4",
+      "duration": 179.0,
+      "contactSheets": [
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-01.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-02.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-03.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-04.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-05.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-06.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-07.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-08.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/contact-1fps-09.jpg"
+      ],
+      "sceneChangeSheets": [
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-01.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-02.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-03.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-04.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-05.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-06.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/07-review/scene-changes-07.jpg"
+      ],
+      "numericShot": [
+        {
+          "value": "95.9",
+          "decodedFrames": 150,
+          "referenceOCR": "95.9%",
+          "stableFrames": 115,
+          "maxHeldPixelDelta": 0.00034699939629610847,
+          "heldStable": true
+        },
+        {
+          "value": "56.1",
+          "decodedFrames": 150,
+          "referenceOCR": "",
+          "stableFrames": 72,
+          "maxHeldPixelDelta": 1.4052653283465142e-05,
+          "heldStable": true
+        }
+      ],
+      "citationGlyphHeightMedian": 37.0,
+      "citationWords": "THY O OF Us. WHO : Disability fact sheet - who.int",
+      "flashCheck": {
+        "method": "Decoded96\u00d754 luminance, per-frame delta\u226590/255 over>25%of pixels",
+        "eventTimes": [
+          4.966666666666667,
+          65.26666666666667
+        ],
+        "maxLargeTransitionsInOneSecond": 1,
+        "scope": "Engineering screen for authored/recorded flashes; not clinical certification."
+      }
+    },
+    "sheetHashes": [
+      {
+        "file": "contact-1fps-01.jpg",
+        "sha256": "acc6e25f2207180ede130a817e7e5658b9d1a628bde4c2720b4731d8e36e10a4"
+      },
+      {
+        "file": "contact-1fps-02.jpg",
+        "sha256": "1fd1f99d7f56a9eb7d040f99436e9244c130a3379978c3b904b4071db531b904"
+      },
+      {
+        "file": "contact-1fps-03.jpg",
+        "sha256": "34bf0e299bba5201abcdd63ebfee2efd66741d4b756c1bcaebfbfa2d2be0ddb8"
+      },
+      {
+        "file": "contact-1fps-04.jpg",
+        "sha256": "0e0b5d9007bb09f4b4b7acb769427ec0f880749d46b6bac251b3ee47dbdf3b12"
+      },
+      {
+        "file": "contact-1fps-05.jpg",
+        "sha256": "87f5738d59cadc50b06e9286a886bdbef4e3ba12251c8f20b801d3ba5ca00ff7"
+      },
+      {
+        "file": "contact-1fps-06.jpg",
+        "sha256": "e3b6ab927b38f4897de36de8268d6d09658da837da11139f267412eca2308dc2"
+      },
+      {
+        "file": "contact-1fps-07.jpg",
+        "sha256": "affc53ef7897757824a1dcdea0ac40710704511be3de6b0cee5c5733b8f89dc4"
+      },
+      {
+        "file": "contact-1fps-08.jpg",
+        "sha256": "c02a79563d39e83b2077a5343533fd329a19a0f596e5922f695096cb861cd568"
+      },
+      {
+        "file": "contact-1fps-09.jpg",
+        "sha256": "56913b2a25c757d706a4ea4b4c38b386996df7617406d08c6480a634bec85f7d"
+      },
+      {
+        "file": "number-56.1-every-frame.jpg",
+        "sha256": "f41311bd0022fe1d42fe344dec3cd897273168a23eb8129c60939c9358fdfb26"
+      },
+      {
+        "file": "number-95.9-every-frame.jpg",
+        "sha256": "6c69d2900bd0736d490828689b8c775692c79bd89d5115bb844fca2d5aa34db3"
+      },
+      {
+        "file": "scene-changes-01.jpg",
+        "sha256": "4eeaba7f9bd4c218e98c8fa4342962ad042222920b56ee874c4e74c8452d966a"
+      },
+      {
+        "file": "scene-changes-02.jpg",
+        "sha256": "f90feb1eb184c6a2de548d1b6d6bc181afc23a1851fabc99b3ad2e71180938c9"
+      },
+      {
+        "file": "scene-changes-03.jpg",
+        "sha256": "3503918e96cba1d4f95cbdd287eb00ae0e4533f2b7ae9fb7e91d8699c069a8b9"
+      },
+      {
+        "file": "scene-changes-04.jpg",
+        "sha256": "25f55f5c9dd405809fa4239d9b21e3fe403e9b350b0565578441fc3ff6e67859"
+      },
+      {
+        "file": "scene-changes-05.jpg",
+        "sha256": "c6fa899a368653ed294dfe084bf961fe3b0708c2ce79b41e63b3e4e037441164"
+      },
+      {
+        "file": "scene-changes-06.jpg",
+        "sha256": "61944f91cd7df96eef4c7ebdd872824899ed1f87ce083aebf757891dfb11cd03"
+      },
+      {
+        "file": "scene-changes-07.jpg",
+        "sha256": "cd69353ea19b75a2029c4bf1ab5478cf4cbb15791dc4a035e6e0826652d1e88e"
+      }
+    ]
+  },
+  {
+    "composition": "t1",
+    "sourceVideoSHA256": "89c31360cc46f77340e1a2a3406ee8c9e2240ef86ce0d9690f0c34d0479d0645",
+    "fullContactSheetsVisuallyInspected": true,
+    "scope": "Every 1fps and cut-neighbour sheet; main also all300 numeric-frame detail crops. Pixel visual review, not a human auditory review.",
+    "reviewReport": {
+      "track": "t1",
+      "oneSecondFrames": 50,
+      "cutFrames": 18,
+      "sheets": [
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t1-review/contact-1.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t1-review/contact-2.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t1-review/contact-3.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t1-review/cuts-1.jpg"
+      ],
+      "flashEngineeringMaxLargeTransitionsPerSecond": 1,
+      "scope": "Engineering screen, not clinical certification"
+    },
+    "sheetHashes": [
+      {
+        "file": "contact-1.jpg",
+        "sha256": "95877d82e0315e152fc174845a6d24b777065083700d2ee6e18c9d77b4084d78"
+      },
+      {
+        "file": "contact-2.jpg",
+        "sha256": "f6afa6e63f56396ff483163151efd68b34c919b01a54db46a811da2bc6e5cf36"
+      },
+      {
+        "file": "contact-3.jpg",
+        "sha256": "db4da214539595f7dee06b919452c4521315162b1ad19217c0b19c6bb9c34431"
+      },
+      {
+        "file": "cuts-1.jpg",
+        "sha256": "c8d4c7cf32a44018a1f0b6e586ade4f13d4b30a3cffe8c45e9569dd71f1943d4"
+      }
+    ]
+  },
+  {
+    "composition": "t2",
+    "sourceVideoSHA256": "33513fa8ef03f58b706523f5709c41a4f739da0fd96676f408b47b9fc27c721e",
+    "fullContactSheetsVisuallyInspected": true,
+    "scope": "Every 1fps and cut-neighbour sheet; main also all300 numeric-frame detail crops. Pixel visual review, not a human auditory review.",
+    "reviewReport": {
+      "track": "t2",
+      "oneSecondFrames": 54,
+      "cutFrames": 20,
+      "sheets": [
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t2-review/contact-1.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t2-review/contact-2.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t2-review/contact-3.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t2-review/cuts-1.jpg"
+      ],
+      "flashEngineeringMaxLargeTransitionsPerSecond": 1,
+      "scope": "Engineering screen, not clinical certification"
+    },
+    "sheetHashes": [
+      {
+        "file": "contact-1.jpg",
+        "sha256": "1eeffc5bdd741d1a91572a5aa768c7c81d087e5b7ce5a322eb0f1082fecdc99a"
+      },
+      {
+        "file": "contact-2.jpg",
+        "sha256": "6e33aa9c913b05eed649dc6edcd8248c879de000b9c47c032f5de7fba3570e53"
+      },
+      {
+        "file": "contact-3.jpg",
+        "sha256": "0147fe5cf1c42913e46bc9668c60c4ec2672251adbc8fef477062eb71ca001c2"
+      },
+      {
+        "file": "cuts-1.jpg",
+        "sha256": "001572b204f3ef0e280c30726eff441b36f2dccae18e04da22bdd502c1b45785"
+      }
+    ]
+  },
+  {
+    "composition": "t3",
+    "sourceVideoSHA256": "85ce098c0d92754cfde8ab13664bd7becb29f5cea5e69d23f2c5c594df601a18",
+    "fullContactSheetsVisuallyInspected": true,
+    "scope": "Every 1fps and cut-neighbour sheet; main also all300 numeric-frame detail crops. Pixel visual review, not a human auditory review.",
+    "reviewReport": {
+      "track": "t3",
+      "oneSecondFrames": 54,
+      "cutFrames": 22,
+      "sheets": [
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t3-review/contact-1.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t3-review/contact-2.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t3-review/contact-3.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t3-review/cuts-1.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t3-review/cuts-2.jpg"
+      ],
+      "flashEngineeringMaxLargeTransitionsPerSecond": 1,
+      "scope": "Engineering screen, not clinical certification"
+    },
+    "sheetHashes": [
+      {
+        "file": "contact-1.jpg",
+        "sha256": "f6a7e2e30b4fa12af9732214e8e062920b88488d76c401885dd994de81603f61"
+      },
+      {
+        "file": "contact-2.jpg",
+        "sha256": "c1d83592f47cdbdbf5b1370cf9be01d3d57021612f3deebf8952461b6ef326d8"
+      },
+      {
+        "file": "contact-3.jpg",
+        "sha256": "1f663658086e693b57d67b2377edd65d76254c43678d1f1c09a841e46e0578c9"
+      },
+      {
+        "file": "cuts-1.jpg",
+        "sha256": "f27de6ca2bee1ec23875fde8207d81041910797937be2b5d9fb694b1beed8605"
+      },
+      {
+        "file": "cuts-2.jpg",
+        "sha256": "fd78ff3102e828fd3ea41f796bbf2b879a7308b99d4f1a17e221e8e9f2caaff9"
+      }
+    ]
+  },
+  {
+    "composition": "t4",
+    "sourceVideoSHA256": "40c735be4c6a2f7b2f6da0725b6a530de6b294a752357c8caa9cdd690c4e4a84",
+    "fullContactSheetsVisuallyInspected": true,
+    "scope": "Every 1fps and cut-neighbour sheet; main also all300 numeric-frame detail crops. Pixel visual review, not a human auditory review.",
+    "reviewReport": {
+      "track": "t4",
+      "oneSecondFrames": 51,
+      "cutFrames": 20,
+      "sheets": [
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t4-review/contact-1.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t4-review/contact-2.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t4-review/contact-3.jpg",
+        "/Users/vasu/Desktop/lift-ops/launch/checkpoints/t4-review/cuts-1.jpg"
+      ],
+      "flashEngineeringMaxLargeTransitionsPerSecond": 1,
+      "scope": "Engineering screen, not clinical certification"
+    },
+    "sheetHashes": [
+      {
+        "file": "contact-1.jpg",
+        "sha256": "781a88d447c09c627bfdc3ccbe7bfc7e1c09d395f25ab7b06949a46f77ec0df3"
+      },
+      {
+        "file": "contact-2.jpg",
+        "sha256": "7780ee6edd26165d1f8c884ecc8250917a1aa913416750c859442916131e76c0"
+      },
+      {
+        "file": "contact-3.jpg",
+        "sha256": "9b96ff3ffed582fdaabd8c8ed264c08b2b30dbdba571c9ff2de130307c45a839"
+      },
+      {
+        "file": "cuts-1.jpg",
+        "sha256": "e4227c4583c7c8e3b9182dbeb3712a305c5e69246669c8df1f6ff14ec6065ee2"
+      }
+    ]
+  }
+]

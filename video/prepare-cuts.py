@@ -1,6 +1,6 @@
 """Native crops from existing genuine T3/T4 records; no padded intermediate windows."""
 from pathlib import Path
-import subprocess,json,hashlib
+import subprocess,json,hashlib,sys
 P=Path(__file__).resolve().parent;R=P.parent;A=P/'assets/footage'
 items=[
  ('cut-selfhost','recordings/t3-t4/t3-selfhost-up.mp4',55,6,[70,1070,1380,450]),
@@ -20,6 +20,10 @@ for name,source,start,dur,(x,y,w,h) in items:
  rows.append({'asset':f'assets/footage/{name}.mp4','source':source,'sourceStart':start,'sourceDuration':dur,'crop':[x,y,w,h]})
 ledger=P/'evidence/track-crops.json';old=json.loads(ledger.read_text());changed={r['asset'] for r in rows};rows=[r for r in old if r['asset'] not in changed and r['asset']!='assets/footage/cut-flag.mp4']+rows;ledger.write_text(json.dumps(rows,indent=2)+'\n');print('Prepared',len(rows),'genuine track excerpts')
 
+# Apply the final held-frame excerpts after the general native crops.
+for helper in ['prepare-track-flag.py','prepare-track-cleanup.py']:
+ subprocess.run([sys.executable,str(P/helper)],check=True)
+rows=json.loads((P/'evidence/track-crops.json').read_text())
 for row in rows:
  name=Path(row['asset']).stem
  subprocess.run(['ffmpeg','-v','error','-y','-ss','1','-i',str(P/row['asset']),'-frames:v','1','-vf','scale=960:-1',str(Path('/Users/vasu/Desktop/lift-ops/launch/checkpoints')/f'{name}-source.png')],check=True)

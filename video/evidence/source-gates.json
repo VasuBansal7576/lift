@@ -1,0 +1,1227 @@
+[
+  {
+    "composition": "A",
+    "ok": true,
+    "lintErrors": 0,
+    "lintWarnings": 38,
+    "browserSkipped": false,
+    "sourceReport": "checkpoints/07-final-raw.mp4.check.json",
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 4,
+      "infoCount": 6,
+      "findings": [
+        {
+          "code": "connector_orphan",
+          "severity": "warning",
+          "time": 50.8,
+          "selector": "svg.vision-arrow > path:nth-of-type(1)",
+          "message": "Connector shaft is visible while both endpoints are not on stage.",
+          "rect": {
+            "left": 765,
+            "top": 600,
+            "right": 857.08,
+            "bottom": 609.43,
+            "width": 92.08,
+            "height": 9.43
+          },
+          "containerSelector": "svg.vision-arrow",
+          "fixHint": "Show the shaft only after both ends are on, and hide it with the earlier exit. Do not give the line its own clock.",
+          "dataAttributes": {},
+          "sourceFile": "compositions/vision.html",
+          "bbox": {
+            "x": 765,
+            "y": 600,
+            "width": 92.08,
+            "height": 9.43
+          },
+          "firstSeen": 50.8,
+          "lastSeen": 53.6,
+          "occurrences": 3,
+          "heldMs": 0,
+          "times": [
+            50.8,
+            52,
+            53.6
+          ]
+        },
+        {
+          "code": "content_overlap",
+          "severity": "warning",
+          "time": 65.5,
+          "selector": "#owner-stage > div:nth-of-type(1) > p:nth-of-type(1)",
+          "message": "Two text blocks overlap and may render unreadable.",
+          "rect": {
+            "left": 96,
+            "top": 208.52,
+            "right": 633.3,
+            "bottom": 265.71,
+            "width": 537.3,
+            "height": 57.19
+          },
+          "containerSelector": "#owner-browser > div:nth-of-type(1) > span:nth-of-type(1)",
+          "text": "Export to your own code.",
+          "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+          "dataAttributes": {},
+          "sourceFile": "compositions/owner.html",
+          "bbox": {
+            "x": 96,
+            "y": 208.52,
+            "width": 537.3,
+            "height": 57.19
+          },
+          "firstSeen": 65.5,
+          "lastSeen": 65.516,
+          "occurrences": 2,
+          "heldMs": 16.000000000005343,
+          "times": [
+            65.5,
+            65.516
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 98.3,
+          "selector": "div.privacy-banner > img:nth-of-type(1)",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 1110,
+            "top": 256.19,
+            "right": 1710,
+            "bottom": 1756.19,
+            "width": 600,
+            "height": 1500
+          },
+          "containerSelector": "div.privacy-banner",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 1110,
+            "top": 256.19,
+            "right": 1710,
+            "bottom": 876.19,
+            "width": 600,
+            "height": 620
+          },
+          "overflow": {
+            "bottom": 880
+          },
+          "dataAttributes": {
+            "data-hf-render-id": "hf-media-11",
+            "data-hf-authored-opacity": ""
+          },
+          "sourceFile": "compositions/privacy.html",
+          "bbox": {
+            "x": 1110,
+            "y": 256.19,
+            "width": 600,
+            "height": 1500
+          },
+          "firstSeen": 98.3,
+          "lastSeen": 102.1,
+          "occurrences": 3,
+          "heldMs": 0,
+          "times": [
+            98.3,
+            100,
+            102.1
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 117.25,
+          "selector": "img.cloud-image",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": -231.09,
+            "top": 256.96,
+            "right": 1877.07,
+            "bottom": 935.28,
+            "width": 2108.16,
+            "height": 678.32
+          },
+          "containerSelector": "div.cloud-window",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 96,
+            "top": 340,
+            "right": 1824,
+            "bottom": 900,
+            "width": 1728,
+            "height": 560
+          },
+          "overflow": {
+            "left": 327.09,
+            "right": 53.07,
+            "top": 83.04,
+            "bottom": 35.28
+          },
+          "dataAttributes": {
+            "data-hf-render-id": "hf-media-12",
+            "data-hf-authored-opacity": ""
+          },
+          "sourceFile": "compositions/cloud.html",
+          "bbox": {
+            "x": -231.09,
+            "y": 256.96,
+            "width": 2108.16,
+            "height": 678.32
+          },
+          "firstSeen": 117.25,
+          "lastSeen": 122.6,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            117.25,
+            122.6
+          ]
+        },
+        {
+          "code": "text_occluded",
+          "severity": "info",
+          "time": 65.5,
+          "selector": "#owner-stage > div:nth-of-type(1) > p:nth-of-type(1)",
+          "message": "Text is hidden beneath an opaque element.",
+          "rect": {
+            "left": 96,
+            "top": 208.52,
+            "right": 633.3,
+            "bottom": 266.52,
+            "width": 537.3,
+            "height": 58
+          },
+          "containerSelector": "#owner-browser > div:nth-of-type(1)",
+          "text": "Export to your own code.",
+          "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+          "coveredFraction": 0.67,
+          "dataAttributes": {},
+          "sourceFile": "compositions/owner.html",
+          "bbox": {
+            "x": 96,
+            "y": 208.52,
+            "width": 537.3,
+            "height": 58
+          },
+          "firstSeen": 65.5,
+          "lastSeen": 65.5,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            65.5
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 67.6,
+          "selector": "#owner-browser",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": -60.61,
+            "top": 160.47,
+            "right": 1891.34,
+            "bottom": 849.53,
+            "width": 1951.95,
+            "height": 689.06
+          },
+          "containerSelector": "#root",
+          "text": "Actual recording",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1920,
+            "bottom": 1080,
+            "width": 1920,
+            "height": 1080
+          },
+          "overflow": {
+            "left": 60.61
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/owner.html",
+          "bbox": {
+            "x": -60.61,
+            "y": 160.47,
+            "width": 1951.95,
+            "height": 689.06
+          },
+          "firstSeen": 67.6,
+          "lastSeen": 67.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            67.6
+          ]
+        },
+        {
+          "code": "content_overlap",
+          "severity": "info",
+          "time": 81.895,
+          "selector": "#approve-stage > div:nth-of-type(1) > p:nth-of-type(1)",
+          "message": "Two text blocks overlap and may render unreadable.",
+          "rect": {
+            "left": 96,
+            "top": 230.97,
+            "right": 821.7,
+            "bottom": 288.16,
+            "width": 725.7,
+            "height": 57.19
+          },
+          "containerSelector": "#approve-browser > div:nth-of-type(1) > span:nth-of-type(1)",
+          "text": "Typed approval guards the rollout.",
+          "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+          "dataAttributes": {},
+          "sourceFile": "compositions/approve.html",
+          "bbox": {
+            "x": 96,
+            "y": 230.97,
+            "width": 725.7,
+            "height": 57.19
+          },
+          "firstSeen": 81.895,
+          "lastSeen": 81.895,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            81.895
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 125,
+          "selector": "div.allocation-window > img:nth-of-type(1)",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 29.81,
+            "top": 317.75,
+            "right": 1844.21,
+            "bottom": 916.25,
+            "width": 1814.4,
+            "height": 598.5
+          },
+          "containerSelector": "div.allocation-window",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 96,
+            "top": 330,
+            "right": 1824,
+            "bottom": 900,
+            "width": 1728,
+            "height": 570
+          },
+          "overflow": {
+            "left": 66.19,
+            "right": 20.21,
+            "top": 12.25,
+            "bottom": 16.25
+          },
+          "dataAttributes": {
+            "data-hf-render-id": "hf-media-13",
+            "data-hf-authored-opacity": ""
+          },
+          "sourceFile": "compositions/rollout.html",
+          "bbox": {
+            "x": 29.81,
+            "y": 317.75,
+            "width": 1814.4,
+            "height": 598.5
+          },
+          "firstSeen": 125,
+          "lastSeen": 126.6,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            125,
+            126.6
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 162.8,
+          "selector": "h1.next-word.nw1",
+          "message": "Positioned element renders far outside its offset parent \u2014 its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": 112,
+            "top": 310,
+            "right": 1062,
+            "bottom": 580,
+            "width": 950,
+            "height": 270
+          },
+          "containerSelector": "div.next-title",
+          "text": "Your accessibility passport.",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 112,
+            "top": 130,
+            "right": 1043.92,
+            "bottom": 173.19,
+            "width": 931.92,
+            "height": 43.19
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/next.html",
+          "bbox": {
+            "x": 112,
+            "y": 310,
+            "width": 950,
+            "height": 270
+          },
+          "firstSeen": 162.8,
+          "lastSeen": 162.8,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            162.8
+          ]
+        },
+        {
+          "code": "escaped_container",
+          "severity": "info",
+          "time": 173.6,
+          "selector": "h1.next-word.nw6",
+          "message": "Positioned element renders far outside its offset parent \u2014 its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+          "rect": {
+            "left": 112,
+            "top": 310,
+            "right": 1062,
+            "bottom": 580,
+            "width": 950,
+            "height": 270
+          },
+          "containerSelector": "div.next-title",
+          "text": "Pay disabled testers.",
+          "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 112,
+            "top": 130,
+            "right": 1043.92,
+            "bottom": 173.19,
+            "width": 931.92,
+            "height": 43.19
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/next.html",
+          "bbox": {
+            "x": 112,
+            "y": 310,
+            "width": 950,
+            "height": 270
+          },
+          "firstSeen": 173.6,
+          "lastSeen": 173.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            173.6
+          ]
+        }
+      ],
+      "duration": 179,
+      "samples": [
+        0.8,
+        2.5,
+        4.6,
+        5.8,
+        7.5,
+        9.6,
+        10.8,
+        12,
+        13.6,
+        14.8,
+        16.5,
+        18.6,
+        19.8,
+        21,
+        22.6,
+        23.8,
+        24.5,
+        25.6,
+        26.8,
+        28,
+        29.6,
+        30.8,
+        32.5,
+        34.6,
+        35.8,
+        40,
+        44.6,
+        45.8,
+        47.5,
+        49.6,
+        50.8,
+        52,
+        53.6,
+        54.8,
+        55.5,
+        56.6,
+        57.8,
+        60,
+        62.6,
+        63.8,
+        65.5,
+        67.6,
+        68.8,
+        70.5,
+        72.6,
+        73.8,
+        76,
+        78.6,
+        79.8,
+        82,
+        84.6,
+        85.8,
+        88,
+        90.6,
+        91.8,
+        94.25,
+        97.1,
+        98.3,
+        100,
+        102.1,
+        103.3,
+        105,
+        107.1,
+        108.3,
+        109.5,
+        111.1,
+        112.3,
+        117.25,
+        122.6,
+        123.8,
+        125,
+        126.6,
+        127.8,
+        130,
+        132.6,
+        133.8,
+        136,
+        138.6,
+        139.8,
+        140.5,
+        141.6,
+        142.8,
+        145,
+        147.6,
+        148.8,
+        150.5,
+        152.6,
+        153.8,
+        155.5,
+        157.6,
+        158.8,
+        160,
+        161.6,
+        162.8,
+        168,
+        173.6,
+        174.8,
+        176.5,
+        178.6
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 10,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 29,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.8,
+        35.8,
+        82,
+        130,
+        178.6
+      ],
+      "checked": 21,
+      "passed": 21
+    }
+  },
+  {
+    "composition": "t1",
+    "ok": true,
+    "lintErrors": 0,
+    "lintWarnings": 9,
+    "browserSkipped": false,
+    "sourceReport": "t1-check.json",
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 1,
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 24.75,
+          "selector": "img.cloud-image",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": -231.09,
+            "top": 256.96,
+            "right": 1877.07,
+            "bottom": 935.28,
+            "width": 2108.16,
+            "height": 678.32
+          },
+          "containerSelector": "div.cloud-window",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 96,
+            "top": 340,
+            "right": 1824,
+            "bottom": 900,
+            "width": 1728,
+            "height": 560
+          },
+          "overflow": {
+            "left": 327.09,
+            "right": 53.07,
+            "top": 83.04,
+            "bottom": 35.28
+          },
+          "dataAttributes": {
+            "data-hf-render-id": "hf-media-1",
+            "data-hf-authored-opacity": ""
+          },
+          "sourceFile": "compositions/cloud.html",
+          "bbox": {
+            "x": -231.09,
+            "y": 256.96,
+            "width": 2108.16,
+            "height": 678.32
+          },
+          "firstSeen": 24.75,
+          "lastSeen": 30.1,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            24.75,
+            30.1
+          ]
+        },
+        {
+          "code": "container_overflow",
+          "severity": "info",
+          "time": 38.5,
+          "selector": "div.allocation-window > img:nth-of-type(1)",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 29.81,
+            "top": 317.75,
+            "right": 1844.21,
+            "bottom": 916.25,
+            "width": 1814.4,
+            "height": 598.5
+          },
+          "containerSelector": "div.allocation-window",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 96,
+            "top": 330,
+            "right": 1824,
+            "bottom": 900,
+            "width": 1728,
+            "height": 570
+          },
+          "overflow": {
+            "left": 66.19,
+            "right": 20.21,
+            "top": 12.25,
+            "bottom": 16.25
+          },
+          "dataAttributes": {
+            "data-hf-render-id": "hf-media-3",
+            "data-hf-authored-opacity": ""
+          },
+          "sourceFile": "compositions/rollout.html",
+          "bbox": {
+            "x": 29.81,
+            "y": 317.75,
+            "width": 1814.4,
+            "height": 598.5
+          },
+          "firstSeen": 38.5,
+          "lastSeen": 40.1,
+          "occurrences": 2,
+          "heldMs": 0,
+          "times": [
+            38.5,
+            40.1
+          ]
+        }
+      ],
+      "duration": 49.5,
+      "samples": [
+        0.8,
+        2.5,
+        4.6,
+        5.8,
+        7.5,
+        9.6,
+        10.8,
+        11.5,
+        12.6,
+        13.8,
+        16,
+        18.6,
+        19.8,
+        24.75,
+        30.1,
+        31.3,
+        33.5,
+        36.1,
+        37.3,
+        38.5,
+        40.1,
+        41.3,
+        42.5,
+        44.1,
+        45.3,
+        47,
+        49.1
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 2,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 21,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.8,
+        10.8,
+        24.75,
+        38.5,
+        49.1
+      ],
+      "checked": 34,
+      "passed": 34
+    }
+  },
+  {
+    "composition": "t2",
+    "ok": true,
+    "lintErrors": 0,
+    "lintWarnings": 10,
+    "browserSkipped": false,
+    "sourceReport": "t2-check.json",
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 2,
+      "infoCount": 2,
+      "findings": [
+        {
+          "code": "connector_orphan",
+          "severity": "warning",
+          "time": 25.8,
+          "selector": "svg.vision-arrow > path:nth-of-type(1)",
+          "message": "Connector shaft is visible while both endpoints are not on stage.",
+          "rect": {
+            "left": 765,
+            "top": 600,
+            "right": 857.08,
+            "bottom": 609.43,
+            "width": 92.08,
+            "height": 9.43
+          },
+          "containerSelector": "svg.vision-arrow",
+          "fixHint": "Show the shaft only after both ends are on, and hide it with the earlier exit. Do not give the line its own clock.",
+          "dataAttributes": {},
+          "sourceFile": "compositions/vision.html",
+          "bbox": {
+            "x": 765,
+            "y": 600,
+            "width": 92.08,
+            "height": 9.43
+          },
+          "firstSeen": 25.8,
+          "lastSeen": 28.6,
+          "occurrences": 3,
+          "heldMs": 0,
+          "times": [
+            25.8,
+            27,
+            28.6
+          ]
+        },
+        {
+          "code": "content_overlap",
+          "severity": "warning",
+          "time": 42.5,
+          "selector": "#owner-stage > div:nth-of-type(1) > p:nth-of-type(1)",
+          "message": "Two text blocks overlap and may render unreadable.",
+          "rect": {
+            "left": 96,
+            "top": 208.52,
+            "right": 633.3,
+            "bottom": 265.71,
+            "width": 537.3,
+            "height": 57.19
+          },
+          "containerSelector": "#owner-browser > div:nth-of-type(1) > span:nth-of-type(1)",
+          "text": "Export to your own code.",
+          "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+          "dataAttributes": {},
+          "sourceFile": "compositions/owner.html",
+          "bbox": {
+            "x": 96,
+            "y": 208.52,
+            "width": 537.3,
+            "height": 57.19
+          },
+          "firstSeen": 42.5,
+          "lastSeen": 42.775,
+          "occurrences": 2,
+          "heldMs": 274.9999999999986,
+          "times": [
+            42.5,
+            42.775
+          ]
+        },
+        {
+          "code": "text_occluded",
+          "severity": "info",
+          "time": 42.5,
+          "selector": "#owner-stage > div:nth-of-type(1) > p:nth-of-type(1)",
+          "message": "Text is hidden beneath an opaque element.",
+          "rect": {
+            "left": 96,
+            "top": 208.52,
+            "right": 633.3,
+            "bottom": 266.52,
+            "width": 537.3,
+            "height": 58
+          },
+          "containerSelector": "#owner-browser > div:nth-of-type(1)",
+          "text": "Export to your own code.",
+          "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+          "coveredFraction": 0.67,
+          "dataAttributes": {},
+          "sourceFile": "compositions/owner.html",
+          "bbox": {
+            "x": 96,
+            "y": 208.52,
+            "width": 537.3,
+            "height": 58
+          },
+          "firstSeen": 42.5,
+          "lastSeen": 42.5,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            42.5
+          ]
+        },
+        {
+          "code": "panel_out_of_canvas",
+          "severity": "info",
+          "time": 44.6,
+          "selector": "#owner-browser",
+          "message": "Painted panel extends outside the composition canvas.",
+          "rect": {
+            "left": -60.61,
+            "top": 160.47,
+            "right": 1891.34,
+            "bottom": 849.53,
+            "width": 1951.95,
+            "height": 689.06
+          },
+          "containerSelector": "#root",
+          "text": "Actual recording",
+          "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 0,
+            "top": 0,
+            "right": 1920,
+            "bottom": 1080,
+            "width": 1920,
+            "height": 1080
+          },
+          "overflow": {
+            "left": 60.61
+          },
+          "dataAttributes": {},
+          "sourceFile": "compositions/owner.html",
+          "bbox": {
+            "x": -60.61,
+            "y": 160.47,
+            "width": 1951.95,
+            "height": 689.06
+          },
+          "firstSeen": 44.6,
+          "lastSeen": 44.6,
+          "occurrences": 1,
+          "heldMs": 0,
+          "times": [
+            44.6
+          ]
+        }
+      ],
+      "duration": 54,
+      "samples": [
+        0.8,
+        2.5,
+        4.6,
+        5.8,
+        7.5,
+        9.6,
+        10.8,
+        15,
+        19.6,
+        20.8,
+        22.5,
+        24.6,
+        25.8,
+        27,
+        28.6,
+        29.8,
+        31.5,
+        33.6,
+        34.8,
+        37,
+        39.6,
+        40.8,
+        42.5,
+        44.6,
+        45.8,
+        47,
+        48.6,
+        49.8,
+        51.5,
+        53.6
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 4,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 27,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.8,
+        15,
+        28.6,
+        40.8,
+        53.6
+      ],
+      "checked": 24,
+      "passed": 24
+    }
+  },
+  {
+    "composition": "t3",
+    "ok": true,
+    "lintErrors": 0,
+    "lintWarnings": 12,
+    "browserSkipped": false,
+    "sourceReport": "t3-check.json",
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 1,
+      "infoCount": 0,
+      "findings": [
+        {
+          "code": "container_overflow",
+          "severity": "warning",
+          "time": 40.3,
+          "selector": "div.privacy-banner > img:nth-of-type(1)",
+          "message": "Element extends outside a clipping layout container.",
+          "rect": {
+            "left": 1110,
+            "top": 256.19,
+            "right": 1710,
+            "bottom": 1756.19,
+            "width": 600,
+            "height": 1500
+          },
+          "containerSelector": "div.privacy-banner",
+          "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+          "containerRect": {
+            "left": 1110,
+            "top": 256.19,
+            "right": 1710,
+            "bottom": 876.19,
+            "width": 600,
+            "height": 620
+          },
+          "overflow": {
+            "bottom": 880
+          },
+          "dataAttributes": {
+            "data-hf-render-id": "hf-media-6",
+            "data-hf-authored-opacity": ""
+          },
+          "sourceFile": "compositions/privacy.html",
+          "bbox": {
+            "x": 1110,
+            "y": 256.19,
+            "width": 600,
+            "height": 1500
+          },
+          "firstSeen": 40.3,
+          "lastSeen": 44.1,
+          "occurrences": 3,
+          "heldMs": 0,
+          "times": [
+            40.3,
+            42,
+            44.1
+          ]
+        }
+      ],
+      "duration": 53.5,
+      "samples": [
+        0.8,
+        2.5,
+        4.6,
+        5.8,
+        7.5,
+        9.6,
+        10.8,
+        12.5,
+        14.6,
+        15.8,
+        17,
+        18.6,
+        19.8,
+        22,
+        24.6,
+        25.8,
+        29,
+        32.6,
+        33.8,
+        36.25,
+        39.1,
+        40.3,
+        42,
+        44.1,
+        45.3,
+        46.5,
+        48.1,
+        49.3,
+        51,
+        53.1
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 1,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 21,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.8,
+        12.5,
+        24.6,
+        40.3,
+        53.1
+      ],
+      "checked": 25,
+      "passed": 25
+    }
+  },
+  {
+    "composition": "t4",
+    "ok": true,
+    "lintErrors": 0,
+    "lintWarnings": 9,
+    "browserSkipped": false,
+    "sourceReport": "t4-check.json",
+    "runtime": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": []
+    },
+    "layout": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "duration": 51,
+      "samples": [
+        0.8,
+        2.5,
+        4.6,
+        5.8,
+        7.5,
+        9.6,
+        10.8,
+        13,
+        15.6,
+        16.8,
+        20,
+        23.6,
+        24.8,
+        28,
+        31.6,
+        32.8,
+        35,
+        37.6,
+        38.8,
+        40,
+        41.6,
+        42.8,
+        44,
+        45.6,
+        46.8,
+        48.5,
+        50.6
+      ],
+      "transitionSamples": [],
+      "transitionSamplesDropped": 0,
+      "tolerance": 2,
+      "totalIssueCount": 0,
+      "truncated": false,
+      "faceCheck": {
+        "ran": true,
+        "candidates": 21,
+        "faces": 0
+      }
+    },
+    "motion": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": false,
+      "samples": 0
+    },
+    "contrast": {
+      "ok": true,
+      "errorCount": 0,
+      "warningCount": 0,
+      "infoCount": 0,
+      "findings": [],
+      "enabled": true,
+      "samples": [
+        0.8,
+        10.8,
+        28,
+        40,
+        50.6
+      ],
+      "checked": 21,
+      "passed": 21
+    }
+  }
+]

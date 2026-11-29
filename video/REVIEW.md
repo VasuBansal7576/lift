@@ -1,9 +1,9 @@
-# Review in progress
+# Final v1 review
 
-The first checkpoint had a sound-first hook, honest Flagsmith inference and source-backed numbers. The captain's review correctly found a keynote rhythm: framed evidence was too far away, headers and citation text appeared small in review sheets, and the digit wheel rolled illegibly.
+The delivered picture runs 179 seconds. The master and all four final track cuts were inspected at one frame per second and around every scene boundary. Earlier complete review passes and their fixes remain in PROOF.md. The final pass checks the two WebAIM figures at every encoded frame: each value enters once and holds. Citations use 50px type; sampled native glyph height is 37px.
 
-The cinema pass replaces the wheel with one clean numeric value, turns the cold-open into a word wall over an actual checkout focus run, crops the real terminal and allocation controls tightly, gives the camera a reason to move (into the typed approval / real page response), and carries a shared focus plane across shot seams. V1 includes no placeholder for unverified S11/S12/S13 outcomes. Their swap contracts are in v2-slots.json.
+The cold open uses a genuine checkout focus run under exact unnamed-control speech. The final edit includes the public X-ray, a qualified 22.2-second continuous URL run, actual tree names before/after, source export, real Flagsmith results and complete approval lines. The ambiguous motor waiting shot is removed. Track-specific proof is cropped to meaningful lines, with source offsets and explicit frame holds recorded in evidence/.
 
-Audio is measured, transcribed and normalized; the agent cannot hear through the available tools. This limit is explicit, and no synthetic narrator has been certified as natural. The three local Kokoro auditions are retained for the captain's auditory judgment. Mix A is the primary film.
+Every final master and review encode receives a separate hash-bound OCR/strings scan at 2fps plus edit boundaries. Encoded metadata, loudness, numeric stability and flash-screen results are in recordings/launch/validation.json. Whisper recognizes the 18 expected words in the actual final mixed speech; captions use source WAV placement rather than inferred ASR timestamps.
 
-Full render reviews and exact encoded measurements are recorded in the final PROOF.md. Do not treat early snapshot checks as two completed film review passes.
+The agent cannot hear through the available tools. Music arc and ducking are constructed and measured, but no human ear review or natural-narrator certification is claimed. Three Kokoro auditions remain for the captain. Mix A is primary; Mix B is withheld. S12 Persona Panel and S13 Guardrail await reviewed proof for a separate v2 recut. No merge, deployment, video-host upload or submission was performed.

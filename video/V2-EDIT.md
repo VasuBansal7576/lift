@@ -1,5 +1,7 @@
 # V2 insertion contract
 
+S11 continuous timing, actual-tree speech, judges’ site and public X-ray are integrated in v1. The first three rows below document those completed inserts; the S12/S13 rows remain pending.
+
 V1 is an honest film of the current system. It contains no pending footage, invented timing, persona outcomes, guardrail scores or claimed per-need winner. The supplied strategy is a product direction; “every A/B test discriminates” is not presented as an established universal fact.
 
 The spine remains: hear a checkout barrier → guarded repair → a flag-driven experiment → uncertainty and reversibility → human validation. V2 should replace legacy exposition with the three new proof moments, keeping the complete master below180seconds.

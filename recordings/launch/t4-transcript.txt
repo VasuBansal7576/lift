@@ -1,0 +1,28 @@
+Lift — t4
+Audio-described transcript
+
+No narrator. Music, original synthesized SFX and exact accessibility-tree excerpts. The robotic excerpts are synthesized from a real local demo and the real SQLite tree; they are not recordings of a disabled user or VoiceOver. All shown experiment traffic and replayed need signals are SIMULATED.
+
+DIEGETIC SPEECH
+00:00:00.200–00:00:02.244 textbox. textbox. textbox. textbox. checkbox.
+
+VISUAL DESCRIPTION
+00:00:00.000–00:00:05.000  Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver. On screen: textbox. / textbox. / textbox. / textbox. / checkbox. / Accessible name: / [empty] / Screen-reader voice reading this page’s real accessibility tree. / Local demo · URL override
+
+00:00:05.000–00:00:10.000  One skill. The whole experiment. T4 · Official CLI, guarded rollout, cleanup. On screen: One skill. The whole experiment. / T4 · Official CLI, guarded rollout, cleanup.
+
+00:00:10.000–00:00:16.000  The skill drives the official CLI.; Actual command recording · waits trimmed. On screen: An agent. The official CLI. / Dry-run first. / Actual recording / Actual official CLI recording · waits trimmed
+
+00:00:16.000–00:00:24.000  A failed gate gets no traffic.; Actual CLI run · deliberately bad canary rejected. On screen: No gate pass. No traffic. / Bad canary rejected. / Actual recording / Actual served-page canary REJECT · recorded42s / SIMULATED
+
+00:00:24.000–00:00:32.000  Actual CLI simulated event count, then native completed experiment5 Results. Two hundred SIMULATED identities. Treatment model belief greater than99percent; relative lift277percent with a wide95percent credible interval121.1to432.8percent. This is a completed-run excerpt before revisiting its approval prompt; not human conversion evidence. On screen: Events in. Belief out. / Real Flagsmith. Simulated visitors. / Actual recording / 200 SIMULATED identities · wide credible interval / SIMULATED
+
+00:00:32.000–00:00:38.000  APPROVE. Roll out. Clean up.; Actual run · approval harness stands in for a person. On screen: Approve. Roll out. / Typed approval guards remote changes. / Actual recording / Recording harness types approval / SIMULATED
+
+00:00:38.000–00:00:42.000  Only its own stale flag.; Actual recorded own-flag cleanup. On screen: Only its own stale flag. / Cleanup stays scoped. / Actual recording / Actual own-flag cleanup · recorded receipt / SIMULATED
+
+00:00:42.000–00:00:46.000  Confident limitation card and next human validation step. On screen: Traffic here is simulated. / The next test matters most. / Real users. Paid disabled testers. / SIMULATED
+
+00:00:46.000–00:00:51.000  Lift, Built on Flagsmith, repo URL, CC BY music credit. On screen: Lift / . / Built on Flagsmith. / Try it live → / vasubansal7576.github.io/lift/demo / Music: “Digital Lemonade” — Kevin MacLeod / incompetech.com · CC BY 4.0 · edited
+
+Music: “Digital Lemonade” — Kevin MacLeod (incompetech.com), CC BY4.0, edited.

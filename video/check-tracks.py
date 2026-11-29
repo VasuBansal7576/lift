@@ -9,7 +9,7 @@ for n in ['assets','compositions']:
 text=(P/'edits'/f'{name}.html').read_text().replace('../assets/','assets/').replace('../compositions/','compositions/');(dest/'index.html').write_text(text)
 plan=json.loads((P/'edits'/f'{name}.json').read_text());times=','.join(str(round(c['start']+d,2)) for c in plan['clips'] for d in [.8,c['duration']/2,c['duration']-.4])
 cmd=['npx','--yes','hyperframes@0.9.106','check',str(dest),'--no-cache','--json','--at',times]
-r=subprocess.run(cmd,capture_output=True,text=True);out=Path('/Users/vasu/Desktop/lift-ops/launch')
+r=subprocess.run(cmd,capture_output=True,text=True);out=Path(os.environ.get('LIFT_LAUNCH_DIR',str(P/'.hyperframes/check-reports')));out.mkdir(parents=True,exist_ok=True)
 (out/f'{name}-check.json').write_text(r.stdout);(out/f'{name}-check.stderr').write_text(r.stderr)
 try:ok=json.loads(r.stdout)['ok']
 except Exception:ok=False

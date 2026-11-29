@@ -6,5 +6,38 @@
   "wordCount": 18,
   "durationSeconds": 6.72,
   "speechOnsetSeconds": null,
-  "transcriptPath": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video/transcript.json"
+  "transcriptPath": "video/transcript.json",
+  "sourceVideoSHA256": "9725b950c94f556792f8a0983daa60f7a5418bb16a2b95ccf03f4a86d87c3e28",
+  "actualMixedAudioWindows": [
+    [
+      0,
+      2.5
+    ],
+    [
+      57,
+      61.4
+    ]
+  ],
+  "recognitionScope": "Concatenated actual mixed film audio. Word order verified; ASR timestamps are not used for captions.",
+  "expectedWords": [
+    "text",
+    "box",
+    "text",
+    "box",
+    "text",
+    "box",
+    "text",
+    "box",
+    "check",
+    "box",
+    "link",
+    "link",
+    "try",
+    "it",
+    "live",
+    "link",
+    "fiddle",
+    "link"
+  ],
+  "exactWordOrderMatched": true
 }

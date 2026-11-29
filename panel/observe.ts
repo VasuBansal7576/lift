@@ -309,7 +309,26 @@ export async function observe(
             },
     };
   }
-  const png = await page.screenshot({ type: "png", timeout: 6000 });
+  let png: Buffer;
+  try {
+    png = await page.screenshot({ type: "png", timeout: 6000 });
+  } catch (error) {
+    // Navigation can transiently invalidate Chromium's screenshot surface.
+    // Retry perception once; never substitute DOM text or replay an action.
+    if (
+      page.isClosed() ||
+      !(error instanceof Error) ||
+      !/Unable to capture screenshot|Execution context was destroyed|Cannot find context/i.test(
+        error.message,
+      )
+    )
+      throw error;
+    await page
+      .waitForLoadState("domcontentloaded", { timeout: 1000 })
+      .catch(() => {});
+    await page.waitForTimeout(150);
+    png = await page.screenshot({ type: "png", timeout: 6000 });
+  }
   const size = page.viewportSize()!;
   return {
     observation: {

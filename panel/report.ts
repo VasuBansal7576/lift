@@ -1,11 +1,28 @@
-import type { PanelReport, PersonaResult } from './types.ts';
-const h=(s:unknown)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
-function cell(r:PersonaResult) {
-  return `<p><strong>${r.completion?'Completed':'Could not complete'}</strong> · ${(r.timeMs/1000).toFixed(1)}s · ${r.steps} actions · ${h(r.planner)} planner</p>${r.failureReason?`<p>${h(r.failureReason)}</p>`:''}${r.videoPath?`<video controls preload="metadata" aria-label="${h(r.persona)} ${h(r.variant)} attempt" src="${h(r.videoPath)}"></video>`:'<p>No recording available; inspect infrastructure error.</p>'}`;
+import type { PanelReport, PersonaResult } from "./types.ts";
+const h = (s: unknown) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ]!,
+  );
+function attemptCell(r: PersonaResult) {
+  return `<p><strong>${r.completion ? "Completed" : "Could not complete"}</strong> · ${(r.timeMs / 1000).toFixed(1)}s · ${r.steps} actions · ${h(r.planner)} planner</p>${r.failureReason ? `<p>${h(r.failureReason)}</p>` : ""}${r.videoPath ? `<video controls preload="metadata" aria-label="${h(r.persona)} ${h(r.variant)} attempt" src="${h(r.videoPath)}"></video>` : "<p>No representative video available.</p>"}`;
 }
-export function panelSection(r:PanelReport):string {
-  return `<section aria-labelledby="persona-panel"><p class="badge">SIMULATED Persona Panel</p><h2 id="persona-panel">${h(r.before.headline)}</h2><p>Task: ${h(r.task.description)}</p><p>Five constrained agents approximate barriers. These are simulated attempts, not disabled user research, measured conversions, or a compliance score. A pass means only the stated URL, text, or accessibility condition was reached.</p>${r.after?`<p><strong>After Lift: ${r.after.completed}/${r.after.results.length} completed; ${r.after.failed} could not.</strong></p>`:''}${r.before.results.map(before=>{const after=r.after?.results.find(x=>x.persona===before.persona);return `<details><summary>${h(before.persona)}: ${before.completion?'pass':'fail'}${after?` → ${after.completion?'pass':'fail'}`:''}</summary><div class="pair"><div><h3>Before</h3>${cell(before)}</div>${after?`<div><h3>After</h3>${cell(after)}</div>`:''}</div></details>`;}).join('')}</section>`;
+function cell(r: PersonaResult) {
+  if (!r.rates) return attemptCell(r);
+  const q = r.rates;
+  return `<p><strong>${q.completed}/${q.total} simulated attempts completed (${q.completionRate === null ? "unavailable" : (q.completionRate * 100).toFixed(0) + "%"})</strong></p><p>95% Wilson sampling interval ${(q.ci95[0] * 100).toFixed(1)}–${(q.ci95[1] * 100).toFixed(1)}%. ${q.complete ? "All planned seeds measured." : `Incomplete: ${q.total}/${q.scheduled} measured; ${q.excluded} infrastructure exclusions.`} This interval describes the simulation, not human success rates.</p>${q.representativeFailure ? `<h4>Representative failure</h4>${attemptCell(q.representativeFailure)}` : ""}${q.representativeSuccess ? `<h4>Representative success</h4>${attemptCell(q.representativeSuccess)}` : ""}`;
 }
-export function renderPanelReport(r:PanelReport):string {
+export function panelSection(r: PanelReport): string {
+  return `<section aria-labelledby="persona-panel"><p class="badge">SIMULATED Persona Panel</p><h2 id="persona-panel">${h(r.before.headline)}</h2><p>Task: ${h(r.task.description)}</p><p>Five constrained agents approximate barriers. The headline describes one representative attempt per persona; stochastic rollouts and intervals are shown below. These are simulated attempts, not disabled user research, measured conversions, or a compliance score. A pass means only the stated URL, text, or accessibility condition was reached.</p>${r.after ? `<p><strong>After Lift: ${r.after.completed}/${r.after.results.length} completed; ${r.after.failed} could not.</strong></p>` : ""}${r.before.results
+    .map((before) => {
+      const after = r.after?.results.find((x) => x.persona === before.persona);
+      return `<details><summary>${h(before.persona)}: ${before.completion ? "pass" : "fail"}${after ? ` → ${after.completion ? "pass" : "fail"}` : ""}</summary><div class="pair"><div><h3>Before</h3>${cell(before)}</div>${after ? `<div><h3>After</h3>${cell(after)}</div>` : ""}</div></details>`;
+    })
+    .join("")}</section>`;
+}
+export function renderPanelReport(r: PanelReport): string {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lift · SIMULATED Persona Panel</title><style>body{font:18px/1.55 system-ui;max-width:1100px;margin:auto;padding:24px;background:#f4f7f6;color:#172638}h1{font-size:clamp(30px,5vw,56px);line-height:1.1}.badge{font-weight:700;color:#225d48}details{background:white;border:1px solid #aabcb7;padding:16px;margin:12px 0;border-radius:12px}summary{cursor:pointer;font-weight:700}.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px}video{width:100%}button,a:focus-visible,summary:focus-visible{outline:3px solid #004ca3}</style><h1>${h(r.before.headline)}</h1>${panelSection(r)}</html>`;
 }

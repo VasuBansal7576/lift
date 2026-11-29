@@ -1,19 +1,12 @@
 /** Dedicated loopback-only, SIMULATED checkout demonstration. Never touches other flags. */
 import { createServer } from "node:http";
-import {
-  readFile,
-  writeFile,
-  mkdir,
-  mkdtemp,
-  rm,
-  appendFile,
-} from "node:fs/promises";
+import { readFile, writeFile, mkdir, appendFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { homedir, tmpdir } from "node:os";
+import { homedir } from "node:os";
 import dotenv from "dotenv";
 import { Admin, digest, snapshot } from "./admin.ts";
 import { requireApproval } from "./proposals.ts";
-import { Flagsmith, LocalFileHandler } from "@flagsmith/nodejs";
+import { localEvaluation } from "./evaluation.ts";
 import { parseArgs } from "node:util";
 dotenv.config({ path: resolve(homedir(), ".config/lift/lift.env") });
 const { values: v } = parseArgs({
@@ -211,41 +204,28 @@ if (v.setup || v["finish-setup"]) {
           ].includes(need)
         )
           throw new Error("Unknown need");
-        const response = await fetch(new URL("environment-document/", api), {
-          headers: { "X-Environment-Key": process.env[p + "SERVER_KEY"]! },
-          signal: AbortSignal.timeout(15000),
-        });
-        if (!response.ok) throw new Error("Environment document unavailable");
-        const doc = await response.text(),
-          dir = await mkdtemp(resolve(tmpdir(), "s13-eval-"));
-        let sdk: Flagsmith | undefined;
+        const evaluator = await localEvaluation(
+          api,
+          process.env[p + "SERVER_KEY"]!,
+        );
         try {
-          const path = resolve(dir, "environment.json");
-          await writeFile(path, doc, { mode: 0o600 });
-          sdk = new Flagsmith({
-            offlineMode: true,
-            offlineHandler: new LocalFileHandler(path),
-            enableAnalytics: false,
-            enableEvents: false,
-          });
-          const flags = await sdk.getIdentityFlags(
+          const flags = await evaluator.evaluate(
             identifier,
-            need ? { lift_need: { value: need, transient: true } } : {},
-            true,
+            need ? [{ trait_key: "lift_need", trait_value: need }] : [],
           );
+          const selected = flags.find((f) => f.feature.name === flag);
           res.setHeader("Content-Type", "application/json");
           res.end(
             JSON.stringify({
               label: "SIMULATED",
-              source: "Flagsmith offline SDK · fresh environment document",
+              source: "Flagsmith local SDK · fresh environment document",
               need: need || "none",
-              variant: flags.getFeatureValue(flag),
-              enabled: flags.isFeatureEnabled(flag),
+              variant: selected?.feature_state_value,
+              enabled: selected?.enabled,
             }),
           );
         } finally {
-          await sdk?.close();
-          await rm(dir, { recursive: true, force: true });
+          await evaluator.close();
         }
         return;
       }

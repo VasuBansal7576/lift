@@ -45,12 +45,13 @@ const options = {
   need: { type: "string" },
   dashboard: { type: "boolean" },
   help: { type: "boolean" },
+  verbose: { type: "boolean" },
 } as const;
 export async function main() {
   const { values: v } = parseArgs({ options, strict: true });
   if (v.help) {
     console.log(
-      `Lift Guardrail — SIMULATED Panel, read-only by default\nScan: npm run guardrail -- --selfhost --project ID --flag NAME --url URL --task TEXT --success-text TEXT\nDiscovery: --list --organisation ID [--project ID] [--environment PUBLIC_KEY]\nTunables: --config guardrail/config.json --panel-config FILE --out DIR --dashboard\nReweight proposal (dry-run): --report FILE --thompson [--experiment ID]\nApply: --apply PROPOSAL.json --approve HASH (then type APPROVE HASH at an interactive TTY)\nFlagsmith tokens come only from ~/.config/lift/lift.env or process env; never CLI arguments.\nRemote writes additionally need --allow-remote; production-named environments need --confirm-prod.\nFor browser remote evaluation. Server/local SDKs require an adapter. No real experiment events are sent.`,
+      `Lift Guardrail — SIMULATED Panel, read-only by default\nScan: npm run guardrail -- --selfhost --project ID --flag NAME --url URL --task TEXT --success-text TEXT\nDiscovery: --list --organisation ID [--project ID] [--environment PUBLIC_KEY]\nDefault output is compact; --verbose prints full objects. Full report/proposal JSON stays on disk.\nTunables: --config guardrail/config.json --panel-config FILE --out DIR --dashboard\nReweight proposal (dry-run): --report FILE --thompson [--experiment ID]\nApply: --apply PROPOSAL.json --approve HASH (then type APPROVE HASH at an interactive TTY)\nFlagsmith tokens come only from ~/.config/lift/lift.env or process env; never CLI arguments.\nRemote writes additionally need --allow-remote; production-named environments need --confirm-prod.\nFor browser remote evaluation. Server/local SDKs require an adapter. No real experiment events are sent.`,
     );
     return;
   }
@@ -119,6 +120,40 @@ export async function main() {
       result.experiments = await admin.list(
         `environments/${encodeURIComponent(environmentKey)}/experiments/`,
       );
+    if (!v.verbose) {
+      if (Array.isArray(result.projects))
+        result.projects = result.projects.map(
+          (p: { id: number; name: string }) => ({ id: p.id, name: p.name }),
+        );
+      if (Array.isArray(result.flags))
+        result.flags = result.flags.map(
+          (f: {
+            id: number;
+            name: string;
+            type: string;
+            multivariate_options?: unknown[];
+          }) => ({
+            id: f.id,
+            name: f.name,
+            type: f.type,
+            variants: f.multivariate_options?.length ?? 0,
+          }),
+        );
+      if (Array.isArray(result.experiments))
+        result.experiments = result.experiments.map(
+          (e: {
+            id: number;
+            name: string;
+            status: string;
+            feature: number | { id: number };
+          }) => ({
+            id: e.id,
+            name: e.name,
+            status: e.status,
+            feature: typeof e.feature === "number" ? e.feature : e.feature.id,
+          }),
+        );
+    }
     console.log(JSON.stringify(result, null, 2));
     return;
   }
@@ -158,7 +193,21 @@ export async function main() {
       resolve(out, `proposal-${p.id}.json`),
       JSON.stringify(p, null, 2),
     );
-    console.log(JSON.stringify(p, null, 2));
+    console.log(
+      JSON.stringify(
+        v.verbose
+          ? p
+          : {
+              label: p.label,
+              id: p.id,
+              kind: p.action.kind,
+              action: p.action,
+              proposal: resolve(out, `proposal-${p.id}.json`),
+            },
+        null,
+        2,
+      ),
+    );
     return;
   }
   if (!project || !environmentKey || !v.flag || !v.url || !v.task)
@@ -199,6 +248,7 @@ export async function main() {
       project,
       environmentKey,
       flag: v.flag,
+      ...(v.experiment ? { experiment: Number(v.experiment) } : {}),
     },
     s = await snapshot(admin, scope);
   const c = config(
@@ -337,9 +387,49 @@ export async function main() {
           ? "GUARDRAIL BREACH"
           : "NO MEASURED BREACH",
         breaches: report.breaches,
-        cards: report.cards,
+        cards: v.verbose
+          ? report.cards
+          : report.cards.map((card) => ({
+              need: card.need,
+              decision: card.decision.status,
+              winner: card.decision.variant,
+              variants: Object.fromEntries(
+                Object.entries(card.variants).map(([key, s]) => [
+                  key,
+                  {
+                    completed: s.successes,
+                    n: s.n,
+                    rate: s.rate,
+                    credibleInterval: s.ci.map((x) => Number(x.toFixed(4))),
+                    probabilityBest: Number(s.probabilityBest.toFixed(4)),
+                    errors: s.errors,
+                    unknown: s.unknown ?? 0,
+                    incomplete: !!s.incomplete,
+                    ...(s.sampling
+                      ? {
+                          seededSamplingCI: s.sampling.ci95.map((x) =>
+                            Number(x.toFixed(4)),
+                          ),
+                          samplingComplete: s.sampling.complete,
+                        }
+                      : {}),
+                  },
+                ]),
+              ),
+            })),
         gates: report.gates,
-        proposals: proposals.map((p) => ({ id: p.id, action: p.action })),
+        proposals: proposals.map((p) => ({
+          id: p.id,
+          kind: p.action.kind,
+          ...(p.action.kind === "segment"
+            ? { need: p.action.need, variant: p.action.variant }
+            : {
+                experiment: p.action.experiment?.id,
+                ...(p.action.kind === "hold"
+                  ? { variant: p.action.variant }
+                  : { weights: p.action.weights }),
+              }),
+        })),
         report: resolve(out, "report.json"),
       },
       null,

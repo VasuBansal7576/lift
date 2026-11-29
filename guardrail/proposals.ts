@@ -86,6 +86,7 @@ export function validate(p: Proposal) {
       scope: p.snapshot.scope,
       feature: p.snapshot.feature,
       state: p.snapshot.state,
+      experimentContext: p.snapshot.experimentContext,
     }) !== p.snapshot.fingerprint
   )
     throw new Error("Snapshot hash mismatch");
@@ -214,15 +215,20 @@ export async function applyProposal(
   await approve(p, io);
   validate(p);
   const current = await snapshot(admin, p.snapshot.scope);
-  if (current.fingerprint !== p.snapshot.fingerprint)
+  if (
+    current.fingerprint !== p.snapshot.fingerprint ||
+    digest(current.variants) !== digest(p.snapshot.variants)
+  )
     throw new Error("Stale proposal; flag state changed; no writes performed");
   await verifyExperimentBefore(admin, p);
   if (
     p.action.kind !== "segment" &&
     !p.action.experiment &&
-    (current.experiments as Array<{ status: string }>).some(
-      (e) => e.status !== "completed",
-    ) &&
+    (current.experimentContext ||
+      !current.experimentsAvailable ||
+      (current.experiments as Array<{ status: string }>).some(
+        (e) => e.status !== "completed",
+      )) &&
     current.state.segment_overrides.length
   )
     throw new Error(
@@ -242,7 +248,11 @@ export async function applyProposal(
       }) + "\n",
       { mode: 0o600 },
     );
-  await log("approved", { fingerprint: p.snapshot.fingerprint });
+  await log("approved", {
+    fingerprint: p.snapshot.fingerprint,
+    evidenceDigest: p.evidenceDigest,
+    recovery: p.recovery,
+  });
   const note = noteFor(p);
   let createdSegment: number | undefined;
   let stage = "description";

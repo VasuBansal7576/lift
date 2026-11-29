@@ -109,7 +109,7 @@ function typedValue(
     value: string;
   } | null,
 ): Value {
-  if (!value) throw new Error("Flag has no control value");
+  if (!value) return null;
   if (value.type === "integer") return Number(value.value);
   if (value.type === "boolean") return value.value === "true";
   return value.value;
@@ -131,41 +131,6 @@ export async function snapshot(admin: Admin, scope: Scope): Promise<Snapshot> {
   const state = await admin.get<FlagState>(
     admin.future(scope.environmentKey, feature.id),
   );
-  const control = typedValue(state.environment_default.value),
-    weights = new Map(
-      state.environment_default.variants.map((v) => [v.id, v.weight]),
-    );
-  const variants: Variant[] = [
-    {
-      id: null,
-      key: "$control",
-      value: control,
-      weight:
-        100 -
-        state.environment_default.variants.reduce((a, v) => a + v.weight, 0),
-    },
-  ];
-  for (const option of feature.multivariate_options) {
-    const value =
-      option.type === "int"
-        ? option.integer_value
-        : option.type === "bool"
-          ? option.boolean_value
-          : option.string_value;
-    if (value === undefined || value === null)
-      throw new Error("Unsupported variant value");
-    variants.push({
-      id: option.id,
-      key: option.key || String(option.id),
-      value,
-      weight: weights.get(option.id) ?? 0,
-    });
-  }
-  if (
-    new Set(variants.map((v) => v.key)).size !== variants.length ||
-    variants.some((v) => !Number.isFinite(v.weight) || v.weight < -0.0001)
-  )
-    throw new Error("Invalid variant allocations/keys");
   let experiments: unknown[] = [],
     experimentsAvailable = true;
   try {
@@ -189,7 +154,81 @@ export async function snapshot(admin: Admin, scope: Scope): Promise<Snapshot> {
       experimentsAvailable = false;
     else throw e;
   }
-  const fingerprint = digest({ scope, feature, state });
+  const active = (experiments as Array<{ id: number; status: string }>).filter(
+    (e) => e.status !== "completed",
+  );
+  if (!scope.experiment && active.length > 1)
+    throw new Error(
+      "Multiple native experiment controls; select --experiment ID for a comparable baseline",
+    );
+  const experimentId = scope.experiment ?? active[0]?.id;
+  let experimentContext: Snapshot["experimentContext"];
+  if (experimentId) {
+    const e = await admin.get<{
+      id: number;
+      feature: number | { id: number };
+      status: string;
+      experiment_rollout: NonNullable<Snapshot["experimentContext"]>["rollout"];
+    }>(
+      `environments/${encodeURIComponent(scope.environmentKey)}/experiments/${experimentId}/`,
+    );
+    if (
+      (typeof e.feature === "number" ? e.feature : e.feature.id) !==
+        feature.id ||
+      !e.experiment_rollout ||
+      e.status === "completed"
+    )
+      throw new Error(
+        "Native experiment baseline does not match this active flag",
+      );
+    experimentContext = {
+      id: e.id,
+      status: e.status,
+      rollout: e.experiment_rollout,
+    };
+  }
+  const controlValue =
+    experimentContext?.rollout.feature_state_value ??
+    state.environment_default.value;
+  const controlEnabled =
+    experimentContext?.rollout.enabled ?? state.environment_default.enabled;
+  const allocations = experimentContext
+    ? experimentContext.rollout.multivariate_feature_state_values.map((v) => ({
+        id: v.multivariate_feature_option,
+        weight: v.percentage_allocation,
+      }))
+    : state.environment_default.variants;
+  const control = typedValue(controlValue),
+    weights = new Map(allocations.map((v) => [v.id, v.weight]));
+  const variants: Variant[] = [
+    {
+      id: null,
+      key: "$control",
+      value: control,
+      weight: 100 - allocations.reduce((a, v) => a + v.weight, 0),
+    },
+  ];
+  for (const option of feature.multivariate_options) {
+    const value =
+      option.type === "int"
+        ? option.integer_value
+        : option.type === "bool"
+          ? option.boolean_value
+          : option.string_value;
+    if (value === undefined) throw new Error("Unsupported variant value");
+    variants.push({
+      id: option.id,
+      key: option.key || String(option.id),
+      value,
+      weight: weights.get(option.id) ?? 0,
+    });
+  }
+  if (
+    new Set(variants.map((v) => v.key)).size !== variants.length ||
+    variants.some((v) => !Number.isFinite(v.weight) || v.weight < -0.0001)
+  )
+    throw new Error("Invalid variant allocations/keys");
+  const fingerprint = digest({ scope, feature, state, experimentContext });
   return {
     scope,
     feature,
@@ -198,5 +237,7 @@ export async function snapshot(admin: Admin, scope: Scope): Promise<Snapshot> {
     fingerprint,
     experiments,
     experimentsAvailable,
+    experimentContext,
+    controlEnabled,
   };
 }

@@ -5,8 +5,14 @@ import {
   thompsonWeights,
   overallScore,
 } from "../../guardrail/stats.ts";
-import { Admin, digest, type ApiError } from "../../guardrail/admin.ts";
+import {
+  Admin,
+  digest,
+  snapshot,
+  type ApiError,
+} from "../../guardrail/admin.ts";
 import { addMeasurement, ledger } from "../../guardrail/measurements.ts";
+import { expectedSegmentState } from "../../guardrail/recovery.ts";
 import { allocationVariants } from "../../guardrail/allocations.ts";
 import {
   approve,
@@ -769,6 +775,19 @@ describe("Native experiment allocation target", () => {
             audience: { match: "any", segments: [] },
           },
         };
+        s.experimentContext = {
+          id: target.id,
+          status: target.status,
+          rollout: target.rollout,
+        };
+        s.controlEnabled = target.rollout.enabled;
+        s.variants = allocationVariants(s, target);
+        s.fingerprint = digest({
+          scope: s.scope,
+          feature: s.feature,
+          state: s.state,
+          experimentContext: s.experimentContext,
+        });
         const f = structuredClone(s.feature),
           state = structuredClone(s.state),
           live = structuredClone(target);
@@ -929,4 +948,138 @@ describe("Deterministic route feasibility is one observation", () => {
       score("keyboard", { a: c, b: counts(0, 1) }, config()).decision.status,
     ).toBe("not_enough_data");
   });
+});
+
+describe("Nullable multivariate control", () => {
+  it("forces a null control through the evaluation response without inventing a string value", () => {
+    const s = fixture();
+    s.variants[0].value = null;
+    const flags = [
+      {
+        feature: { id: 3, name: s.feature.name },
+        enabled: true,
+        feature_state_value: "unexpected",
+      },
+    ];
+    expect(forcedFlags(flags, s, s.variants[0])[0].feature_state_value).toBe(
+      null,
+    );
+  });
+});
+
+describe("The native experiment control can differ from the environment default", () => {
+  it("measures and serves the actual experiment control value and enabled state", async () => {
+    const s = fixture(),
+      rollout = {
+        enabled: false,
+        rollout_percentage: 100,
+        feature_state_value: { type: "string", value: "native-control" },
+        multivariate_feature_state_values: [
+          { multivariate_feature_option: 4, percentage_allocation: 20 },
+        ],
+        audience: { match: "any", segments: [] },
+      };
+    const transport: typeof fetch = async (input) => {
+      const path = new URL(String(input)).pathname;
+      const data = path.endsWith("/features/")
+        ? [s.feature]
+        : path.includes("__future__")
+          ? s.state
+          : path.endsWith("/public-key/")
+            ? { id: 1, project: 1 }
+            : path.endsWith("/experiments/14/")
+              ? {
+                  id: 14,
+                  feature: { id: 3 },
+                  status: "created",
+                  experiment_rollout: rollout,
+                }
+              : path.endsWith("/experiments/")
+                ? [{ id: 14, feature: { id: 3 }, status: "created" }]
+                : [];
+      return new Response(JSON.stringify(data));
+    };
+    const actual = await snapshot(
+      new Admin(s.scope.baseUrl, "secret", transport),
+      s.scope,
+    );
+    expect(actual.variants[0]).toMatchObject({
+      value: "native-control",
+      weight: 80,
+    });
+    expect(actual.controlEnabled).toBe(false);
+    const flags = forcedFlags(
+      [
+        {
+          feature: { id: 3, name: s.feature.name },
+          enabled: true,
+          feature_state_value: "old-layout",
+        },
+      ],
+      actual,
+      actual.variants[0],
+    );
+    expect(flags[0]).toMatchObject({
+      enabled: false,
+      feature_state_value: "native-control",
+    });
+    const p = propose(
+      actual,
+      { kind: "segment", need: "keyboard", variant: "$control" },
+      "Measured fallback",
+    );
+    expect(
+      expectedSegmentState(p, 91).segment_overrides.find(
+        (o) => o.segment.id === 91,
+      ),
+    ).toMatchObject({
+      enabled: false,
+      value: { type: "string", value: "native-control" },
+    });
+  });
+});
+
+it("refuses an allocation write when experiment metadata is unavailable and overrides may supersede the default", async () => {
+  const s = fixture();
+  s.state.segment_overrides = [
+    {
+      segment: { id: 8 },
+      priority: 0,
+      enabled: true,
+      value: { type: "string", value: "old-layout" },
+      variants: [{ id: 4, weight: 50 }],
+    },
+  ];
+  s.experimentsAvailable = false;
+  s.fingerprint = digest({
+    scope: s.scope,
+    feature: s.feature,
+    state: s.state,
+  });
+  const methods: string[] = [];
+  const transport: typeof fetch = async (input, init) => {
+    methods.push(init?.method ?? "GET");
+    const path = new URL(String(input)).pathname;
+    if (path.endsWith("/experiments/"))
+      return new Response("{}", { status: 403 });
+    return new Response(
+      JSON.stringify(
+        path.endsWith("/features/")
+          ? [s.feature]
+          : path.includes("__future__")
+            ? s.state
+            : { id: 1, project: 1 },
+      ),
+    );
+  };
+  const p = propose(s, { kind: "hold", variant: "next" }, "Measured lockout");
+  await expect(
+    applyProposal(
+      new Admin(s.scope.baseUrl, "secret", transport),
+      p,
+      "/tmp/unused-s13",
+      io("APPROVE " + p.id),
+    ),
+  ).rejects.toThrow("explicit bound experiment");
+  expect(methods.every((m) => m === "GET")).toBe(true);
 });

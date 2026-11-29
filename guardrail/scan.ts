@@ -39,7 +39,15 @@ export function forcedFlags(
     throw new Error("Evaluation flag does not match Admin feature");
   return flags.map((f) =>
     f.feature.id === snapshot.feature.id
-      ? { ...f, enabled: true, feature_state_value: variant.value }
+      ? {
+          ...f,
+          enabled:
+            variant.id === null
+              ? (snapshot.controlEnabled ??
+                snapshot.state.environment_default.enabled)
+              : true,
+          feature_state_value: variant.value,
+        }
       : f,
   );
 }
@@ -230,7 +238,16 @@ export async function scan(input: {
           return page;
         },
       });
-      if (report.label !== "SIMULATED" || report.seed !== seed)
+      if (
+        report.schemaVersion !== 1 ||
+        report.label !== "SIMULATED" ||
+        report.seed !== seed ||
+        digest({
+          ...report.task,
+          allowMutations: !!report.task.allowMutations,
+        }) !==
+          digest({ ...input.task, allowMutations: !!input.task.allowMutations })
+      )
         throw new Error("Panel provenance mismatch");
       panels.push({ variant: variant.key, seed, report });
       for (const need of PERSONAS) {

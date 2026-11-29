@@ -1,6 +1,6 @@
 import type { PanelReport, PersonaId, RunPanelInput } from "../panel/types.ts";
 export type RunPanel = (input: RunPanelInput) => Promise<PanelReport>;
-export type Value = string | number | boolean;
+export type Value = string | number | boolean | null;
 export interface Variant {
   id: number | null;
   key: string;
@@ -47,8 +47,11 @@ export interface Scope {
   project: number;
   environmentKey: string;
   flag: string;
+  experiment?: number;
 }
 export interface Snapshot {
+  experimentContext?: Omit<ExperimentAllocation, "segmentId">;
+  controlEnabled?: boolean;
   scope: Scope;
   feature: Feature;
   state: FlagState;

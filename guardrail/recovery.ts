@@ -96,8 +96,23 @@ export function expectedSegmentState(p: Proposal, id: number): FlagState {
       {
         segment: { id },
         priority: 0,
-        enabled: true,
-        value: p.snapshot.state.environment_default.value,
+        enabled:
+          selected.id === null
+            ? (p.snapshot.controlEnabled ??
+              p.snapshot.state.environment_default.enabled)
+            : true,
+        value:
+          selected.value === null
+            ? null
+            : {
+                type:
+                  typeof selected.value === "number"
+                    ? "integer"
+                    : typeof selected.value === "boolean"
+                      ? "boolean"
+                      : "string",
+                value: String(selected.value),
+              },
         variants: p.snapshot.variants
           .filter((v) => v.id !== null)
           .map((v) => ({
@@ -294,6 +309,7 @@ export async function compensate(
             featureId: current.feature.id,
             description: current.feature.description,
             state: current.state,
+            experimentContext: current.experimentContext,
             createdSegment,
             segmentNow,
           }
@@ -406,7 +422,8 @@ export async function compensate(
     current = await snapshot(admin, before.scope);
     if (
       current.feature.description !== before.feature.description ||
-      stateHash(current.state) !== stateHash(before.state)
+      stateHash(current.state) !== stateHash(before.state) ||
+      digest(current.experimentContext) !== digest(before.experimentContext)
     )
       return summary(
         "manual_undo_required",

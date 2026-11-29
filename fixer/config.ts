@@ -15,6 +15,7 @@ export function loadConfig(path?: string): FixerConfig {
   const c = {
     ...defaults,
     ...custom,
+    fingerprints: {...defaults.fingerprints,...custom.fingerprints},
     rules: { ...defaults.rules, ...custom.rules },
     gemini: { ...defaults.gemini, ...custom.gemini },
     vision: {
@@ -32,6 +33,7 @@ export function loadConfig(path?: string): FixerConfig {
       ...custom.languageDetection,
     },
   } as FixerConfig;
+  if(typeof c.fingerprints.enabled!=="boolean"||typeof c.fingerprints.learn!=="boolean"||typeof c.fingerprints.path!=="string"||!c.fingerprints.path.trim())throw new Error("Invalid fingerprint config");
   const bounds: Record<string, [number, number]> = {
     keyboardRepairLimit: [0, 10],
     baselineSamples: [2, 4],

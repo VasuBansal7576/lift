@@ -8,7 +8,7 @@ import { loadConfig } from "../../fixer/config.ts";
 import { CrawlPolicy } from "../../fixer/policy.ts";
 import { installRuntime, applyRuntime } from "../../fixer/runtime.ts";
 import { fallbackOps, writeSpec } from "../../fixer/writer.ts";
-import { collect } from "../../fixer/scan.ts";
+import { collect,taskProbe } from "../../fixer/scan.ts";
 import { PATCH_OPS, parsePatchSpec, type PatchOp } from "../../shared/patch-spec.ts";
 import { PATCH_OPS as runtimeOps } from "../../runtime/patch-rules.js";
 import { controlledVisualDiff, pauseCarousels, installStableCapture, navigateHtml, stableAxe, nodeInventory, newFindingOnNewNode } from "../../fixer/stability.ts";
@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 let browser: Browser, server: Server, origin: string;
 let robotsStatus = 404, robotsBody = "", uaRetries = 0, rotatingLoads = 0;
-const c = { ...loadConfig(), allowLocal: true, settleMs: 10, stepMs: 0,
+const c = { ...loadConfig(), fingerprints:{...loadConfig().fingerprints,enabled:false,learn:false}, allowLocal: true, settleMs: 10, stepMs: 0,
   gemini: { ...loadConfig().gemini, enabled: false },
   vision: { ...loadConfig().vision, local: { ...loadConfig().vision.local, enabled: false } } };
 beforeAll(async () => {
@@ -49,6 +49,21 @@ async function withPage(html: string, run: (page: any) => Promise<void>) {
 }
 const spec = (ops: PatchOp[]) => ({ id: "s7", version: 0 as const, ops });
 describe("general repair safety", () => {
+  it("withholds a delayed focus jump even with zero presentation wait", async()=>{
+    await withPage(`<main><h1>Actions</h1><button id="trap" onfocus="if(!window.scheduled){window.scheduled=true;setTimeout(()=>document.getElementById('trap').focus(),110)}">First</button><button>Second</button><button>Third</button><button>Fourth</button><button>Fifth</button><button>Sixth</button></main>`,async page=>{
+      const probe=await taskProbe(page,{...c,keyboardSteps:6,stepMs:0});
+      expect(probe.findings.some(f=>f.rule==="probe-semantics-changing")).toBe(true);
+      expect(probe.tasks.keyboard.completed).toBe(false);
+    });
+  });
+  it("does not copy hidden or executable sibling text into a visible control's label context", async () => {
+    await withPage('<main><h1>Account</h1><p hidden>Delete account</p><input id="unknown"><script type="application/json">{"hint":"Private hint"}</script><input id="next"><p>Email address</p><input id="visible"></main>', async page=>{
+      const scan=await collect(page,c);
+      expect(scan.elements.find(e=>e.id==="unknown")?.context).toBe("");
+      expect(scan.elements.find(e=>e.id==="next")?.context).toBe("");
+      expect(scan.elements.find(e=>e.id==="visible")?.context).toBe("Email address");
+    });
+  });
   it("shares the writer/gate/runtime op vocabulary and rejects a non-op named contrast", () => {
     expect(PATCH_OPS).toBe(runtimeOps);
     const schema = JSON.parse(readFileSync(new URL("../../shared/patch-spec.schema.json", import.meta.url), "utf8"));

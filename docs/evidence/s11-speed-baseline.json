@@ -1,0 +1,222 @@
+[
+  {
+    "url": "https://example.com/",
+    "totalMs": 18139.984542,
+    "timing": {
+      "totalMs": 18139.109,
+      "stagesMs": {
+        "navigation": 3932.215583000001,
+        "axe": 1413.2275419999987,
+        "heuristics_dom": 29.66816900000049,
+        "heuristics_hover": 8.056708999998591,
+        "task_probes": 9171.307041000002,
+        "spec_building": 1.2810419999987062,
+        "gate_rescan": 837.5424579999999
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 8,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 0.5139170000002196,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 0,
+    "before": 10,
+    "after": 10,
+    "llmCalls": 0
+  },
+  {
+    "url": "https://info.cern.ch/",
+    "totalMs": 832.1625419999982,
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "url": "https://www.python.org/",
+    "totalMs": 23351.300499999998,
+    "timing": {
+      "totalMs": 23347.101541999997,
+      "stagesMs": {
+        "navigation": 4456.308582999991,
+        "axe": 4244.979999000003,
+        "heuristics_dom": 440.1099999999933,
+        "heuristics_hover": 1064.3929169999974,
+        "task_probes": 9459.355457999998,
+        "spec_building": 4.299582999999984,
+        "gate_rescan": 1676.0249160000021
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 8,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 0.7976250000065193,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 8,
+    "before": 152,
+    "after": 144,
+    "llmCalls": 0
+  },
+  {
+    "url": "https://www.rust-lang.org/",
+    "totalMs": 20682.157874999997,
+    "timing": {
+      "totalMs": 20680.994916999996,
+      "stagesMs": {
+        "navigation": 4725.1105830000015,
+        "axe": 2103.773874999999,
+        "heuristics_dom": 148.78491600001144,
+        "heuristics_hover": 172.8302079999994,
+        "task_probes": 9418.532542,
+        "spec_building": 3.107833000001847,
+        "gate_rescan": 1045.195667
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 8,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 0.46495900000445545,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 0,
+    "before": 22,
+    "after": 22,
+    "llmCalls": 0
+  },
+  {
+    "url": "https://www.djangoproject.com/",
+    "totalMs": 23603.775958000006,
+    "timing": {
+      "totalMs": 23602.08616700001,
+      "stagesMs": {
+        "navigation": 4704.850000000006,
+        "axe": 4281.518292999972,
+        "heuristics_dom": 223.92945899999177,
+        "heuristics_hover": 3.0572919999976875,
+        "task_probes": 9463.459124999994,
+        "spec_building": 4.498082999998587,
+        "gate_rescan": 1381.7392499999987
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 8,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 0.5218749999912689,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 49,
+    "before": 135,
+    "after": 86,
+    "llmCalls": 0
+  },
+  {
+    "url": "https://www.mozilla.org/en-US/",
+    "totalMs": 22249.61645799999,
+    "timing": {
+      "totalMs": 22247.238083000004,
+      "stagesMs": {
+        "navigation": 4831.027042999995,
+        "axe": 3096.1687489999895,
+        "heuristics_dom": 326.07929100000183,
+        "heuristics_hover": 868.0528330000088,
+        "task_probes": 9339.670832999996,
+        "spec_building": 0.8054160000028787,
+        "gate_rescan": 1325.3941659999982
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 8,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 0.5237909999996191,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 0,
+    "before": 90,
+    "after": 90,
+    "llmCalls": 0
+  },
+  {
+    "url": "https://www.gnu.org/",
+    "totalMs": 27236.949540999994,
+    "error": "TimeoutError: page.screenshot: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m    - disabled all CSS animations\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n"
+  },
+  {
+    "url": "https://www.kernel.org/",
+    "totalMs": 20126.039166000002,
+    "timing": {
+      "totalMs": 20124.461917000008,
+      "stagesMs": {
+        "navigation": 3878.1144170000334,
+        "axe": 2673.402001999959,
+        "heuristics_dom": 294.702042000019,
+        "heuristics_hover": 3.23541700001806,
+        "task_probes": 9442.169833000022,
+        "spec_building": 1.4617919999873266,
+        "gate_rescan": 1180.4590000000026
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 8,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 0.4609160000109114,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 7,
+    "before": 104,
+    "after": 97,
+    "llmCalls": 0
+  }
+]

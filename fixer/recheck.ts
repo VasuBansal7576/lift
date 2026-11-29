@@ -1,3 +1,4 @@
+import {sha256,specHash} from '../edge/lib/native.js';
 import { chromium } from "@playwright/test";
 import type { FixerConfig, SiteResult } from "./types.ts";
 import { CrawlPolicy } from "./policy.ts";
@@ -24,7 +25,9 @@ export async function recheck(
     await installStableCapture(context);
     const p = await context.newPage();
     const images: Buffer[] = [];
-    let control = await (async () => { await navigateHtml(p, result.finalUrl, c); return stableAxe(p, c); })();
+    const response=await navigateHtml(p,result.finalUrl,c);
+    if(result.native && (!result.native.gate.passed || result.native.specDigest!==await specHash(result.spec) || result.native.htmlDigest!==await sha256(await response!.body()) || result.native.csp!==(response!.headers()["content-security-policy"]||"")))return {passed:false,reason:"Native source/spec/policy changed; repeat native gate required"};
+    let control = await stableAxe(p,c);
     let stable = control.stable;
     images.push(await p.screenshot({ animations: "disabled" }));
     for (let i = 1; i < c.baselineSamples; i++) {
@@ -35,7 +38,8 @@ export async function recheck(
       images.push(await p.screenshot({ animations: "disabled" }));
     }
     const before = control.snapshot;
-    const beforeTasks = (await taskProbe(p, c)).tasks;
+    const beforeProbe = await taskProbe(p,c), beforeTasks=beforeProbe.tasks;
+    if(beforeProbe.findings.some(f=>f.rule==="probe-semantics-changing"))return {passed:false,reason:"Asynchronous control probe changes; repeat live gate required"};
     await p.evaluate(() => { (document.activeElement as HTMLElement)?.blur(); window.scrollTo(0, 0); });
     images.push(await p.screenshot({ animations: "disabled" }));
     await nodeInventory(p);
@@ -50,7 +54,8 @@ export async function recheck(
       window.scrollTo(0, 0);
     });
     const b = await p.screenshot({ animations: "disabled" });
-    const afterTasks = (await taskProbe(p, c)).tasks;
+    const afterProbe=await taskProbe(p,c),afterTasks=afterProbe.tasks;
+    if(afterProbe.findings.some(f=>f.rule==="probe-semantics-changing"))return {passed:false,reason:"Asynchronous repaired probe changes; repeat live gate required"};
     if (
       Object.entries(beforeTasks).some(
         ([key, t]) =>

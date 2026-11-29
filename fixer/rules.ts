@@ -16,17 +16,20 @@ export function improveContrast(
     b = cssColorToRgb(bg);
   if (!f || !b || contrastRatio(f, b) >= min) return null;
   const options: { color: number[]; distance: number }[] = [];
-  for (const end of [0, 255])
-    for (let step = 1; step <= 100; step++) {
-      const rgb = f.map((x) => Math.round(x + ((end - x) * step) / 100));
-      if (contrastRatio(rgb, b) >= min) {
-        options.push({
-          color: rgb,
-          distance: rgb.reduce((a, x, i) => a + (x - f[i]) ** 2, 0),
-        });
-        break;
-      }
+  for (const end of [0, 255]) {
+    const mixed = (step: number) => f.map(x => Math.round(x + ((end - x) * step) / 100));
+    if (contrastRatio(mixed(100), b) < min) continue;
+    // Starting contrast fails. Moving every channel toward one endpoint exits
+    // the failing luminance interval only once; find the same first integer step.
+    let low = 1, high = 100;
+    while (low < high) {
+      const middle = Math.floor((low + high) / 2);
+      if (contrastRatio(mixed(middle), b) >= min) high = middle;
+      else low = middle + 1;
     }
+    const rgb = mixed(low);
+    options.push({color: rgb, distance: rgb.reduce((a, x, i) => a + (x - f[i]) ** 2, 0)});
+  }
   const best = options.sort((a, b) => a.distance - b.distance)[0];
   return best
     ? "#" + best.color.map((x) => x.toString(16).padStart(2, "0")).join("")
@@ -173,6 +176,7 @@ export function detectedLanguage(text: string, c: FixerConfig): string | null {
 export function fallbackOps(
   scan: ScanSnapshot,
   c: FixerConfig,
+  satisfied: ReadonlySet<string> = new Set(),
 ): { ops: PatchOp[]; pending: string[]; evidence: PatchEvidence[] } {
   const ops: PatchOp[] = [],
     pending: string[] = [],
@@ -184,6 +188,7 @@ export function fallbackOps(
     source: string,
     review = false,
   ) => {
+    if(satisfied.has(selector+"|"+name))return;
     ops.push({ op: "setAttribute", selector, name, value });
     evidence.push({ selector, attribute: name, value, source, review });
   };
@@ -264,7 +269,7 @@ export function fallbackOps(
           `${e.selector}: needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence`,
         );
     }
-    if (e.css && e.background && e.text && c.rules.contrast &&
+    if (e.css && e.background && e.text && c.rules.contrast && !satisfied.has(e.selector+"|color") &&
       (!e.failedRules || e.failedRules.includes("color-contrast"))) {
       const color = improveContrast(e.color, e.background, c.contrastRatio);
       if (color)

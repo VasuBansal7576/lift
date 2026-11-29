@@ -1,0 +1,8 @@
+https://www.php.net/
+https://www.postgresql.org/
+https://www.sqlite.org/index.html
+https://www.perl.org/
+https://www.ruby-lang.org/en/
+https://nginx.org/en/
+https://news.ycombinator.com/
+https://www.gnu.org/software/bash/

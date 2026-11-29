@@ -1,11 +1,12 @@
 {
+  "fingerprints": {"enabled": true, "learn": true, "path": "artifacts/fingerprints/library.json"},
   "navigationTimeoutMs": 25000,
   "settleMs": 1200,
   "requestIntervalMs": 1500,
   "maxElements": 1500,
   "maxPatches": 50,
   "keyboardSteps": 24,
-  "stepMs": 160,
+  "stepMs": 32,
   "targetSize": 24,
   "contrastRatio": 4.6,
   "visualDiffThreshold": 0.2,

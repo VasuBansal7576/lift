@@ -19,7 +19,18 @@ const config: Partial<PanelConfig> =
     : process.argv.includes("--heuristic")
       ? { provider: "heuristic" }
       : {};
-const targetDir = resolve(out, which === "demo" ? "demo" : `public-${which}`);
+const personaAt = process.argv.indexOf("--personas");
+const personas =
+  personaAt >= 0
+    ? (process.argv[personaAt + 1].split(
+        ",",
+      ) as import("./types.ts").PersonaId[])
+    : undefined;
+const targetDir = resolve(
+  out,
+  (which === "demo" ? "demo" : `public-${which}`) +
+    (personas ? `-${personas.join("-")}` : ""),
+);
 const targets: Record<string, { url: string; task: PanelTask }> = {
   example: {
     url: "https://example.com/",
@@ -164,6 +175,7 @@ if (which === "demo") {
   if (!target) throw new Error("Unknown proof target");
   const report = await runPanel({
     ...target,
+    personas,
     seed: 12,
     config: {
       ...config,

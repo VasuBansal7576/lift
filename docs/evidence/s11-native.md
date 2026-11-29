@@ -12,14 +12,14 @@ Supported native attributes are nonempty `aria-label`, `lang` and image `alt`. G
 
 On 29 November 2026, an **owned local synthetic page** was repaired using **real self-hosted Flagsmith** and the actual Worker/HTMLRewriter. No judge's site or public deployment was changed. The page's native bundle had three operations and zero client operations. JavaScript-disabled capture changed `textbox` to `Email address, textbox`, and `button` to `Continue to details, button`. Undo to 0% was independently verified.
 
-| Scope | Measurement |
-|---|---:|
-| One-time cold URL-to-gated preview | 7,456.83 ms |
-| Additional native preparation/gate | 6,613.83 ms |
-| Warm native HTML response, 20 samples, median | 20.32 ms |
-| Warm native HTML response, nearest-rank p90 | 37.11 ms |
-| Cold authoring / warm delivery median | 367× |
-| JS-disabled browser navigation, one sample | 29.70 ms |
+| Scope                                         | Measurement |
+| --------------------------------------------- | ----------: |
+| One-time cold URL-to-gated preview            | 7,456.83 ms |
+| Additional native preparation/gate            | 6,613.83 ms |
+| Warm native HTML response, 20 samples, median |    20.32 ms |
+| Warm native HTML response, nearest-rank p90   |    37.11 ms |
+| Cold authoring / warm delivery median         |        367× |
+| JS-disabled browser navigation, one sample    |    29.70 ms |
 
 The 367× comparison is **author once, deliver many**. It is not a 100× improvement in a new site's safety gate, a cache hit-rate result, a network benchmark, or a production latency guarantee. One 287.77ms outlier remains in the sample. Initial source replay is controlled; Flagsmith evaluation is real. Twenty-four self-hosted evaluation requests were observed; no paid or cloud service was used.
 

@@ -1,7 +1,7 @@
 {
   "fingerprints": {
-    "enabled": true,
-    "learn": true,
+    "enabled": false,
+    "learn": false,
     "path": "artifacts/fingerprints/library.json"
   },
   "navigationTimeoutMs": 25000,

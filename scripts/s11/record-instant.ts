@@ -40,6 +40,19 @@ for (const sig of ["SIGTERM", "SIGINT"] as const)
       app.close(),
     ]).then(() => process.exit(143));
   });
+const serverProgress: unknown[] = [];
+page.on("response", (response) => {
+  if (response.url().endsWith("/api/scan"))
+    void response
+      .text()
+      .then((body) => {
+        for (const line of body.trim().split("\n")) {
+          const event = JSON.parse(line);
+          if (event.stage) serverProgress.push(event);
+        }
+      })
+      .catch(() => {});
+});
 const start = performance.now(),
   events: { atSeconds: number; event: string }[] = [];
 const mark = (event: string) =>
@@ -89,6 +102,13 @@ try {
     { timeout: 60000 },
   );
   mark("Before audio ended");
+  await page
+    .getByRole("heading", { name: "Watch the customer path" })
+    .scrollIntoViewIfNeeded();
+  mark("Original and candidate screenshots visible");
+  await page.waitForTimeout(2000);
+  await page.screenshot({ path: join(footage, slug + "-preview.png") });
+  await page.locator("#hear-title").scrollIntoViewIfNeeded();
   if (await page.locator("#listen-after").count()) {
     await page
       .locator("#listen-after")
@@ -101,12 +121,6 @@ try {
     );
     mark("After audio ended");
   }
-  await page
-    .getByRole("heading", { name: "Watch the customer path" })
-    .scrollIntoViewIfNeeded();
-  mark("Original and candidate screenshots visible");
-  await page.waitForTimeout(2000);
-  await page.screenshot({ path: join(footage, slug + "-preview.png") });
   const id = new URL(page.url()).pathname.split("/")[2],
     dir = join(base, "instant-runs", id),
     r = JSON.parse(readFileSync(join(dir, "result.json"), "utf8"));
@@ -115,7 +129,24 @@ try {
       copyFileSync(join(dir, name), join(footage, slug + "-" + name));
   writeFileSync(
     join(footage, slug + "-timeline.json"),
-    JSON.stringify({ target, gate: r.gate, timing: r.timing, events }, null, 2),
+    JSON.stringify(
+      {
+        target,
+        gate: r.gate,
+        timing: r.timing,
+        events,
+        serverProgress,
+        runDirectory: dir,
+        beforeFindings: r.before.findings.filter((f: any) => f.source === "axe")
+          .length,
+        afterFindings: r.after.findings.filter((f: any) => f.source === "axe")
+          .length,
+        patches: r.spec.ops.length,
+        scannedAt: r.scannedAt,
+      },
+      null,
+      2,
+    ),
   );
   await page.close();
   const video = await page.video()!.path();

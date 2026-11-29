@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "signature": "a0ee2a8b8c39c0360c3949c3ade8a450e76247bd8a717e8908fa72ac7db83bf0",
+      "rule": "color-contrast",
+      "recipe": {
+        "kind": "css",
+        "properties": [
+          "color"
+        ]
+      },
+      "gated": {
+        "sourceOrigin": "https://www.python.org",
+        "specDigest": "5268e6614e6a1d8ca82d2ec1937ee19545e2e701720d7186176f8fddf6bcb591",
+        "configDigest": "dc57674c13217d702fa7a6a003a0bd976ffe942a06ffd15e52a52723804bfd5f",
+        "at": "2026-11-29T10:37:04.500Z"
+      }
+    },
+    {
+      "signature": "ce36d8dee5f39c755cf6981bdee848ea1d743870b8f8720299ed77d9b43402e4",
+      "rule": "color-contrast",
+      "recipe": {
+        "kind": "css",
+        "properties": [
+          "color"
+        ]
+      },
+      "gated": {
+        "sourceOrigin": "https://www.python.org",
+        "specDigest": "5268e6614e6a1d8ca82d2ec1937ee19545e2e701720d7186176f8fddf6bcb591",
+        "configDigest": "dc57674c13217d702fa7a6a003a0bd976ffe942a06ffd15e52a52723804bfd5f",
+        "at": "2026-11-29T10:37:04.500Z"
+      }
+    },
+    {
+      "signature": "2186bfd6367445e8466efd0f3671a633c76485bd33eb9f7d4cc15600e5d95f03",
+      "rule": "color-contrast",
+      "recipe": {
+        "kind": "css",
+        "properties": [
+          "color"
+        ]
+      },
+      "gated": {
+        "sourceOrigin": "https://www.kernel.org",
+        "specDigest": "ffda4e8462145a07c8e68afb3a6e23c6b1fba18b4735d39b5dc3cad114c86de5",
+        "configDigest": "dc57674c13217d702fa7a6a003a0bd976ffe942a06ffd15e52a52723804bfd5f",
+        "at": "2026-11-29T10:37:59.187Z"
+      }
+    },
+    {
+      "signature": "8dd94f3a12dd45c17f9ba0411c30c6e2dcc2d3a0054f6ceee8a40a949bcffd4f",
+      "rule": "link-name",
+      "recipe": {
+        "kind": "attribute",
+        "name": "aria-label",
+        "source": "adjacent visible context"
+      },
+      "gated": {
+        "sourceOrigin": "https://www.sqlite.org",
+        "specDigest": "27cb4be7779d1461d5706ccfcbaed1ce783642ee898c361df34ff6b9f823175f",
+        "configDigest": "dc57674c13217d702fa7a6a003a0bd976ffe942a06ffd15e52a52723804bfd5f",
+        "at": "2026-11-29T10:38:15.124Z"
+      }
+    }
+  ]
+}

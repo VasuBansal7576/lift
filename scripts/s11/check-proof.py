@@ -3,7 +3,7 @@
 import json,os,pathlib,re,subprocess,sys
 def check(source_path):
     source=pathlib.Path(source_path);base=source.parent/(source.stem+'-secret-scan');base.mkdir(exist_ok=True)
-    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-threads','1','-i',str(source),'-vf',"select='isnan(prev_selected_t)+gte(t-prev_selected_t,0.5)+gt(scene,0.25)',scale=1280:-1",'-fps_mode','vfr','-threads','1',str(base/'frame-%05d.png')],check=True)
+    subprocess.run(['ffmpeg','-y','-hide_banner','-loglevel','error','-threads','1','-i',str(source),'-vf',"select='isnan(prev_selected_t)+gte(t-prev_selected_t,0.5)+gt(scene,0.25)',scale=1280:-1",'-fps_mode','vfr','-threads','1',str(base/'frame-%05d.png')],check=True)
     pattern=re.compile(r'\bser\.[A-Za-z0-9_.-]+|Api[- ]?Key|AIza[A-Za-z0-9_-]{20,}|\bsk-[A-Za-z0-9_-]{16,}|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}',re.I)
     hits=[];frames=sorted(base.glob('frame-*.png'))
     for f in frames:

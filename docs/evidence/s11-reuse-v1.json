@@ -1,0 +1,385 @@
+{
+  "score": -18.485973770500003,
+  "metrics": {
+    "requested": 4,
+    "completed": 4,
+    "failures": 0,
+    "eligible": 5,
+    "hits": 0,
+    "hitRate": 0,
+    "gatedHits": 0,
+    "crossOriginHits": 0,
+    "cacheOnMedianSeconds": 13.6606091245,
+    "cacheOffMedianSeconds": 14.297303333499999,
+    "medianPairedSpeedup": 1.0433246194529189,
+    "libraryUnchanged": true,
+    "libraryDigest": "6fa263127cdb2efe6c0ae8f1d4c716fb9c5cfcd7559d18440874dd77a57b2aca",
+    "order": "alternating cache-off/on and cache-on/off by declared target index"
+  },
+  "rows": [
+    {
+      "url": "https://flask.palletsprojects.com/en/stable/",
+      "arm": "cache-off",
+      "startLoad": 4.67041015625,
+      "endLoad": 4.52783203125,
+      "measurementContended": false,
+      "totalMs": 15935.675792,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 15899.962749999999,
+        "stagesMs": {
+          "navigation": 2451.9152080000003,
+          "axe": 7746.1705409999995,
+          "heuristics_dom": 618.4842909999988,
+          "heuristics_hover": 11.97516700000051,
+          "task_probes": 1892.5912499999959,
+          "spec_building": 4.401374999999462,
+          "gate_rescan": 2109.049459
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "patches": 1,
+      "before": 2,
+      "after": 1,
+      "qualityScore": 60,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://flask.palletsprojects.com/en/stable/",
+      "arm": "cache-on",
+      "startLoad": 4.52783203125,
+      "endLoad": 4.2265625,
+      "measurementContended": false,
+      "totalMs": 14616.681416,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 14584.335791999998,
+        "stagesMs": {
+          "navigation": 2114.276791999997,
+          "axe": 6614.716747999995,
+          "heuristics_dom": 714.5861240000013,
+          "heuristics_hover": 11.300041999998939,
+          "task_probes": 1938.781583,
+          "spec_building": 3.4421669999974256,
+          "gate_rescan": 2714.7584580000002
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "fingerprints": {
+        "eligible": 2,
+        "hits": 0,
+        "crossOriginHits": 0,
+        "signatures": [],
+        "lookupMs": 0.24754100000063772,
+        "libraryDigest": "d9b69513288d1261b53974f05497b98460dc7e48774188097c0141e24c58a247",
+        "gatedHits": 0,
+        "learnedEntries": 0
+      },
+      "patches": 1,
+      "before": 2,
+      "after": 1,
+      "qualityScore": 60,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.sphinx-doc.org/en/master/",
+      "arm": "cache-on",
+      "startLoad": 4.2265625,
+      "endLoad": 3.79736328125,
+      "measurementContended": false,
+      "totalMs": 12704.536833000002,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 12692.677875000001,
+        "stagesMs": {
+          "navigation": 2342.6255420000016,
+          "axe": 4114.185376000001,
+          "heuristics_dom": 359.56462399999145,
+          "heuristics_hover": 552.3659579999949,
+          "task_probes": 1864.4294169999994,
+          "spec_building": 2.4455420000012964,
+          "gate_rescan": 1616.6195829999997
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "fingerprints": {
+        "eligible": 0,
+        "hits": 0,
+        "crossOriginHits": 0,
+        "signatures": [],
+        "lookupMs": 0.04408300000068266,
+        "libraryDigest": "d9b69513288d1261b53974f05497b98460dc7e48774188097c0141e24c58a247",
+        "gatedHits": 0,
+        "learnedEntries": 0
+      },
+      "patches": 1,
+      "before": 10,
+      "after": 10,
+      "qualityScore": 10,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.sphinx-doc.org/en/master/",
+      "arm": "cache-off",
+      "startLoad": 3.79736328125,
+      "endLoad": 3.47265625,
+      "measurementContended": false,
+      "totalMs": 12658.930874999998,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 12645.545167000004,
+        "stagesMs": {
+          "navigation": 1884.6421669999982,
+          "axe": 4715.308292999987,
+          "heuristics_dom": 497.1381260000053,
+          "heuristics_hover": 591.0187920000026,
+          "task_probes": 1931.6829169999983,
+          "spec_building": 2.0703750000029686,
+          "gate_rescan": 1595.1326670000053
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "patches": 1,
+      "before": 10,
+      "after": 10,
+      "qualityScore": 10,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.debian.org/",
+      "arm": "cache-off",
+      "startLoad": 3.47265625,
+      "endLoad": 3.45361328125,
+      "measurementContended": false,
+      "totalMs": 17366.074875,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 17362.718208,
+        "stagesMs": {
+          "navigation": 3785.7433340000134,
+          "axe": 5620.577000999998,
+          "heuristics_dom": 146.91983400001482,
+          "heuristics_hover": 198.903707999998,
+          "task_probes": 1817.6502510000137,
+          "spec_building": 6.65808300000208,
+          "gate_rescan": 1569.8328330000077
+        },
+        "calls": {
+          "navigation": 4,
+          "axe": 13,
+          "heuristics_dom": 5,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "5 new axe node/rule violations"
+        ],
+        "status": "blocked"
+      },
+      "patches": 0,
+      "before": 32,
+      "after": 15,
+      "qualityScore": -6.87,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.debian.org/",
+      "arm": "cache-on",
+      "startLoad": 3.45361328125,
+      "endLoad": 3.4326171875,
+      "measurementContended": false,
+      "totalMs": 15447.898000000001,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 15444.105834000002,
+        "stagesMs": {
+          "navigation": 3051.518541000012,
+          "axe": 5103.281667000032,
+          "heuristics_dom": 113.87104300002102,
+          "heuristics_hover": 175.42354099999648,
+          "task_probes": 1780.9255409999896,
+          "spec_building": 2.8227499999920838,
+          "gate_rescan": 1613.2063340000022
+        },
+        "calls": {
+          "navigation": 4,
+          "axe": 11,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": false,
+        "reasons": [
+          "Page unstable, not judged: untreated variability or newly inserted live nodes; repeat scan required"
+        ],
+        "status": "unstable"
+      },
+      "fingerprints": {
+        "eligible": 3,
+        "hits": 0,
+        "crossOriginHits": 0,
+        "signatures": [],
+        "lookupMs": 0.12475000000267755,
+        "libraryDigest": "d9b69513288d1261b53974f05497b98460dc7e48774188097c0141e24c58a247",
+        "gatedHits": 0,
+        "learnedEntries": 0
+      },
+      "patches": 0,
+      "before": 29,
+      "after": 15,
+      "qualityScore": 0,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.freebsd.org/",
+      "arm": "cache-on",
+      "startLoad": 3.4326171875,
+      "endLoad": 3.84521484375,
+      "measurementContended": false,
+      "totalMs": 11174.778833000004,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 11169.289917000002,
+        "stagesMs": {
+          "navigation": 2970.219414999985,
+          "axe": 2500.7006240000046,
+          "heuristics_dom": 148.96987500000978,
+          "heuristics_hover": 195.06091700002435,
+          "task_probes": 1798.9756669999915,
+          "spec_building": 1.5470000000059372,
+          "gate_rescan": 1068.4643339999893
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "fingerprints": {
+        "eligible": 0,
+        "hits": 0,
+        "crossOriginHits": 0,
+        "signatures": [],
+        "lookupMs": 0.04179100001056213,
+        "libraryDigest": "d9b69513288d1261b53974f05497b98460dc7e48774188097c0141e24c58a247",
+        "gatedHits": 0,
+        "learnedEntries": 0
+      },
+      "patches": 0,
+      "before": 4,
+      "after": 4,
+      "qualityScore": 10,
+      "llmCalls": 0
+    },
+    {
+      "url": "https://www.freebsd.org/",
+      "arm": "cache-off",
+      "startLoad": 3.84521484375,
+      "endLoad": 3.64111328125,
+      "measurementContended": false,
+      "totalMs": 10159.637792000009,
+      "timing": {
+        "scope": "audit",
+        "totalMs": 10155.820875000005,
+        "stagesMs": {
+          "navigation": 2691.5842080000148,
+          "axe": 2262.8753340000403,
+          "heuristics_dom": 123.58791799999017,
+          "heuristics_hover": 169.6330009999947,
+          "task_probes": 1759.0207910000026,
+          "spec_building": 0.9136250000010477,
+          "gate_rescan": 1064.9874169999966
+        },
+        "calls": {
+          "navigation": 3,
+          "axe": 8,
+          "heuristics_dom": 4,
+          "heuristics_hover": 2,
+          "task_probes": 2,
+          "spec_building": 1,
+          "gate_rescan": 1
+        }
+      },
+      "gate": {
+        "passed": true,
+        "reasons": [],
+        "status": "passed"
+      },
+      "patches": 0,
+      "before": 4,
+      "after": 4,
+      "qualityScore": 10,
+      "llmCalls": 0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+WeMakeDevs Logo, link; HACKATHONS, link; MEETUPS, link; BLOG, link; Sign in, button; Partner with us, button; BUILD COOL STUFF. SHIP REAL PROJECTS. JOIN THE COMMUNITY., StaticText; World's Most Engaging GTM Events, heading; Events, button; For companies, button; 200K+, StaticText; MEMBERS, StaticText; StaticText

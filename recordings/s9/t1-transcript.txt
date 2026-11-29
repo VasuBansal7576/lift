@@ -1,0 +1,31 @@
+[00:00:00.000] Lift
+Lift.
+Visual disclosure:
+
+[00:00:03.000] Lift: repair barriers, test carefully, keep people in control
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
+Visual disclosure: Actual owner report · recorded task-evidence status
+
+[00:00:11.000] Layer 2 · A failed accessibility check gets no traffic
+Layer two creates candidate designs. This deliberately bad test variant fails the accessibility gate before any traffic. Automated checks cannot certify accessibility.
+Visual disclosure: Recorded gate self-test · deliberately bad canary · never an eligible experiment arm
+
+[00:00:21.767] Flagsmith runs the experiment and reports the evidence
+Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty. This completed experiment has a template-fallback winner. Every conversion here is simulated.
+Visual disclosure: SIMULATED conversions · experiment 1739 · template-fallback winner · real Cloud results
+
+[00:00:33.867] An agent proposes; a person must approve rollout
+The agent waits for exact terminal approval and checks fresh results before rollout. This recording uses a disclosed approval harness; it is not a human review.
+Visual disclosure: SIMULATED traffic · recorded approval uses an explicitly disclosed harness stand-in
+
+[00:00:43.867] Winner at 100%; control at 0%
+The actual Flagsmith allocation confirms the winning version is at one hundred percent.
+Visual disclosure: SIMULATED outcome · actual Flagsmith allocation read-back · not customer revenue evidence
+
+[00:00:49.333] Honest limits · SIMULATED traffic · Hindi off · human review needed
+Traffic is simulated. Hindi stays off. Site policies can block repairs. Real disabled-user testing is still needed.
+Visual disclosure: No compliance claim · site policies can block repairs · microphone unverified
+
+[00:00:57.567] Lift · remove a barrier, prove the path, keep an Undo
+Lift. Clearer paths. Reversible changes.
+Visual disclosure: github.com/VasuBansal7576/lift · MIT · all four Toggle Wars tracks

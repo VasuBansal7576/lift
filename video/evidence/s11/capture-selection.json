@@ -1,0 +1,9 @@
+{
+  "selection": "Original first-pass continuous UI capture, not the later final request-clock recording",
+  "selectedSource": "www.flagsmith.com-instant.webm in original footage directory",
+  "selectedSourceSha256": "2364fc0f1699d75e360ce264cee33a5118bb521c0353b56932bb7d54ace589ee",
+  "selectedUiSeconds": 22.204855166,
+  "laterSeparateUiSeconds": 25.436,
+  "laterSource": "lift-ops/proofs/s11/footage/final/README.md",
+  "scope": "Film cites one measured historical run, never a current median, p90 or comparative processing gain. First-pass audit clock excluded. New request-clock capture is a distinct run and must not be paired with the22.2s ticker."
+}

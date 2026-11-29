@@ -1,0 +1,76 @@
+{
+  "name": "t2",
+  "duration": 54,
+  "clips": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 5,
+      "description": "Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver.",
+      "simulated": false
+    },
+    {
+      "id": "t2-title",
+      "start": 5,
+      "duration": 5,
+      "description": "Let the agent do the legwork. T2 \u00b7 AI proposes. A human approves.",
+      "simulated": false
+    },
+    {
+      "id": "url",
+      "start": 10,
+      "duration": 10,
+      "description": "Continuous real Flagsmith URL submission to complete report:22.204855s, sped up into8.5s then held. Editorial clock maps recorder timestamps. One run, not a benchmark. Public target remains read-only.",
+      "simulated": false
+    },
+    {
+      "id": "live",
+      "start": 20,
+      "duration": 5,
+      "description": "Genuine public GitHub Pages demo captured1920x1080DPR2 in a fresh Playwright profile. Consent then real Flagsmith treatment and X-ray labels:Email,edit text(was:edit text). No form submitted.",
+      "simulated": true
+    },
+    {
+      "id": "vision",
+      "start": 25,
+      "duration": 4,
+      "description": "The real caption probe; not misrepresented as an applied alt repair.",
+      "simulated": false
+    },
+    {
+      "id": "drafts",
+      "start": 29,
+      "duration": 5,
+      "description": "Ten actual Gemini drafts, one passes, nine rejected. Diagram of saved data.",
+      "simulated": false
+    },
+    {
+      "id": "approve",
+      "start": 34,
+      "duration": 6,
+      "description": "Actual whole-line terminal excerpt: Type APPROVE1739, then APPROVE1739. Highlight follows the exact entered glyph bounds. A recording harness stands in for the human approver.",
+      "simulated": true
+    },
+    {
+      "id": "owner",
+      "start": 40,
+      "duration": 5,
+      "description": "Actual owner Approve and Undo controls. A reflowed actual export attribute, aria-label=Email address, fills the frame. This is an attribute excerpt, not an external source PR.",
+      "simulated": false
+    },
+    {
+      "id": "honest",
+      "start": 45,
+      "duration": 4,
+      "description": "Confident limitation card and next human validation step.",
+      "simulated": true
+    },
+    {
+      "id": "end",
+      "start": 49,
+      "duration": 5,
+      "description": "Lift, Built on Flagsmith, repo URL, CC BY music credit.",
+      "simulated": false
+    }
+  ]
+}

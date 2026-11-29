@@ -3,16 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lift — simulated conversion results</title>
+  <title>Lift — reversible accessibility repairs and SIMULATED experiments</title>
   <style>
     :root { font-family: "Iowan Old Style", Palatino, serif; background: #f4efe6; color: #16181d; }
-    body { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    body { max-width: 64rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; overflow-wrap: anywhere; }
     .banner { background: #111; color: #fff; padding: 0.6rem 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
     h1 { font-size: 2.4rem; margin-bottom: 0.2rem; }
     .headline { font-size: 1.6rem; }
     table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; background: #fff; }
     th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid #ddd; vertical-align: top; }
-    .note { color: #5c6370; }
+    .note { color: #4b5260; }
+    a { color: #174f3a; text-underline-offset: 0.15em; }
+    a:focus-visible { outline: 3px solid #174f3a; outline-offset: 3px; }
+    .project { border-bottom: 2px solid #174f3a; padding-bottom: 1rem; margin-bottom: 2rem; }
+    .scroll-table { overflow-x: auto; }
+    .scroll-table table { min-width: 52rem; }
+    #persona-table { min-width: 24rem; }
+    .scroll-table:focus-visible { outline: 3px solid #174f3a; }
     .pill { display: inline-block; background: #1f4d3a; color: #fff; padding: 0.15rem 0.5rem; font-size: 0.8rem; }
     .pill.pulled { background: #8a1f11; }
     .pill.running { background: #5c6370; }
@@ -25,9 +32,23 @@
   </style>
 </head>
 <body>
+  <header class="project">
+    <h1>Lift</h1>
+    <p class="headline">Repair a barrier. Test what helps. Keep an Undo.</p>
+    <p>Existing-site repairs for people using screen readers, keyboards, larger targets or calmer pages. Flagsmith controls delivery, experiments and reversible rollout.</p>
+    <p><a href="https://github.com/VasuBansal7576/lift/blob/main/recordings/launch/lift-launch-v2-review.mp4">Captioned project demo</a> · <a href="https://github.com/VasuBansal7576/lift/blob/main/recordings/launch/lift-launch-v2-transcript.txt">Text transcript</a> · <a href="https://github.com/VasuBansal7576/lift">Code and quickstarts</a> · <a href="https://github.com/VasuBansal7576/lift/blob/main/docs/submission/CHECKLIST.md">Four-track submission package</a></p>
+    <ul>
+      <li><strong>Layer 1:</strong> scan a live URL, gate guarded repairs, then owner Approve/Undo and source export.</li>
+      <li><strong>Layer 2:</strong> gate candidate designs before native Flagsmith Experiments; require approval for rollout.</li>
+      <li><strong>Layer 3:</strong> browser-local signals and transient need states offer reversible reading, motor and calm support.</li>
+    </ul>
+    <p class="note">Safe by default on unfamiliar sites; largest gains on pages full of basic errors. Ordinary-site gains are modest, and unjudgeable pages receive no fixes. Automated checks do not certify compliance. Hindi is off. Real disabled-user testing is still needed.</p>
+    <p><a href="https://github.com/VasuBansal7576/lift/blob/main/recordings/s2/README.md">Owner/Worker proof</a> · <a href="https://github.com/VasuBansal7576/lift/blob/main/recordings/s3/README.md">Evolution proof</a> · <a href="https://github.com/VasuBansal7576/lift/blob/main/recordings/s4/PROOF.md">L3 proof</a> · <a href="https://github.com/VasuBansal7576/lift/blob/main/selfhost/README.md">Self-host and Agent Skill</a></p>
+  </header>
+  <h2>Historical fixture experiments · SIMULATED traffic</h2>
+  <p class="note">The table below is the retained eight-site fixture fleet, not the current L1/L2/L3 benchmark. Its gains depend on assumed persona mixes and constructed barriers. The later evolution run used a labelled template-fallback champion; no real-customer gain is claimed.</p>
   <p class="banner">Simulated traffic — Playwright persona bots, not humans</p>
   <p class="note" id="intro">Hypothesis: fixing accessibility barriers raises conversions. Flagsmith assigns arms, records exposures/conversions, and reports whether treatment rolled out, was pulled, or is still running.</p>
-  <h1>Lift</h1>
   <p id="headline" class="headline">Loading results…</p>
   <p id="construction" class="note"></p>
   <p id="pooled" class="note"></p>
@@ -36,11 +57,11 @@
   <p id="meta" class="note"></p>
   <p id="dashboard-link" class="note"></p>
   <h2 id="table-title">Experiment flag</h2>
-  <table id="flag-table"><thead><tr id="flag-head"></tr></thead><tbody></tbody></table>
+  <div class="scroll-table" role="region" aria-label="Historical experiment results" tabindex="0"><table id="flag-table"><thead><tr id="flag-head"></tr></thead><tbody></tbody></table></div>
   <p class="note" id="pricing-footnote"></p>
   <h2>Personas</h2>
   <p id="personas-note" class="note"></p>
-  <table id="persona-table"><thead><tr><th>Persona</th><th>Control</th><th>Treatment</th></tr></thead><tbody></tbody></table>
+<div class="scroll-table" role="region" aria-label="Simulated persona results" tabindex="0"><table id="persona-table"><thead><tr><th>Persona</th><th>Control</th><th>Treatment</th></tr></thead><tbody></tbody></table></div>
   <section aria-labelledby="guardrail-title">
     <h2 id="guardrail-title">Lift Guardrail · SIMULATED Panel</h2>
     <p><a href="guardrail.html">Open the per-need scorecard and safety proposals</a></p>

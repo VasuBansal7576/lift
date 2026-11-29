@@ -1,0 +1,24 @@
+{
+  "timer": {
+    "asset": "assets/footage/timer-tight.mp4",
+    "source": "assets/footage/timer-real.mp4",
+    "start": 3.0,
+    "duration": 3.5,
+    "proof": "evidence/timer-real.json"
+  },
+  "motor": {
+    "asset": "assets/footage/motor-tight.mp4",
+    "source": "recordings/s4/targets.mp4",
+    "start": 4,
+    "sourceDuration": 7,
+    "crop": [
+      450,
+      310,
+      400,
+      180
+    ],
+    "playbackRate": 2,
+    "outputDuration": 3.5,
+    "scope": "Waiting sped up. Actual size change and original UI retained."
+  }
+}

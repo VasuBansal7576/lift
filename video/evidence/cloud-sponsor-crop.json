@@ -1,0 +1,11 @@
+{
+  "source": "recordings/s3/cloud-completed.png",
+  "crop": [
+    600,
+    710,
+    1270,
+    480
+  ],
+  "purpose": "Native completed experiment banner and flag/metric detail. Right edge fades during the editorial push; no product pixels or values replaced.",
+  "traffic": "SIMULATED"
+}

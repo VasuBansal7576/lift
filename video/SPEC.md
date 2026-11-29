@@ -1,0 +1,7 @@
+GOAL: A site owner hears the barrier, sees a reversible repair, and understands Flagsmith as the experiment engine.
+OUTPUT: HyperFrames, 1920×1080, 30fps, 179s / 5370 frames, H264/AAC.
+LOOK: Ground #0A0A0F, ink #F4F4F0, lime #C8FF3D. Space Grotesk 112–160px headers, 40–54px copy, 50px sources. 96px safe margins. Frame shadow 0 32px 80px rgba(0,0,0,.28). No grain over UI text.
+MOTION: expo.out entry .65s; expo.in exit .25s; stroke .7s; comparison wipe 1.05s. Beat spacing .5s, bar 2s. Typography lands and holds. Product footage plays in level frames.
+SHOTS: Timeline.json is the exact manifest. Problem0–30; Lift30–35; S11 continuous measured run35–45; live X-ray45–50; caption probe50–54; gate54–57; SQLite speech57–63; owner63–68; evolution68–79; approval79–85; need states85–91; actual responses91–97.5; consent97.5–102.5; engine102.5–107.5; removal107.5–111.5; Cloud111.5–123; allocation123–127; CLI127–133; judges-site133–139; tracks139–142; unseen142–148; L3score148–153; time153–158; honesty158–162; next162–174; end174–179.
+BANNED: Samantha narration; fake UI; unsourced values; tiny whole-page screens; raw slideshow; drifting text; particles; decorative glow; spring opacity; anonymous claims of better generations; unlabelled simulated outcomes; compliance promises.
+QA: Every shot start+.3 and midpoint; contact sheets each second + scene cuts; encoded OCR 2fps + cuts; source ledger; two full scored passes; loudness and peak; exact sidecars; captions ASR cross-check; no flash >3Hz.

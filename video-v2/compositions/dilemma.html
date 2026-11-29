@@ -1,0 +1,4 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:var(--ground);color:var(--ink)}.dilemma{position:absolute;left:192px;top:280px;font-size:146px}.dilemma-small{position:absolute;left:192px;top:720px;font-size:48px}</style>
+<div id="root" data-composition-id="dilemma" data-width="1920" data-height="1080"><div id="dilemma-clip" class="scene-content"><div id="dilemma-stage" class="stage"><h1 class="dilemma hero">Fixing it needs<br><span class="accent">a developer.</span></h1><p class="dilemma-small">And who proves it helped?</p></div></div></div>
+<script>const tl=gsap.timeline({paused:true});tl.fromTo("#dilemma-stage .hero",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)",duration:.65,ease:"expo.out"},0);tl.fromTo("#dilemma-stage .dilemma-small",{y:70,opacity:0},{y:0,opacity:1,duration:.6,ease:"expo.out"},1);
+window.__timelines["dilemma"]=tl;</script></template>

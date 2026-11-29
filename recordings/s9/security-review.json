@@ -1,0 +1,117 @@
+{
+  "files": [
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/final/revision-2/lift-explainer.mp4",
+      "sha256": "0a660b83a148bdcead4d586eb503f494d95b0653bdab056e1a685b034cf787dd",
+      "sampledFrames": 490,
+      "coverage": "2fps-plus-scene-changes",
+      "ocrHits": 0,
+      "reviewedSyntheticOcrHits": [],
+      "unresolvedOcrHits": 0,
+      "rawStringsFlag": false,
+      "compressedPatternReview": [],
+      "metadataPatternHits": false,
+      "knownPrivateValueHits": 0,
+      "intentionalStaticHoldLog": [
+        "[Parsed_freezedetect_0 @ 0x979028e40] lavfi.freezedetect.freeze_start: 213.421354",
+        "[Parsed_freezedetect_0 @ 0x979028e40] lavfi.freezedetect.freeze_duration: 6.6",
+        "[Parsed_freezedetect_0 @ 0x979028e40] lavfi.freezedetect.freeze_end: 220.021354"
+      ],
+      "securityPassed": true,
+      "note": "Raw proof-scan ok may be false because static screenshot/end holds are intentional and its strings regex sees compressed bytes. Raw results are retained."
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/final/revision-2/t1.mp4",
+      "sha256": "61344d75027046b444774f339f28699b7b6f055bd395ac2fdc92df2f54f090d8",
+      "sampledFrames": 125,
+      "coverage": "2fps-plus-scene-changes",
+      "ocrHits": 0,
+      "reviewedSyntheticOcrHits": [],
+      "unresolvedOcrHits": 0,
+      "rawStringsFlag": false,
+      "compressedPatternReview": [],
+      "metadataPatternHits": false,
+      "knownPrivateValueHits": 0,
+      "intentionalStaticHoldLog": [],
+      "securityPassed": true,
+      "note": "Raw proof-scan ok may be false because static screenshot/end holds are intentional and its strings regex sees compressed bytes. Raw results are retained."
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/final/revision-2/t2.mp4",
+      "sha256": "4a8dea5b0a04e7b3e7baf4ddb14b884c7563e9982475093c6bed8ebb29458672",
+      "sampledFrames": 162,
+      "coverage": "2fps-plus-scene-changes",
+      "ocrHits": 0,
+      "reviewedSyntheticOcrHits": [],
+      "unresolvedOcrHits": 0,
+      "rawStringsFlag": false,
+      "compressedPatternReview": [],
+      "metadataPatternHits": false,
+      "knownPrivateValueHits": 0,
+      "intentionalStaticHoldLog": [],
+      "securityPassed": true,
+      "note": "Raw proof-scan ok may be false because static screenshot/end holds are intentional and its strings regex sees compressed bytes. Raw results are retained."
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/final/revision-2/t3.mp4",
+      "sha256": "57ef757d17b398bb3acaf2df5083002f4681efc822543c0aedd800ab227bf328",
+      "sampledFrames": 133,
+      "coverage": "2fps-plus-scene-changes",
+      "ocrHits": 0,
+      "reviewedSyntheticOcrHits": [],
+      "unresolvedOcrHits": 0,
+      "rawStringsFlag": false,
+      "compressedPatternReview": [],
+      "metadataPatternHits": false,
+      "knownPrivateValueHits": 0,
+      "intentionalStaticHoldLog": [],
+      "securityPassed": true,
+      "note": "Raw proof-scan ok may be false because static screenshot/end holds are intentional and its strings regex sees compressed bytes. Raw results are retained."
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4.mp4",
+      "sha256": "4cf4689d09ddb27a44f3c8f7bba0ba0262543b858067eeb07d0a5f9385c60d0a",
+      "sampledFrames": 182,
+      "coverage": "2fps-plus-scene-changes",
+      "ocrHits": 0,
+      "reviewedSyntheticOcrHits": [],
+      "unresolvedOcrHits": 0,
+      "rawStringsFlag": false,
+      "compressedPatternReview": [],
+      "metadataPatternHits": false,
+      "knownPrivateValueHits": 0,
+      "intentionalStaticHoldLog": [
+        "[Parsed_freezedetect_0 @ 0x94700d2c0] lavfi.freezedetect.freeze_start: 68.021354",
+        "[Parsed_freezedetect_0 @ 0x94700d2c0] lavfi.freezedetect.freeze_duration: 6.933333",
+        "[Parsed_freezedetect_0 @ 0x94700d2c0] lavfi.freezedetect.freeze_end: 74.954688",
+        "[Parsed_freezedetect_0 @ 0x94700d2c0] lavfi.freezedetect.freeze_start: 76.888021",
+        "[Parsed_freezedetect_0 @ 0x94700d2c0] lavfi.freezedetect.freeze_duration: 8.233333",
+        "[Parsed_freezedetect_0 @ 0x94700d2c0] lavfi.freezedetect.freeze_end: 85.121354"
+      ],
+      "securityPassed": true,
+      "note": "Raw proof-scan ok may be false because static screenshot/end holds are intentional and its strings regex sees compressed bytes. Raw results are retained."
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/final/revision-2/lift-explainer-review.mp4",
+      "sha256": "1da5aa9eb75b54a0d9113069a521eee5550b65102cd5b19b4866d3c7e6388bec",
+      "sampledFrames": 490,
+      "coverage": "2fps-plus-scene-changes",
+      "ocrHits": 0,
+      "reviewedSyntheticOcrHits": [],
+      "unresolvedOcrHits": 0,
+      "rawStringsFlag": false,
+      "compressedPatternReview": [],
+      "metadataPatternHits": false,
+      "knownPrivateValueHits": 0,
+      "intentionalStaticHoldLog": [
+        "[Parsed_freezedetect_0 @ 0xbdd028e40] lavfi.freezedetect.freeze_start: 213.433333",
+        "[Parsed_freezedetect_0 @ 0xbdd028e40] lavfi.freezedetect.freeze_duration: 6.6",
+        "[Parsed_freezedetect_0 @ 0xbdd028e40] lavfi.freezedetect.freeze_end: 220.033333"
+      ],
+      "securityPassed": true,
+      "note": "Raw proof-scan ok may be false because static screenshot/end holds are intentional and its strings regex sees compressed bytes. Raw results are retained."
+    }
+  ],
+  "allReviewedPassed": true,
+  "reviewedCount": 6
+}

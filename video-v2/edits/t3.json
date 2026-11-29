@@ -1,0 +1,76 @@
+{
+  "name": "t3",
+  "duration": 53.5,
+  "clips": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 5,
+      "description": "Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver.",
+      "simulated": false
+    },
+    {
+      "id": "t3-title",
+      "start": 5,
+      "duration": 5,
+      "description": "Run the engine yourself. T3 \u00b7 Open-source Flagsmith, reusable integration.",
+      "simulated": false
+    },
+    {
+      "id": "engine",
+      "start": 10,
+      "duration": 5,
+      "description": "Visitor \u2192 Edge \u2192 Flagsmith \u2192 runtime \u2192 visitor, reversible.",
+      "simulated": false
+    },
+    {
+      "id": "delete",
+      "start": 15,
+      "duration": 4,
+      "description": "Flagsmith provides assignment, event measurement, rollout allocation and remote control; local visitor Undo is independent.",
+      "simulated": false
+    },
+    {
+      "id": "selfhost-cut",
+      "start": 19,
+      "duration": 6,
+      "description": "Self-hosted Flagsmith. One local stack.; Recorded local bootstrap \u00b7 own scratch stack at capture time.",
+      "simulated": false
+    },
+    {
+      "id": "flag-cut",
+      "start": 25,
+      "duration": 8,
+      "description": "Change the flag. Change the page.; Recorded self-hosted flag read \u00b7 no synthetic UI.",
+      "simulated": false
+    },
+    {
+      "id": "calm",
+      "start": 33,
+      "duration": 6.5,
+      "description": "SIMULATED inputs, two genuine page responses: one-step form, then the real Flagsmith-evaluated countdown pause. The carousel motor beat is omitted.",
+      "simulated": true
+    },
+    {
+      "id": "privacy",
+      "start": 39.5,
+      "duration": 5,
+      "description": "Only session state shared; real consent banner.",
+      "simulated": false
+    },
+    {
+      "id": "honest",
+      "start": 44.5,
+      "duration": 4,
+      "description": "Confident limitation card and next human validation step.",
+      "simulated": true
+    },
+    {
+      "id": "end",
+      "start": 48.5,
+      "duration": 5,
+      "description": "Lift. Built on Flagsmith. Try it live at vasubansal7576.github.io/lift/demo. Five-second end card with CC BY music credit.",
+      "simulated": false
+    }
+  ]
+}

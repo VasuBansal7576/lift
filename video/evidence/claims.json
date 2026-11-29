@@ -1,0 +1,90 @@
+{
+  "verifiedAt": "2026-11-29",
+  "primarySources": [
+    {
+      "claim": "Estimated 1.3 billion people; 1 in 6 with significant disability",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/disability-and-health",
+      "date": "7 March 2023"
+    },
+    {
+      "claim": "95.9% of million homepages with detectable WCAG failures; 56.1 average errors; six types account for96%",
+      "url": "https://webaim.org/projects/million/",
+      "edition": "2026",
+      "credit": "\u00a9 WebAIM"
+    },
+    {
+      "claim": "FTC approved final order against accessiBe April2025 concerning misrepresented accessibility claims",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million"
+    },
+    {
+      "claim": "EAA came into effect June2025",
+      "url": "https://commission.europa.eu/news-and-media/news/eu-becomes-more-accessible-all-2025-07-31_en"
+    },
+    {
+      "claim": "ADA web accessibility obligations; no universal conformity claim",
+      "url": "https://www.ada.gov/resources/web-guidance/"
+    },
+    {
+      "claim": "RPwD Act2016 covers ICT accessibility; named, not interpreted for a particular business",
+      "url": "https://depwd.gov.in/en/faqs-4/"
+    }
+  ],
+  "projectNumbers": [
+    {
+      "claim": "16 private unseen sites; newly introduced violations24\u21920",
+      "source": "README.md",
+      "scope": "Orchestrator private evaluation, aggregate only; targets remain private"
+    },
+    {
+      "claim": "L3 score89.96\u219293.59",
+      "source": "docs/evidence/hillclimb-l3.md",
+      "scope": "Held-out SIMULATED traces from same generator"
+    },
+    {
+      "claim": "40.5 min wall,425min manual estimate,384.5min estimated saving",
+      "source": "recordings/s8/timeline-source.json",
+      "calculation": "wallClockMs/60000 and savedMs/60000, rounded1decimal"
+    },
+    {
+      "claim": "10 Gemini drafts,1passes9rejected",
+      "source": "recordings/s3/gemini-gate.png",
+      "scope": "Saved-state LLM proof; main evolution template fallback"
+    },
+    {
+      "claim": "Three generations; later inconclusive",
+      "source": "recordings/s3/inference-audit.json; recordings/s3/score.json"
+    },
+    {
+      "claim": "800 simulated unique identities, >99% current model belief, +42.4% to+102.2% relative-lift interval for g1-v7",
+      "source": "recordings/s3/inference-audit.json",
+      "jsonPath": "audit[0].uniqueIdentities and audit[0].inference.g1-v7",
+      "rounding": "CI endpoints*100 rounded1decimal; chance_to_win lower-bound display>99%"
+    },
+    {
+      "claim": "22.204855166s submission\u2192report-ready; rounded22.2s",
+      "source": "video/evidence/s11/README.md line44; video/evidence/s11/www.flagsmith.com-timeline.json",
+      "calculation": "23.270167958-1.065312792",
+      "scope": "One real public-page run; continuous UI clock; movie sped up; no median or p90"
+    },
+    {
+      "claim": "32\u21926 axe node/rule findings on flagsmith.com",
+      "source": "video/evidence/s11/README.md",
+      "scope": "Read-only prepared preview; not all barriers. Name URL-inferred and owner review required."
+    },
+    {
+      "claim": "10 repairs live",
+      "source": "video/evidence/live-demo.json",
+      "scope": "Actual consented public demo state; all shop traffic SIMULATED; no form submitted"
+    },
+    {
+      "claim": "T4 experiment5:200 simulated identities; model belief>99%; relative-lift interval121.1%\u2192432.8% (95%)",
+      "source": "video/assets/stills/skill-uncertainty.png; video/evidence/track-detail-crops.json; recordings/t3-t4/t4-skill-run.mp4",
+      "scope": "Same completed CLI run; native self-hosted Results. Wide interval, simulated outcomes. Review returns to its recorded approval afterwards."
+    },
+    {
+      "claim": "Training timing19.00s median /26.06s p90, rounded19\u201326s",
+      "source": "video/evidence/s11/training-timing.json; training-timing-raw.json",
+      "scope": "8public training URLs attempted,6successful previews and2failures; percentiles ofsuccessful previews only. Batch excludes audio export."
+    }
+  ]
+}

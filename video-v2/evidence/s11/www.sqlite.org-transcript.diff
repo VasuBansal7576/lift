@@ -1,0 +1,16 @@
+--- actual-before-tree-excerpt
++++ actual-after-tree-excerpt
+@@ -1,5 +1,5 @@
+-link;
+-link;
++Try it live!, link;
++fiddle, link;
+ SQL Syntax, link;
+ Pragmas, link;
+ SQL functions, link;
+@@ -12,4 +12,4 @@
+ Introduction, link;
+ List of C-language APIs, link;
+ The CLI (Command-Line Interface), link;
+-The TCL Interface Spec, link
++Commit History, link

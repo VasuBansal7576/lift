@@ -1,0 +1,30 @@
+Lift — t2
+Audio-described transcript
+
+No narrator. Music, original synthesized SFX and exact accessibility-tree excerpts. The robotic excerpts are synthesized from a real local demo and the real SQLite tree; they are not recordings of a disabled user or VoiceOver. All shown experiment traffic and replayed need signals are SIMULATED.
+
+DIEGETIC SPEECH
+00:00:00.200–00:00:02.244 textbox. textbox. textbox. textbox. checkbox.
+
+VISUAL DESCRIPTION
+00:00:00.000–00:00:05.000  Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver. On screen: textbox. / textbox. / textbox. / textbox. / checkbox. / Accessible name: / [empty] / Screen-reader voice reading this page’s real accessibility tree. / Local demo · URL override
+
+00:00:05.000–00:00:10.000  Let the agent do the legwork. T2 · AI proposes. A human approves. On screen: Let the agent do the legwork. / T2 · AI proposes. A human approves.
+
+00:00:10.000–00:00:20.000  Continuous real Flagsmith URL submission to complete report:22.204855s, sped up into8.5s then held. Editorial clock maps recorder timestamps. One run, not a benchmark. Public target remains read-only. On screen: URL to preview: 22.2s. / 22.2s · this run · 19–26s typical across 8 sites (median–p90) / elapsed seconds / recording sped up / Training set · 6/8 passed · successful-preview percentiles
+
+00:00:20.000–00:00:25.000  Genuine public GitHub Pages demo captured1920x1080DPR2 in a fresh Playwright profile. Consent then real Flagsmith treatment and X-ray labels:Email,edit text(was:edit text). No form submitted. On screen: See every repair. / Public live demo · served by Flagsmith. / X-ray: actual accessible names · SIMULATED demo / SIMULATED
+
+00:00:25.000–00:00:29.000  The real caption probe; not misrepresented as an applied alt repair. On screen: Give the image a name. / Actual local-model caption probe. Not applied here. / “A single white flower / with a yellow center” / Moondream · actual caption probe
+
+00:00:29.000–00:00:34.000  Ten actual Gemini drafts, one passes, nine rejected. Diagram of saved data. On screen: Ten drafts. One passes. / Real Gemini outputs · gate before traffic. / ✓ / PASS / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / Gemini: 1 pass, 9 rejected · saved state
+
+00:00:34.000–00:00:40.000  Actual whole-line terminal excerpt: Type APPROVE1739, then APPROVE1739. Highlight follows the exact entered glyph bounds. A recording harness stands in for the human approver. On screen: Only after APPROVE. / Typed approval guards the rollout. / SIMULATED / Actual command recording / APPROVE typed by a recording harness
+
+00:00:40.000–00:00:45.000  Actual owner Approve and Undo controls. A reflowed actual export attribute, aria-label=Email address, fills the frame. This is an attribute excerpt, not an external source PR. On screen: You decide. Keep Undo. / Export to your own code. / Actual recording / Actual owner controls + exported source diff / Actual export · changed attribute / aria-label="Email address" / Your repair. Your source.
+
+00:00:45.000–00:00:49.000  Confident limitation card and next human validation step. On screen: Traffic here is simulated. / The next test matters most. / Real users. Paid disabled testers. / SIMULATED
+
+00:00:49.000–00:00:54.000  Lift, Built on Flagsmith, repo URL, CC BY music credit. On screen: Lift / . / Built on Flagsmith. / Try it live → / vasubansal7576.github.io/lift/demo / Music: “Digital Lemonade” — Kevin MacLeod / incompetech.com · CC BY 4.0 · edited
+
+Music: “Digital Lemonade” — Kevin MacLeod (incompetech.com), CC BY4.0, edited.

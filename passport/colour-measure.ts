@@ -310,8 +310,31 @@ export function isObjectColourQuestion(question: string): boolean {
   return !/^(image|picture|photo|photograph|colou?r|colou?rs|colou?red|one|same)$/i.test(m[1]);
 }
 
-/** Full answer text (without the prefix), including the object note when needed. */
-export function colourAnswer(report: ColourReport, objectQuestion: boolean): string {
-  const sentence = colourSentence(report);
-  return objectQuestion ? `${sentence} ${WHOLE_IMAGE_NOTE}` : sentence;
+/** The always-shown cross-check line: top two colours of the whole image, measured from pixels. */
+export function pixelCheckText(report: ColourReport, objectQuestion: boolean): string {
+  const note = objectQuestion ? ` ${WHOLE_IMAGE_NOTE}` : "";
+  if (report.groups.length === 0) return `Pixel check: no visible pixels (whole image).${note}`;
+  const names = report.groups.slice(0, 2).map((g) => g.name).join(", ");
+  return `Pixel check: mostly ${names} (whole image).${note}`;
 }
+
+/** Colour words a model answer can use. Neutral words are split out for the greyscale test. */
+const CHROMATIC_WORD =
+  /\b(red|orange|yellow|gold|green|lime|olive|teal|turquoise|cyan|blue|navy|indigo|purple|violet|magenta|pink|lavender|coral|salmon|peach|brown|tan|beige|khaki|maroon)\b/i;
+const GREYSCALE_CLAIM = /\b(black and white|black-and-white|grayscale|greyscale|monochrome)\b/i;
+
+/**
+ * True when the model's colour answer and the pixels clearly disagree:
+ * - the model says black and white (or greyscale) but the pixels carry real colour, or
+ * - the model names a chromatic colour but the pixels are almost entirely neutral.
+ */
+export function disagreesWithPixels(answer: string, report: ColourReport): boolean {
+  if (report.groups.length === 0) return false;
+  const chromaticShare = report.groups
+    .filter((g) => CHROMATIC_NAME_TEST.test(g.name))
+    .reduce((sum, g) => sum + g.share, 0);
+  if (GREYSCALE_CLAIM.test(answer) && chromaticShare >= 0.1) return true;
+  if (CHROMATIC_WORD.test(answer) && report.greyscale) return true;
+  return false;
+}
+const CHROMATIC_NAME_TEST = /^(light |dark )?(red|orange|yellow|gold|green|lime|olive|teal|turquoise|cyan|blue|navy|indigo|purple|violet|magenta|pink|lavender|coral|salmon|peach|brown|tan|beige|khaki|maroon)$/;

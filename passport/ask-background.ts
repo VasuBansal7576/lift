@@ -2,6 +2,7 @@ import {
   AskError,
   ERROR_TEXT,
   LIMITS,
+  CAUTION_TEXT,
   VISION_MODEL,
   buildPrompt,
   parseAskRequest,
@@ -10,10 +11,11 @@ import {
   type AskResult,
 } from "./ask-core.ts";
 import {
-  colourAnswer,
+  disagreesWithPixels,
   isColourQuestion,
   isObjectColourQuestion,
   measureColours,
+  pixelCheckText,
   type RGBA,
 } from "./colour-measure.ts";
 
@@ -30,25 +32,16 @@ export interface AskDeps {
 }
 
 export async function handleAskImage(request: AskRequest, deps: AskDeps): Promise<AskResult> {
-  // Colour is a measurable property: answer it from pixels, never from the model.
-  if (isColourQuestion(request.question)) {
-    try {
-      const pixels = await deps.loadPixels(request);
-      const report = measureColours(pixels);
-      return {
-        ok: true,
-        source: "measured",
-        answer: colourAnswer(report, isObjectColourQuestion(request.question)),
-      };
-    } catch (error) {
-      const err =
-        error instanceof AskError
-          ? error
-          : new AskError("image-unavailable", ERROR_TEXT["image-unavailable"]);
-      return { ok: false, code: err.code, error: err.message };
-    }
-  }
+  // Colour questions: the model answers with the plain prompt, and the pixels give an independent cross-check.
+  // Every other question keeps the honesty prompt.
+  const colour = isColourQuestion(request.question);
+  let report: ReturnType<typeof measureColours> | undefined;
+  let pixelCheck: string | undefined;
   try {
+    if (colour) {
+      report = measureColours(await deps.loadPixels(request));
+      pixelCheck = pixelCheckText(report, isObjectColourQuestion(request.question));
+    }
     const images: string[] = [];
     if ("imageDataUrl" in request) {
       images.push(request.imageDataUrl.slice(request.imageDataUrl.indexOf(",") + 1));
@@ -58,7 +51,7 @@ export async function handleAskImage(request: AskRequest, deps: AskDeps): Promis
     }
     const raw = await deps.generate({
       model: VISION_MODEL,
-      prompt: buildPrompt(request.question, "honest"),
+      prompt: buildPrompt(request.question, colour ? "plain" : "honest"),
       images,
     });
     const clean = sanitiseAnswer(raw);
@@ -66,7 +59,9 @@ export async function handleAskImage(request: AskRequest, deps: AskDeps): Promis
       const code = clean.reason === "empty" ? "empty-answer" : "invented-question";
       throw new AskError(code, ERROR_TEXT[code]);
     }
-    return { ok: true, source: "model", answer: clean.text };
+    if (!report) return { ok: true, source: "model", answer: clean.text };
+    const caution = disagreesWithPixels(clean.text, report) ? CAUTION_TEXT : undefined;
+    return { ok: true, source: "model", answer: clean.text, pixelCheck, caution };
   } catch (error) {
     // Unexpected failures keep only the error name as detail: never image bytes or page text.
     const err =
@@ -76,7 +71,7 @@ export async function handleAskImage(request: AskRequest, deps: AskDeps): Promis
             "bad-response",
             `${ERROR_TEXT["bad-response"]} (${error instanceof Error ? error.name : "unknown"})`,
           );
-    return { ok: false, code: err.code, error: err.message };
+    return { ok: false, code: err.code, error: err.message, ...(pixelCheck ? { pixelCheck } : {}) };
   }
 }
 

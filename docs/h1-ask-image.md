@@ -3,22 +3,22 @@
 Part of the passport extension (`passport/`). Both features work on any site, with no
 hostname-specific logic and no site-owner involvement.
 
-> Image answers come from a small local AI model and are wrong about 1 time in 10 in our tests.
-> Check anything important. Colour answers are measured from the image's pixels, not guessed by the model.
+> Image answers come from a small local AI model and are wrong about 1 time in 15 in our tests
+> (6 of 90 answers across describe, text and colour questions, measured on 30 real images; in-sample).
+> Check anything important. Colour answers also show a pixel check measured from the image itself.
 
 ## Ask this image (Alt+I)
 
 - Focus an image (or a link or button that wraps one), or hover over it, then press **Alt+I**.
 - A dialog opens: a labelled question field, three quick questions (**Describe it**,
   **What text is in it?**, **What colour is it?**), an **Ask** button, and a live region.
-- **Colour questions** ("What colour is it?", or any typed question with a colour word) are not sent to the
-  model. The extension measures the colours from the image's pixels (`passport/colour-measure.ts`): it
-  downscales the image, separates neutral (black, grey, white) pixels from coloured ones, clusters the coloured
-  pixels, names each cluster from a table of 30 standard colours with light/dark modifiers, and reports the top
-  2–3 with approximate shares, for example "Mostly red (about 45%), with grey and blue." The answer starts
-  "Measured from the image's pixels:". For a question about one object it adds "This describes the whole image,
-  not one object." Greyscale photos are reported as "Almost no colour".
-- Everything else goes to the local model:
+- **Colour questions** ("What colour is it?", or any typed question with a colour word) use the model with the
+  **plain** prompt, shown with the AI prefix. The extension also measures the colours from the image's pixels
+  (`passport/colour-measure.ts`, no model) and always shows a second line: "Pixel check: mostly red, grey (whole image)."
+  When the two clearly disagree (for example the model says black and white but the pixels carry real colour), the line
+  "These disagree — treat with caution." is added. For a question about one object, the pixel check adds
+  "This describes the whole image, not one object."
+- Describe and text questions go to the local model with the honesty prompt:
   the question and the image's pixels go to the local model **qwen2.5vl:3b** at
   `http://127.0.0.1:4148` (Ollama). Nothing is sent to any other host.
 - Every answer is shown and spoken with the prefix **"AI description, may be wrong:"**.

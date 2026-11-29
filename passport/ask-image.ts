@@ -175,13 +175,24 @@ export function openAskImage(deps: AskImageDeps): DialogShell | null {
             : { type: "lift-passport-ask-image", question, imageUrl: captured.imageUrl };
         const result = await deps.send(request);
         if (!shell.host.isConnected) return;
+        // Each line is its own paragraph inside the live region. The AI line is always first.
+        const lines: string[] = [];
         if (result.ok) {
-          const text = displayText(result);
-          live.textContent = text;
-          deps.speak(text);
+          lines.push(displayText(result));
+          if (result.pixelCheck) lines.push(result.pixelCheck);
+          if (result.caution) lines.push(result.caution);
         } else {
-          live.textContent = result.error;
+          lines.push(result.error);
+          if (result.pixelCheck) lines.push(result.pixelCheck);
         }
+        live.replaceChildren(
+          ...lines.map((text) => {
+            const p = doc.createElement("p");
+            p.textContent = text;
+            return p;
+          }),
+        );
+        if (result.ok) deps.speak(lines.join(" "));
       }
 
       body.append(form, live, actions(doc, shell));

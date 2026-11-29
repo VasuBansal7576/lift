@@ -72,18 +72,23 @@ export type AskRequest =
   | { type: "lift-passport-ask-image"; question: string; imageUrl: string };
 
 export type AskResult =
-  | { ok: true; answer: string; source: "model" | "measured" }
-  | { ok: false; code: AskErrorCode; error: string };
+  | {
+      ok: true;
+      source: "model";
+      answer: string;
+      /** Colour questions only: the deterministic pixel cross-check line. */
+      pixelCheck?: string;
+      /** Colour questions only: set when the model and the pixels clearly disagree. */
+      caution?: string;
+    }
+  | { ok: false; code: AskErrorCode; error: string; pixelCheck?: string };
 
-/** Colour answers are measured from pixels and say so. They never carry the AI prefix. */
-export function formatMeasured(text: string): string {
-  return `${MEASURE_PREFIX_TEXT} ${text.replace(/\s+/g, " ").trim()}`;
-}
-const MEASURE_PREFIX_TEXT = "Measured from the image's pixels:";
+/** Shown when the model's colour answer and the pixel measurement clearly disagree. */
+export const CAUTION_TEXT = "These disagree — treat with caution.";
 
-/** The sentence shown and spoken for a result of either kind. */
-export function displayText(result: { answer: string; source: "model" | "measured" }): string {
-  return result.source === "measured" ? formatMeasured(result.answer) : formatAnswer(result.answer);
+/** The sentence a user hears and reads for a model answer. */
+export function displayText(result: { answer: string }): string {
+  return formatAnswer(result.answer);
 }
 
 /** Trims, collapses whitespace and bounds the question. Returns null when empty. */

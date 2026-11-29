@@ -1,20 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   COLOUR_NAMES,
-  MEASURE_PREFIX,
   WHOLE_IMAGE_NOTE,
-  colourAnswer,
   colourSentence,
+  disagreesWithPixels,
   hsv,
   isColourQuestion,
   isObjectColourQuestion,
   measureColours,
   nearestHueName,
   neutralName,
+  pixelCheckText,
   rgbToLab,
   type RGBA,
 } from "../../../passport/colour-measure.ts";
-import { displayText, formatMeasured, formatAnswer, ANSWER_PREFIX } from "../../../passport/ask-core.ts";
+import { CAUTION_TEXT, displayText, formatAnswer, ANSWER_PREFIX, buildPrompt } from "../../../passport/ask-core.ts";
 import { handleAskImage, type AskDeps } from "../../../passport/ask-background.ts";
 
 /** Builds a solid-colour or painted RGBA image from a per-pixel function. */
@@ -151,57 +151,114 @@ describe("question routing", () => {
     expect(isObjectColourQuestion("What colour is the image?")).toBe(false);
   });
 
-  it("colourAnswer adds the note exactly as specified", () => {
-    const report = measureColours(solid(220, 20, 20));
-    expect(colourAnswer(report, true)).toBe(`Mostly red (about 100%). ${WHOLE_IMAGE_NOTE}`);
-    expect(colourAnswer(report, false)).toBe("Mostly red (about 100%).");
-    expect(WHOLE_IMAGE_NOTE).toBe("This describes the whole image, not one object.");
+  it("colour questions use the plain prompt; other questions use the honesty prompt", () => {
+    expect(buildPrompt("What colour is it?", "plain")).toBe("Describe the colour of this image.");
+    expect(buildPrompt("Describe it", "honest")).toContain("clearly visible");
+  });
+});
+
+describe("pixel check line", () => {
+  it("shows the top two colours of the whole image", () => {
+    const report = measureColours(paint(20, 20, (x) => (x < 14 ? [220, 20, 20] : [30, 80, 220])));
+    expect(pixelCheckText(report, false)).toBe("Pixel check: mostly red, blue (whole image).");
+  });
+
+  it("adds the whole-image note for an object question", () => {
+    const report = measureColours(solid(30, 80, 220));
+    expect(pixelCheckText(report, true)).toBe(`Pixel check: mostly blue (whole image). ${WHOLE_IMAGE_NOTE}`);
+  });
+
+  it("says so when nothing opaque can be measured", () => {
+    expect(pixelCheckText(measureColours(paint(4, 4, () => [0, 0, 0, 0])), false)).toBe(
+      "Pixel check: no visible pixels (whole image).",
+    );
+  });
+});
+
+describe("disagreement between the model and the pixels", () => {
+  const colourful = measureColours(paint(24, 24, (x) => (x < 12 ? [220, 20, 20] : [30, 80, 220])));
+  const greyscale = measureColours(paint(24, 24, (x) => [x * 9, x * 9, x * 9]));
+
+  it("flags a black-and-white claim on a colour image", () => {
+    expect(disagreesWithPixels("The image is a black and white photo.", colourful)).toBe(true);
+    expect(disagreesWithPixels("The image is in black and white.", colourful)).toBe(true);
+  });
+
+  it("flags a chromatic colour claim on an almost greyscale image", () => {
+    expect(disagreesWithPixels("The image shows a red car.", greyscale)).toBe(true);
+  });
+
+  it("does not flag agreement", () => {
+    expect(disagreesWithPixels("The image is predominantly red.", colourful)).toBe(false);
+    expect(disagreesWithPixels("The image is in black and white.", greyscale)).toBe(false);
+    expect(disagreesWithPixels("The image is in colour.", colourful)).toBe(false);
+  });
+
+  it("the caution text is the one the user is shown", () => {
+    expect(CAUTION_TEXT).toBe("These disagree — treat with caution.");
   });
 });
 
 describe("prefixes", () => {
-  it("measured answers use the measured prefix and never the AI prefix", () => {
-    expect(MEASURE_PREFIX).toBe("Measured from the image's pixels:");
-    const text = displayText({ answer: "Mostly red (about 45%), with grey and blue.", source: "measured" });
-    expect(text).toBe("Measured from the image's pixels: Mostly red (about 45%), with grey and blue.");
-    expect(text).not.toContain(ANSWER_PREFIX);
-  });
-
   it("model answers keep the AI prefix", () => {
-    expect(displayText({ answer: "A red square.", source: "model" })).toBe(formatAnswer("A red square."));
-    expect(formatMeasured("x")).toBe(`${MEASURE_PREFIX} x`);
+    expect(displayText({ answer: "A red square." })).toBe(formatAnswer("A red square."));
+    expect(displayText({ answer: "A red square." })).toContain(ANSWER_PREFIX);
   });
 });
 
-describe("colour questions never reach the model", () => {
-  it("answers 'What colour is it?' from pixels and does not call the model", async () => {
-    const generate = vi.fn(async () => "should not be used");
-    const deps: AskDeps = {
+describe("colour questions go to the model with a pixel cross-check", () => {
+  function deps(answer: string, pixels: RGBA) {
+    return {
       fetchImage: vi.fn(async () => new Blob(["x"])),
       toJpegBase64: vi.fn(async () => "x"),
-      generate,
-      loadPixels: vi.fn(async () => solid(220, 20, 20)),
-    };
+      generate: vi.fn(async () => answer),
+      loadPixels: vi.fn(async () => pixels),
+    } satisfies AskDeps;
+  }
+
+  it("uses the plain prompt, returns the model answer and the pixel check", async () => {
+    const d = deps("The image is predominantly red.", solid(220, 20, 20));
     const result = await handleAskImage(
       { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/jpeg;base64,AAAA" },
-      deps,
+      d,
     );
-    expect(generate).not.toHaveBeenCalled();
-    expect(result).toEqual({ ok: true, source: "measured", answer: "Mostly red (about 100%)." });
+    expect(d.generate).toHaveBeenCalledWith(
+      expect.objectContaining({ prompt: "Describe the colour of this image." }),
+    );
+    expect(result).toEqual({
+      ok: true,
+      source: "model",
+      answer: "The image is predominantly red.",
+      pixelCheck: "Pixel check: mostly red (whole image).",
+      caution: undefined,
+    });
   });
 
-  it("adds the object note for a typed object question", async () => {
-    const deps: AskDeps = {
-      fetchImage: vi.fn(async () => new Blob(["x"])),
-      toJpegBase64: vi.fn(async () => "x"),
-      generate: vi.fn(async () => "x"),
-      loadPixels: vi.fn(async () => solid(30, 80, 220)),
-    };
+  it("adds the caution when the model and the pixels clearly disagree", async () => {
+    const d = deps("The image is in black and white.", solid(220, 20, 20));
     const result = await handleAskImage(
-      { type: "lift-passport-ask-image", question: "What colour is the sole?", imageUrl: "https://a.test/i.jpg" },
-      deps,
+      { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/jpeg;base64,AAAA" },
+      d,
     );
-    expect(result).toMatchObject({ ok: true, source: "measured" });
-    expect((result as { answer: string }).answer).toContain(WHOLE_IMAGE_NOTE);
+    expect(result).toMatchObject({ ok: true, caution: CAUTION_TEXT });
+  });
+
+  it("still shows the pixel check when the model fails", async () => {
+    const d = deps("", solid(30, 80, 220));
+    const result = await handleAskImage(
+      { type: "lift-passport-ask-image", question: "What colour is it?", imageDataUrl: "data:image/jpeg;base64,AAAA" },
+      d,
+    );
+    expect(result).toMatchObject({ ok: false, code: "empty-answer", pixelCheck: "Pixel check: mostly blue (whole image)." });
+  });
+
+  it("describe questions do not get a pixel check", async () => {
+    const d = deps("A red square.", solid(220, 20, 20));
+    const result = await handleAskImage(
+      { type: "lift-passport-ask-image", question: "Describe it", imageDataUrl: "data:image/jpeg;base64,AAAA" },
+      d,
+    );
+    expect(result).toEqual({ ok: true, source: "model", answer: "A red square." });
+    expect(d.loadPixels).not.toHaveBeenCalled();
   });
 });

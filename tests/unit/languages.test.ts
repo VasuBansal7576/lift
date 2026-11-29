@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   languageCode,
+  documentLanguageText,
   languageMatches,
   identifyLanguage,
   scriptsIn,
@@ -208,12 +209,33 @@ it("rejects an explicit wrong writing system without inventing a region correcti
 });
 
 it("shares native browser speech selection with the merged Passport summary shortcut", () => {
- const spoken: any[] = [];
- const hindi = {lang:"hi-IN",name:"Native Hindi"};
- const win = {speechSynthesis:{getVoices:()=>[hindi,{lang:"en-US",name:"English"}],cancel:()=>{},speak:(u:any)=>spoken.push(u)},SpeechSynthesisUtterance:class {constructor(public text:string){}}};
- expect(speakText(win,"सारांश पढ़ें","hi")).toBe(true);
- expect(spoken[0].voice).toBe(hindi); expect(spoken[0].lang).toBe("hi");
- expect(speakText(win,"اقرأ الملخص","ar")).toBe(false);
- expect(speakText(win,"Unknown","und")).toBe(false);
- expect(spoken).toHaveLength(1);
+  const spoken: any[] = [];
+  const hindi = { lang: "hi-IN", name: "Native Hindi" };
+  const win = {
+    speechSynthesis: {
+      getVoices: () => [hindi, { lang: "en-US", name: "English" }],
+      cancel: () => {},
+      speak: (u: any) => spoken.push(u),
+    },
+    SpeechSynthesisUtterance: class {
+      constructor(public text: string) {}
+    },
+  };
+  expect(speakText(win, "सारांश पढ़ें", "hi")).toBe(true);
+  expect(spoken[0].voice).toBe(hindi);
+  expect(spoken[0].lang).toBe("hi");
+  expect(speakText(win, "اقرأ الملخص", "ar")).toBe(false);
+  expect(speakText(win, "Unknown", "und")).toBe(false);
+  expect(spoken).toHaveLength(1);
+});
+
+it("does not treat a country selector enumeration as prose when the visible prose sample is empty", () => {
+  expect(
+    documentLanguageText({
+      languageSample: "",
+      documentText: "Country lists are not prose",
+      elements: [],
+      title: "",
+    }),
+  ).toBe("");
 });

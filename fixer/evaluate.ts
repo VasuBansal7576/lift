@@ -23,7 +23,7 @@ import {
   navigateHtml,
   stableAxe,
   sameAxe,
-  findingKey,
+  newAxeFindings,
   controlledVisualDiff,
   nodeInventory,
   newFindingOnNewNode,
@@ -54,15 +54,9 @@ export function barrierCounts(findings: Finding[]) {
   return a;
 }
 export function newViolations(before: Finding[], after: Finding[]): number {
-  const keys = new Set(
-    before
-      .filter((f) => f.source === "axe")
-      .map((f) => `${f.rule}|${f.selector}`),
-  );
-  return after.filter(
-    (f) => f.source === "axe" && !keys.has(`${f.rule}|${f.selector}`),
-  ).length;
+  return newAxeFindings(before, after).length;
 }
+
 export function visualDiff(
   a: Buffer,
   b: Buffer,
@@ -397,9 +391,9 @@ async function evaluateUrlImpl(
       join(output, "visual-diff.png"),
     );
     const change = visual.change;
-    const baselineKeys = new Set(freshBefore.findings.map(findingKey));
-    const newFindings = afterResponse.findings.filter(
-      (f) => f.source === "axe" && !baselineKeys.has(findingKey(f)),
+    const newFindings = newAxeFindings(
+      freshBefore.findings,
+      afterResponse.findings,
     );
     const dynamicNodes = await newFindingOnNewNode(page, newFindings);
     const unstable =

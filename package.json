@@ -81,7 +81,8 @@
     "guardrail:demo": "tsx guardrail/demo.ts",
     "guardrail:proof": "tsx guardrail/proof.ts",
     "panel": "tsx panel/cli.ts",
-    "eval:panel": "tsx panel/eval.ts"
+    "eval:panel": "tsx panel/eval.ts",
+    "eval:languages:regression": "tsx scripts/languages-regression.ts"
   },
   "engines": {
     "node": ">=20"

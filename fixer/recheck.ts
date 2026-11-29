@@ -13,7 +13,7 @@ import {
   controlledVisualDiff,
   nodeInventory,
   newFindingOnNewNode,
-  findingKey,
+  newAxeFindings,
 } from "./stability.ts";
 export async function recheck(
   result: SiteResult,
@@ -102,13 +102,7 @@ export async function recheck(
       )
     )
       return { passed: false, reason: "Read-only task probe regressed" };
-    const baseline = new Set(before.findings.map(findingKey));
-    const inserted = await newFindingOnNewNode(
-      p,
-      after.findings.filter(
-        (f) => f.source === "axe" && !baseline.has(findingKey(f)),
-      ),
-    );
+    const inserted = await newFindingOnNewNode(p, newAxeFindings(before.findings, after.findings));
     const visual = controlledVisualDiff(
       { images, threshold: c.visualDiffThreshold },
       b,

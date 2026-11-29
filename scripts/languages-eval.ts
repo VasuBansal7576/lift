@@ -1,3 +1,4 @@
+import { newAxeFindings } from "../fixer/stability.ts";
 import { fallbackOps } from "../fixer/rules.ts";
 import { captureReading, renderTreeAudioPair } from "../fixer/hear.ts";
 import { createHash } from "node:crypto";
@@ -193,13 +194,7 @@ try {
       const applied = await applyRuntime(page, generated.spec);
       if (!applied.ok) throw Error("Runtime rejected patch: " + applied.error);
       const after = await collect(page, c);
-      const key = (f: any) => f.rule + "|" + f.selector;
-      const beforeKeys = new Set(
-        scan.findings.filter((f) => f.source === "axe").map(key),
-      );
-      row.newAxeFindings = after.findings.filter(
-        (f) => f.source === "axe" && !beforeKeys.has(key(f)),
-      );
+      row.newAxeFindings = newAxeFindings(scan.findings, after.findings);
       row.newAxe = row.newAxeFindings.length;
       row.gatePass = row.newAxe === 0;
       row.beforeAxe = scan.findings.filter((f) => f.source === "axe").length;

@@ -65,6 +65,13 @@ export async function writeSpec(
   const fallback = fallbackOps(scan, c, reused?.satisfied, {
     deferLanguageGate: true,
   });
+  // Preserve the exact provenance before any provider replaces an operation.
+  const englishRuleKeys = new Set(
+    (reused
+      ? fallbackOps(scan, c, undefined, { deferLanguageGate: true })
+      : fallback
+    ).ops.map((op) => JSON.stringify(op)),
+  );
   const ops = [...(reused?.ops || []), ...fallback.ops],
     evidence = [...(reused?.evidence || []), ...fallback.evidence],
     pending = fallback.pending;
@@ -594,7 +601,20 @@ export async function writeSpec(
         e.title && e.text ? e.title + " " + e.text : "",
       ].some((t) => t && t.includes(op.value));
     if (
-      !repairLanguageMatches(op.value, target, languages[i], copied) &&
+      !repairLanguageMatches(
+        op.value,
+        target,
+        languages[i],
+        copied ||
+          (baseLanguage(target) === "en" &&
+            /^[\x20-\x7e]+$/.test(op.value) &&
+            sourceProvider(
+              evidence.find(
+                (p) => p.selector === op.selector && p.attribute === op.name,
+              )?.source || "",
+            ) === "rules" &&
+            englishRuleKeys.has(JSON.stringify(op))),
+      ) &&
       !(op.name === "alt" && knownEnglishCaption(op.value, target, c))
     ) {
       ops.splice(ops.indexOf(op), 1);
@@ -653,7 +673,39 @@ export async function writeSpec(
     pending.push(
       `${unique.length - c.maxPatches} candidate operations exceed configured/runtime patch budget`,
     );
-  const budgeted = limitRepairOps(unique, c.maxPatches, pending);
+  // A page can have hundreds of foreign-language passages. Pair a required scope
+  // with each functional name before spending the remaining budget on passages.
+  const ordered: PatchOp[] = [],
+    seen = new Set<PatchOp>();
+  const push = (op: PatchOp) => {
+    if (!seen.has(op)) {
+      ordered.push(op);
+      seen.add(op);
+    }
+  };
+  for (const op of unique)
+    if (
+      op.op === "setAttribute" &&
+      op.selector === "html" &&
+      op.name === "lang"
+    )
+      push(op);
+  for (const op of unique)
+    if (
+      op.op === "setAttribute" &&
+      ["alt", "aria-label", "title"].includes(op.name)
+    ) {
+      const scope = unique.find(
+        (o) =>
+          o.op === "setAttribute" &&
+          o.selector === op.selector &&
+          o.name === "lang",
+      );
+      if (scope) push(scope);
+      push(op);
+    }
+  for (const op of unique) push(op);
+  const budgeted = limitRepairOps(ordered, c.maxPatches, pending);
   const spec: PatchSpec = {
     id: `url-${digest({ url: page.url(), ops: budgeted }).slice(0, 20)}`,
     version: 0,

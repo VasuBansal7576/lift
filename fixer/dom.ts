@@ -291,6 +291,14 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
                 .trim()
             : ""),
         title: el.getAttribute("title") || "",
+        languageContext: (() => {
+          const scope = el.closest('nav,form,[role="navigation"],header,footer,figure,li,article,section') || el.parentElement;
+          if (!scope) return "";
+          return [...new Set([
+            (scope as HTMLElement).innerText || scope.textContent || "",
+            ...[...scope.querySelectorAll('[placeholder],[aria-label],[title],[alt]')].flatMap(n => [n.getAttribute('placeholder') || '', n.getAttribute('aria-label') || '', n.getAttribute('title') || '', n.getAttribute('alt') || ''])
+          ])].join("\n").slice(0,6000);
+        })(),
         lang: el.closest("[lang]")?.getAttribute("lang") || "",
         langIsDocument: !el.closest("[lang]") || el.closest("[lang]") === document.documentElement,
         src: image
@@ -401,6 +409,19 @@ export function collectDom({ maxElements, targetSize, findings }: Pick<FixerConf
     extra,
     lang: document.documentElement.lang,
     documentText: document.body.innerText.slice(0, 20000),
+    languageSample: (() => {
+      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), pieces:string[]=[];
+      let node:Node|null;
+      while((node=walker.nextNode())) {
+        const parent=node.parentElement, text=node.textContent?.trim();
+        if(!parent || !text || parent.closest('select,option,script,style,noscript,[hidden],[aria-hidden="true"],[data-lift-l3-ui]')) continue;
+        const style=getComputedStyle(parent);
+        if(style.visibility==='hidden'||style.display==='none'||!parent.getClientRects().length)continue;
+        pieces.push(text);
+        if(pieces.join(' ').length>=20000)break;
+      }
+      return pieces.join(' ').slice(0,20000);
+    })(),
     languageHint:
       document
         .querySelector('meta[http-equiv="content-language" i]')

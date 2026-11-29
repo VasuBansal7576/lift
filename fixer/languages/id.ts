@@ -1,6 +1,9 @@
 export * from "./core.ts";
 import {
   languageCode,
+  ownLanguageText,
+  documentLanguageText,
+  compatibleScript,
   languageConfig,
   identifyLanguage,
   scriptsIn,
@@ -176,21 +179,44 @@ export async function identifyLanguages(
   }
 }
 export async function analyseLanguages(
-  scan: Pick<ScanSnapshot, "elements" | "lang" | "documentText">,
+  scan: Pick<ScanSnapshot, "elements" | "lang" | "documentText"> & {
+    title?: string;
+  },
 ) {
-  const text =
-    scan.documentText ||
-    [...new Set(scan.elements.map((e) => e.text))].join(" ");
-  const [document, ...blocks] = await identifyLanguages(
-    [text, ...scan.elements.map((e) => e.text || e.context)],
-    languageConfig.minBlockLetters,
-  );
+  const text = documentLanguageText(scan);
+  const own = scan.elements.map(ownLanguageText);
+  const contexts = [
+    ...new Set(
+      scan.elements.map((e) => e.languageContext || e.context).filter(Boolean),
+    ),
+  ];
+  const samples = [text, ...own, ...contexts];
+  const results: LanguageResult[] = [];
+  for (let i = 0; i < samples.length; i += 1601)
+    results.push(
+      ...(await identifyLanguages(
+        samples.slice(i, i + 1601),
+        languageConfig.minBlockLetters,
+      )),
+    );
+  const [document, ...rest] = results;
   if (letters(text) < languageConfig.minDocumentLetters) {
     document.language = null;
     document.reliable = false;
   }
+  const scoped = new Map(contexts.map((t, i) => [t, rest[own.length + i]]));
   scan.elements.forEach((e, i) => {
-    e.language = blocks[i];
+    const local = rest[i],
+      context = scoped.get(e.languageContext || e.context);
+    e.language = local.reliable
+      ? local
+      : context?.reliable && compatibleScript(own[i], context.language)
+        ? {
+            ...context,
+            reason:
+              "Language of author navigation/form context; own text is short",
+          }
+        : local;
   });
   return document;
 }

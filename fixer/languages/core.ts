@@ -127,6 +127,71 @@ export function identifyLanguage(
       : "Short or ambiguous sample; owner review required",
   };
 }
+/** Author-readable UI strings count as evidence; filenames and model output do not. */
+export function ownLanguageText(e: ElementEvidence): string {
+  return [
+    ...new Set(
+      [
+        e.text,
+        e.title,
+        e.placeholder,
+        e.alt,
+        e.purposeText,
+        e.figcaption,
+      ].filter(Boolean),
+    ),
+  ].join("\n");
+}
+export function documentLanguageText(
+  scan: Pick<ScanSnapshot, "elements" | "documentText"> & {
+    title?: string;
+    languageSample?: string;
+  },
+): string {
+  const body =
+    scan.languageSample ??
+    scan.documentText ??
+    [...new Set(scan.elements.map((e) => e.text))].join("\n");
+  if (letters(body) >= languageConfig.minDocumentLetters) return body;
+  return [
+    ...new Set(
+      [
+        body,
+        scan.title || "",
+        ...scan.elements.flatMap((e) => [e.title, e.placeholder, e.alt || ""]),
+      ].filter(Boolean),
+    ),
+  ]
+    .join("\n")
+    .slice(0, 20000);
+}
+export function compatibleScript(
+  text: string,
+  language: string | null,
+): boolean {
+  if (!text.trim()) return true;
+  try {
+    const script = new Intl.Locale(language || "und").maximize().script;
+    if (!script) return false;
+    // Shared punctuation/numbers do not establish a writing system.
+    const scripts = (
+      {
+        Jpan: ["Han", "Hiragana", "Katakana"],
+        Kore: ["Hangul", "Han"],
+        Hans: ["Han"],
+        Hant: ["Han"],
+      } as Record<string, string[]>
+    )[script] || [script];
+    const pattern = new RegExp(
+      scripts.map((s) => `\\p{Script=${s}}`).join("|") +
+        "|\\p{Script=Common}|\\p{Script=Inherited}",
+      "u",
+    );
+    return [...text.matchAll(/\p{L}/gu)].every((m) => pattern.test(m[0]));
+  } catch {
+    return false;
+  }
+}
 export function elementLanguage(
   e: ElementEvidence,
   scan: Pick<ScanSnapshot, "lang" | "language">,

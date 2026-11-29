@@ -82,6 +82,8 @@ export type Barrier =
 export interface Finding {
   rule: string;
   selector: string;
+  nodeDocument?: string;
+  nodeKey?: string; // actual DOM node identity, independent of axe selector spelling
   help: string;
   source: "axe" | "heuristic";
   groups: Barrier[];
@@ -107,6 +109,7 @@ export interface ElementEvidence {
   title: string;
   lang: string;
   langIsDocument?: boolean;
+  languageContext?: string;
   language?: import("./languages/id.ts").LanguageResult;
   alt: string | null;
   image: boolean;
@@ -159,6 +162,7 @@ export interface ScanSnapshot {
   tree: string;
   lang: string;
   documentText?: string;
+  languageSample?: string;
   language?: import("./languages/id.ts").LanguageResult;
   languageHint: string;
   title: string;

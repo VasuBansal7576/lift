@@ -1,5 +1,7 @@
 # S15 language evidence — 29 November 2026
 
+**PR review update, 18:41 IST:** [main-versus-branch regression report](review-regression.md), [table](review-comparison.png) and [source-identified data](review-regression.json). Eleven completed public comparisons, zero repair-count drops, zero new branch axe violations; eight missing document languages fixed. The evidence below remains the earlier dated snapshot.
+
 These are dated observations of real public pages in fresh local browser contexts. No source website, public deployment or visitor traffic changed. Videos are continuous owner/audit report interactions. The six seconds of narration actually played are muxed from the corresponding generated WAV at the recorded playback offset; they are synthesised Chromium AX names, not VoiceOver or disabled-tester recordings.
 
 | Claim / limit | Evidence | Capture / point to inspect (IST) |
@@ -18,8 +20,8 @@ Free Gemini trials timed out or returned 503. The shared approved local model be
 
 The production Hindi screenshot contains the seven operations captured at that time; the subsequent scanner cleanup treats absent author language scopes as document scope, avoiding redundant same-language block tags. Native document correction and the link name remain covered by the Chromium regression checks.
 
-Final integration: main advanced with H1 image questions and S12 persona panel work. Both were merged into this feature branch, preserving the panel report and shared speech helper. The summary shortcut uses an explicit native voice and fails closed when unavailable; fixed dialog chrome declares English. The rebuilt real Passport extension repeated the transient-language proof after that merge.
+Earlier integration: main advanced with H1 image questions and S12 persona panel work. Both were merged into this feature branch, preserving the panel report and shared speech helper. The summary shortcut uses an explicit native voice and fails closed when unavailable; fixed dialog chrome declares English. The rebuilt real Passport extension repeated the transient-language proof after that merge.
 
-Tests on the final H1/panel integration: **938 passed, 10 skipped, 102 files**; typecheck and diff checks passed. Earlier focused policies passed31 and Chromium scope/instant checks passed9. Models are pinned, installed outside git, with no runtime auto-download. See [language documentation](../../docs/languages.md) for licences, tunables and reproduction.
+Tests on that earlier H1/panel integration: **938 passed, 10 skipped, 102 files**; typecheck and diff checks passed. Earlier focused policies passed31 and Chromium scope/instant checks passed9. Models are pinned, installed outside git, with no runtime auto-download. See [language documentation](../../docs/languages.md) for licences, tunables and reproduction.
 
 Media were OCR/strings scanned at approximately two frames per second plus scene changes, one OCR process, and compared against local secret values without printing them. Source-page screenshots containing a publisher contact email were excluded; later contact audio is outside the six-second shared excerpts. See `secret-scan.json` for final counts and asset digests.

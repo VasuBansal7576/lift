@@ -12,6 +12,18 @@ export function sameAxe(a: Finding[], b: Finding[]) {
   return keys(a) === keys(b);
 }
 
+/** Node identities are comparable only inside the same actual document. */
+export function newAxeFindings(before: Finding[], after: Finding[]): Finding[] {
+  const beforeDocs = new Set(before.map((f) => f.nodeDocument).filter(Boolean));
+  const shared = new Set(
+    after.map((f) => f.nodeDocument).filter((d) => d && beforeDocs.has(d)),
+  );
+  const key = (f: Finding) =>
+    `${f.rule}|${f.nodeDocument && shared.has(f.nodeDocument) ? f.nodeKey || f.selector : f.selector}`;
+  const known = new Set(before.filter((f) => f.source === "axe").map(key));
+  return after.filter((f) => f.source === "axe" && !known.has(key(f)));
+}
+
 // Capture-only intervention, applied identically to controls and candidates.
 // JS timers stay live: freezing arbitrary application timers could conceal defects.
 export async function installStableCapture(context: BrowserContext) {
@@ -63,7 +75,7 @@ export async function pauseCarousels(page: Page) {
       } catch { /* unsupported/broken application instance */ }
     }
     const globals = window as any;
-    for (const node of document.querySelectorAll('[data-bs-ride="carousel"],[data-ride="carousel"]')) {
+    for (const node of document.querySelectorAll('.carousel,[data-bs-ride="carousel"],[data-ride="carousel"]')) {
       try {
         const instance = globals.bootstrap?.Carousel?.getInstance(node);
         if (typeof instance?.pause === "function") { instance.pause(); stopped++; }

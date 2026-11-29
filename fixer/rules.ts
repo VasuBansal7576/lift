@@ -1,5 +1,6 @@
 import {
   identifyLanguage,
+  documentLanguageText,
   languageCode,
   baseLanguage,
   languageMatches,
@@ -257,7 +258,7 @@ export function fallbackOps(
           value,
           target || null,
           identifyLanguage(value, 12),
-          copied,
+          copied || (baseLanguage(target)==="en" && /^[\x20-\x7e]+$/.test(value)),
         )
       ) {
         pending.push(
@@ -272,8 +273,7 @@ export function fallbackOps(
   const documentLanguage =
     scan.language ||
     identifyLanguage(
-      scan.documentText ||
-        [...new Set(scan.elements.map((e) => e.text))].join(" "),
+      documentLanguageText(scan),
     );
   if (c.rules.lang) {
     const inferred = documentLanguage.language;

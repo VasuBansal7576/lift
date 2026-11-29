@@ -1,3 +1,5 @@
+> Superseded by the [launch film](../../recordings/launch/README.md). This directory preserves the earlier S9 cut and its audit history; use the new Mix A for review and submission.
+
 # Lift final film and track cuts
 
 [Captioned project explainer, review copy](lift-explainer-review.mp4) · [WebVTT](lift-explainer.vtt) · [Text transcript](lift-explainer-transcript.txt).

@@ -1,0 +1,25 @@
+{
+  "masterSeconds": 179,
+  "integrated": {
+    "S11": [
+      "url:10s continuous elapsed clock",
+      "repair:6s exact SQLite tree excerpt",
+      "judges:6s read-only Flagsmith page"
+    ],
+    "S14": [
+      "live:5s actual public X-ray",
+      "end:5s verified public CTA"
+    ]
+  },
+  "pending": {
+    "S12": {
+      "slot": "needs + selected legacy proof",
+      "requires": "Reviewed per-persona traces/videos; SIMULATED label; source every pass/fail count"
+    },
+    "S13": {
+      "slot": "evolve + selected legacy architecture/proof",
+      "requires": "Reviewed actual per-need scorecard, guarded typed APPROVE, Flagsmith segment write/read-back"
+    }
+  },
+  "rule": "Replace exposition. Keep under180s. Never invent pending results."
+}

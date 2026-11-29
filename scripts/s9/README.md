@@ -1,3 +1,5 @@
+> Superseded by the [launch film](../../recordings/launch/README.md). This directory preserves the earlier S9 cut and its audit history; use the new Mix A for review and submission.
+
 # S9 readable real-footage edit
 
 `story.json` records narration, source timestamps, crop rectangles, highlights and hold weights. `render.py` extracts the **actual recorded frame** at each source timestamp, crops the relevant detail, and adds an outline. It does not redraw product UI or alter application text. These selected frames are deliberately held for reading; continuous source clips remain linked as proof.

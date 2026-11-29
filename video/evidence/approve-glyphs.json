@@ -1,0 +1,31 @@
+{
+  "source": "recordings/s3/approve.mp4",
+  "start": 11,
+  "duration": 6,
+  "referenceFrame": 19,
+  "ocrPrompt": {
+    "text": "Type APPROVE 1739 to roll out the winner:",
+    "box": [
+      24,
+      172,
+      471,
+      190
+    ]
+  },
+  "ocrEntered": {
+    "text": "APPROVE 1739",
+    "box": [
+      24,
+      196,
+      155,
+      210
+    ]
+  },
+  "crop": [
+    12,
+    169,
+    472,
+    44
+  ],
+  "scope": "Unmodified actual pixels; two whole lines. Highlight tied to entered glyph bounds."
+}

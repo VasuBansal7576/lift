@@ -1,8 +1,8 @@
 <!-- S14 JUDGE PATH START -->
 ## Judge path
 
-1. **[Try it live](https://vasubansal7576.github.io/lift/demo/)** — about **30 seconds**. Open Judge mode, consent, then compare Lift off / Lift on. The link becomes available when this PR is merged and the existing Pages workflow succeeds.
-2. **[Watch the demo film](recordings/s14/live-demo.webm)** — **under 3 minutes**. A continuous local build walkthrough with real Flagsmith Cloud evaluations; SIMULATED demo, no purchase.
+1. **[Try it live](https://vasubansal7576.github.io/lift/demo/)** — about **30 seconds**. Open Judge mode, consent, then compare Lift off / Lift on. The public demo is live; its separate proof ledger records the Cloud and event checks.
+2. **[Watch the launch film](recordings/launch/lift-launch-A-review.mp4)** — **2:59**. Real checkout barriers, repair previews and Flagsmith experiments; traffic is SIMULATED. [Captions](recordings/launch/lift-launch-A.vtt) · [Audio-described transcript](recordings/launch/lift-launch-A-transcript.txt) · [Continuous demo walkthrough](recordings/s14/live-demo.webm).
 3. **Run locally: `npm run demo`** — one command after cloning, with Node 22+. It installs dependencies if needed and opens a server at **http://127.0.0.1:4440/demo/**. No keys are required: absent local credentials, the panel clearly labels its LOCAL / OFFLINE flag provider. With a public client key in `~/.config/lift/lift.env`, it uses real Flagsmith Cloud. Stop with Ctrl+C.
 
 <!-- S14 JUDGE PATH END -->
@@ -15,7 +15,7 @@ For people using screen readers, keyboards, magnification or larger targets, and
 
 ## See it in 30 seconds
 
-[Watch the captioned explainer](recordings/s9/lift-explainer-review.mp4): the opening shows the problem and the owner’s before/after task report. [Captions](recordings/s9/lift-explainer.vtt) · [Transcript](recordings/s9/lift-explainer-transcript.txt) · [All four track clips and proof](recordings/s9/README.md) · [Results dashboard](https://vasubansal7576.github.io/lift/).
+[Watch the launch film](recordings/launch/lift-launch-A-review.mp4): hear the barrier, see a repaired preview, and follow the Flagsmith experiment. [Captions](recordings/launch/lift-launch-A.vtt) · [Audio-described transcript](recordings/launch/lift-launch-A-transcript.txt) · [Four track cuts and proof](recordings/launch/README.md) · [Results dashboard](https://vasubansal7576.github.io/lift/).
 
 **All experiment traffic is SIMULATED.** The videos show the real system; browser task probes stand in for users. No compliance or real customer-revenue claim is made. This one project enters all four [Toggle Wars tracks](docs/submission/CHECKLIST.md).
 
@@ -109,7 +109,7 @@ Open the local owner report to inspect the evidence and Approve/Undo. A scan is 
 | **Agent readiness and deploy guard** | [Task before/after](recordings/s5/agent-side-by-side.webm), [regression watcher](recordings/s5/deploy-guard.webm) | [Proof ledger](recordings/s5/README.md); bounded tasks, repairs staged at 0% |
 | **Easy read, generated captions, talk to buy** | [Easy read/captions](recordings/s6/easy-read-captions.webm), [shopping agent](recordings/s6/talk-to-buy.webm) | [Reach](docs/reach.md); typed-agent proof, Hindi off |
 | **Self-hosted Flagsmith integration**: reusable client, dashboard, Worker starter | [Cold start](recordings/t3-t4/t3-selfhost-up.mp4), [flag changes real page](recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4) | [Self-host guide](selfhost/README.md) |
-| **Packaged Agent Skill**: full official-CLI job with guarded rollout and cleanup | [Full source recording](recordings/t3-t4/t4-skill-run.mp4), [short T4 cut](recordings/s9/t4.mp4) | [Skill](skills/flagsmith-a11y-experiment/SKILL.md), [measured agent usage](skills/flagsmith-a11y-experiment/TOKENS.md) |
+| **Packaged Agent Skill**: full official-CLI job with guarded rollout and cleanup | [Full source recording](recordings/t3-t4/t4-skill-run.mp4), [short T4 cut](recordings/launch/t4-review.mp4) | [Skill](skills/flagsmith-a11y-experiment/SKILL.md), [measured agent usage](skills/flagsmith-a11y-experiment/TOKENS.md) |
 
 ## What Flagsmith actually does
 
@@ -141,11 +141,13 @@ nice -n 15 npm run test:unit -- --maxWorkers=2
 nice -n 15 npm run test:e2e -- --workers=1
 ```
 
-Tunable JSON + evaluation commands: [L1](docs/fixer.md), [L2](docs/evolution.md), [L3](docs/evidence/hillclimb-l3.md). [Submission package](docs/submission/CHECKLIST.md) includes track criteria, proof links and captain-only steps. The full 1080p master is retained outside Git; [delivery manifest](recordings/s9/README.md) records its location and scan results.
+Tunable JSON + evaluation commands: [L1](docs/fixer.md), [L2](docs/evolution.md), [L3](docs/evidence/hillclimb-l3.md). [Submission package](docs/submission/CHECKLIST.md) includes track criteria, proof links and captain-only steps. The full 1080p master is retained outside Git; [delivery manifest](recordings/launch/README.md) records its location and scan results.
 
 ## Credit and license
 
 Lift follows [curbcut](https://github.com/VasuBansal7576/curbcut)’s barrier-first approach. [MIT](LICENSE) © 2026 Vasu Bansal.
+
+Launch-film music: “Digital Lemonade” by Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/)), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/), edited. Film source and full licences: [video/](video/README.md).
 
 <!-- S14 DEMO DETAILS START -->
 ## Live demo architecture

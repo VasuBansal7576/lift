@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "engine": "whisper",
+  "model": "small.en",
+  "detectedLanguage": null,
+  "wordCount": 18,
+  "durationSeconds": 6.72,
+  "speechOnsetSeconds": null,
+  "transcriptPath": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video/transcript.json"
+}

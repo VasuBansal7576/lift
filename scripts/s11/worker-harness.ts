@@ -84,7 +84,11 @@ export async function nativeWorkerHarness(input: {
     }),
   );
   try {
-    const kv = await worker.getKVNamespace("SPECS");
+    // Miniflare's KV type differs across @cloudflare/workers-types versions; use the stable subset.
+    const kv = (await worker.getKVNamespace("SPECS")) as unknown as {
+      put(key: string, value: string): Promise<void>;
+      get(key: string): Promise<string | null>;
+    };
     await kv.put(input.spec.id, JSON.stringify(input.spec));
     await kv.put("native:" + input.spec.id, JSON.stringify(input.bundle));
     return {

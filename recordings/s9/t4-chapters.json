@@ -1,0 +1,410 @@
+[
+  {
+    "id": "title",
+    "start": 0,
+    "end": 3,
+    "shots": [],
+    "kind": "title",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "idea",
+    "start": 3,
+    "end": 11.0,
+    "shots": [
+      {
+        "source": "recordings/s2/owner-approve-undo.mp4",
+        "at": 0,
+        "roi": [
+          240,
+          870,
+          1400
+        ],
+        "weight": 1,
+        "focus": [
+          0.01,
+          0.51,
+          0.82,
+          0.24
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              240,
+              870,
+              1400,
+              605.2083333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "t4whole",
+    "start": 11.0,
+    "end": 85.1,
+    "shots": [
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 11,
+        "roi": [
+          70,
+          250,
+          1600
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.03,
+          0.97,
+          0.2
+        ],
+        "label": "Run the official-CLI workflow",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              250,
+              1600,
+              691.6666666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 39,
+        "roi": [
+          700,
+          530,
+          1180
+        ],
+        "weight": 1,
+        "focus": [
+          0.26,
+          0.18,
+          0.17,
+          0.2
+        ],
+        "label": "REJECT · bad candidate gets no traffic",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              700,
+              530,
+              1180,
+              510.1041666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 44,
+        "roi": [
+          75,
+          1040,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.13,
+          0.97,
+          0.3
+        ],
+        "label": "Passing served gate before traffic",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              75,
+              1038.0208333333335,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 60,
+        "roi": [
+          75,
+          810,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.1,
+          0.97,
+          0.35
+        ],
+        "label": "SIMULATED visits · real events",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              75,
+              810,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 64,
+        "roi": [
+          75,
+          1020,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0.12,
+          0.15,
+          0.75,
+          0.2
+        ],
+        "label": "Actual results · sample floors",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              75,
+              1020,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 79,
+        "roi": [
+          70,
+          1260,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.23,
+          0.98,
+          0.52
+        ],
+        "label": "APPROVE 5 · disclosed harness",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              1038.0208333333335,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 83.5,
+        "roi": [
+          70,
+          920,
+          1550
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.5,
+          0.98,
+          0.35
+        ],
+        "label": "Actual rollout confirmation · own stale-flag cleanup verified in linked run receipt",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              920,
+              1550,
+              670.0520833333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 110,
+        "roi": [
+          1300,
+          1050,
+          1200
+        ],
+        "weight": 1,
+        "focus": [
+          0.03,
+          0.35,
+          0.94,
+          0.52
+        ],
+        "label": "Native Flagsmith completion",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              1300,
+              1050,
+              1200,
+              518.75
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "close",
+    "start": 85.1,
+    "end": 89.1,
+    "shots": [],
+    "kind": "end",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  }
+]

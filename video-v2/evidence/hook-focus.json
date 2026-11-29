@@ -1,0 +1,71 @@
+{
+  "source": "Actual local demo checkout, control URL override (no Flagsmith)",
+  "scope": "A focus demonstration over exact unnamed AX nodes, not a recording of VoiceOver; no page text was modified.",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "preRoll": 1.98,
+  "events": [
+    {
+      "at": 0.22599999999999998,
+      "element": "email",
+      "box": {
+        "x": 344,
+        "y": 121.859375,
+        "width": 592,
+        "height": 41.59375
+      },
+      "role": "textbox",
+      "name": ""
+    },
+    {
+      "at": 0.6869999999999998,
+      "element": "card-name",
+      "box": {
+        "x": 344,
+        "y": 201.84375,
+        "width": 592,
+        "height": 41.59375
+      },
+      "role": "textbox",
+      "name": ""
+    },
+    {
+      "at": 1.1480000000000001,
+      "element": "card-number",
+      "box": {
+        "x": 344,
+        "y": 281.828125,
+        "width": 592,
+        "height": 41.59375
+      },
+      "role": "textbox",
+      "name": ""
+    },
+    {
+      "at": 1.6059999999999999,
+      "element": "card-cvc",
+      "box": {
+        "x": 344,
+        "y": 441.796875,
+        "width": 592,
+        "height": 41.59375
+      },
+      "role": "textbox",
+      "name": ""
+    },
+    {
+      "at": 2.078,
+      "element": "terms",
+      "box": {
+        "x": 759.90625,
+        "y": 514.390625,
+        "width": 13,
+        "height": 13
+      },
+      "role": "checkbox",
+      "name": ""
+    }
+  ]
+}

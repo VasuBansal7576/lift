@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout redesign · SIMULATED Lift Guardrail demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, sans-serif;
+        color: #182334;
+        background: #f6f4ef;
+        line-height: 1.5;
+      }
+      header {
+        background: #132e29;
+        color: #fff;
+        padding: 18px 36px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .sim {
+        background: #fff2ce;
+        color: #5b3d00;
+        padding: 8px 36px;
+        font-size: 14px;
+      }
+      main {
+        max-width: 1100px;
+        margin: 44px auto;
+        padding: 0 28px;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 64px;
+      }
+      h1 {
+        font-size: 42px;
+        line-height: 1.1;
+        letter-spacing: -1px;
+      }
+      .product {
+        background: linear-gradient(140deg, #cbd6c4, #879c87);
+        border-radius: 24px;
+        padding: 60px 35px;
+        text-align: center;
+        min-height: 330px;
+        display: grid;
+        place-content: center;
+      }
+      .bag {
+        width: 155px;
+        height: 165px;
+        background: #c6ad81;
+        border-radius: 12px 12px 30px 30px;
+        box-shadow: 10px 12px 0 #657d6a;
+        margin: auto;
+        position: relative;
+      }
+      .bag:before {
+        content: "";
+        display: block;
+        width: 80px;
+        height: 50px;
+        border: 12px solid #c6ad81;
+        border-bottom: 0;
+        border-radius: 40px 40px 0 0;
+        position: absolute;
+        left: 26px;
+        top: -43px;
+      }
+      .summary {
+        background: white;
+        padding: 30px;
+        border: 1px solid #ddd;
+        border-radius: 18px;
+      }
+      button,
+      .pointer-control {
+        display: block;
+        width: 100%;
+        padding: 18px;
+        background: #183c33;
+        color: white;
+        border: 0;
+        border-radius: 4px;
+        font: 600 18px system-ui;
+        margin-top: 24px;
+        cursor: pointer;
+        text-align: center;
+      }
+      button:focus-visible {
+        outline: 4px solid #214fe3;
+        outline-offset: 4px;
+      }
+      .pointer-control {
+        border-radius: 40px;
+        background: #183c33;
+        box-shadow: 0 6px 18px #183c3340;
+      }
+      .eyebrow {
+        font-size: 13px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #4c6255;
+      }
+      .price {
+        display: flex;
+        justify-content: space-between;
+        font-size: 22px;
+        padding: 20px 0;
+        border-bottom: 1px solid #ddd;
+      }
+      .detail {
+        color: #4f5c65;
+      }
+      #route {
+        font-size: 14px;
+        padding: 16px 36px;
+        background: #e3ece7;
+      }
+      #status {
+        min-height: 28px;
+      }
+      @media (max-width: 700px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        main {
+          margin: 24px auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>FIELD & FORM</strong><span>Considered essentials.</span>
+    </header>
+    <div class="sim">
+      SIMULATED checkout redesign · No payments, customer data, or real
+      conversions
+    </div>
+    <div id="route">Loading actual Flagsmith evaluation…</div>
+    <main id="main">
+      <div class="layout">
+        <section>
+          <div
+            class="product"
+            role="img"
+            aria-label="Sand canvas everyday tote"
+          >
+            <div class="bag" aria-hidden="true"></div>
+          </div>
+          <h1>The everyday tote</h1>
+          <p class="detail">
+            Heavy cotton canvas. Made for a lighter everyday.
+          </p>
+        </section>
+        <section class="summary" aria-label="Checkout">
+          <p class="eyebrow">Your next everyday favourite</p>
+          <h2>Ready when you are.</h2>
+          <p>One tote. Room for everything that matters.</p>
+          <div class="price">
+            <span>Total · free delivery</span><strong>₹1,490</strong>
+          </div>
+          <div id="action"></div>
+          <p id="status" aria-live="polite"></p>
+          <p class="detail">
+            This is a local demonstration. Nothing is purchased.
+          </p>
+        </section>
+      </div>
+    </main>
+    <script type="module">
+      const cfg = await fetch("/config.json").then((r) => r.json());
+      const params = new URLSearchParams(location.search);
+      let variant = "A",
+        source =
+          "Flagsmith remote flags API (forced only during SIMULATED Panel scans)";
+      try {
+        if (params.has("need")) {
+          const result = await fetch("/evaluate?" + params).then((r) =>
+            r.json(),
+          );
+          variant = result.variant;
+          source = result.source + " · lift_need=" + result.need;
+        } else {
+          const flags = await fetch(cfg.api + "flags/", {
+            headers: { "X-Environment-Key": cfg.key },
+          }).then((r) => r.json());
+          variant =
+            flags.find((f) => f.feature.name === cfg.flag)
+              ?.feature_state_value ?? "A";
+        }
+      } catch {
+        source = "Flagsmith unavailable · original A served";
+      }
+      document.querySelector("#route").textContent =
+        "SIMULATED · " + source + " · variant " + variant;
+      const action = document.querySelector("#action");
+      function confirm() {
+        action.replaceChildren();
+        document.querySelector("#status").textContent = "Order confirmed";
+      }
+      if (variant === "B") {
+        // A realistic regression: a designer swaps the native button for a glossy click-only container.
+        const c = document.createElement("div");
+        c.className = "pointer-control";
+        c.textContent = "Complete checkout →";
+        c.addEventListener("click", confirm);
+        action.append(c);
+      } else {
+        const c = document.createElement("button");
+        c.textContent = "Complete checkout";
+        c.addEventListener("click", confirm);
+        action.append(c);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lift Guardrail · actual PTY approval</title>
+    <style>
+      body {
+        margin: 0;
+        background: #101c2b;
+        color: #e4eefc;
+        font:
+          16px/1.5 ui-monospace,
+          monospace;
+      }
+      header {
+        padding: 22px 30px;
+        background: #1c314b;
+        position: sticky;
+        top: 0;
+      }
+      strong {
+        display: block;
+        color: #ffe1a6;
+        font-size: 18px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        padding: 24px 30px;
+        margin: 0;
+        font-size: 15px;
+      }
+      p {
+        margin: 5px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>SIMULATED · Live PTY transcript</strong>
+      <p>approval typed by recording harness, standing in for the site owner</p>
+      <p>Wrong-id refusal, then exact approval · same code path · no bypass</p>
+    </header>
+    <pre id="terminal">Waiting for the real terminal process…</pre>
+    <script>
+      let prior = "";
+      setInterval(async () => {
+        try {
+          const r = await fetch("/terminal.txt", { cache: "no-store" });
+          if (!r.ok) return;
+          const t = await r.text();
+          if (t !== prior) {
+            document.querySelector("#terminal").textContent = t;
+            prior = t;
+            window.scrollTo(0, document.body.scrollHeight);
+          }
+        } catch {}
+      }, 200);
+    </script>
+  </body>
+</html>

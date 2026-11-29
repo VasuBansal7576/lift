@@ -1,0 +1,37 @@
+[
+  {
+    "file": "lift-launch-A.vtt",
+    "cueCount": 7,
+    "duration": 179.0,
+    "timingsInRange": true,
+    "speech": "Exact tree strings; source WAV placement, not inferred ASR times"
+  },
+  {
+    "file": "t1.vtt",
+    "cueCount": 4,
+    "duration": 49.5,
+    "timingsInRange": true,
+    "speech": "Exact tree strings; source WAV placement, not inferred ASR times"
+  },
+  {
+    "file": "t2.vtt",
+    "cueCount": 4,
+    "duration": 54,
+    "timingsInRange": true,
+    "speech": "Exact tree strings; source WAV placement, not inferred ASR times"
+  },
+  {
+    "file": "t3.vtt",
+    "cueCount": 4,
+    "duration": 53.5,
+    "timingsInRange": true,
+    "speech": "Exact tree strings; source WAV placement, not inferred ASR times"
+  },
+  {
+    "file": "t4.vtt",
+    "cueCount": 4,
+    "duration": 51,
+    "timingsInRange": true,
+    "speech": "Exact tree strings; source WAV placement, not inferred ASR times"
+  }
+]

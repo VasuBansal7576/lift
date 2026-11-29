@@ -1,0 +1,65 @@
+{
+  "target": "https://www.flagsmith.com/",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "status": "passed"
+  },
+  "timing": {
+    "totalMs": 21653.311040999997,
+    "stagesMs": {
+      "navigation": 3960.9173740000024,
+      "axe": 7979.129335000005,
+      "heuristics_dom": 371.1241660000014,
+      "heuristics_hover": 709.7352919999976,
+      "task_probes": 1819.339167000002,
+      "spec_building": 7.179582999999184,
+      "gate_rescan": 2207.802040999999,
+      "audio": 3079.139458999998
+    },
+    "calls": {
+      "navigation": 3,
+      "axe": 9,
+      "heuristics_dom": 4,
+      "heuristics_hover": 2,
+      "task_probes": 2,
+      "spec_building": 1,
+      "gate_rescan": 1,
+      "audio": 2
+    }
+  },
+  "events": [
+    {
+      "atSeconds": 0.11179637500000002,
+      "event": "URL entry visible"
+    },
+    {
+      "atSeconds": 1.065312792,
+      "event": "Scan submitted"
+    },
+    {
+      "atSeconds": 23.270167958000002,
+      "event": "Full gate result and report ready"
+    },
+    {
+      "atSeconds": 23.492977208,
+      "event": "Before audio playing"
+    },
+    {
+      "atSeconds": 38.16822679199999,
+      "event": "Before audio ended"
+    },
+    {
+      "atSeconds": 38.17561954199999,
+      "event": "After audio playing"
+    },
+    {
+      "atSeconds": 53.20168333299999,
+      "event": "After audio ended"
+    },
+    {
+      "atSeconds": 53.233056749999996,
+      "event": "Original and candidate screenshots visible"
+    }
+  ]
+}

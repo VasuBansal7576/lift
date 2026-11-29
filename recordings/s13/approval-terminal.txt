@@ -1,0 +1,27 @@
+SIMULATED local demonstration
+approval typed by recording harness, standing in for the site owner
+
+$ npm run guardrail -- --selfhost --apply proposal-4f1020ebb09aefb26117.json --approve 4f1020ebb09aefb26117
+SIMULATED proposal 4f1020ebb09aefb26117
+http://127.0.0.1:8000/api/v1 · project 1 · flag checkout_redesign_s13 · environment fv37W47uxXw248qXvDNau4
+{"kind":"segment","need":"keyboard","variant":"$control"}
+Measured keyboard A=1/1 B=0/1; safety fallback, not a statistical winner. Evidence report SHA256 d454a11eaa205fa6aea534fbd2c88fabb9d0dc6be733f8eaaec947ccb35dbb2c. Place dedicated keyboard need override first; preserve experiment values and shift prior priority only.
+Recovery: compensate only this apply-owned changes if still provable; otherwise print exact state now and manual undo. Insertion at priority 0 shifts existing priorities by one.
+Type APPROVE 4f1020ebb09aefb26117:
+APPROVE wrong-id
+Approval phrase mismatch; no writes performed
+
+[process exited 1]
+
+$ npm run guardrail -- --selfhost --apply proposal-4f1020ebb09aefb26117.json --approve 4f1020ebb09aefb26117
+SIMULATED proposal 4f1020ebb09aefb26117
+http://127.0.0.1:8000/api/v1 · project 1 · flag checkout_redesign_s13 · environment fv37W47uxXw248qXvDNau4
+{"kind":"segment","need":"keyboard","variant":"$control"}
+Measured keyboard A=1/1 B=0/1; safety fallback, not a statistical winner. Evidence report SHA256 d454a11eaa205fa6aea534fbd2c88fabb9d0dc6be733f8eaaec947ccb35dbb2c. Place dedicated keyboard need override first; preserve experiment values and shift prior priority only.
+Recovery: compensate only this apply-owned changes if still provable; otherwise print exact state now and manual undo. Insertion at priority 0 shifts existing priorities by one.
+Type APPROVE 4f1020ebb09aefb26117:
+APPROVE 4f1020ebb09aefb26117
+SIMULATED proposal 4f1020ebb09aefb26117 applied; audit /Users/vasu/Desktop/lift-ops/proofs/s13/retry/audit.jsonl
+
+[process exited 0]
+

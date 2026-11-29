@@ -1633,5 +1633,68 @@
         }
       ]
     }
+  },
+  "finalIntegration": {
+    "base": "5d53ea0",
+    "at": "2026-11-29T12:12:42.957408+00:00",
+    "unit": {
+      "passed": 938,
+      "skipped": 10,
+      "files": 102,
+      "startedAtIST": "2026-11-29 17:40:11",
+      "durationSeconds": 75.74
+    },
+    "typecheck": "passed",
+    "passportAfterMain": {
+      "at": "2026-11-29T12:11:56.362Z",
+      "scope": "Real unpacked extension, simulated same-origin Flagsmith proxy; no cloud call",
+      "sharingOffRequests": 0,
+      "payload": {
+        "transient": true,
+        "traits": [
+          {
+            "trait_key": "lift_passport_reducedMotion",
+            "trait_value": false,
+            "transient": true
+          },
+          {
+            "trait_key": "lift_passport_largerText",
+            "trait_value": false,
+            "transient": true
+          },
+          {
+            "trait_key": "lift_passport_largerTargets",
+            "trait_value": false,
+            "transient": true
+          },
+          {
+            "trait_key": "lift_passport_contrast",
+            "trait_value": "original",
+            "transient": true
+          },
+          {
+            "trait_key": "lift_passport_plainLanguage",
+            "trait_value": false,
+            "transient": true
+          },
+          {
+            "trait_key": "lift_passport_readingSupport",
+            "trait_value": false,
+            "transient": true
+          },
+          {
+            "trait_key": "lift_passport_focusBoost",
+            "trait_value": false,
+            "transient": true
+          },
+          {
+            "trait_key": "lift_lang",
+            "trait_value": "hi",
+            "transient": true
+          }
+        ]
+      }
+    },
+    "notes": "H1/panel merge conflicts resolved preserving both streams and native summary voice selection. Existing media are dated snapshots, not recaptured after headline/UI changes."
   }
 }

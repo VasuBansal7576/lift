@@ -1,0 +1,9 @@
+Recorded W3C accessibility-tree excerpt; not screen-reader audio.
+Original source: /Users/vasu/Desktop/lift-ops/proofs/s2/final-reviewed/192694711f30/before-tree.txt
+Original source SHA256: fc291e9ee42df942b49d43c1f3a6bef76667ea365ba095cd13e56b954c8d10a0
+Original source lines 258–260:
+image:
+image:
+image:
+
+The later image-description examples are separate saved quality probes, not website alts already applied by this artifact.

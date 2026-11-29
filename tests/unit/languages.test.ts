@@ -17,6 +17,7 @@ import {
 } from "../../fixer/languages/meaning-gate.ts";
 import { parseVoices, chooseVoice } from "../../fixer/languages/voices.ts";
 import { preferences, sessionTraits } from "../../passport/preferences.ts";
+import { speakText } from "../../runtime/l3-responses.js";
 import { preferredLanguage } from "../../runtime/language.js";
 import { fallbackOps } from "../../fixer/rules.ts";
 import { loadConfig } from "../../fixer/config.ts";
@@ -204,4 +205,15 @@ it("rejects an explicit wrong writing system without inventing a region correcti
   expect(languageMatches("hi-Latn", "hi-Deva")).toBe(false);
   expect(languageMatches("hi-IN", "hi-Deva")).toBe(true);
   expect(languageMatches("zh-Hant", "zh-Hans")).toBe(false);
+});
+
+it("shares native browser speech selection with the merged Passport summary shortcut", () => {
+ const spoken: any[] = [];
+ const hindi = {lang:"hi-IN",name:"Native Hindi"};
+ const win = {speechSynthesis:{getVoices:()=>[hindi,{lang:"en-US",name:"English"}],cancel:()=>{},speak:(u:any)=>spoken.push(u)},SpeechSynthesisUtterance:class {constructor(public text:string){}}};
+ expect(speakText(win,"सारांश पढ़ें","hi")).toBe(true);
+ expect(spoken[0].voice).toBe(hindi); expect(spoken[0].lang).toBe("hi");
+ expect(speakText(win,"اقرأ الملخص","ar")).toBe(false);
+ expect(speakText(win,"Unknown","und")).toBe(false);
+ expect(spoken).toHaveLength(1);
 });

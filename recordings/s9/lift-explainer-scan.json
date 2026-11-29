@@ -1,0 +1,19 @@
+{
+  "clip": "/Users/vasu/Desktop/lift-ops/final/revision-2/lift-explainer.mp4",
+  "sha256": "0a660b83a148bdcead4d586eb503f494d95b0653bdab056e1a685b034cf787dd",
+  "md5": "141a2e4b43d44dea4f06cc7c96dc93b6",
+  "duration": "239.066667",
+  "coverage": "2fps-plus-scene-changes",
+  "sampled_frames": 490,
+  "expected_frames": "7172",
+  "unique_pngs_ocr": 400,
+  "all_frames_covered": false,
+  "ocr_hits": [],
+  "strings_hit": false,
+  "freezes": [
+    "[Parsed_freezedetect_0 @ 0x979028e40] lavfi.freezedetect.freeze_start: 213.421354",
+    "[Parsed_freezedetect_0 @ 0x979028e40] lavfi.freezedetect.freeze_duration: 6.6",
+    "[Parsed_freezedetect_0 @ 0x979028e40] lavfi.freezedetect.freeze_end: 220.021354"
+  ],
+  "ok": false
+}

@@ -1,0 +1,425 @@
+[
+  {
+    "scene": "title",
+    "source": null,
+    "sourceTime": 0,
+    "seconds": 3,
+    "stableReadingSeconds": 3,
+    "areaFraction": null,
+    "highlight": false
+  },
+  {
+    "scene": "problem",
+    "source": "recordings/s2/worker-real-site.mp4",
+    "sourceTime": 15,
+    "seconds": 10.0,
+    "stableReadingSeconds": 9.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "idea",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceTime": 0,
+    "seconds": 8.0,
+    "stableReadingSeconds": 7.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "l1",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceTime": 0,
+    "seconds": 6.333333333333333,
+    "stableReadingSeconds": 5.333333333333333,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "l1",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceTime": 25,
+    "seconds": 6.333333333333333,
+    "stableReadingSeconds": 5.333333333333333,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "l1",
+    "source": "recordings/s2/owner-approve-undo.mp4",
+    "sourceTime": 47,
+    "seconds": 6.333333333333334,
+    "stableReadingSeconds": 5.333333333333334,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "aha",
+    "source": null,
+    "sourceTime": 0,
+    "seconds": 3,
+    "stableReadingSeconds": 3,
+    "areaFraction": null,
+    "highlight": false
+  },
+  {
+    "scene": "aha",
+    "source": null,
+    "sourceTime": 0,
+    "seconds": 11.0,
+    "stableReadingSeconds": 11.0,
+    "areaFraction": null,
+    "highlight": false
+  },
+  {
+    "scene": "gate",
+    "source": "recordings/s3/gemini-gate.png",
+    "sourceTime": 0,
+    "seconds": 10.766666666666667,
+    "stableReadingSeconds": 9.766666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "drafts",
+    "source": "recordings/s3/gemini-gate.png",
+    "sourceTime": 0,
+    "seconds": 8.1,
+    "stableReadingSeconds": 7.1,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "generations",
+    "source": "recordings/s3/three-generations.png",
+    "sourceTime": 0,
+    "seconds": 4.266666666666667,
+    "stableReadingSeconds": 3.2666666666666666,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "generations",
+    "source": "recordings/s3/three-generations.png",
+    "sourceTime": 0,
+    "seconds": 4.3,
+    "stableReadingSeconds": 3.3,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "results",
+    "source": "recordings/s3/cloud-completed.png",
+    "sourceTime": 0,
+    "seconds": 12.1,
+    "stableReadingSeconds": 11.1,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "approve",
+    "source": "recordings/s3/approve.mp4",
+    "sourceTime": 16,
+    "seconds": 10.0,
+    "stableReadingSeconds": 9.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "winner",
+    "source": "recordings/s3/cloud-allocation.png",
+    "sourceTime": 0,
+    "seconds": 5.466666666666667,
+    "stableReadingSeconds": 4.466666666666667,
+    "areaFraction": 0.7407407407407407,
+    "highlight": true
+  },
+  {
+    "scene": "calm",
+    "source": "recordings/s4/overload.mp4",
+    "sourceTime": 0,
+    "seconds": 5.666666666666667,
+    "stableReadingSeconds": 4.666666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "calm",
+    "source": "recordings/s4/overload.mp4",
+    "sourceTime": 5,
+    "seconds": 5.7,
+    "stableReadingSeconds": 4.7,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "motor",
+    "source": "recordings/s4/targets.mp4",
+    "sourceTime": 5,
+    "seconds": 4.266666666666667,
+    "stableReadingSeconds": 3.2666666666666666,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "motor",
+    "source": "recordings/s4/targets.mp4",
+    "sourceTime": 8,
+    "seconds": 4.266666666666667,
+    "stableReadingSeconds": 3.2666666666666666,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "motor",
+    "source": "recordings/s4/targets.mp4",
+    "sourceTime": 11,
+    "seconds": 4.2666666666666675,
+    "stableReadingSeconds": 3.2666666666666675,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "consent",
+    "source": "recordings/s4/banner-320-200.png",
+    "sourceTime": 0,
+    "seconds": 4.166666666666667,
+    "stableReadingSeconds": 3.166666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "consent",
+    "source": "recordings/s4/banner.mp4",
+    "sourceTime": 4,
+    "seconds": 4.166666666666667,
+    "stableReadingSeconds": 3.166666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "passport",
+    "source": "recordings/s8/passport-dark-100.png",
+    "sourceTime": 0,
+    "seconds": 4.0,
+    "stableReadingSeconds": 3.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "agent",
+    "source": "recordings/s5/agent-side-by-side.webm",
+    "sourceTime": 8,
+    "seconds": 4.0,
+    "stableReadingSeconds": 3.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "guard",
+    "source": "recordings/s5/deploy-guard.webm",
+    "sourceTime": 23,
+    "seconds": 4.0,
+    "stableReadingSeconds": 3.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "easy",
+    "source": "recordings/s9/assets/easy-original-frame.png",
+    "sourceTime": 0,
+    "seconds": 4.0,
+    "stableReadingSeconds": 3.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "easy",
+    "source": "recordings/s6/edge-easy.png",
+    "sourceTime": 0,
+    "seconds": 6.0,
+    "stableReadingSeconds": 5.0,
+    "areaFraction": 0.7407407407407407,
+    "highlight": true
+  },
+  {
+    "scene": "easy",
+    "source": "recordings/s6/public-captions.png",
+    "sourceTime": 0,
+    "seconds": 4.0,
+    "stableReadingSeconds": 3.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "talk",
+    "source": "recordings/s6/talk-to-buy.webm",
+    "sourceTime": 8,
+    "seconds": 8.0,
+    "stableReadingSeconds": 7.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "selfhost",
+    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+    "sourceTime": 10,
+    "seconds": 5.0,
+    "stableReadingSeconds": 4.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "selfhost",
+    "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+    "sourceTime": 59,
+    "seconds": 5.0,
+    "stableReadingSeconds": 4.0,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "selfhostflag",
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "sourceTime": 31,
+    "seconds": 4.7,
+    "stableReadingSeconds": 3.7,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "selfhostflag",
+    "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+    "sourceTime": 38,
+    "seconds": 4.7,
+    "stableReadingSeconds": 3.7,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "skill",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 39,
+    "seconds": 6.166666666666667,
+    "stableReadingSeconds": 5.166666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "skill",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 64,
+    "seconds": 6.166666666666667,
+    "stableReadingSeconds": 5.166666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "skill",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 79,
+    "seconds": 6.166666666666666,
+    "stableReadingSeconds": 5.166666666666666,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "limits",
+    "source": null,
+    "sourceTime": 0,
+    "seconds": 13.433333333333334,
+    "stableReadingSeconds": 13.433333333333334,
+    "areaFraction": null,
+    "highlight": false
+  },
+  {
+    "scene": "limits2",
+    "source": null,
+    "sourceTime": 0,
+    "seconds": 8.233333333333333,
+    "stableReadingSeconds": 8.233333333333333,
+    "areaFraction": null,
+    "highlight": false
+  },
+  {
+    "scene": "close",
+    "source": null,
+    "sourceTime": 0,
+    "seconds": 4.0,
+    "stableReadingSeconds": 4.0,
+    "areaFraction": null,
+    "highlight": false
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 11,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 39,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 44,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 60,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 64,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 79,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 83.5,
+    "seconds": 9.266666666666667,
+    "stableReadingSeconds": 8.266666666666667,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  },
+  {
+    "scene": "t4whole",
+    "source": "recordings/t3-t4/t4-skill-run.mp4",
+    "sourceTime": 110,
+    "seconds": 9.23333333333332,
+    "stableReadingSeconds": 8.23333333333332,
+    "areaFraction": 0.7685185185185185,
+    "highlight": true
+  }
+]

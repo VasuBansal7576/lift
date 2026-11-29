@@ -1,0 +1,26 @@
+[
+  {
+    "need": "keyboard",
+    "counts": {
+      "control": { "successes": 0, "n": 0, "errors": 0 },
+      "candidate": { "successes": 0, "n": 0, "errors": 0 }
+    },
+    "expectedWinner": null
+  },
+  {
+    "need": "blind",
+    "counts": {
+      "control": { "successes": 90, "n": 100, "errors": 0 },
+      "candidate": { "successes": 10, "n": 100, "errors": 0 }
+    },
+    "expectedWinner": "control"
+  },
+  {
+    "need": "overall",
+    "counts": {
+      "control": { "successes": 50, "n": 100, "errors": 0 },
+      "candidate": { "successes": 51, "n": 100, "errors": 0 }
+    },
+    "expectedWinner": null
+  }
+]

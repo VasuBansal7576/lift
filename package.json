@@ -61,6 +61,9 @@
     "eval:fixer": "tsx fixer/cli.ts eval",
     "test:fixer": "vitest run tests/unit/fixer*.test.ts --maxWorkers 2",
     "passport:build": "node passport/build.mjs",
+    "test:unit:h1": "vitest run tests/unit/h1 --maxWorkers=2",
+    "test:e2e:h1": "playwright test -c playwright.h1.config.ts --workers=1",
+    "h1:eval": "tsx scripts/h1/vision-eval.ts",
     "eval:s5": "tsx fixer/cli.ts agent-ready",
     "s5:proof": "tsx scripts/s5/proof.ts",
     "eval:h3": "tsx scripts/h3-hindi-eval.ts",
@@ -72,7 +75,13 @@
     "demo:verify-live": "node scripts/live/verify-public.mjs",
     "eval:languages": "tsx scripts/languages-eval.ts",
     "hear:languages": "tsx scripts/hear-languages.ts",
-    "eval:languages:meaning": "tsx scripts/languages-meaning-eval.ts"
+    "eval:languages:meaning": "tsx scripts/languages-meaning-eval.ts",
+    "guardrail": "tsx guardrail/cli.ts",
+    "eval:guardrail": "tsx guardrail/eval.ts",
+    "guardrail:demo": "tsx guardrail/demo.ts",
+    "guardrail:proof": "tsx guardrail/proof.ts",
+    "panel": "tsx panel/cli.ts",
+    "eval:panel": "tsx panel/eval.ts"
   },
   "engines": {
     "node": ">=20"

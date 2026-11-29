@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "label": "SIMULATED",
+  "persona": "blind",
+  "variant": "before",
+  "seed": 1300,
+  "plannerSeed": 1300,
+  "recorded": true,
+  "task": {
+    "description": "Complete checkout",
+    "success": {
+      "kind": "text",
+      "includes": "Order confirmed"
+    },
+    "allowMutations": false
+  },
+  "config": {
+    "provider": "heuristic",
+    "model": "qwen2.5:3b",
+    "endpoint": "http://127.0.0.1:4148",
+    "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+    "jitterRadius": 24,
+    "zoom": 4,
+    "blurPx": 0.5,
+    "maxSteps": 80,
+    "maxTimeMs": 90000,
+    "maxTokens": 48000,
+    "cognitive": {
+      "maxSteps": 9,
+      "maxTimeMs": 60000,
+      "maxTokens": 9000,
+      "distractionCost": 2
+    },
+    "lowVisionMinContrast": 4.5,
+    "stochasticRollouts": 20,
+    "stochasticTimeBudgetMs": 180000,
+    "maxStates": 40,
+    "maxCandidatesPerState": 12,
+    "plannerTimeoutMs": 8000
+  },
+  "result": {
+    "persona": "blind",
+    "variant": "before",
+    "completion": false,
+    "steps": 0,
+    "timeMs": 3901,
+    "failureReason": "FAIL: no reachable route (1 states, 0 unexplored): No reachable route in the explored constrained state graph (1 states)",
+    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/blind/trace.json",
+    "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/blind/page@fa3860c9c1ee1a412a39f7bd73501433.webm",
+    "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/blind/final.png",
+    "planner": "heuristic",
+    "entryUrl": "http://127.0.0.1:4360/",
+    "exploration": {
+      "status": "unreachable",
+      "states": 1,
+      "unexplored": 0,
+      "backtracks": 0
+    }
+  },
+  "trace": [
+    {
+      "phase": "state",
+      "state": "f973879a53627bec21ab78e2312c4faa25dfc1ab1cc3458508df08695e79d3f2",
+      "observedStates": 1,
+      "observation": {
+        "kind": "accessibility",
+        "items": [
+          {
+            "role": "RootWebArea",
+            "name": "Checkout redesign · SIMULATED Lift Guardrail demo",
+            "states": {
+              "focusable": true,
+              "focused": true
+            }
+          },
+          {
+            "role": "banner",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "generic",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "generic",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "main",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "strong",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "Considered essentials.",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "SIMULATED checkout redesign · No payments, customer data, or real conversions",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "SIMULATED · Flagsmith remote flags API (forced only during SIMULATED Panel scans) · variant B",
+            "states": {}
+          },
+          {
+            "role": "generic",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "region",
+            "name": "Checkout",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "FIELD & FORM",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Considered essentials.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "SIMULATED checkout redesign · No payments, customer data, or real conversions",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "SIMULATED · Flagsmith remote flags API (forced only during SIMULATED Panel scans) · variant B",
+            "states": {}
+          },
+          {
+            "role": "image",
+            "name": "Sand canvas everyday tote",
+            "states": {}
+          },
+          {
+            "role": "heading",
+            "name": "The everyday tote",
+            "states": {
+              "level": 1
+            }
+          },
+          {
+            "role": "paragraph",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "paragraph",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "heading",
+            "name": "Ready when you are.",
+            "states": {
+              "level": 2
+            }
+          },
+          {
+            "role": "paragraph",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "Total · free delivery",
+            "states": {}
+          },
+          {
+            "role": "strong",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "generic",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "paragraph",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "paragraph",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "FIELD & FORM",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "The everyday tote",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "Heavy cotton canvas. Made for a lighter everyday.",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "YOUR NEXT EVERYDAY FAVOURITE",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "Ready when you are.",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "One tote. Room for everything that matters.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Total · free delivery",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "₹1,490",
+            "states": {}
+          },
+          {
+            "role": "generic",
+            "name": "",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "This is a local demonstration. Nothing is purchased.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "The everyday tote",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Heavy cotton canvas. Made for a lighter everyday.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "YOUR NEXT EVERYDAY FAVOURITE",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Ready when you are.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "One tote. Room for everything that matters.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "₹1,490",
+            "states": {}
+          },
+          {
+            "role": "StaticText",
+            "name": "Complete checkout →",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "This is a local demonstration. Nothing is ",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "purchased.",
+            "states": {}
+          },
+          {
+            "role": "InlineTextBox",
+            "name": "Complete checkout →",
+            "states": {}
+          }
+        ]
+      },
+      "ranking": {
+        "source": "heuristic",
+        "reason": "Deterministic candidate ranking"
+      },
+      "candidates": [],
+      "unexplored": 0
+    }
+  ]
+}

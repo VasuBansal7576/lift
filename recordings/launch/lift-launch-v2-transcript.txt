@@ -1,0 +1,80 @@
+Lift — lift-launch-v2
+Audio-described transcript
+
+No narrator. Music, original synthesized SFX and exact accessibility-tree excerpts. The robotic excerpts are synthesized from a real local demo and the real SQLite tree; they are not recordings of a disabled user or VoiceOver. All shown experiment traffic and replayed need signals are SIMULATED.
+
+DIEGETIC SPEECH
+00:00:00.200–00:00:02.244 textbox. textbox. textbox. textbox. checkbox.
+00:01:00.250–00:01:00.975 link; link
+00:01:02.250–00:01:04.026 Try it live!, link; fiddle, link
+
+VISUAL DESCRIPTION
+00:00:00.000–00:00:05.000  Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver. On screen: textbox. / textbox. / textbox. / textbox. / checkbox. / Accessible name: / [empty] / Screen-reader voice reading this page’s real accessibility tree. / Local demo · URL override
+
+00:00:05.000–00:00:10.000  Why the missing accessible names matter. On screen: This is what / your checkout sounds like / to someone who can’t see it. / Same local checkout, before repair.
+
+00:00:10.000–00:00:14.000  WHO estimated 1.3 billion, one in six. On screen: Significant disability / 1.3 billion people. / 1 in 6 / of us. / WHO · Disability fact sheet · who.int
+
+00:00:14.000–00:00:19.000  The sourced values95.9% and56.1 reveal once and hold; there is no running numeric text tween. On screen: 95.9% / of top homepages have detectable WCAG failures. / 56.1 / errors per homepage, on average. / © WebAIM · Million 2026 · webaim.org
+
+00:00:19.000–00:00:23.000  Six common types are 96% of detected errors. On screen: 96% / of detected errors. / Just six kinds of barrier. / × / Low contrast / × / Missing alt text / × / Unlabelled forms / × / Empty links / × / Empty buttons / × / Missing language / © WebAIM · Million 2026 · webaim.org
+
+00:00:23.000–00:00:26.000  Owner dilemma: time and development capacity. On screen: Fixing it needs / a developer. / And who proves it helped?
+
+00:00:26.000–00:00:30.000  FTC final order verified; no claim that overlays are categorically illegal. On screen: Overlays promise a fix. / Regulators disagree. / FTC · accessiBe order, 2025 / EAA: June 2025 · ADA · RPwD
+
+00:00:30.000–00:00:35.000  Lift. Accessibility that proves itself. Zero code. On screen: L / ift / . / Accessibility that proves itself. / Zero code.
+
+00:00:35.000–00:00:45.000  Continuous real Flagsmith URL submission to complete report:22.204855s, sped up into8.5s then held. Editorial clock maps recorder timestamps. One run, not a benchmark. Public target remains read-only. On screen: URL to preview: 22.2s. / 22.2s · this run · 19–26s typical across 8 sites (median–p90) / elapsed seconds / recording sped up / Training set · 6/8 passed · successful-preview percentiles
+
+00:00:45.000–00:00:50.000  Genuine public GitHub Pages demo captured1920x1080DPR2 in a fresh Playwright profile. Consent then real Flagsmith treatment and X-ray labels:Email,edit text(was:edit text). No form submitted. On screen: See every repair. / Public live demo · served by Flagsmith. / X-ray: actual accessible names · SIMULATED demo / SIMULATED
+
+00:00:50.000–00:00:57.000  S12 owner-gemma-final. Five SIMULATED constrained customers attempt open cart and reach checkout, not purchase. Four completed; zero established failures; low vision search budget unknown. Exact report:5 of your customers tried to buy;0 could not;1 not yet measurable. Native five attempt excerpts then exact report headline. Not disabled-user research or a conversion claim. On screen: SIMULATED / Five needs. One checkout. / Screen reader / Completed / Keyboard / Completed / Motor / Completed / Low vision / Not measured / Cognitive / Completed / 0 could not. / 1 not yet measurable. / Task: open cart → reach checkout · five simulated agents
+
+00:00:57.000–00:01:00.000  Diagram shows code-backed gate and edge fail-open sequence. On screen: No gate pass. No traffic. / axe + guarded repair checks. / Candidate / DOM patch / axe gate / PASS / Edge Worker / Inject / Regression detected? Auto-rollback restores control. / Guarded repair → gate → edge · diagram
+
+00:01:00.000–00:01:06.000  Actual SQLite owner-report player controls. Verbatim tree opening before:link;link. After:Try it live!,link;fiddle,link. Speech re-synthesized Alex300wpm. Try it live comes from adjacent visible text;fiddle is URL-inferred. Both generated labels require owner review. SQLite is public training, not held out. On screen: Hear the difference. / SQLite · declared public training page. / “link; link” / “Try it live!, link; fiddle, link” / “fiddle”: URL-inferred · owner reviews before rollout
+
+00:01:06.000–00:01:11.000  Actual owner Approve and Undo controls. A reflowed actual export attribute, aria-label=Email address, fills the frame. This is an attribute excerpt, not an external source PR. On screen: You decide. Keep Undo. / Export to your own code. / Actual recording / Actual owner controls + exported source diff / Actual export · changed attribute / aria-label="Email address" / Your repair. Your source.
+
+00:01:11.000–00:01:16.000  Ten actual Gemini drafts, one passes, nine rejected. Diagram of saved data. On screen: Ten drafts. One passes. / Real Gemini outputs · gate before traffic. / ✓ / PASS / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / × / REJECT / Gemini: 1 pass, 9 rejected · saved state
+
+00:01:16.000–00:01:22.000  Actual whole-line terminal excerpt: Type APPROVE1739, then APPROVE1739. Highlight follows the exact entered glyph bounds. A recording harness stands in for the human approver. On screen: Only after APPROVE. / Typed approval guards the rollout. / SIMULATED / Actual command recording / APPROVE typed by a recording harness
+
+00:01:22.000–00:01:28.500  SIMULATED inputs, two genuine page responses: one-step form, then the real Flagsmith-evaluated countdown pause. The carousel motor beat is omitted. On screen: Make room. / Actual recording / One step. / More time. / SIMULATED inputs · real page responses / SIMULATED
+
+00:01:28.500–00:01:33.500  Only session state shared; real consent banner. On screen: Computed in the browser. / Only session state goes to Flagsmith. / Your visitor keeps control. / Actual consent UI · Undo · Keep always
+
+00:01:33.500–00:01:38.500  Visitor → Edge → Flagsmith → runtime → visitor, reversible. On screen: Flagsmith is the engine. / Every fix is a flag. / Visitor / Edge Worker / Flagsmith / flags + experiments / Lift runtime / Every experiment has an Undo. / Visitor → Edge → Flagsmith → runtime
+
+00:01:38.500–00:01:42.500  Editorial risk framing: an aggregate-only A/B decision can hide exclusion. Hook: Every A/B test picks the average winner. Disabled users get averaged away. This is a risk statement, not evidence that all experiments discriminate. On screen: SIMULATED REHEARSAL / The risk of optimizing only the average / Every A/B test picks / the average winner. / Disabled users / get averaged away. / Lift Guardrail · test each need before rollout
+
+00:01:42.500–00:01:47.500  One-second native scorecard establishing shot, then explicitly labelled magnified native columns and red editorial outlines around B rows. Source pixels show screen reader B0/1,0.0percent versus Control A1/1,100percent; keyboard B0/1,0.0percent versus A1/1,100percent. Posterior95percent credible intervals retained: B1.4–83.8percent, A15.6–98.8percent. Every Decision remains Not enough data. SIMULATED rehearsal; safety fallback, not statistical winner. On screen: SIMULATED REHEARSAL / Need / completed / Completion / Posterior 95% CI / Decision / Native column crops · safety fallback, no statistical winner
+
+00:01:47.500–00:01:52.500  Actual PTY excerpts from the same Guardrail workflow: source11.25–13.25s refuses APPROVE wrong-id, no writes. Source17.9–20s shows exact hash APPROVE, final frame held0.9s. Recording harness stands in for owner. This historical workflow used the earlier attempt-based scorecard; final calibrated scorecard shown separately. Safe fallback, not a statistical winner. On screen: SIMULATED REHEARSAL / Exact approval. Scoped change. / Workflow recording · earlier scorecard / Wrong ID. No writes. / Review. Then type APPROVE. / Recording harness stands in for the site owner.
+
+00:01:52.500–00:01:55.500  Native self-hosted Flagsmith Segment Overrides screen. Dedicated keyboard segment70 serves Control A, B weight0; original experiment-managed override remains below. This is actual native configuration, not an editorial dashboard replica. On screen: SIMULATED REHEARSAL / Flagsmith segment override. / Dedicated keyboard override · original experiment retained
+
+00:01:55.500–00:02:02.500  Same real Flagsmith identity simulated-1 with fresh environment document. Source native-routing12.2–15.6s: no need trait serves B, keyboard preference serves A, actual Tab/Enter reaches Order confirmed; no query forces a variant. Declared crops show SDK status strip and checkout detail from the same frames. B frame at excerpt0.4s held1s; final2.6s held. SIMULATED local rehearsal, no purchase. On screen: SIMULATED REHEARSAL / Same visitor. A way through. / B’s pointer-only button blocks keyboard completion. / Same identity · keyboard need → A → Order confirmed
+
+00:02:02.500–00:02:06.500  Flagsmith provides assignment, event measurement, rollout allocation and remote control; local visitor Undo is independent. On screen: Remove Flagsmith. / The experiment stops. / Assign / Measure / Roll out / Remote Undo / No flag evaluation: fail open. / Local consent Undo still works.
+
+00:02:06.500–00:02:18.000  Actual Flagsmith Cloud UI, then source-backed API graphic. Eight hundred SIMULATED identities; greater than 99 percent is the model’s current belief. Relative-lift credible interval: plus 42.4 to plus 102.2 percent. The interval is wide; these are not human conversion results. On screen: Real experiment. / Simulated traffic. Wide credible interval. / Flagsmith Cloud + API · SIMULATED traffic / FLAGSMITH API · g1-v7 · 800 simulated identities / >99% / model’s current belief / Relative lift credible interval / +42.4% → +102.2% / Wide interval. This is simulated traffic. / SIMULATED
+
+00:02:18.000–00:02:22.000  Actual winning allocation; simulated outcomes. On screen: Winner allocation. / Human approval required. / Actual Flagsmith allocation read-back / SIMULATED
+
+00:02:22.000–00:02:28.000  Open source. Agent operated.; Real local command output · approval harness disclosed. On screen: Open source. One skill. / Self-hosted Flagsmith. Official CLI. / Actual recording / Actual CLI run · approval harness disclosed / SIMULATED
+
+00:02:28.000–00:02:34.000  Editorial numbers from real S11 Flagsmith-site run:32 to6 axe node/rule findings. Tree probe failed to passed. Link name flagsmith api is URL-inferred and not human-verified;owner review required. No public rollout or form submission. On screen: Lift on the judges’ site. / flagsmith.com · read-only prepared preview / 32 / → / 6 / axe node/rule findings on this page / “link; image” / “flagsmith api, link” / URL-inferred · owner reviews before rollout
+
+00:02:34.000–00:02:40.000  16 private unseen sites: newly introduced violations 24 to zero. On screen: Safer on unseen sites. / Private evaluation · 16 unseen sites. / 24 / → / 0 / newly introduced violations / Private evaluation · newly introduced violations
+
+00:02:40.000–00:02:45.000  L3 synthetic detector score 89.96 to 93.59. On screen: Notice the need. / Held-out SIMULATED traces · detector score. / 89.96 / 93.59 / Held-out SIMULATED traces · not real users / SIMULATED
+
+00:02:45.000–00:02:50.000  40.5min measured, 425min estimated manual baseline, estimated saving384.5min. On screen: Less work. Measured time. / One corrected completed-run timeline. / 40.5 min / full elapsed run time / 425 min / manual estimate / Estimated saving: 384.5min · corrected S8 run / SIMULATED
+
+00:02:50.000–00:02:54.000  Confident limitation card and next human validation step. On screen: Traffic here is simulated. / The next test matters most. / Real users. Paid disabled testers. / SIMULATED
+
+00:02:54.000–00:02:59.000  Lift. Built on Flagsmith. Try it live at vasubansal7576.github.io/lift/demo. Five-second end card with CC BY music credit. On screen: Lift / . / Built on Flagsmith. / Try it live → / vasubansal7576.github.io/lift/demo / Music: “Digital Lemonade” — Kevin MacLeod / incompetech.com · CC BY 4.0 · edited
+
+Music: “Digital Lemonade” — Kevin MacLeod (incompetech.com), CC BY4.0, edited.

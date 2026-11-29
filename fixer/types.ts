@@ -164,6 +164,7 @@ export interface ScanSnapshot {
   title: string;
 }
 export interface SiteResult {
+  personaPanel?: import("../panel/types.ts").PanelReport & { specDigest: string };
   native?: {
     directory: string;
     htmlDigest: string;

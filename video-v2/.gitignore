@@ -1,0 +1,13 @@
+.hyperframes/
+assets/raw/
+assets/audio/*unmastered.wav
+assets/audio/district-four.mp3
+assets/audio/mix-*.wav
+assets/audio/screenreader-*.aiff
+!assets/audio/sfx-*.wav
+renders/
+node_modules/
+
+__pycache__/
+
+.heavy-pause-until

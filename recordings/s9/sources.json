@@ -1,0 +1,4514 @@
+{
+  "sourceCommit": "1ee1664f8e97d966d471f8ceb99883e96c5ba053",
+  "revision": 2,
+  "story": [
+    {
+      "id": "title",
+      "kind": "title",
+      "title": "Lift",
+      "note": "",
+      "min": 3,
+      "text": "Lift.",
+      "promise": "Repair barriers. Prove the path. Keep an Undo.",
+      "duration": 3,
+      "voiceDuration": 0.399093,
+      "cues": [
+        {
+          "start": 0,
+          "end": 0.399093,
+          "text": "Lift."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/title/view-0.png",
+          "duration": 3
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "problem",
+      "title": "Blind and keyboard-only visitors get locked out",
+      "note": "WebAIM Million 2026 · webaim.org/projects/million/ · automated homepage study",
+      "min": 10,
+      "text": "Blind and keyboard-only visitors hit barriers. WebAIM found detectable accessibility failures on 95.9 percent of a million homepages.",
+      "shots": [
+        {
+          "source": "recordings/s2/worker-real-site.mp4",
+          "at": 15,
+          "roi": [
+            260,
+            350,
+            750
+          ],
+          "weight": 1,
+          "focus": [
+            0.02,
+            0.08,
+            0.7,
+            0.8
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                260,
+                350,
+                750,
+                324.21875
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "9f63fb9ac2d8c54dd0a29d612bbb1216646caab9e87eddc8649d1e8c92bd031a",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 10.0,
+      "voiceDuration": 8.607664,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.8692213333333334,
+          "text": "Blind and keyboard-only visitors hit barriers."
+        },
+        {
+          "start": 2.8692213333333334,
+          "end": 8.607664,
+          "text": "WebAIM found detectable accessibility failures on 95.9 percent of a million homepages."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/problem/view-0.png",
+          "duration": 10.0,
+          "shot": {
+            "source": "recordings/s2/worker-real-site.mp4",
+            "at": 15,
+            "roi": [
+              260,
+              350,
+              750
+            ],
+            "weight": 1,
+            "focus": [
+              0.02,
+              0.08,
+              0.7,
+              0.8
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  260,
+                  350,
+                  750,
+                  324.21875
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "9f63fb9ac2d8c54dd0a29d612bbb1216646caab9e87eddc8649d1e8c92bd031a",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "idea",
+      "title": "Lift: repair barriers, test carefully, keep people in control",
+      "note": "Actual owner report · recorded task-evidence status",
+      "min": 8,
+      "text": "Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.",
+      "shots": [
+        {
+          "source": "recordings/s2/owner-approve-undo.mp4",
+          "at": 0,
+          "roi": [
+            240,
+            870,
+            1400
+          ],
+          "weight": 1,
+          "focus": [
+            0.01,
+            0.51,
+            0.82,
+            0.24
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                240,
+                870,
+                1400,
+                605.2083333333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 8.0,
+      "voiceDuration": 6.563583,
+      "cues": [
+        {
+          "start": 0,
+          "end": 5.834296,
+          "text": "Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a"
+        },
+        {
+          "start": 5.834296,
+          "end": 6.563583,
+          "text": "way back."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/idea/view-0.png",
+          "duration": 8.0,
+          "shot": {
+            "source": "recordings/s2/owner-approve-undo.mp4",
+            "at": 0,
+            "roi": [
+              240,
+              870,
+              1400
+            ],
+            "weight": 1,
+            "focus": [
+              0.01,
+              0.51,
+              0.82,
+              0.24
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  240,
+                  870,
+                  1400,
+                  605.2083333333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "l1",
+      "title": "Layer 1 · Watch the customer fail, then review the repair",
+      "note": "SIMULATED task probes / business illustration · real recorded owner states · not a real screen reader",
+      "min": 19,
+      "text": "Give Lift a URL. Compare the task before and after. Review guarded repairs before sending traffic. Approve makes the fix live through Flagsmith. Undo restores the original. Approved repairs can move into the site's own code.",
+      "shots": [
+        {
+          "source": "recordings/s2/owner-approve-undo.mp4",
+          "at": 0,
+          "roi": [
+            240,
+            940,
+            1400
+          ],
+          "weight": 1,
+          "focus": [
+            0.0,
+            0.38,
+            0.82,
+            0.23
+          ],
+          "label": "Before and after task evidence",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                240,
+                940,
+                1400,
+                605.2083333333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s2/owner-approve-undo.mp4",
+          "at": 25,
+          "roi": [
+            240,
+            690,
+            1400
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.2,
+            0.86,
+            0.3
+          ],
+          "label": "Owner approved · actual read-back",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                240,
+                690,
+                1400,
+                605.2083333333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s2/owner-approve-undo.mp4",
+          "at": 47,
+          "roi": [
+            240,
+            690,
+            1400
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.2,
+            0.86,
+            0.3
+          ],
+          "label": "Undo · original restored",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                240,
+                690,
+                1400,
+                605.2083333333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 19.0,
+      "voiceDuration": 13.157732,
+      "cues": [
+        {
+          "start": 0,
+          "end": 1.4619702222222222,
+          "text": "Give Lift a URL."
+        },
+        {
+          "start": 1.4619702222222222,
+          "end": 3.6549255555555558,
+          "text": "Compare the task before and after."
+        },
+        {
+          "start": 3.6549255555555558,
+          "end": 5.84788088888889,
+          "text": "Review guarded repairs before sending traffic."
+        },
+        {
+          "start": 5.84788088888889,
+          "end": 8.406328777777778,
+          "text": "Approve makes the fix live through Flagsmith."
+        },
+        {
+          "start": 8.406328777777778,
+          "end": 9.868299,
+          "text": "Undo restores the original."
+        },
+        {
+          "start": 9.868299,
+          "end": 13.157732,
+          "text": "Approved repairs can move into the site's own code."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/l1/view-0.png",
+          "duration": 6.333333333333333,
+          "shot": {
+            "source": "recordings/s2/owner-approve-undo.mp4",
+            "at": 0,
+            "roi": [
+              240,
+              940,
+              1400
+            ],
+            "weight": 1,
+            "focus": [
+              0.0,
+              0.38,
+              0.82,
+              0.23
+            ],
+            "label": "Before and after task evidence",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  240,
+                  940,
+                  1400,
+                  605.2083333333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/l1/view-1.png",
+          "duration": 6.333333333333333,
+          "shot": {
+            "source": "recordings/s2/owner-approve-undo.mp4",
+            "at": 25,
+            "roi": [
+              240,
+              690,
+              1400
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.2,
+              0.86,
+              0.3
+            ],
+            "label": "Owner approved · actual read-back",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  240,
+                  690,
+                  1400,
+                  605.2083333333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/l1/view-2.png",
+          "duration": 6.333333333333334,
+          "shot": {
+            "source": "recordings/s2/owner-approve-undo.mp4",
+            "at": 47,
+            "roi": [
+              240,
+              690,
+              1400
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.2,
+              0.86,
+              0.3
+            ],
+            "label": "Undo · original restored",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  240,
+                  690,
+                  1400,
+                  605.2083333333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "aha",
+      "kind": "caption-probes",
+      "title": "From “image” to a useful description",
+      "note": "Accessibility-tree / screen-reader-style presentation · caption probes, not a real screen reader",
+      "min": 14,
+      "text": "Before: the audit shows unnamed images. After: Citylights home. A single white flower with a yellow center. These are real caption probes, presented in screen-reader style.",
+      "provenance": "recordings/s9/assets/w3c-before-tree.txt; docs/evidence/s2/local-vision/samples.json",
+      "beforeHold": 3,
+      "probeEvidence": {
+        "beforeTree": "recordings/s9/assets/w3c-before-tree.txt",
+        "beforeLines": "258–260: three image roles with empty names",
+        "captionData": "docs/evidence/s2/local-vision/samples.json",
+        "imageHashes": [
+          {
+            "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+            "image": "sample-59f8008c102016b54984.png",
+            "caption": "Citylights home",
+            "beforeCaption": "home: The image features a gray banner with the words \"Citylights\" written in bold red letters",
+            "rawCaption": "\nThe image features a gray banner with the words \"Citylights\" written in bold red letters",
+            "chosenSource": "model (local): moondream",
+            "ocr": "",
+            "context": {
+              "purpose": "Home",
+              "purposeSource": "cleaned destination title",
+              "linkText": "",
+              "productName": "",
+              "isLogo": true,
+              "brand": "",
+              "home": true,
+              "ocr": ""
+            },
+            "source": "model (local): moondream",
+            "accepted": true,
+            "imageSha256": "59f8008c102016b5498437ca240c61fe83417c4a92b6ea3aa001349ec161ff7b"
+          },
+          {
+            "url": "https://www.w3.org/WAI/demos/bad/before/home.html",
+            "image": "sample-2af65c6ea12337b28664.png",
+            "caption": "A single white flower with a yellow center",
+            "beforeCaption": "The image shows a close-up view of a single white flower with a yellow center",
+            "rawCaption": "\nThe image shows a close-up view of a single white flower with a yellow center",
+            "chosenSource": "model (local): moondream",
+            "ocr": "",
+            "context": {
+              "purposeSource": "cleaned destination title",
+              "linkText": "",
+              "productName": "",
+              "isLogo": false,
+              "brand": "",
+              "home": false,
+              "ocr": ""
+            },
+            "source": "model (local): moondream",
+            "accepted": true,
+            "imageSha256": "2af65c6ea12337b28664b1dce036e98d140c697e49e5848286d57b2b0c88b21a"
+          },
+          {
+            "url": "https://web.mit.edu/",
+            "image": "sample-7e076e06ef87ded23841.png",
+            "caption": "Electric seaglider from mit alumni takes flight",
+            "beforeCaption": "\nThe image shows a white airplane with blue and orange accents, labeled \"Regent,\" flying over a body of water",
+            "rawCaption": "\nThe image shows a white airplane with blue and orange accents, labeled \"Regent,\" flying over a body of water",
+            "chosenSource": "functional image link destination: cleaned destination title",
+            "ocr": "",
+            "context": {
+              "purpose": "Electric seaglider from mit alumni takes flight",
+              "purposeSource": "cleaned destination title",
+              "linkText": "",
+              "productName": "",
+              "isLogo": false,
+              "brand": "",
+              "home": false,
+              "ocr": ""
+            },
+            "source": "model (local): moondream",
+            "accepted": true,
+            "imageSha256": "7e076e06ef87ded238416a7776b5d1773a5d1d980e7b08eaf42ad4f7ffa2632b"
+          }
+        ],
+        "scope": "Quality probes, not applied existing alts; not actual screen-reader audio"
+      },
+      "duration": 14.0,
+      "voiceDuration": 10.813152,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.4953427692307693,
+          "text": "Before: the audit shows unnamed images."
+        },
+        {
+          "start": 2.4953427692307693,
+          "end": 3.743014153846154,
+          "text": "After: Citylights home."
+        },
+        {
+          "start": 3.743014153846154,
+          "end": 7.070137846153846,
+          "text": "A single white flower with a yellow center."
+        },
+        {
+          "start": 7.070137846153846,
+          "end": 10.813152,
+          "text": "These are real caption probes, presented in screen-reader style."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/aha/special-before.png",
+          "duration": 3
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/aha/view-0.png",
+          "duration": 11.0
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "gate",
+      "title": "Layer 2 · A failed accessibility check gets no traffic",
+      "note": "Recorded gate self-test · deliberately bad canary · never an eligible experiment arm",
+      "min": 9,
+      "text": "Layer two creates candidate designs. This deliberately bad test variant fails the accessibility gate before any traffic. Automated checks cannot certify accessibility.",
+      "shots": [
+        {
+          "source": "recordings/s3/gemini-gate.png",
+          "at": 0,
+          "roi": [
+            250,
+            650,
+            650
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.28,
+            0.98,
+            0.25
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                250,
+                650,
+                650,
+                280.9895833333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 10.766666666666667,
+      "voiceDuration": 10.035374,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.2807668181818177,
+          "text": "Layer two creates candidate designs."
+        },
+        {
+          "start": 2.2807668181818177,
+          "end": 7.754607181818182,
+          "text": "This deliberately bad test variant fails the accessibility gate before any traffic."
+        },
+        {
+          "start": 7.754607181818182,
+          "end": 10.035374,
+          "text": "Automated checks cannot certify accessibility."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/gate/view-0.png",
+          "duration": 10.766666666666667,
+          "shot": {
+            "source": "recordings/s3/gemini-gate.png",
+            "at": 0,
+            "roi": [
+              250,
+              650,
+              650
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.28,
+              0.98,
+              0.25
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  250,
+                  650,
+                  650,
+                  280.9895833333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "drafts",
+      "title": "Real model drafts, with rejected outputs kept visible",
+      "note": "Saved-state review · 10 Gemini drafts: 1 passes, 9 rejected · main run uses labelled fallback",
+      "min": 7,
+      "text": "Ten real Gemini drafts: one passes, nine fail closed. The main evolution run uses a labelled template fallback.",
+      "shots": [
+        {
+          "source": "recordings/s3/gemini-gate.png",
+          "at": 0,
+          "roi": [
+            250,
+            160,
+            650
+          ],
+          "weight": 1,
+          "focus": [
+            0.12,
+            0.12,
+            0.2,
+            0.5
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                250,
+                160,
+                650,
+                280.9895833333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 8.1,
+      "voiceDuration": 7.395465,
+      "cues": [
+        {
+          "start": 0,
+          "end": 3.6977325,
+          "text": "Ten real Gemini drafts: one passes, nine fail closed."
+        },
+        {
+          "start": 3.6977325,
+          "end": 7.395465,
+          "text": "The main evolution run uses a labelled template fallback."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/drafts/view-0.png",
+          "duration": 8.1,
+          "shot": {
+            "source": "recordings/s3/gemini-gate.png",
+            "at": 0,
+            "roi": [
+              250,
+              160,
+              650
+            ],
+            "weight": 1,
+            "focus": [
+              0.12,
+              0.12,
+              0.2,
+              0.5
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  250,
+                  160,
+                  650,
+                  280.9895833333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "generations",
+      "title": "Cross and mutate measured parents, then test again",
+      "note": "Saved-state review · 3 generations · 2,400 SIMULATED attempts · later generations inconclusive",
+      "min": 7,
+      "text": "Three generations cross and mutate measured parents. Later generations did not prove a better winner. Lift keeps the established champion.",
+      "shots": [
+        {
+          "source": "recordings/s3/three-generations.png",
+          "roi": [
+            620,
+            2070,
+            365
+          ],
+          "focus": [
+            0.01,
+            0.22,
+            0.98,
+            0.6
+          ],
+          "label": "Actual Generation 2 parent detail",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                620,
+                2070,
+                365,
+                157.78645833333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s3/three-generations.png",
+          "roi": [
+            987,
+            2070,
+            365
+          ],
+          "focus": [
+            0.01,
+            0.22,
+            0.98,
+            0.6
+          ],
+          "label": "Actual Generation 3 parent detail",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                987,
+                2070,
+                365,
+                157.78645833333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 8.566666666666666,
+      "voiceDuration": 7.849796,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.7474286,
+          "text": "Three generations cross and mutate measured parents."
+        },
+        {
+          "start": 2.7474286,
+          "end": 5.887347,
+          "text": "Later generations did not prove a better winner."
+        },
+        {
+          "start": 5.887347,
+          "end": 7.849796,
+          "text": "Lift keeps the established champion."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/generations/view-0.png",
+          "duration": 4.266666666666667,
+          "shot": {
+            "source": "recordings/s3/three-generations.png",
+            "roi": [
+              620,
+              2070,
+              365
+            ],
+            "focus": [
+              0.01,
+              0.22,
+              0.98,
+              0.6
+            ],
+            "label": "Actual Generation 2 parent detail",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  620,
+                  2070,
+                  365,
+                  157.78645833333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/generations/view-1.png",
+          "duration": 4.3,
+          "shot": {
+            "source": "recordings/s3/three-generations.png",
+            "roi": [
+              987,
+              2070,
+              365
+            ],
+            "focus": [
+              0.01,
+              0.22,
+              0.98,
+              0.6
+            ],
+            "label": "Actual Generation 3 parent detail",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  987,
+                  2070,
+                  365,
+                  157.78645833333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "results",
+      "title": "Flagsmith runs the experiment and reports the evidence",
+      "note": "SIMULATED conversions · experiment 1739 · template-fallback winner · real Cloud results",
+      "min": 9,
+      "text": "Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty. This completed experiment has a template-fallback winner. Every conversion here is simulated.",
+      "shots": [
+        {
+          "source": "recordings/s3/cloud-completed.png",
+          "at": 0,
+          "roi": [
+            600,
+            670,
+            1200
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.06,
+            0.98,
+            0.39
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                600,
+                670,
+                1200,
+                518.75
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "04cf9a25df62f9a7c595d2a0676ba264689b708ca75f9111927a39549e753499",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 12.1,
+      "voiceDuration": 11.379229,
+      "cues": [
+        {
+          "start": 0,
+          "end": 5.6896145,
+          "text": "Flagsmith assigns versions, receives task events, and reports win probabilities and uncertainty."
+        },
+        {
+          "start": 5.6896145,
+          "end": 9.008556291666668,
+          "text": "This completed experiment has a template-fallback winner."
+        },
+        {
+          "start": 9.008556291666668,
+          "end": 11.379229,
+          "text": "Every conversion here is simulated."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/results/view-0.png",
+          "duration": 12.1,
+          "shot": {
+            "source": "recordings/s3/cloud-completed.png",
+            "at": 0,
+            "roi": [
+              600,
+              670,
+              1200
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.06,
+              0.98,
+              0.39
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  600,
+                  670,
+                  1200,
+                  518.75
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "04cf9a25df62f9a7c595d2a0676ba264689b708ca75f9111927a39549e753499",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "approve",
+      "title": "An agent proposes; a person must approve rollout",
+      "note": "SIMULATED traffic · recorded approval uses an explicitly disclosed harness stand-in",
+      "min": 10,
+      "text": "The agent waits for exact terminal approval and checks fresh results before rollout. This recording uses a disclosed approval harness; it is not a human review.",
+      "shots": [
+        {
+          "source": "recordings/s3/approve.mp4",
+          "at": 16,
+          "roi": [
+            0,
+            125,
+            800
+          ],
+          "weight": 1,
+          "focus": [
+            0.01,
+            0.13,
+            0.68,
+            0.2
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                0,
+                125,
+                800,
+                345.8333333333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "e21f4a01d570aed1c5938a4be41097b83977a7cc5bee818156b0564de199983a",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 10.0,
+      "voiceDuration": 9.007891,
+      "cues": [
+        {
+          "start": 0,
+          "end": 4.5039455,
+          "text": "The agent waits for exact terminal approval and checks fresh results before rollout."
+        },
+        {
+          "start": 4.5039455,
+          "end": 9.007891,
+          "text": "This recording uses a disclosed approval harness; it is not a human review."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/approve/view-0.png",
+          "duration": 10.0,
+          "shot": {
+            "source": "recordings/s3/approve.mp4",
+            "at": 16,
+            "roi": [
+              0,
+              125,
+              800
+            ],
+            "weight": 1,
+            "focus": [
+              0.01,
+              0.13,
+              0.68,
+              0.2
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  0,
+                  125,
+                  800,
+                  345.8333333333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "e21f4a01d570aed1c5938a4be41097b83977a7cc5bee818156b0564de199983a",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "winner",
+      "title": "Winner at 100%; control at 0%",
+      "note": "SIMULATED outcome · actual Flagsmith allocation read-back · not customer revenue evidence",
+      "min": 5,
+      "text": "The actual Flagsmith allocation confirms the winning version is at one hundred percent.",
+      "shots": [
+        {
+          "source": "recordings/s3/cloud-allocation.png",
+          "at": 0,
+          "tiles": [
+            {
+              "roi": [
+                1380,
+                325,
+                1510,
+                315
+              ],
+              "dest": [
+                0,
+                0,
+                1920,
+                400
+              ],
+              "focus": [
+                0.15,
+                0.19,
+                0.13,
+                0.22
+              ]
+            },
+            {
+              "roi": [
+                1380,
+                1000,
+                1510,
+                315
+              ],
+              "dest": [
+                0,
+                430,
+                1920,
+                400
+              ],
+              "focus": [
+                0.86,
+                0.59,
+                0.12,
+                0.32
+              ]
+            }
+          ],
+          "label": "Two enlarged details from the same actual flag editor",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                1380,
+                325,
+                1510,
+                315
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                400
+              ]
+            },
+            {
+              "sourceRoi": [
+                1380,
+                1000,
+                1510,
+                315
+              ],
+              "destination": [
+                0,
+                430,
+                1920,
+                400
+              ]
+            }
+          ],
+          "sourceSha256": "0c64485baf333c64bb9be1b96f81e21ecb282884e3910e20203b40e295808c5b",
+          "footageAreaFraction": 0.7407407407407407
+        }
+      ],
+      "duration": 5.466666666666667,
+      "voiceDuration": 4.747029,
+      "cues": [
+        {
+          "start": 0,
+          "end": 4.747029,
+          "text": "The actual Flagsmith allocation confirms the winning version is at one hundred percent."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/winner/view-0.png",
+          "duration": 5.466666666666667,
+          "shot": {
+            "source": "recordings/s3/cloud-allocation.png",
+            "at": 0,
+            "tiles": [
+              {
+                "roi": [
+                  1380,
+                  325,
+                  1510,
+                  315
+                ],
+                "dest": [
+                  0,
+                  0,
+                  1920,
+                  400
+                ],
+                "focus": [
+                  0.15,
+                  0.19,
+                  0.13,
+                  0.22
+                ]
+              },
+              {
+                "roi": [
+                  1380,
+                  1000,
+                  1510,
+                  315
+                ],
+                "dest": [
+                  0,
+                  430,
+                  1920,
+                  400
+                ],
+                "focus": [
+                  0.86,
+                  0.59,
+                  0.12,
+                  0.32
+                ]
+              }
+            ],
+            "label": "Two enlarged details from the same actual flag editor",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  1380,
+                  325,
+                  1510,
+                  315
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  400
+                ]
+              },
+              {
+                "sourceRoi": [
+                  1380,
+                  1000,
+                  1510,
+                  315
+                ],
+                "destination": [
+                  0,
+                  430,
+                  1920,
+                  400
+                ]
+              }
+            ],
+            "sourceSha256": "0c64485baf333c64bb9be1b96f81e21ecb282884e3910e20203b40e295808c5b",
+            "footageAreaFraction": 0.7407407407407407
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "calm",
+      "title": "Layer 3 · Make room for the task",
+      "note": "SIMULATED raw-event replay · real Flagsmith evaluation · signals processed in-browser",
+      "min": 10,
+      "text": "Layer three responds to signs of overload, without diagnosing anyone. Signals stay in the browser. Flagsmith evaluates the session's need state, and the page becomes calmer.",
+      "shots": [
+        {
+          "source": "recordings/s4/overload.mp4",
+          "at": 0,
+          "roi": [
+            80,
+            315,
+            1100
+          ],
+          "weight": 1,
+          "focus": [
+            0.62,
+            0,
+            0.37,
+            0.96
+          ],
+          "label": "Before · competing content",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                80,
+                315,
+                1100,
+                475.5208333333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s4/overload.mp4",
+          "at": 5,
+          "roi": [
+            70,
+            300,
+            780
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.15,
+            0.95,
+            0.72
+          ],
+          "label": "After · one task at a time",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                300,
+                780,
+                337.1875
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 11.366666666666667,
+      "voiceDuration": 10.638685,
+      "cues": [
+        {
+          "start": 0,
+          "end": 4.091801923076924,
+          "text": "Layer three responds to signs of overload, without diagnosing anyone."
+        },
+        {
+          "start": 4.091801923076924,
+          "end": 6.137702884615385,
+          "text": "Signals stay in the browser."
+        },
+        {
+          "start": 6.137702884615385,
+          "end": 10.638685,
+          "text": "Flagsmith evaluates the session's need state, and the page becomes calmer."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/calm/view-0.png",
+          "duration": 5.666666666666667,
+          "shot": {
+            "source": "recordings/s4/overload.mp4",
+            "at": 0,
+            "roi": [
+              80,
+              315,
+              1100
+            ],
+            "weight": 1,
+            "focus": [
+              0.62,
+              0,
+              0.37,
+              0.96
+            ],
+            "label": "Before · competing content",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  80,
+                  315,
+                  1100,
+                  475.5208333333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/calm/view-1.png",
+          "duration": 5.7,
+          "shot": {
+            "source": "recordings/s4/overload.mp4",
+            "at": 5,
+            "roi": [
+              70,
+              300,
+              780
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.15,
+              0.95,
+              0.72
+            ],
+            "label": "After · one task at a time",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  300,
+                  780,
+                  337.1875
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "motor",
+      "title": "Bigger targets; a visible way to undo",
+      "note": "SIMULATED pointer-jitter replay · real public Bootstrap page · actual enlargement and Undo",
+      "min": 12,
+      "text": "On this real public page, small controls grow after a simulated motor-difficulty signal. Undo restores them. Reading support, form help, recaps and reduced urgency address other barriers.",
+      "shots": [
+        {
+          "source": "recordings/s4/targets.mp4",
+          "at": 5,
+          "roi": [
+            385,
+            270,
+            600
+          ],
+          "weight": 1,
+          "focus": [
+            0.15,
+            0.28,
+            0.75,
+            0.42
+          ],
+          "label": "Before · small controls",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                385,
+                270,
+                600,
+                259.375
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s4/targets.mp4",
+          "at": 8,
+          "roi": [
+            385,
+            270,
+            600
+          ],
+          "weight": 1,
+          "focus": [
+            0.15,
+            0.28,
+            0.75,
+            0.42
+          ],
+          "label": "After · larger targets",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                385,
+                270,
+                600,
+                259.375
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s4/targets.mp4",
+          "at": 11,
+          "roi": [
+            385,
+            270,
+            600
+          ],
+          "weight": 1,
+          "focus": [
+            0.15,
+            0.28,
+            0.75,
+            0.42
+          ],
+          "label": "Undo · original targets",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                385,
+                270,
+                600,
+                259.375
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 12.8,
+      "voiceDuration": 12.08059,
+      "cues": [
+        {
+          "start": 0,
+          "end": 5.816580370370371,
+          "text": "On this real public page, small controls grow after a simulated motor-difficulty signal."
+        },
+        {
+          "start": 5.816580370370371,
+          "end": 7.158868148148149,
+          "text": "Undo restores them."
+        },
+        {
+          "start": 7.158868148148149,
+          "end": 12.08059,
+          "text": "Reading support, form help, recaps and reduced urgency address other barriers."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/motor/view-0.png",
+          "duration": 4.266666666666667,
+          "shot": {
+            "source": "recordings/s4/targets.mp4",
+            "at": 5,
+            "roi": [
+              385,
+              270,
+              600
+            ],
+            "weight": 1,
+            "focus": [
+              0.15,
+              0.28,
+              0.75,
+              0.42
+            ],
+            "label": "Before · small controls",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  385,
+                  270,
+                  600,
+                  259.375
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/motor/view-1.png",
+          "duration": 4.266666666666667,
+          "shot": {
+            "source": "recordings/s4/targets.mp4",
+            "at": 8,
+            "roi": [
+              385,
+              270,
+              600
+            ],
+            "weight": 1,
+            "focus": [
+              0.15,
+              0.28,
+              0.75,
+              0.42
+            ],
+            "label": "After · larger targets",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  385,
+                  270,
+                  600,
+                  259.375
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/motor/view-2.png",
+          "duration": 4.2666666666666675,
+          "shot": {
+            "source": "recordings/s4/targets.mp4",
+            "at": 11,
+            "roi": [
+              385,
+              270,
+              600
+            ],
+            "weight": 1,
+            "focus": [
+              0.15,
+              0.28,
+              0.75,
+              0.42
+            ],
+            "label": "Undo · original targets",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  385,
+                  270,
+                  600,
+                  259.375
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "consent",
+      "title": "“We simplified this page” · Undo · Keep always",
+      "note": "Current in-flow consent layout · original page retained if Flagsmith is unavailable",
+      "min": 8.3,
+      "text": "The visible banner offers Undo or Keep always. A failed Flagsmith connection leaves the original page in place.",
+      "shots": [
+        {
+          "source": "recordings/s4/banner-320-200.png",
+          "roi": [
+            10,
+            0,
+            620
+          ],
+          "focus": [
+            0.03,
+            0.03,
+            0.94,
+            0.94
+          ],
+          "weight": 1,
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                10,
+                0,
+                620,
+                268.0208333333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "5edffaec4071a65cedb71331a3c9e30a8e7a39c48407a089c6b46155259fe9d6",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s4/banner.mp4",
+          "at": 4,
+          "roi": [
+            990,
+            0,
+            280
+          ],
+          "focus": [
+            0.1,
+            0.08,
+            0.8,
+            0.6
+          ],
+          "weight": 1,
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                990,
+                0,
+                280,
+                121.04166666666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "9389952d70463be1ba5eb8a09503f7781cc15a2833efee7423ad0acd1675d4a3",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 8.333333333333334,
+      "voiceDuration": 6.188571,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.750476,
+          "text": "The visible banner offers Undo or Keep always."
+        },
+        {
+          "start": 2.750476,
+          "end": 6.188571,
+          "text": "A failed Flagsmith connection leaves the original page in place."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/consent/view-0.png",
+          "duration": 4.166666666666667,
+          "shot": {
+            "source": "recordings/s4/banner-320-200.png",
+            "roi": [
+              10,
+              0,
+              620
+            ],
+            "focus": [
+              0.03,
+              0.03,
+              0.94,
+              0.94
+            ],
+            "weight": 1,
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  10,
+                  0,
+                  620,
+                  268.0208333333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "5edffaec4071a65cedb71331a3c9e30a8e7a39c48407a089c6b46155259fe9d6",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/consent/view-1.png",
+          "duration": 4.166666666666667,
+          "shot": {
+            "source": "recordings/s4/banner.mp4",
+            "at": 4,
+            "roi": [
+              990,
+              0,
+              280
+            ],
+            "focus": [
+              0.1,
+              0.08,
+              0.8,
+              0.6
+            ],
+            "weight": 1,
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  990,
+                  0,
+                  280,
+                  121.04166666666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "9389952d70463be1ba5eb8a09503f7781cc15a2833efee7423ad0acd1675d4a3",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "passport",
+      "title": "Passport · state your preferences once",
+      "note": "Actual extension popup · saved locally in this browser",
+      "min": 4,
+      "text": "Save your reading preferences once.",
+      "shots": [
+        {
+          "source": "recordings/s8/passport-dark-100.png",
+          "at": 0,
+          "roi": [
+            20,
+            225,
+            280
+          ],
+          "weight": 1,
+          "focus": [
+            0.02,
+            0.15,
+            0.97,
+            0.78
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                20,
+                225,
+                280,
+                121.04166666666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "ee4ef616c171ed3c8691d77a1fde7a57abdcd9a3ef44c2aef74dcab42a021bfd",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 4.0,
+      "voiceDuration": 1.988163,
+      "cues": [
+        {
+          "start": 0,
+          "end": 1.988163,
+          "text": "Save your reading preferences once."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/passport/view-0.png",
+          "duration": 4.0,
+          "shot": {
+            "source": "recordings/s8/passport-dark-100.png",
+            "at": 0,
+            "roi": [
+              20,
+              225,
+              280
+            ],
+            "weight": 1,
+            "focus": [
+              0.02,
+              0.15,
+              0.97,
+              0.78
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  20,
+                  225,
+                  280,
+                  121.04166666666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "ee4ef616c171ed3c8691d77a1fde7a57abdcd9a3ef44c2aef74dcab42a021bfd",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "agent",
+      "title": "Accessible controls help software agents too",
+      "note": "SIMULATED local checkout · bounded task, not general shopping ability",
+      "min": 4,
+      "text": "Repaired controls help agents finish.",
+      "shots": [
+        {
+          "source": "recordings/s5/agent-side-by-side.webm",
+          "at": 8,
+          "roi": [
+            650,
+            350,
+            610
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.3,
+            0.95,
+            0.35
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                650,
+                350,
+                610,
+                263.6979166666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "9640a2f842cabc77a73ac1fe12a9984a851b0ae1d6af6c59f2c977502c7b3920",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 4.0,
+      "voiceDuration": 2.248027,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.248027,
+          "text": "Repaired controls help agents finish."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/agent/view-0.png",
+          "duration": 4.0,
+          "shot": {
+            "source": "recordings/s5/agent-side-by-side.webm",
+            "at": 8,
+            "roi": [
+              650,
+              350,
+              610
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.3,
+              0.95,
+              0.35
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  650,
+                  350,
+                  610,
+                  263.6979166666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "9640a2f842cabc77a73ac1fe12a9984a851b0ae1d6af6c59f2c977502c7b3920",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "guard",
+      "title": "Deploy guard · detect a regression and stage a repair",
+      "note": "Actual local deploy alert · candidate held at 0%, no public rollout",
+      "min": 4,
+      "text": "Regressions are held for review.",
+      "shots": [
+        {
+          "source": "recordings/s5/deploy-guard.webm",
+          "at": 23,
+          "roi": [
+            90,
+            125,
+            700
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.02,
+            0.96,
+            0.21
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                90,
+                125,
+                700,
+                302.6041666666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "61bfb581c9c5c969b4b27a5ccea2bfbe542946742f9ddf55a8a85c2d86613f38",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 4.0,
+      "voiceDuration": 1.644308,
+      "cues": [
+        {
+          "start": 0,
+          "end": 1.644308,
+          "text": "Regressions are held for review."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/guard/view-0.png",
+          "duration": 4.0,
+          "shot": {
+            "source": "recordings/s5/deploy-guard.webm",
+            "at": 23,
+            "roi": [
+              90,
+              125,
+              700
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.02,
+              0.96,
+              0.21
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  90,
+                  125,
+                  700,
+                  302.6041666666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "61bfb581c9c5c969b4b27a5ccea2bfbe542946742f9ddf55a8a85c2d86613f38",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "easy",
+      "title": "Easy read and generated captions",
+      "note": "Real saved before/after · AI-generated wording and captions may contain errors",
+      "min": 14,
+      "text": "Before: one dense paragraph. After: plainer wording, labelled AI-simplified. Local speech recognition adds generated captions to this real W3C video. Both need review for accuracy.",
+      "shots": [
+        {
+          "source": "recordings/s9/assets/easy-original-frame.png",
+          "at": 0,
+          "roi": [
+            130,
+            185,
+            1020
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.1,
+            0.99,
+            0.29
+          ],
+          "label": "Before · original dense paragraph",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                130,
+                185,
+                1020,
+                440.9375
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "a88e8ff1a1649b97a69d406218bf2a9e48880b36338f47011f39c2f26c1da6b0",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/s6/edge-easy.png",
+          "tiles": [
+            {
+              "roi": [
+                130,
+                200,
+                1020,
+                215
+              ],
+              "dest": [
+                0,
+                0,
+                1920,
+                400
+              ],
+              "focus": [
+                0,
+                0.28,
+                1,
+                0.47
+              ]
+            },
+            {
+              "roi": [
+                150,
+                1150,
+                1000,
+                208
+              ],
+              "dest": [
+                0,
+                430,
+                1920,
+                400
+              ],
+              "focus": [
+                0.01,
+                0.43,
+                0.98,
+                0.33
+              ]
+            }
+          ],
+          "weight": 1.5,
+          "label": "After · actual paragraph + AI-simplified label detail",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                130,
+                200,
+                1020,
+                215
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                400
+              ]
+            },
+            {
+              "sourceRoi": [
+                150,
+                1150,
+                1000,
+                208
+              ],
+              "destination": [
+                0,
+                430,
+                1920,
+                400
+              ]
+            }
+          ],
+          "sourceSha256": "a2c53aeb0322b1d8987de0f547bb4c01440afee38a65700241ec91251f82a5a2",
+          "footageAreaFraction": 0.7407407407407407
+        },
+        {
+          "source": "recordings/s6/public-captions.png",
+          "at": 0,
+          "roi": [
+            8,
+            325,
+            860
+          ],
+          "weight": 1,
+          "focus": [
+            0.18,
+            0.63,
+            0.68,
+            0.14
+          ],
+          "label": "Actual W3C/Sintel frame · generated captions",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                8,
+                325,
+                860,
+                371.7708333333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "d8d9e67e235c47459452a0a8c32404ac5e0b2285a32bb76bc71a851b1fca0b1e",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 14.0,
+      "voiceDuration": 12.531429,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.00502864,
+          "text": "Before: one dense paragraph."
+        },
+        {
+          "start": 2.00502864,
+          "end": 4.51131444,
+          "text": "After: plainer wording, labelled AI-simplified."
+        },
+        {
+          "start": 4.51131444,
+          "end": 10.025143199999999,
+          "text": "Local speech recognition adds generated captions to this real W3C video."
+        },
+        {
+          "start": 10.025143199999999,
+          "end": 12.531429,
+          "text": "Both need review for accuracy."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/easy/view-0.png",
+          "duration": 4.0,
+          "shot": {
+            "source": "recordings/s9/assets/easy-original-frame.png",
+            "at": 0,
+            "roi": [
+              130,
+              185,
+              1020
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.1,
+              0.99,
+              0.29
+            ],
+            "label": "Before · original dense paragraph",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  130,
+                  185,
+                  1020,
+                  440.9375
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "a88e8ff1a1649b97a69d406218bf2a9e48880b36338f47011f39c2f26c1da6b0",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/easy/view-1.png",
+          "duration": 6.0,
+          "shot": {
+            "source": "recordings/s6/edge-easy.png",
+            "tiles": [
+              {
+                "roi": [
+                  130,
+                  200,
+                  1020,
+                  215
+                ],
+                "dest": [
+                  0,
+                  0,
+                  1920,
+                  400
+                ],
+                "focus": [
+                  0,
+                  0.28,
+                  1,
+                  0.47
+                ]
+              },
+              {
+                "roi": [
+                  150,
+                  1150,
+                  1000,
+                  208
+                ],
+                "dest": [
+                  0,
+                  430,
+                  1920,
+                  400
+                ],
+                "focus": [
+                  0.01,
+                  0.43,
+                  0.98,
+                  0.33
+                ]
+              }
+            ],
+            "weight": 1.5,
+            "label": "After · actual paragraph + AI-simplified label detail",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  130,
+                  200,
+                  1020,
+                  215
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  400
+                ]
+              },
+              {
+                "sourceRoi": [
+                  150,
+                  1150,
+                  1000,
+                  208
+                ],
+                "destination": [
+                  0,
+                  430,
+                  1920,
+                  400
+                ]
+              }
+            ],
+            "sourceSha256": "a2c53aeb0322b1d8987de0f547bb4c01440afee38a65700241ec91251f82a5a2",
+            "footageAreaFraction": 0.7407407407407407
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/easy/view-2.png",
+          "duration": 4.0,
+          "shot": {
+            "source": "recordings/s6/public-captions.png",
+            "at": 0,
+            "roi": [
+              8,
+              325,
+              860
+            ],
+            "weight": 1,
+            "focus": [
+              0.18,
+              0.63,
+              0.68,
+              0.14
+            ],
+            "label": "Actual W3C/Sintel frame · generated captions",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  8,
+                  325,
+                  860,
+                  371.7708333333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "d8d9e67e235c47459452a0a8c32404ac5e0b2285a32bb76bc71a851b1fca0b1e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "talk",
+      "title": "Talk to buy · confirm before completing",
+      "note": "Typed commands through the shared speech / typed path · SIMULATED shop · microphone unverified",
+      "min": 8,
+      "text": "Talk to buy navigates the repaired accessibility tree and asks for confirmation. This proof uses typed commands.",
+      "shots": [
+        {
+          "source": "recordings/s6/talk-to-buy.webm",
+          "at": 8,
+          "roi": [
+            130,
+            465,
+            1000
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.24,
+            0.99,
+            0.63
+          ],
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                130,
+                465,
+                1000,
+                432.2916666666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "3b10dc2f3155b7092026b1071fb4451438301e075353d981ce7b65250984f531",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 8.0,
+      "voiceDuration": 6.408617,
+      "cues": [
+        {
+          "start": 0,
+          "end": 4.523729647058823,
+          "text": "Talk to buy navigates the repaired accessibility tree and asks for confirmation."
+        },
+        {
+          "start": 4.523729647058823,
+          "end": 6.408617,
+          "text": "This proof uses typed commands."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/talk/view-0.png",
+          "duration": 8.0,
+          "shot": {
+            "source": "recordings/s6/talk-to-buy.webm",
+            "at": 8,
+            "roi": [
+              130,
+              465,
+              1000
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.24,
+              0.99,
+              0.63
+            ],
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  130,
+                  465,
+                  1000,
+                  432.2916666666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "3b10dc2f3155b7092026b1071fb4451438301e075353d981ce7b65250984f531",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "selfhost",
+      "title": "Run it yourself with open-source Flagsmith",
+      "note": "Real cold-start command output · excerpt · pinned Docker setup + Postgres evaluation warehouse",
+      "min": 10,
+      "text": "One command starts self-hosted Flagsmith and bootstraps the local experiment setup. Lift adds a reusable client, dashboard and Worker integration.",
+      "shots": [
+        {
+          "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+          "at": 10,
+          "roi": [
+            70,
+            315,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.08,
+            0.7,
+            0.09
+          ],
+          "label": "One local command",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                315,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+          "at": 59,
+          "roi": [
+            70,
+            1120,
+            1100
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.67,
+            0.95,
+            0.15
+          ],
+          "label": "Actual local stack ready",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                1120,
+                1100,
+                475.5208333333333
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 10.0,
+      "voiceDuration": 8.60517,
+      "cues": [
+        {
+          "start": 0,
+          "end": 4.7328434999999995,
+          "text": "One command starts self-hosted Flagsmith and bootstraps the local experiment setup."
+        },
+        {
+          "start": 4.7328434999999995,
+          "end": 8.60517,
+          "text": "Lift adds a reusable client, dashboard and Worker integration."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/selfhost/view-0.png",
+          "duration": 5.0,
+          "shot": {
+            "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+            "at": 10,
+            "roi": [
+              70,
+              315,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.08,
+              0.7,
+              0.09
+            ],
+            "label": "One local command",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  315,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/selfhost/view-1.png",
+          "duration": 5.0,
+          "shot": {
+            "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+            "at": 59,
+            "roi": [
+              70,
+              1120,
+              1100
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.67,
+              0.95,
+              0.15
+            ],
+            "label": "Actual local stack ready",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  1120,
+                  1100,
+                  475.5208333333333
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "selfhostflag",
+      "title": "Change a real local flag; the same visitor gets the repair",
+      "note": "Continuous real local SDK proof · excerpt · actual Flagsmith UI allocation change",
+      "min": 9.4,
+      "text": "This is the actual local Flagsmith interface. Changing the allocation changes the repaired page for the same visitor.",
+      "shots": [
+        {
+          "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+          "at": 31,
+          "roi": [
+            1000,
+            780,
+            1500
+          ],
+          "weight": 1,
+          "focus": [
+            0.03,
+            0.3,
+            0.95,
+            0.3
+          ],
+          "label": "Native Flagsmith allocation",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                1000,
+                780,
+                1500,
+                648.4375
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+          "at": 38,
+          "roi": [
+            660,
+            0,
+            1280
+          ],
+          "weight": 1,
+          "focus": [
+            0.03,
+            0.01,
+            0.95,
+            0.7
+          ],
+          "label": "Same visitor · repaired checkout",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                660,
+                0,
+                1280,
+                553.3333333333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 9.4,
+      "voiceDuration": 6.743764,
+      "cues": [
+        {
+          "start": 0,
+          "end": 2.622574888888889,
+          "text": "This is the actual local Flagsmith interface."
+        },
+        {
+          "start": 2.622574888888889,
+          "end": 6.743764,
+          "text": "Changing the allocation changes the repaired page for the same visitor."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/selfhostflag/view-0.png",
+          "duration": 4.7,
+          "shot": {
+            "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+            "at": 31,
+            "roi": [
+              1000,
+              780,
+              1500
+            ],
+            "weight": 1,
+            "focus": [
+              0.03,
+              0.3,
+              0.95,
+              0.3
+            ],
+            "label": "Native Flagsmith allocation",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  1000,
+                  780,
+                  1500,
+                  648.4375
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/selfhostflag/view-1.png",
+          "duration": 4.7,
+          "shot": {
+            "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+            "at": 38,
+            "roi": [
+              660,
+              0,
+              1280
+            ],
+            "weight": 1,
+            "focus": [
+              0.03,
+              0.01,
+              0.95,
+              0.7
+            ],
+            "label": "Same visitor · repaired checkout",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  660,
+                  0,
+                  1280,
+                  553.3333333333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "skill",
+      "title": "Agent Skill · gate → experiment → approve → rollout → cleanup",
+      "note": "SIMULATED events · official Flagsmith CLI · approval harness disclosed in source recording",
+      "min": 18.5,
+      "text": "The packaged Agent Skill completes a Flagsmith job: dry run, gate, experiment, results, exact approval, rollout and stale-flag cleanup. Remote and production changes have explicit guards. Skill-file footprint fell eighteen point eight percent, separate from full agent usage.",
+      "shots": [
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 39,
+          "roi": [
+            700,
+            530,
+            1180
+          ],
+          "weight": 1,
+          "focus": [
+            0.26,
+            0.18,
+            0.17,
+            0.2
+          ],
+          "label": "Gate: reject the unsafe candidate",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                700,
+                530,
+                1180,
+                510.1041666666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 64,
+          "roi": [
+            75,
+            1020,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0.12,
+            0.15,
+            0.75,
+            0.2
+          ],
+          "label": "Actual Flagsmith chance_to_win",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                75,
+                1020,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 79,
+          "roi": [
+            70,
+            1260,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.23,
+            0.98,
+            0.52
+          ],
+          "label": "Exact approval · disclosed harness",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                1038.0208333333335,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 18.5,
+      "voiceDuration": 17.543129,
+      "cues": [
+        {
+          "start": 0,
+          "end": 7.386580631578948,
+          "text": "The packaged Agent Skill completes a Flagsmith job: dry run, gate, experiment, results, exact approval, rollout"
+        },
+        {
+          "start": 7.386580631578948,
+          "end": 8.7715645,
+          "text": "and stale-flag cleanup."
+        },
+        {
+          "start": 8.7715645,
+          "end": 12.00319352631579,
+          "text": "Remote and production changes have explicit guards."
+        },
+        {
+          "start": 12.00319352631579,
+          "end": 17.543129,
+          "text": "Skill-file footprint fell eighteen point eight percent, separate from full agent usage."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/skill/view-0.png",
+          "duration": 6.166666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 39,
+            "roi": [
+              700,
+              530,
+              1180
+            ],
+            "weight": 1,
+            "focus": [
+              0.26,
+              0.18,
+              0.17,
+              0.2
+            ],
+            "label": "Gate: reject the unsafe candidate",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  700,
+                  530,
+                  1180,
+                  510.1041666666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/skill/view-1.png",
+          "duration": 6.166666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 64,
+            "roi": [
+              75,
+              1020,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0.12,
+              0.15,
+              0.75,
+              0.2
+            ],
+            "label": "Actual Flagsmith chance_to_win",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  75,
+                  1020,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/skill/view-2.png",
+          "duration": 6.166666666666666,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 79,
+            "roi": [
+              70,
+              1260,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.23,
+              0.98,
+              0.52
+            ],
+            "label": "Exact approval · disclosed harness",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  1038.0208333333335,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "limits",
+      "title": "Safe by default on unfamiliar sites; modest gains are normal",
+      "note": "Independent private evaluation supplied by orchestrator · not a public benchmark",
+      "min": 13,
+      "text": "On sixteen unseen sites, generalisation fixes reduced new violations from twenty four to zero. Ordinary sites gained little; unjudgeable pages got no fixes. Basic-error pages benefit most.",
+      "kind": "summary",
+      "lines": [
+        "16 unseen sites",
+        "New violations introduced: 24 → 0",
+        "Ordinary-site gains are small",
+        "Unjudgeable pages: no fixes"
+      ],
+      "duration": 13.433333333333334,
+      "voiceDuration": 12.719138,
+      "cues": [
+        {
+          "start": 0,
+          "end": 6.595108592592592,
+          "text": "On sixteen unseen sites, generalisation fixes reduced new violations from twenty four to zero."
+        },
+        {
+          "start": 6.595108592592592,
+          "end": 10.834821259259257,
+          "text": "Ordinary sites gained little; unjudgeable pages got no fixes."
+        },
+        {
+          "start": 10.834821259259257,
+          "end": 12.719138,
+          "text": "Basic-error pages benefit most."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/limits/view-0.png",
+          "duration": 13.433333333333334
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "limits2",
+      "title": "Honest limits · SIMULATED traffic · Hindi off · human review needed",
+      "note": "No compliance claim · site policies can block repairs · microphone unverified",
+      "min": 8,
+      "text": "Traffic is simulated. Hindi stays off. Site policies can block repairs. Real disabled-user testing is still needed.",
+      "kind": "summary",
+      "lines": [
+        "SIMULATED traffic",
+        "Hindi is OFF",
+        "Real disabled-user testing still needed"
+      ],
+      "duration": 8.233333333333333,
+      "voiceDuration": 7.511882,
+      "cues": [
+        {
+          "start": 0,
+          "end": 1.3256262352941177,
+          "text": "Traffic is simulated."
+        },
+        {
+          "start": 1.3256262352941177,
+          "end": 2.6512524705882354,
+          "text": "Hindi stays off."
+        },
+        {
+          "start": 2.6512524705882354,
+          "end": 4.860629529411765,
+          "text": "Site policies can block repairs."
+        },
+        {
+          "start": 4.860629529411765,
+          "end": 7.511882,
+          "text": "Real disabled-user testing is still needed."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/limits2/view-0.png",
+          "duration": 8.233333333333333
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "close",
+      "title": "Lift · remove a barrier, prove the path, keep an Undo",
+      "note": "github.com/VasuBansal7576/lift · MIT · all four Toggle Wars tracks",
+      "min": 4,
+      "text": "Lift. Clearer paths. Reversible changes.",
+      "kind": "end",
+      "lines": [
+        "github.com/VasuBansal7576/lift",
+        "All four Toggle Wars tracks",
+        "MIT"
+      ],
+      "duration": 4.0,
+      "voiceDuration": 3.034558,
+      "cues": [
+        {
+          "start": 0,
+          "end": 0.6069116,
+          "text": "Lift."
+        },
+        {
+          "start": 0.6069116,
+          "end": 1.8207347999999999,
+          "text": "Clearer paths."
+        },
+        {
+          "start": 1.8207347999999999,
+          "end": 3.034558,
+          "text": "Reversible changes."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/close/view-0.png",
+          "duration": 4.0
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    },
+    {
+      "id": "t4whole",
+      "trackOnly": true,
+      "title": "T4 · A whole Flagsmith CLI job, with safety stops",
+      "note": "Edited, enlarged key steps from a real complete job · SIMULATED events · approval harness, not human review",
+      "min": 74.1,
+      "text": "This is Lift's packaged Flagsmith Agent Skill, completing the whole job through the official CLI. The command begins a real local run. First, a deliberately bad candidate is rejected. The served repair must pass before traffic can start. The skill creates a keyed flag and an experiment. The visitors are simulated, but their task events go to real self-hosted Flagsmith. It waits for the actual results and checks the sample floors. A winner is a proposal, not permission. Rollout requires exact terminal approval, with fresh results checked again. This demonstration uses an explicitly disclosed recording harness to type approval, not a human reviewer. The workflow completes the experiment, verifies the winning allocation, and deletes only its own recorded stale flag. The native Flagsmith results remain visible at the end. The skill defaults to dry run. Remote mutation and production changes need explicit guards. Its scripts require the Lift repository. File footprint improved eighteen point eight percent; full agent usage is measured separately.",
+      "shots": [
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 11,
+          "roi": [
+            70,
+            250,
+            1600
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.03,
+            0.97,
+            0.2
+          ],
+          "label": "Run the official-CLI workflow",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                250,
+                1600,
+                691.6666666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 39,
+          "roi": [
+            700,
+            530,
+            1180
+          ],
+          "weight": 1,
+          "focus": [
+            0.26,
+            0.18,
+            0.17,
+            0.2
+          ],
+          "label": "REJECT · bad candidate gets no traffic",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                700,
+                530,
+                1180,
+                510.1041666666667
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 44,
+          "roi": [
+            75,
+            1040,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.13,
+            0.97,
+            0.3
+          ],
+          "label": "Passing served gate before traffic",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                75,
+                1038.0208333333335,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 60,
+          "roi": [
+            75,
+            810,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.1,
+            0.97,
+            0.35
+          ],
+          "label": "SIMULATED visits · real events",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                75,
+                810,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 64,
+          "roi": [
+            75,
+            1020,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0.12,
+            0.15,
+            0.75,
+            0.2
+          ],
+          "label": "Actual results · sample floors",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                75,
+                1020,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 79,
+          "roi": [
+            70,
+            1260,
+            1300
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.23,
+            0.98,
+            0.52
+          ],
+          "label": "APPROVE 5 · disclosed harness",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                1038.0208333333335,
+                1300,
+                561.9791666666666
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 83.5,
+          "roi": [
+            70,
+            920,
+            1550
+          ],
+          "weight": 1,
+          "focus": [
+            0,
+            0.5,
+            0.98,
+            0.35
+          ],
+          "label": "Actual rollout confirmation · own stale-flag cleanup verified in linked run receipt",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                70,
+                920,
+                1550,
+                670.0520833333334
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        },
+        {
+          "source": "recordings/t3-t4/t4-skill-run.mp4",
+          "at": 110,
+          "roi": [
+            1300,
+            1050,
+            1200
+          ],
+          "weight": 1,
+          "focus": [
+            0.03,
+            0.35,
+            0.94,
+            0.52
+          ],
+          "label": "Native Flagsmith completion",
+          "actualGeometry": [
+            {
+              "sourceRoi": [
+                1300,
+                1050,
+                1200,
+                518.75
+              ],
+              "destination": [
+                0,
+                0,
+                1920,
+                830
+              ]
+            }
+          ],
+          "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+          "footageAreaFraction": 0.7685185185185185
+        }
+      ],
+      "duration": 74.1,
+      "voiceDuration": 61.972245,
+      "cues": [
+        {
+          "start": 0,
+          "end": 5.738170833333333,
+          "text": "This is Lift's packaged Flagsmith Agent Skill, completing the whole job through the official CLI."
+        },
+        {
+          "start": 5.738170833333333,
+          "end": 8.415983888888888,
+          "text": "The command begins a real local run."
+        },
+        {
+          "start": 8.415983888888888,
+          "end": 11.093796944444444,
+          "text": "First, a deliberately bad candidate is rejected."
+        },
+        {
+          "start": 11.093796944444444,
+          "end": 14.536699444444444,
+          "text": "The served repair must pass before traffic can start."
+        },
+        {
+          "start": 14.536699444444444,
+          "end": 17.979601944444443,
+          "text": "The skill creates a keyed flag and an experiment."
+        },
+        {
+          "start": 17.979601944444443,
+          "end": 22.952683333333333,
+          "text": "The visitors are simulated, but their task events go to real self-hosted Flagsmith."
+        },
+        {
+          "start": 22.952683333333333,
+          "end": 27.160675277777777,
+          "text": "It waits for the actual results and checks the sample floors."
+        },
+        {
+          "start": 27.160675277777777,
+          "end": 29.838488333333334,
+          "text": "A winner is a proposal, not permission."
+        },
+        {
+          "start": 29.838488333333334,
+          "end": 33.663935555555554,
+          "text": "Rollout requires exact terminal approval, with fresh results checked again."
+        },
+        {
+          "start": 33.663935555555554,
+          "end": 39.40210638888889,
+          "text": "This demonstration uses an explicitly disclosed recording harness to type approval, not a human reviewer."
+        },
+        {
+          "start": 39.40210638888889,
+          "end": 45.905366666666666,
+          "text": "The workflow completes the experiment, verifies the winning allocation, and deletes only its own recorded stale flag."
+        },
+        {
+          "start": 45.905366666666666,
+          "end": 49.34826916666667,
+          "text": "The native Flagsmith results remain visible at the end."
+        },
+        {
+          "start": 49.34826916666667,
+          "end": 51.6435375,
+          "text": "The skill defaults to dry run."
+        },
+        {
+          "start": 51.6435375,
+          "end": 54.703895277777775,
+          "text": "Remote mutation and production changes need explicit guards."
+        },
+        {
+          "start": 54.703895277777775,
+          "end": 56.99916361111111,
+          "text": "Its scripts require the Lift repository."
+        },
+        {
+          "start": 56.99916361111111,
+          "end": 61.972245,
+          "text": "File footprint improved eighteen point eight percent; full agent usage is measured separately."
+        }
+      ],
+      "segments": [
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-0.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 11,
+            "roi": [
+              70,
+              250,
+              1600
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.03,
+              0.97,
+              0.2
+            ],
+            "label": "Run the official-CLI workflow",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  250,
+                  1600,
+                  691.6666666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-1.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 39,
+            "roi": [
+              700,
+              530,
+              1180
+            ],
+            "weight": 1,
+            "focus": [
+              0.26,
+              0.18,
+              0.17,
+              0.2
+            ],
+            "label": "REJECT · bad candidate gets no traffic",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  700,
+                  530,
+                  1180,
+                  510.1041666666667
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-2.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 44,
+            "roi": [
+              75,
+              1040,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.13,
+              0.97,
+              0.3
+            ],
+            "label": "Passing served gate before traffic",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  75,
+                  1038.0208333333335,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-3.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 60,
+            "roi": [
+              75,
+              810,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.1,
+              0.97,
+              0.35
+            ],
+            "label": "SIMULATED visits · real events",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  75,
+                  810,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-4.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 64,
+            "roi": [
+              75,
+              1020,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0.12,
+              0.15,
+              0.75,
+              0.2
+            ],
+            "label": "Actual results · sample floors",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  75,
+                  1020,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-5.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 79,
+            "roi": [
+              70,
+              1260,
+              1300
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.23,
+              0.98,
+              0.52
+            ],
+            "label": "APPROVE 5 · disclosed harness",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  1038.0208333333335,
+                  1300,
+                  561.9791666666666
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-6.png",
+          "duration": 9.266666666666667,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 83.5,
+            "roi": [
+              70,
+              920,
+              1550
+            ],
+            "weight": 1,
+            "focus": [
+              0,
+              0.5,
+              0.98,
+              0.35
+            ],
+            "label": "Actual rollout confirmation · own stale-flag cleanup verified in linked run receipt",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  70,
+                  920,
+                  1550,
+                  670.0520833333334
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        },
+        {
+          "image": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4whole/view-7.png",
+          "duration": 9.23333333333332,
+          "shot": {
+            "source": "recordings/t3-t4/t4-skill-run.mp4",
+            "at": 110,
+            "roi": [
+              1300,
+              1050,
+              1200
+            ],
+            "weight": 1,
+            "focus": [
+              0.03,
+              0.35,
+              0.94,
+              0.52
+            ],
+            "label": "Native Flagsmith completion",
+            "actualGeometry": [
+              {
+                "sourceRoi": [
+                  1300,
+                  1050,
+                  1200,
+                  518.75
+                ],
+                "destination": [
+                  0,
+                  0,
+                  1920,
+                  830
+                ]
+              }
+            ],
+            "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+            "footageAreaFraction": 0.7685185185185185
+          }
+        }
+      ],
+      "zoom": {
+        "curve": [
+          0.77,
+          0,
+          0.175,
+          1
+        ],
+        "durationSeconds": 1,
+        "scale": [
+          1.025,
+          1
+        ],
+        "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+        "holdStartsAtSeconds": 1
+      }
+    }
+  ],
+  "tracks": {
+    "t1": [
+      "title",
+      "idea",
+      "gate",
+      "results",
+      "approve",
+      "winner",
+      "limits2",
+      "close"
+    ],
+    "t2": [
+      "title",
+      "idea",
+      "l1",
+      "aha",
+      "drafts",
+      "approve",
+      "winner",
+      "limits2",
+      "close"
+    ],
+    "t3": [
+      "title",
+      "idea",
+      "selfhost",
+      "selfhostflag",
+      "easy",
+      "consent",
+      "limits2",
+      "close"
+    ],
+    "t4": [
+      "title",
+      "idea",
+      "t4whole",
+      "close"
+    ]
+  },
+  "presentation": "Actual recorded frame details held for readability; source crops are not fabricated UI. Source-time mappings retained."
+}

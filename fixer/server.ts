@@ -141,6 +141,7 @@ export async function serveReport(
         ...(result.hear?.after ? [result.hear.after.audio, result.hear.after.transcript] : []),
         result.artifacts.recording,
         ...(result.visionSamples || []).map((s) => s.image),
+        ...[...(result.personaPanel?.before.results ?? []), ...(result.personaPanel?.after?.results ?? [])].flatMap(r => [r.videoPath, r.screenshotPath, r.rates?.representativeSuccess?.videoPath, r.rates?.representativeSuccess?.screenshotPath, r.rates?.representativeFailure?.videoPath, r.rates?.representativeFailure?.screenshotPath]).filter((p): p is string => !!p && /^panel-(before|after)-(blind|keyboard|tremor|low-vision|cognitive)(?:-(success|failure))?\.(webm|png)$/.test(p)),
       ]);
       if (!allowed.has(file) || file.includes("/"))
         return reply(404, { error: "Not found" });

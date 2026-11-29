@@ -1,0 +1,10 @@
+{
+  "easyOriginal": {
+    "source": "recordings/s6/easy-read-captions.webm",
+    "sourceTimestampSeconds": 2,
+    "sourceSha256": "0e44b4f5c16409e09e1c536385c6ed43bcc99423bba9b6930b2c68bbcee7b607",
+    "asset": "recordings/s9/assets/easy-original-frame.png",
+    "assetSha256": "a88e8ff1a1649b97a69d406218bf2a9e48880b36338f47011f39c2f26c1da6b0",
+    "method": "Unaltered frame extraction; final edit crops the actual paragraph."
+  }
+}

@@ -1,0 +1,387 @@
+[
+  {
+    "sha256": "0a660b83a148bdcead4d586eb503f494d95b0653bdab056e1a685b034cf787dd",
+    "video": "/Users/vasu/Desktop/lift-ops/final/revision-2/lift-explainer.mp4",
+    "frames": 7173,
+    "fps": 30,
+    "method": "30fps coarse 64x36 mean-luminance change >=10% full-scale; diagnostic only, not certified flash analysis",
+    "large_changes": [
+      {
+        "frame": 91,
+        "time": 3.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 391,
+        "time": 13.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 1201,
+        "time": 40.03333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 1621,
+        "time": 54.03333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 1944,
+        "time": 64.8,
+        "direction": -1
+      },
+      {
+        "frame": 3271,
+        "time": 109.03333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 3612,
+        "time": 120.4,
+        "direction": -1
+      },
+      {
+        "frame": 3996,
+        "time": 133.2,
+        "direction": 1
+      },
+      {
+        "frame": 4121,
+        "time": 137.36666666666667,
+        "direction": -1
+      },
+      {
+        "frame": 4246,
+        "time": 141.53333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 4366,
+        "time": 145.53333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 4906,
+        "time": 163.53333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 5026,
+        "time": 167.53333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 5266,
+        "time": 175.53333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 5707,
+        "time": 190.23333333333332,
+        "direction": 1
+      },
+      {
+        "frame": 5848,
+        "time": 194.93333333333334,
+        "direction": -1
+      },
+      {
+        "frame": 6403,
+        "time": 213.43333333333334,
+        "direction": -1
+      }
+    ],
+    "maximum_large_changes_in_one_second": 1,
+    "authored_graphics": "static high-contrast cards and caption bands; UI holds >=4 seconds with one second slight zoom-out then >=3 seconds still; no flashing effects",
+    "caption_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21,
+      "fontSize1080p": 43,
+      "maximumLines": 2
+    },
+    "title_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21
+    },
+    "narration": "macOS say, Samantha, 165 words/minute; no music masking speech",
+    "review": "Contact sheet and full-size source/output frames inspected; original inaccessible UI remains visible as evidence."
+  },
+  {
+    "sha256": "61344d75027046b444774f339f28699b7b6f055bd395ac2fdc92df2f54f090d8",
+    "video": "/Users/vasu/Desktop/lift-ops/final/revision-2/t1.mp4",
+    "frames": 1848,
+    "fps": 30,
+    "method": "30fps coarse 64x36 mean-luminance change >=10% full-scale; diagnostic only, not certified flash analysis",
+    "large_changes": [
+      {
+        "frame": 91,
+        "time": 3.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 331,
+        "time": 11.033333333333333,
+        "direction": -1
+      }
+    ],
+    "maximum_large_changes_in_one_second": 1,
+    "authored_graphics": "static high-contrast cards and caption bands; UI holds >=4 seconds with one second slight zoom-out then >=3 seconds still; no flashing effects",
+    "caption_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21,
+      "fontSize1080p": 43,
+      "maximumLines": 2
+    },
+    "title_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21
+    },
+    "narration": "macOS say, Samantha, 165 words/minute; no music masking speech",
+    "review": "Contact sheet and full-size source/output frames inspected; original inaccessible UI remains visible as evidence."
+  },
+  {
+    "sha256": "4a8dea5b0a04e7b3e7baf4ddb14b884c7563e9982475093c6bed8ebb29458672",
+    "video": "/Users/vasu/Desktop/lift-ops/final/revision-2/t2.mp4",
+    "frames": 2395,
+    "fps": 30,
+    "method": "30fps coarse 64x36 mean-luminance change >=10% full-scale; diagnostic only, not certified flash analysis",
+    "large_changes": [
+      {
+        "frame": 91,
+        "time": 3.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 901,
+        "time": 30.033333333333335,
+        "direction": -1
+      }
+    ],
+    "maximum_large_changes_in_one_second": 1,
+    "authored_graphics": "static high-contrast cards and caption bands; UI holds >=4 seconds with one second slight zoom-out then >=3 seconds still; no flashing effects",
+    "caption_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21,
+      "fontSize1080p": 43,
+      "maximumLines": 2
+    },
+    "title_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21
+    },
+    "narration": "macOS say, Samantha, 165 words/minute; no music masking speech",
+    "review": "Contact sheet and full-size source/output frames inspected; original inaccessible UI remains visible as evidence."
+  },
+  {
+    "sha256": "57ef757d17b398bb3acaf2df5083002f4681efc822543c0aedd800ab227bf328",
+    "video": "/Users/vasu/Desktop/lift-ops/final/revision-2/t3.mp4",
+    "frames": 1950,
+    "fps": 30,
+    "method": "30fps coarse 64x36 mean-luminance change >=10% full-scale; diagnostic only, not certified flash analysis",
+    "large_changes": [
+      {
+        "frame": 91,
+        "time": 3.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 331,
+        "time": 11.033333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 772,
+        "time": 25.733333333333334,
+        "direction": 1
+      },
+      {
+        "frame": 1213,
+        "time": 40.43333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 1333,
+        "time": 44.43333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 1458,
+        "time": 48.6,
+        "direction": -1
+      },
+      {
+        "frame": 1583,
+        "time": 52.766666666666666,
+        "direction": -1
+      }
+    ],
+    "maximum_large_changes_in_one_second": 1,
+    "authored_graphics": "static high-contrast cards and caption bands; UI holds >=4 seconds with one second slight zoom-out then >=3 seconds still; no flashing effects",
+    "caption_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21,
+      "fontSize1080p": 43,
+      "maximumLines": 2
+    },
+    "title_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21
+    },
+    "narration": "macOS say, Samantha, 165 words/minute; no music masking speech",
+    "review": "Contact sheet and full-size source/output frames inspected; original inaccessible UI remains visible as evidence."
+  },
+  {
+    "sha256": "4cf4689d09ddb27a44f3c8f7bba0ba0262543b858067eeb07d0a5f9385c60d0a",
+    "video": "/Users/vasu/Desktop/lift-ops/final/revision-2/t4.mp4",
+    "frames": 2674,
+    "fps": 30,
+    "method": "30fps coarse 64x36 mean-luminance change >=10% full-scale; diagnostic only, not certified flash analysis",
+    "large_changes": [
+      {
+        "frame": 91,
+        "time": 3.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 331,
+        "time": 11.033333333333333,
+        "direction": -1
+      }
+    ],
+    "maximum_large_changes_in_one_second": 1,
+    "authored_graphics": "static high-contrast cards and caption bands; UI holds >=4 seconds with one second slight zoom-out then >=3 seconds still; no flashing effects",
+    "caption_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21,
+      "fontSize1080p": 43,
+      "maximumLines": 2
+    },
+    "title_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21
+    },
+    "narration": "macOS say, Samantha, 165 words/minute; no music masking speech",
+    "review": "Contact sheet and full-size source/output frames inspected; original inaccessible UI remains visible as evidence."
+  },
+  {
+    "sha256": "1da5aa9eb75b54a0d9113069a521eee5550b65102cd5b19b4866d3c7e6388bec",
+    "video": "/Users/vasu/Desktop/lift-ops/final/revision-2/lift-explainer-review.mp4",
+    "frames": 7173,
+    "fps": 30,
+    "method": "30fps coarse 64x36 mean-luminance change >=10% full-scale; diagnostic only, not certified flash analysis",
+    "large_changes": [
+      {
+        "frame": 91,
+        "time": 3.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 391,
+        "time": 13.033333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 1201,
+        "time": 40.03333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 1621,
+        "time": 54.03333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 1944,
+        "time": 64.8,
+        "direction": -1
+      },
+      {
+        "frame": 3271,
+        "time": 109.03333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 3612,
+        "time": 120.4,
+        "direction": -1
+      },
+      {
+        "frame": 3996,
+        "time": 133.2,
+        "direction": 1
+      },
+      {
+        "frame": 4121,
+        "time": 137.36666666666667,
+        "direction": -1
+      },
+      {
+        "frame": 4246,
+        "time": 141.53333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 4366,
+        "time": 145.53333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 4906,
+        "time": 163.53333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 5026,
+        "time": 167.53333333333333,
+        "direction": 1
+      },
+      {
+        "frame": 5266,
+        "time": 175.53333333333333,
+        "direction": -1
+      },
+      {
+        "frame": 5707,
+        "time": 190.23333333333332,
+        "direction": 1
+      },
+      {
+        "frame": 5848,
+        "time": 194.93333333333334,
+        "direction": -1
+      },
+      {
+        "frame": 6403,
+        "time": 213.43333333333334,
+        "direction": -1
+      }
+    ],
+    "maximum_large_changes_in_one_second": 1,
+    "authored_graphics": "static high-contrast cards and caption bands; UI holds >=4 seconds with one second slight zoom-out then >=3 seconds still; no flashing effects",
+    "caption_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21,
+      "fontSize1080p": 43,
+      "maximumLines": 2
+    },
+    "title_style": {
+      "foreground": "#ffffff",
+      "background": "#000000",
+      "contrastRatio": 21
+    },
+    "narration": "macOS say, Samantha, 165 words/minute; no music masking speech",
+    "review": "Contact sheet and full-size source/output frames inspected; original inaccessible UI remains visible as evidence."
+  }
+]

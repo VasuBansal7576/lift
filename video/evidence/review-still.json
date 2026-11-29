@@ -1,0 +1,8 @@
+{
+  "file": "recordings/launch/xray-review-still.jpg",
+  "sourceVideoSHA256": "9725b950c94f556792f8a0983daa60f7a5418bb16a2b95ccf03f4a86d87c3e28",
+  "timeSeconds": 47,
+  "sample": "A/ocr-frames/sample-0095.jpg",
+  "sha256": "078418215e5319766e33b10373a06fbbc8a62c3d2ec56dba3f4eee40cf30cf84",
+  "scope": "Decoded final master frame; separately OCR-scanned in final A scan; no added UI"
+}

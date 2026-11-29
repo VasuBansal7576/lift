@@ -1,0 +1,209 @@
+{
+  "label": "SIMULATED",
+  "planned": 10,
+  "deferred": false,
+  "completed": 10,
+  "total": 10,
+  "rows": [
+    {
+      "seed": 100,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 3,
+      "exploration": {
+        "status": "success",
+        "states": 3,
+        "unexplored": 7,
+        "backtracks": 0
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 2,
+        "heuristic": 1,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/100/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 101,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 17,
+      "exploration": {
+        "status": "success",
+        "states": 4,
+        "unexplored": 6,
+        "backtracks": 3
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 2,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/101/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 102,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 17,
+      "exploration": {
+        "status": "success",
+        "states": 4,
+        "unexplored": 6,
+        "backtracks": 3
+      },
+      "planner": "heuristic",
+      "ranker": {
+        "llm": 0,
+        "heuristic": 4,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/102/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 103,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 3,
+      "exploration": {
+        "status": "success",
+        "states": 3,
+        "unexplored": 7,
+        "backtracks": 0
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 1,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/103/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 104,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 17,
+      "exploration": {
+        "status": "success",
+        "states": 4,
+        "unexplored": 6,
+        "backtracks": 3
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 1,
+        "heuristic": 3,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/104/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 105,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 17,
+      "exploration": {
+        "status": "success",
+        "states": 4,
+        "unexplored": 6,
+        "backtracks": 3
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 2,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/105/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 106,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 3,
+      "exploration": {
+        "status": "success",
+        "states": 3,
+        "unexplored": 7,
+        "backtracks": 0
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 1,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/106/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 107,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 17,
+      "exploration": {
+        "status": "success",
+        "states": 4,
+        "unexplored": 6,
+        "backtracks": 3
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 2,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/107/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 108,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 3,
+      "exploration": {
+        "status": "success",
+        "states": 3,
+        "unexplored": 7,
+        "backtracks": 0
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 1,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/108/before/keyboard/trace.json",
+      "videoPath": null
+    },
+    {
+      "seed": 109,
+      "source": "new attempt",
+      "completion": true,
+      "steps": 17,
+      "exploration": {
+        "status": "success",
+        "states": 4,
+        "unexplored": 6,
+        "backtracks": 3
+      },
+      "planner": "mixed",
+      "ranker": {
+        "llm": 2,
+        "heuristic": 2,
+        "loadFallback": false
+      },
+      "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/keyboard-grammar/109/before/keyboard/trace.json",
+      "videoPath": null
+    }
+  ]
+}

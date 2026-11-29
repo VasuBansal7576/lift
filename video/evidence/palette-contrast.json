@@ -1,0 +1,76 @@
+{
+  "method": "WCAG sRGB relative luminance",
+  "scope": "Solid editorial palette only; native captured product UI is source footage, not a whole-site accessibility assessment.",
+  "pairs": [
+    {
+      "foreground": "ink",
+      "hex": "F4F4F0",
+      "background": "0A0A0F",
+      "ratio": 17.913,
+      "passes4point5": true
+    },
+    {
+      "foreground": "ink",
+      "hex": "F4F4F0",
+      "background": "17171F",
+      "ratio": 16.157,
+      "passes4point5": true
+    },
+    {
+      "foreground": "accent",
+      "hex": "C8FF3D",
+      "background": "0A0A0F",
+      "ratio": 16.767,
+      "passes4point5": true
+    },
+    {
+      "foreground": "accent",
+      "hex": "C8FF3D",
+      "background": "17171F",
+      "ratio": 15.124,
+      "passes4point5": true
+    },
+    {
+      "foreground": "fail",
+      "hex": "FF5A5F",
+      "background": "0A0A0F",
+      "ratio": 6.471,
+      "passes4point5": true
+    },
+    {
+      "foreground": "fail",
+      "hex": "FF5A5F",
+      "background": "17171F",
+      "ratio": 5.836,
+      "passes4point5": true
+    },
+    {
+      "foreground": "pass",
+      "hex": "71E39B",
+      "background": "0A0A0F",
+      "ratio": 12.38,
+      "passes4point5": true
+    },
+    {
+      "foreground": "pass",
+      "hex": "71E39B",
+      "background": "17171F",
+      "ratio": 11.167,
+      "passes4point5": true
+    },
+    {
+      "foreground": "muted",
+      "hex": "B4B4BF",
+      "background": "0A0A0F",
+      "ratio": 9.614,
+      "passes4point5": true
+    },
+    {
+      "foreground": "muted",
+      "hex": "B4B4BF",
+      "background": "17171F",
+      "ratio": 8.671,
+      "passes4point5": true
+    }
+  ]
+}

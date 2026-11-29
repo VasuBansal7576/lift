@@ -1,0 +1,1823 @@
+[
+  {
+    "id": "title",
+    "start": 0,
+    "end": 3,
+    "shots": [],
+    "kind": "title",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "problem",
+    "start": 3,
+    "end": 13.0,
+    "shots": [
+      {
+        "source": "recordings/s2/worker-real-site.mp4",
+        "at": 15,
+        "roi": [
+          260,
+          350,
+          750
+        ],
+        "weight": 1,
+        "focus": [
+          0.02,
+          0.08,
+          0.7,
+          0.8
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              260,
+              350,
+              750,
+              324.21875
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "9f63fb9ac2d8c54dd0a29d612bbb1216646caab9e87eddc8649d1e8c92bd031a",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "idea",
+    "start": 13.0,
+    "end": 21.0,
+    "shots": [
+      {
+        "source": "recordings/s2/owner-approve-undo.mp4",
+        "at": 0,
+        "roi": [
+          240,
+          870,
+          1400
+        ],
+        "weight": 1,
+        "focus": [
+          0.01,
+          0.51,
+          0.82,
+          0.24
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              240,
+              870,
+              1400,
+              605.2083333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "l1",
+    "start": 21.0,
+    "end": 40.0,
+    "shots": [
+      {
+        "source": "recordings/s2/owner-approve-undo.mp4",
+        "at": 0,
+        "roi": [
+          240,
+          940,
+          1400
+        ],
+        "weight": 1,
+        "focus": [
+          0.0,
+          0.38,
+          0.82,
+          0.23
+        ],
+        "label": "Before and after task evidence",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              240,
+              940,
+              1400,
+              605.2083333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s2/owner-approve-undo.mp4",
+        "at": 25,
+        "roi": [
+          240,
+          690,
+          1400
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.2,
+          0.86,
+          0.3
+        ],
+        "label": "Owner approved · actual read-back",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              240,
+              690,
+              1400,
+              605.2083333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s2/owner-approve-undo.mp4",
+        "at": 47,
+        "roi": [
+          240,
+          690,
+          1400
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.2,
+          0.86,
+          0.3
+        ],
+        "label": "Undo · original restored",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              240,
+              690,
+              1400,
+              605.2083333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "bde2552b70a61339ce5ee8e1bf98b6b8c3343a5dbacee40de5aa57a34fc922ca",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "aha",
+    "start": 40.0,
+    "end": 54.0,
+    "shots": [],
+    "kind": "caption-probes",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "gate",
+    "start": 54.0,
+    "end": 64.76666666666667,
+    "shots": [
+      {
+        "source": "recordings/s3/gemini-gate.png",
+        "at": 0,
+        "roi": [
+          250,
+          650,
+          650
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.28,
+          0.98,
+          0.25
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              250,
+              650,
+              650,
+              280.9895833333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "drafts",
+    "start": 64.76666666666667,
+    "end": 72.86666666666666,
+    "shots": [
+      {
+        "source": "recordings/s3/gemini-gate.png",
+        "at": 0,
+        "roi": [
+          250,
+          160,
+          650
+        ],
+        "weight": 1,
+        "focus": [
+          0.12,
+          0.12,
+          0.2,
+          0.5
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              250,
+              160,
+              650,
+              280.9895833333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "8d2b8956fe007e27922ce6fbde9c8340e0805cfa7d76885e6b5873769e743397",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "generations",
+    "start": 72.86666666666666,
+    "end": 81.43333333333332,
+    "shots": [
+      {
+        "source": "recordings/s3/three-generations.png",
+        "roi": [
+          620,
+          2070,
+          365
+        ],
+        "focus": [
+          0.01,
+          0.22,
+          0.98,
+          0.6
+        ],
+        "label": "Actual Generation 2 parent detail",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              620,
+              2070,
+              365,
+              157.78645833333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s3/three-generations.png",
+        "roi": [
+          987,
+          2070,
+          365
+        ],
+        "focus": [
+          0.01,
+          0.22,
+          0.98,
+          0.6
+        ],
+        "label": "Actual Generation 3 parent detail",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              987,
+              2070,
+              365,
+              157.78645833333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "34dcf3a1431a22fa3b1caa1ad0ed1e9c9f44ec154faf80701578109e3e8943e9",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "results",
+    "start": 81.43333333333332,
+    "end": 93.53333333333332,
+    "shots": [
+      {
+        "source": "recordings/s3/cloud-completed.png",
+        "at": 0,
+        "roi": [
+          600,
+          670,
+          1200
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.06,
+          0.98,
+          0.39
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              600,
+              670,
+              1200,
+              518.75
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "04cf9a25df62f9a7c595d2a0676ba264689b708ca75f9111927a39549e753499",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "approve",
+    "start": 93.53333333333332,
+    "end": 103.53333333333332,
+    "shots": [
+      {
+        "source": "recordings/s3/approve.mp4",
+        "at": 16,
+        "roi": [
+          0,
+          125,
+          800
+        ],
+        "weight": 1,
+        "focus": [
+          0.01,
+          0.13,
+          0.68,
+          0.2
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              0,
+              125,
+              800,
+              345.8333333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "e21f4a01d570aed1c5938a4be41097b83977a7cc5bee818156b0564de199983a",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "winner",
+    "start": 103.53333333333332,
+    "end": 108.99999999999999,
+    "shots": [
+      {
+        "source": "recordings/s3/cloud-allocation.png",
+        "at": 0,
+        "tiles": [
+          {
+            "roi": [
+              1380,
+              325,
+              1510,
+              315
+            ],
+            "dest": [
+              0,
+              0,
+              1920,
+              400
+            ],
+            "focus": [
+              0.15,
+              0.19,
+              0.13,
+              0.22
+            ]
+          },
+          {
+            "roi": [
+              1380,
+              1000,
+              1510,
+              315
+            ],
+            "dest": [
+              0,
+              430,
+              1920,
+              400
+            ],
+            "focus": [
+              0.86,
+              0.59,
+              0.12,
+              0.32
+            ]
+          }
+        ],
+        "label": "Two enlarged details from the same actual flag editor",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              1380,
+              325,
+              1510,
+              315
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              400
+            ]
+          },
+          {
+            "sourceRoi": [
+              1380,
+              1000,
+              1510,
+              315
+            ],
+            "destination": [
+              0,
+              430,
+              1920,
+              400
+            ]
+          }
+        ],
+        "sourceSha256": "0c64485baf333c64bb9be1b96f81e21ecb282884e3910e20203b40e295808c5b",
+        "footageAreaFraction": 0.7407407407407407
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "calm",
+    "start": 108.99999999999999,
+    "end": 120.36666666666665,
+    "shots": [
+      {
+        "source": "recordings/s4/overload.mp4",
+        "at": 0,
+        "roi": [
+          80,
+          315,
+          1100
+        ],
+        "weight": 1,
+        "focus": [
+          0.62,
+          0,
+          0.37,
+          0.96
+        ],
+        "label": "Before · competing content",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              80,
+              315,
+              1100,
+              475.5208333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s4/overload.mp4",
+        "at": 5,
+        "roi": [
+          70,
+          300,
+          780
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.15,
+          0.95,
+          0.72
+        ],
+        "label": "After · one task at a time",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              300,
+              780,
+              337.1875
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "77e5b2782ca040971304d26fec88f519cb276c8d2f751bdc18152eada0f04eed",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "motor",
+    "start": 120.36666666666665,
+    "end": 133.16666666666666,
+    "shots": [
+      {
+        "source": "recordings/s4/targets.mp4",
+        "at": 5,
+        "roi": [
+          385,
+          270,
+          600
+        ],
+        "weight": 1,
+        "focus": [
+          0.15,
+          0.28,
+          0.75,
+          0.42
+        ],
+        "label": "Before · small controls",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              385,
+              270,
+              600,
+              259.375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s4/targets.mp4",
+        "at": 8,
+        "roi": [
+          385,
+          270,
+          600
+        ],
+        "weight": 1,
+        "focus": [
+          0.15,
+          0.28,
+          0.75,
+          0.42
+        ],
+        "label": "After · larger targets",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              385,
+              270,
+              600,
+              259.375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s4/targets.mp4",
+        "at": 11,
+        "roi": [
+          385,
+          270,
+          600
+        ],
+        "weight": 1,
+        "focus": [
+          0.15,
+          0.28,
+          0.75,
+          0.42
+        ],
+        "label": "Undo · original targets",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              385,
+              270,
+              600,
+              259.375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "6bb8d65dbd27bd66efb0f03c412d80ad257caaa85ee41cb33f6b9cccade714e0",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "consent",
+    "start": 133.16666666666666,
+    "end": 141.5,
+    "shots": [
+      {
+        "source": "recordings/s4/banner-320-200.png",
+        "roi": [
+          10,
+          0,
+          620
+        ],
+        "focus": [
+          0.03,
+          0.03,
+          0.94,
+          0.94
+        ],
+        "weight": 1,
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              10,
+              0,
+              620,
+              268.0208333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "5edffaec4071a65cedb71331a3c9e30a8e7a39c48407a089c6b46155259fe9d6",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s4/banner.mp4",
+        "at": 4,
+        "roi": [
+          990,
+          0,
+          280
+        ],
+        "focus": [
+          0.1,
+          0.08,
+          0.8,
+          0.6
+        ],
+        "weight": 1,
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              990,
+              0,
+              280,
+              121.04166666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "9389952d70463be1ba5eb8a09503f7781cc15a2833efee7423ad0acd1675d4a3",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "passport",
+    "start": 141.5,
+    "end": 145.5,
+    "shots": [
+      {
+        "source": "recordings/s8/passport-dark-100.png",
+        "at": 0,
+        "roi": [
+          20,
+          225,
+          280
+        ],
+        "weight": 1,
+        "focus": [
+          0.02,
+          0.15,
+          0.97,
+          0.78
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              20,
+              225,
+              280,
+              121.04166666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "ee4ef616c171ed3c8691d77a1fde7a57abdcd9a3ef44c2aef74dcab42a021bfd",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "agent",
+    "start": 145.5,
+    "end": 149.5,
+    "shots": [
+      {
+        "source": "recordings/s5/agent-side-by-side.webm",
+        "at": 8,
+        "roi": [
+          650,
+          350,
+          610
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.3,
+          0.95,
+          0.35
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              650,
+              350,
+              610,
+              263.6979166666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "9640a2f842cabc77a73ac1fe12a9984a851b0ae1d6af6c59f2c977502c7b3920",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "guard",
+    "start": 149.5,
+    "end": 153.5,
+    "shots": [
+      {
+        "source": "recordings/s5/deploy-guard.webm",
+        "at": 23,
+        "roi": [
+          90,
+          125,
+          700
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.02,
+          0.96,
+          0.21
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              90,
+              125,
+              700,
+              302.6041666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "61bfb581c9c5c969b4b27a5ccea2bfbe542946742f9ddf55a8a85c2d86613f38",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "easy",
+    "start": 153.5,
+    "end": 167.5,
+    "shots": [
+      {
+        "source": "recordings/s9/assets/easy-original-frame.png",
+        "at": 0,
+        "roi": [
+          130,
+          185,
+          1020
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.1,
+          0.99,
+          0.29
+        ],
+        "label": "Before · original dense paragraph",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              130,
+              185,
+              1020,
+              440.9375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "a88e8ff1a1649b97a69d406218bf2a9e48880b36338f47011f39c2f26c1da6b0",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/s6/edge-easy.png",
+        "tiles": [
+          {
+            "roi": [
+              130,
+              200,
+              1020,
+              215
+            ],
+            "dest": [
+              0,
+              0,
+              1920,
+              400
+            ],
+            "focus": [
+              0,
+              0.28,
+              1,
+              0.47
+            ]
+          },
+          {
+            "roi": [
+              150,
+              1150,
+              1000,
+              208
+            ],
+            "dest": [
+              0,
+              430,
+              1920,
+              400
+            ],
+            "focus": [
+              0.01,
+              0.43,
+              0.98,
+              0.33
+            ]
+          }
+        ],
+        "weight": 1.5,
+        "label": "After · actual paragraph + AI-simplified label detail",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              130,
+              200,
+              1020,
+              215
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              400
+            ]
+          },
+          {
+            "sourceRoi": [
+              150,
+              1150,
+              1000,
+              208
+            ],
+            "destination": [
+              0,
+              430,
+              1920,
+              400
+            ]
+          }
+        ],
+        "sourceSha256": "a2c53aeb0322b1d8987de0f547bb4c01440afee38a65700241ec91251f82a5a2",
+        "footageAreaFraction": 0.7407407407407407
+      },
+      {
+        "source": "recordings/s6/public-captions.png",
+        "at": 0,
+        "roi": [
+          8,
+          325,
+          860
+        ],
+        "weight": 1,
+        "focus": [
+          0.18,
+          0.63,
+          0.68,
+          0.14
+        ],
+        "label": "Actual W3C/Sintel frame · generated captions",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              8,
+              325,
+              860,
+              371.7708333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "d8d9e67e235c47459452a0a8c32404ac5e0b2285a32bb76bc71a851b1fca0b1e",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "talk",
+    "start": 167.5,
+    "end": 175.5,
+    "shots": [
+      {
+        "source": "recordings/s6/talk-to-buy.webm",
+        "at": 8,
+        "roi": [
+          130,
+          465,
+          1000
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.24,
+          0.99,
+          0.63
+        ],
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              130,
+              465,
+              1000,
+              432.2916666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "3b10dc2f3155b7092026b1071fb4451438301e075353d981ce7b65250984f531",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "selfhost",
+    "start": 175.5,
+    "end": 185.5,
+    "shots": [
+      {
+        "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+        "at": 10,
+        "roi": [
+          70,
+          315,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.08,
+          0.7,
+          0.09
+        ],
+        "label": "One local command",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              315,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t3-selfhost-up.mp4",
+        "at": 59,
+        "roi": [
+          70,
+          1120,
+          1100
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.67,
+          0.95,
+          0.15
+        ],
+        "label": "Actual local stack ready",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              1120,
+              1100,
+              475.5208333333333
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "00724363f7eb5e6d11f6446c295ec366d68b4fc0bc880200b413df5ab0bc44bd",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "selfhostflag",
+    "start": 185.5,
+    "end": 194.9,
+    "shots": [
+      {
+        "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+        "at": 31,
+        "roi": [
+          1000,
+          780,
+          1500
+        ],
+        "weight": 1,
+        "focus": [
+          0.03,
+          0.3,
+          0.95,
+          0.3
+        ],
+        "label": "Native Flagsmith allocation",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              1000,
+              780,
+              1500,
+              648.4375
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4",
+        "at": 38,
+        "roi": [
+          660,
+          0,
+          1280
+        ],
+        "weight": 1,
+        "focus": [
+          0.03,
+          0.01,
+          0.95,
+          0.7
+        ],
+        "label": "Same visitor · repaired checkout",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              660,
+              0,
+              1280,
+              553.3333333333334
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "fa9ebd1e2d30d51b75d5836e518e23fc7b8a42de753b510aa808557a7f69b8a8",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "skill",
+    "start": 194.9,
+    "end": 213.4,
+    "shots": [
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 39,
+        "roi": [
+          700,
+          530,
+          1180
+        ],
+        "weight": 1,
+        "focus": [
+          0.26,
+          0.18,
+          0.17,
+          0.2
+        ],
+        "label": "Gate: reject the unsafe candidate",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              700,
+              530,
+              1180,
+              510.1041666666667
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 64,
+        "roi": [
+          75,
+          1020,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0.12,
+          0.15,
+          0.75,
+          0.2
+        ],
+        "label": "Actual Flagsmith chance_to_win",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              75,
+              1020,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      },
+      {
+        "source": "recordings/t3-t4/t4-skill-run.mp4",
+        "at": 79,
+        "roi": [
+          70,
+          1260,
+          1300
+        ],
+        "weight": 1,
+        "focus": [
+          0,
+          0.23,
+          0.98,
+          0.52
+        ],
+        "label": "Exact approval · disclosed harness",
+        "actualGeometry": [
+          {
+            "sourceRoi": [
+              70,
+              1038.0208333333335,
+              1300,
+              561.9791666666666
+            ],
+            "destination": [
+              0,
+              0,
+              1920,
+              830
+            ]
+          }
+        ],
+        "sourceSha256": "dda34d4da4ce316700ce07d9b76ed6655ae956184956c7f5e7e285fb345ee83e",
+        "footageAreaFraction": 0.7685185185185185
+      }
+    ],
+    "kind": "real-detail",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "limits",
+    "start": 213.4,
+    "end": 226.83333333333334,
+    "shots": [],
+    "kind": "summary",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "limits2",
+    "start": 226.83333333333334,
+    "end": 235.06666666666666,
+    "shots": [],
+    "kind": "summary",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  },
+  {
+    "id": "close",
+    "start": 235.06666666666666,
+    "end": 239.06666666666666,
+    "shots": [],
+    "kind": "end",
+    "heldRecordedFrames": true,
+    "zoom": {
+      "curve": [
+        0.77,
+        0,
+        0.175,
+        1
+      ],
+      "durationSeconds": 1,
+      "scale": [
+        1.025,
+        1
+      ],
+      "purpose": "Explanation; bring the relevant real detail into focus, then hold still.",
+      "holdStartsAtSeconds": 1
+    }
+  }
+]

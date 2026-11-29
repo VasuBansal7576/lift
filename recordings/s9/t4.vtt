@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.399
+Lift.
+
+00:00:03.000 --> 00:00:08.834
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a
+
+00:00:08.834 --> 00:00:09.564
+way back.
+
+00:00:11.000 --> 00:00:16.738
+This is Lift's packaged Flagsmith Agent Skill, completing the whole job through the official CLI.
+
+00:00:16.738 --> 00:00:19.416
+The command begins a real local run.
+
+00:00:19.416 --> 00:00:22.094
+First, a deliberately bad candidate is rejected.
+
+00:00:22.094 --> 00:00:25.537
+The served repair must pass before traffic can start.
+
+00:00:25.537 --> 00:00:28.980
+The skill creates a keyed flag and an experiment.
+
+00:00:28.980 --> 00:00:33.953
+The visitors are simulated, but their task events go to real self-hosted Flagsmith.
+
+00:00:33.953 --> 00:00:38.161
+It waits for the actual results and checks the sample floors.
+
+00:00:38.161 --> 00:00:40.838
+A winner is a proposal, not permission.
+
+00:00:40.838 --> 00:00:44.664
+Rollout requires exact terminal approval, with fresh results checked again.
+
+00:00:44.664 --> 00:00:50.402
+This demonstration uses an explicitly disclosed recording harness to type approval, not a human reviewer.
+
+00:00:50.402 --> 00:00:56.905
+The workflow completes the experiment, verifies the winning allocation, and deletes only its own recorded stale flag.
+
+00:00:56.905 --> 00:01:00.348
+The native Flagsmith results remain visible at the end.
+
+00:01:00.348 --> 00:01:02.644
+The skill defaults to dry run.
+
+00:01:02.644 --> 00:01:05.704
+Remote mutation and production changes need explicit guards.
+
+00:01:05.704 --> 00:01:07.999
+Its scripts require the Lift repository.
+
+00:01:07.999 --> 00:01:12.972
+File footprint improved eighteen point eight percent; full agent usage is measured separately.
+
+00:01:25.100 --> 00:01:25.707
+Lift.
+
+00:01:25.707 --> 00:01:26.921
+Clearer paths.
+
+00:01:26.921 --> 00:01:28.135
+Reversible changes.

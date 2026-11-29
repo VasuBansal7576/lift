@@ -1,0 +1,289 @@
+[
+  {
+    "scene": "l1",
+    "seconds": 2,
+    "terms": [
+      {
+        "expected": "Keyboard",
+        "recognized": true,
+        "glyphHeights": [
+          41
+        ]
+      },
+      {
+        "expected": "failed",
+        "recognized": true,
+        "glyphHeights": [
+          33,
+          33
+        ]
+      }
+    ],
+    "frameSha256": "0011a73649e8a43fe4a777ddd2ad63364cd87638b7a59b2088d2551a9242f0cf",
+    "sceneVideoSha256": "0ca00c23a17b3e017c881fe19807e619147f333d0606925bb9bc9260a38e9386"
+  },
+  {
+    "scene": "l1",
+    "seconds": 9,
+    "terms": [
+      {
+        "expected": "Approved",
+        "recognized": true,
+        "glyphHeights": [
+          40
+        ]
+      },
+      {
+        "expected": "100%",
+        "recognized": true,
+        "glyphHeights": [
+          32
+        ]
+      }
+    ],
+    "frameSha256": "be0c2bad044a21ba3e2ffec79351189bd532d274ddee55741e14198625e6bf7a",
+    "sceneVideoSha256": "0ca00c23a17b3e017c881fe19807e619147f333d0606925bb9bc9260a38e9386"
+  },
+  {
+    "scene": "l1",
+    "seconds": 16,
+    "terms": [
+      {
+        "expected": "Undone",
+        "recognized": true,
+        "glyphHeights": [
+          33
+        ]
+      },
+      {
+        "expected": "100%",
+        "recognized": true,
+        "glyphHeights": [
+          39
+        ]
+      }
+    ],
+    "frameSha256": "91e4b9f536a72902b319235a778f33e2980ef5010f47247af840515733582bc9",
+    "sceneVideoSha256": "0ca00c23a17b3e017c881fe19807e619147f333d0606925bb9bc9260a38e9386"
+  },
+  {
+    "scene": "aha",
+    "seconds": 6,
+    "terms": [
+      {
+        "expected": "Citylights",
+        "recognized": true,
+        "glyphHeights": [
+          48
+        ]
+      },
+      {
+        "expected": "flower",
+        "recognized": true,
+        "glyphHeights": [
+          37,
+          31
+        ]
+      }
+    ],
+    "frameSha256": "e32ed36310a4a26537c908b642bef4a8d07fce9fd1bee28d8b7683800e6b202d",
+    "sceneVideoSha256": "4471cf8df4574df2b91091683514c5e4cc28cc999702a4d9b2d5efb0e2a67acd"
+  },
+  {
+    "scene": "gate",
+    "seconds": 3,
+    "terms": [
+      {
+        "expected": "REJECT",
+        "recognized": true,
+        "glyphHeights": [
+          25,
+          26
+        ]
+      }
+    ],
+    "frameSha256": "81d8ad7145f9d1fcbdff3bb0418e5e32cca481183b4b94752950a67c92870f66",
+    "sceneVideoSha256": "549c36a385f2f58194be7beacc9d26cc88dea72fa1052c031beeb5cda82d8fa8"
+  },
+  {
+    "scene": "results",
+    "seconds": 3,
+    "terms": [
+      {
+        "expected": "99%",
+        "recognized": true,
+        "glyphHeights": [
+          37,
+          38
+        ]
+      },
+      {
+        "expected": "72.3%",
+        "recognized": true,
+        "glyphHeights": [
+          37
+        ]
+      }
+    ],
+    "frameSha256": "a2647039c695ffa7d0dd2fbb38cc7c2cd03313bc9521d5c217dd864125487b92",
+    "sceneVideoSha256": "66e8f80b90ccfbdacc098bc5dbb9c550c3a617134b992871bd1fcc7b19ae0015"
+  },
+  {
+    "scene": "approve",
+    "seconds": 3,
+    "terms": [
+      {
+        "expected": "APPROVE",
+        "recognized": true,
+        "glyphHeights": [
+          29,
+          44,
+          46,
+          34
+        ]
+      },
+      {
+        "expected": "1739",
+        "recognized": true,
+        "glyphHeights": [
+          34
+        ]
+      }
+    ],
+    "frameSha256": "61d1119a87b848084cfc0819a5ec61edc39f4cec14c4234d362db0bcf9a4dc2b",
+    "sceneVideoSha256": "beb20dc987fcc5b4836ffee44d83c58fb2c6eb294374df5466492871217031fd"
+  },
+  {
+    "scene": "winner",
+    "seconds": 3,
+    "terms": [
+      {
+        "expected": "0%",
+        "recognized": true,
+        "glyphHeights": [
+          36,
+          30
+        ]
+      },
+      {
+        "expected": "100",
+        "recognized": true,
+        "glyphHeights": [
+          36
+        ]
+      }
+    ],
+    "frameSha256": "e9f766518fa7d767ef8e59f77bd4159161a3b10595f3c56b59bec725e315b3c8",
+    "sceneVideoSha256": "e7864bd8088987234259e1dbb7eaa253d4766da0fcc56f0c76fb1d0b9796b7f4"
+  },
+  {
+    "scene": "easy",
+    "seconds": 2,
+    "terms": [
+      {
+        "expected": "Customers",
+        "recognized": true,
+        "glyphHeights": [
+          25
+        ]
+      },
+      {
+        "expected": "reimbursement",
+        "recognized": true,
+        "glyphHeights": [
+          25,
+          25
+        ]
+      }
+    ],
+    "frameSha256": "f1f569b88228a65ab31e9d0c2f8709a9c9d6f0f1d279081774bdc011ce887bfd",
+    "sceneVideoSha256": "8ee34f3a3a520e8f4e1f892421c8a36e626981c5918cd273f0671a937956e29b"
+  },
+  {
+    "scene": "easy",
+    "seconds": 7,
+    "terms": [
+      {
+        "expected": "AI-simplified",
+        "recognized": false,
+        "glyphHeights": []
+      },
+      {
+        "expected": "money",
+        "recognized": true,
+        "glyphHeights": [
+          24
+        ]
+      }
+    ],
+    "frameSha256": "406fd94ee830f40c3565083548ef543c0d0b8b4f75a63ec319e3035a2173924e",
+    "sceneVideoSha256": "8ee34f3a3a520e8f4e1f892421c8a36e626981c5918cd273f0671a937956e29b",
+    "visualReview": {
+      "method": "Full-size encoded frame inspected at 1920x1080; no OCR success claimed for the missed word.",
+      "verifiedVisible": "AI-simplified / AI-translated \u2014 may contain errors"
+    }
+  },
+  {
+    "scene": "easy",
+    "seconds": 12,
+    "terms": [
+      {
+        "expected": "Gatekeepers",
+        "recognized": false,
+        "glyphHeights": []
+      }
+    ],
+    "frameSha256": "fec0a31575d13b62b45a50abed84839ef0cdbe7fb18ac3be13041e2b1353e029",
+    "sceneVideoSha256": "8ee34f3a3a520e8f4e1f892421c8a36e626981c5918cd273f0671a937956e29b",
+    "visualReview": {
+      "method": "Full-size encoded frame inspected at 1920x1080; no OCR success claimed for the missed word.",
+      "verifiedVisible": "What brings you to the land of the Gatekeepers?"
+    }
+  },
+  {
+    "scene": "skill",
+    "seconds": 9,
+    "terms": [
+      {
+        "expected": "chance_to_win",
+        "recognized": true,
+        "glyphHeights": [
+          45,
+          46,
+          46
+        ]
+      },
+      {
+        "expected": "0.9997",
+        "recognized": true,
+        "glyphHeights": [
+          44
+        ]
+      }
+    ],
+    "frameSha256": "48d26a2030f24252ae26bbbdd52bc8a958d023d1191c019072f8c48cafd5f4eb",
+    "sceneVideoSha256": "64f3806c9c507773d32f31d875a1e3a25610181eaaa21ca2c2c7bc6e354eef97"
+  },
+  {
+    "scene": "t4whole",
+    "seconds": 70,
+    "terms": [
+      {
+        "expected": "99%",
+        "recognized": true,
+        "glyphHeights": [
+          56
+        ]
+      },
+      {
+        "expected": "277.0%",
+        "recognized": true,
+        "glyphHeights": [
+          57
+        ]
+      }
+    ],
+    "frameSha256": "f120bdfe874412398f46b0ac14272369c4a16460d2baa62a06120480969e94ec",
+    "sceneVideoSha256": "962a1b6ae2edb23adce2d1307c7398f27d28c70e3ef55883ecc82214cbddeefc"
+  }
+]

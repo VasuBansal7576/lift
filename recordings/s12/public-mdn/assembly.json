@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-29T11:31:14.659Z",
+  "startedAtSource": "First session heavy-slot owner timestamp, 2026-11-29T16:52:18+05:30. This aggregate spans several real sessions.",
+  "method": "Recovered recorded outcomes after machine-load deferral. Latest complete20-seed motor cohort counted once; no earlier partial attempts pooled. Deterministic remaining personas recorded separately with identical policy/task. Motor time is sum of recorded attempt durations, not continuous panel wall time. Legacy representative failure used60s instead of30s sample cap; labelled budget-unknown, raw clips preserved.",
+  "sources": [
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/blind/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/keyboard/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/12/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/13/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/14/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/15/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/16/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/17/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/18/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/19/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/20/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/21/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/22/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/23/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/24/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/25/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/26/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/27/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/28/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/29/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/30/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn/before/tremor/rollouts/31/trace.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn-low-vision/panel.json",
+    "/Users/vasu/Desktop/lift-ops/proofs/s12/public-mdn-cognitive/panel.json"
+  ]
+}

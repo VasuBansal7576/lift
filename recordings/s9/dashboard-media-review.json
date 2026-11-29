@@ -1,0 +1,16 @@
+[
+  {
+    "file": "dashboard-desktop.png",
+    "sha256": "17085a398571028536658db5c9e3afa520c73baffd8d38344210619dbac37a8f",
+    "ocrPatternHits": false,
+    "knownPrivateValueHits": 0,
+    "passed": true
+  },
+  {
+    "file": "dashboard-mobile.png",
+    "sha256": "47d060e70f6a4472b1cdea6ea7340b8a3b36ec4b5ffee764728dfc23473faae9",
+    "ocrPatternHits": false,
+    "knownPrivateValueHits": 0,
+    "passed": true
+  }
+]

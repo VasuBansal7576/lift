@@ -1,0 +1,6 @@
+{"at":"2026-11-29T10:01:31.624Z","id":"4f1020ebb09aefb26117","label":"SIMULATED","event":"approved","action":{"kind":"segment","need":"keyboard","variant":"$control"},"detail":{"fingerprint":"44467bc995a1594104042dae3d370290842ded1a95d5eca21f183ec51ba6f4a0"}}
+{"at":"2026-11-29T10:01:31.731Z","id":"4f1020ebb09aefb26117","label":"SIMULATED","event":"description_written","action":{"kind":"segment","need":"keyboard","variant":"$control"},"detail":{}}
+{"at":"2026-11-29T10:01:31.843Z","id":"4f1020ebb09aefb26117","label":"SIMULATED","event":"segment_created","action":{"kind":"segment","need":"keyboard","variant":"$control"},"detail":{"segment":70}}
+{"at":"2026-11-29T10:01:32.734Z","id":"4f1020ebb09aefb26117","label":"SIMULATED","event":"priorities_reordered","action":{"kind":"segment","need":"keyboard","variant":"$control"},"detail":{}}
+{"at":"2026-11-29T10:01:32.734Z","id":"4f1020ebb09aefb26117","label":"SIMULATED","event":"segment_override_written","action":{"kind":"segment","need":"keyboard","variant":"$control"},"detail":{"segment":70,"variant":"$control"}}
+{"at":"2026-11-29T10:01:33.128Z","id":"4f1020ebb09aefb26117","label":"SIMULATED","event":"applied","action":{"kind":"segment","need":"keyboard","variant":"$control"},"detail":{"fingerprint":"97491c7cbe4b7e3be510f85cfca0c5357e881fda3762460ff23fa8ad2340cb79"}}

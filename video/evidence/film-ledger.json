@@ -1,0 +1,257 @@
+{
+  "timeline": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 5,
+      "description": "Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver.",
+      "simulated": false
+    },
+    {
+      "id": "meaning",
+      "start": 5,
+      "duration": 5,
+      "description": "Why the missing accessible names matter.",
+      "simulated": false
+    },
+    {
+      "id": "people",
+      "start": 10,
+      "duration": 4,
+      "description": "WHO estimated 1.3 billion, one in six.",
+      "simulated": false
+    },
+    {
+      "id": "web",
+      "start": 14,
+      "duration": 5,
+      "description": "The sourced values95.9% and56.1 reveal once and hold; there is no running numeric text tween.",
+      "simulated": false
+    },
+    {
+      "id": "six",
+      "start": 19,
+      "duration": 4,
+      "description": "Six common types are 96% of detected errors.",
+      "simulated": false
+    },
+    {
+      "id": "dilemma",
+      "start": 23,
+      "duration": 3,
+      "description": "Owner dilemma: time and development capacity.",
+      "simulated": false
+    },
+    {
+      "id": "overlays",
+      "start": 26,
+      "duration": 4,
+      "description": "FTC final order verified; no claim that overlays are categorically illegal.",
+      "simulated": false
+    },
+    {
+      "id": "reveal",
+      "start": 30,
+      "duration": 5,
+      "description": "Lift. Accessibility that proves itself. Zero code.",
+      "simulated": false
+    },
+    {
+      "id": "url",
+      "start": 35,
+      "duration": 10,
+      "description": "Continuous real Flagsmith URL submission to complete report:22.204855s, sped up into8.5s then held. Editorial clock maps recorder timestamps. One run, not a benchmark. Public target remains read-only.",
+      "simulated": false
+    },
+    {
+      "id": "live",
+      "start": 45,
+      "duration": 5,
+      "description": "Genuine public GitHub Pages demo captured1920x1080DPR2 in a fresh Playwright profile. Consent then real Flagsmith treatment and X-ray labels:Email,edit text(was:edit text). No form submitted.",
+      "simulated": true
+    },
+    {
+      "id": "vision",
+      "start": 50,
+      "duration": 4,
+      "description": "The real caption probe; not misrepresented as an applied alt repair.",
+      "simulated": false
+    },
+    {
+      "id": "gate",
+      "start": 54,
+      "duration": 3,
+      "description": "Diagram shows code-backed gate and edge fail-open sequence.",
+      "simulated": false
+    },
+    {
+      "id": "repair",
+      "start": 57,
+      "duration": 6,
+      "description": "Actual SQLite owner-report player controls. Verbatim tree opening before:link;link. After:Try it live!,link;fiddle,link. Speech re-synthesized Alex300wpm. Try it live comes from adjacent visible text;fiddle is URL-inferred. Both generated labels require owner review. SQLite is public training, not held out.",
+      "simulated": false
+    },
+    {
+      "id": "owner",
+      "start": 63,
+      "duration": 5,
+      "description": "Actual owner Approve and Undo controls. A reflowed actual export attribute, aria-label=Email address, fills the frame. This is an attribute excerpt, not an external source PR.",
+      "simulated": false
+    },
+    {
+      "id": "drafts",
+      "start": 68,
+      "duration": 5,
+      "description": "Ten actual Gemini drafts, one passes, nine rejected. Diagram of saved data.",
+      "simulated": false
+    },
+    {
+      "id": "evolve",
+      "start": 73,
+      "duration": 6,
+      "description": "Three template-fallback generations; no claim of a better later winner.",
+      "simulated": true
+    },
+    {
+      "id": "approve",
+      "start": 79,
+      "duration": 6,
+      "description": "Actual whole-line terminal excerpt: Type APPROVE1739, then APPROVE1739. Highlight follows the exact entered glyph bounds. A recording harness stands in for the human approver.",
+      "simulated": true
+    },
+    {
+      "id": "needs",
+      "start": 85,
+      "duration": 6,
+      "description": "Six need-state categories; schematic icons.",
+      "simulated": false
+    },
+    {
+      "id": "calm",
+      "start": 91,
+      "duration": 6.5,
+      "description": "SIMULATED inputs, two genuine page responses: one-step form, then the real Flagsmith-evaluated countdown pause. The carousel motor beat is omitted.",
+      "simulated": true
+    },
+    {
+      "id": "privacy",
+      "start": 97.5,
+      "duration": 5,
+      "description": "Only session state shared; real consent banner.",
+      "simulated": false
+    },
+    {
+      "id": "engine",
+      "start": 102.5,
+      "duration": 5,
+      "description": "Visitor \u2192 Edge \u2192 Flagsmith \u2192 runtime \u2192 visitor, reversible.",
+      "simulated": false
+    },
+    {
+      "id": "delete",
+      "start": 107.5,
+      "duration": 4,
+      "description": "Flagsmith provides assignment, event measurement, rollout allocation and remote control; local visitor Undo is independent.",
+      "simulated": false
+    },
+    {
+      "id": "cloud",
+      "start": 111.5,
+      "duration": 11.5,
+      "description": "Actual Flagsmith Cloud UI, then source-backed API graphic. Eight hundred SIMULATED identities; greater than 99 percent is the model\u2019s current belief. Relative-lift credible interval: plus 42.4 to plus 102.2 percent. The interval is wide; these are not human conversion results.",
+      "simulated": true
+    },
+    {
+      "id": "rollout",
+      "start": 123.0,
+      "duration": 4,
+      "description": "Actual winning allocation; simulated outcomes.",
+      "simulated": true
+    },
+    {
+      "id": "skill",
+      "start": 127.0,
+      "duration": 6,
+      "description": "Open source. Agent operated.; Real local command output \u00b7 approval harness disclosed.",
+      "simulated": true
+    },
+    {
+      "id": "judges",
+      "start": 133.0,
+      "duration": 6,
+      "description": "Editorial numbers from real S11 Flagsmith-site run:32 to6 axe node/rule findings. Tree probe failed to passed. Link name flagsmith api is URL-inferred and not human-verified;owner review required. No public rollout or form submission.",
+      "simulated": false
+    },
+    {
+      "id": "tracks",
+      "start": 139.0,
+      "duration": 3,
+      "description": "Four Toggle Wars tracks.",
+      "simulated": false
+    },
+    {
+      "id": "unseen",
+      "start": 142.0,
+      "duration": 6,
+      "description": "16 private unseen sites: newly introduced violations 24 to zero.",
+      "simulated": false
+    },
+    {
+      "id": "l3score",
+      "start": 148.0,
+      "duration": 5,
+      "description": "L3 synthetic detector score 89.96 to 93.59.",
+      "simulated": true
+    },
+    {
+      "id": "time",
+      "start": 153.0,
+      "duration": 5,
+      "description": "40.5min measured, 425min estimated manual baseline, estimated saving384.5min.",
+      "simulated": true
+    },
+    {
+      "id": "honest",
+      "start": 158.0,
+      "duration": 4,
+      "description": "Confident limitation card and next human validation step.",
+      "simulated": true
+    },
+    {
+      "id": "next",
+      "start": 162.0,
+      "duration": 12,
+      "description": "Six next-work beats:accessibility passport; bounded AI shopping-agent checkout; English plain language and Indian languages next; deploy regression guard; Talk to buy typed-command prototype, physical microphone unverified; paid disabled testers proposed, not recruited.",
+      "simulated": true
+    },
+    {
+      "id": "end",
+      "start": 174.0,
+      "duration": 5,
+      "description": "Lift, Built on Flagsmith, repo URL, CC BY music credit.",
+      "simulated": false
+    }
+  ],
+  "sourceByScene": {
+    "people": "video/evidence/claims.json \u00b7 WHO",
+    "web": "video/evidence/claims.json \u00b7 \u00a9WebAIM Million2026",
+    "six": "video/evidence/claims.json \u00b7 \u00a9WebAIM Million2026",
+    "overlays": "video/evidence/claims.json \u00b7 FTC/EAA/ADA/RPwD",
+    "url": "video/evidence/s11/README.md line44 + www.flagsmith.com-timeline.json;1.065312792\u219223.270167958 =22.204855166s. Selected first-pass run; elapsed ticker; playback sped up. On-screen context19\u201326s median\u2013p90;6/8training previews passed. See evidence/s11/training-timing.json.",
+    "live": "video/evidence/live-demo.json: own fresh public demo capture, Cloud200/events202,10repairs. No purchase.",
+    "repair": "video/evidence/s11/*listen.txt and speech excerpts. SQLite public training; URL-inferred fiddle, owner review required.",
+    "owner": "docs/evidence/s2/source-demo.patch + actual owner recording. Attribute excerpt is reflowed; no external source PR.",
+    "drafts": "recordings/s3/gemini-gate.png \u00b710drafts,1pass,9rejections",
+    "evolve": "recordings/s3/inference-audit.json + score.json \u00b73template-fallback generations; later rounds inconclusive",
+    "approve": "video/evidence/approve-glyphs.json \u00b7 actual APPROVE1739 typed by harness",
+    "calm": "video/evidence/timer-real.json + l3-montage.json; SIMULATED inputs, genuine response. Timer hold85s. Ambiguous motor excerpt cut.",
+    "cloud": "recordings/s3/inference-audit.json, audit[0];800SIMULATED identities, model belief>99%, relative-lift interval+42.4%\u2192+102.2%; wide interval.",
+    "rollout": "recordings/s3/cloud-allocation.png \u00b7 actual100%winning allocation, simulated outcomes",
+    "skill": "recordings/t3-t4/t4-skill-run.mp4 \u00b7 actual official CLI approval harness",
+    "judges": "video/evidence/s11/README.md \u00b732\u21926axe node/rule findings on flagsmith.com; name URL-inferred, owner reviews before rollout",
+    "unseen": "README.md private evaluation aggregate:16unseen sites,24\u21920newly introduced violations; not all errors",
+    "l3score": "docs/evidence/hillclimb-l3.md \u00b789.96\u219293.59, held-out SIMULATED traces, same generator",
+    "time": "recordings/s8/timeline-source.json \u00b740.5min actual wall,425min manual estimate,384.5min estimated saving",
+    "next": "Actual bounded prototype material from recordings/s5/s6; Indian languages, microphone verification and paid testers are future validation"
+  }
+}

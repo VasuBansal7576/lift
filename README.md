@@ -1,161 +1,153 @@
 <!-- S14 JUDGE PATH START -->
 ## Judge path
 
-1. **[Try it live](https://vasubansal7576.github.io/lift/demo/)** — about **30 seconds**. Open Judge mode, consent, then compare Lift off / Lift on. The link becomes available when this PR is merged and the existing Pages workflow succeeds.
-2. **[Watch the demo film](recordings/s14/live-demo.webm)** — **under 3 minutes**. A continuous local build walkthrough with real Flagsmith Cloud evaluations; SIMULATED demo, no purchase.
+1. **[Try it live](https://vasubansal7576.github.io/lift/demo/)** — about **30 seconds**. Open Judge mode, consent, then compare Lift off / Lift on. The public demo is live; its separate proof ledger records the Cloud and event checks.
+2. **[Watch the launch film](recordings/launch/lift-launch-v2-review.mp4)** — **2:59**. Real checkout barriers, repair previews, Persona Panel and Flagsmith Guardrail; simulated evidence is labelled. [Captions](recordings/launch/lift-launch-v2.vtt) · [Audio-described transcript](recordings/launch/lift-launch-v2-transcript.txt) · [Continuous demo walkthrough](recordings/s14/live-demo.webm).
 3. **Run locally: `npm run demo`** — one command after cloning, with Node 22+. It installs dependencies if needed and opens a server at **http://127.0.0.1:4440/demo/**. No keys are required: absent local credentials, the panel clearly labels its LOCAL / OFFLINE flag provider. With a public client key in `~/.config/lift/lift.env`, it uses real Flagsmith Cloud. Stop with Ctrl+C.
 
 <!-- S14 JUDGE PATH END -->
 
 # Lift
 
-Hackathon entry for WeMakeDevs Toggle Wars (Flagsmith), **Test Something Real** track.
+Lift repairs barriers on existing websites, uses Flagsmith to test what helps, and keeps owners and visitors in control with approval and Undo.
 
-Lift ships WCAG fixes behind Flagsmith flags, A/B tests them as native Flagsmith Experiments on simulated conversion traffic, and lets Flagsmith’s own `chance_to_win` decide whether to roll the fix out or pull it. The agent does not pick a winner in application code: it completes the experiment through the Flagsmith Admin API (`rollout_decision`) and then checks that new identities see the winning arm.
+For people using screen readers, keyboards, magnification or larger targets, and people who need calmer pages. For site owners who need a reviewable first step without rewriting their site.
 
-**Live result (SIMULATED):** **32.2% median** conversion lift across **7 real accessibility fixes** (IQR 31.0% to 50.5%; range 29.2% to 56.1%; assumed mix 70/10/10/10). Pricing is a designed-to-lose pipeline check, shown separately. [Dashboard](https://vasubansal7576.github.io/lift/). [Demo script](docs/demo-script.md) · [Submission draft](docs/submission.md)
+## See it in 30 seconds
 
-> **All traffic is simulated.** Playwright bots complete each site’s conversion flow. Numbers on the dashboard, identity traits, and this README are labelled **SIMULATED**. This demonstrates the Flagsmith pipeline; it is not evidence about real users. Current fleet experiments: **632, 635, 637, 640, 642, 644, 647, 651**.
+[Watch the launch film](recordings/launch/lift-launch-v2-review.mp4): hear the barrier, see a repaired preview, and watch Flagsmith protect a keyboard user with the Guardrail. [Captions](recordings/launch/lift-launch-v2.vtt) · [Audio-described transcript](recordings/launch/lift-launch-v2-transcript.txt) · [Four track cuts and proof](recordings/launch/README.md) · [Results dashboard](https://vasubansal7576.github.io/lift/).
 
-## Architecture
+**All experiment traffic is SIMULATED.** The videos show the real system; browser task probes stand in for users. No compliance or real customer-revenue claim is made. This one project enters all four [Toggle Wars tracks](docs/submission/CHECKLIST.md).
+
+## How it fits together
 
 ```mermaid
-flowchart LR
-  Agent[Lift agent] --> Barriers[Per-barrier flags]
-  Agent --> Exp["per-site a11y experiment"]
-  Barriers --> Site[Demo site]
-  Exp --> Site
-  Site --> Traffic[Persona traffic]
-  Traffic --> Events["trackEvent / flushEvents"]
-  Events --> WH[Flagsmith warehouse]
-  WH --> Results["Experiments results / chance_to_win"]
-  Results --> Complete["POST complete / rollout_decision"]
-  Complete --> Verify[20-identity verification]
+flowchart TD
+  URL[Existing website URL] --> L1["L1: scan, guarded repairs, before/after gate"]
+  L1 --> Owner["Owner review: 0% start, Approve / Undo"]
+  Owner --> Edge["Worker injects approved spec; source export for review"]
+  L1 --> L2["L2: generate, gate, cross and mutate designs"]
+  L2 --> F["Flagsmith: multivariate flags, SDK assignment, Experiments"]
+  F --> Events["Served-page tasks → SDK events → warehouse results"]
+  Events --> Approval["Fresh evidence + exact approval → winner rollout"]
+  Approval --> F
+  F --> Edge
+  Local["Browser-local signals + visitor preferences"] --> L3["L3: six session need states"]
+  L3 --> F
+  F --> Responses["Calm view, reading aids, larger targets, form help"]
+  Responses --> Undo["Visible Undo / Keep always"]
 ```
 
-The agent scans fixture HTML, creates Flagsmith flags and a multivariate experiment, sends persona bots whose variant comes from the Node SDK, records conversions as Flagsmith events, waits for warehouse ingestion, reads Flagsmith results, completes the experiment, and verifies the environment default.
+A failed evaluation leaves the original site in place. Runtime guards and a rendered-page accessibility check run before proposed variants receive traffic. Automated checks cover only the states and rules they can measure.
 
-## How Flagsmith is used
+## Try it
 
-Flagsmith is the mechanism: assignment, exposure, conversion, inference, and rollout all go through Flagsmith APIs and SDKs. Lift’s local Beta-Binomial math is labelled `local_bayesian` and **does not complete** an experiment unless `LIFT_ALLOW_LOCAL_DECISION=true`.
+Needs Node 20+, npm and Playwright Chromium. Self-hosting also needs Docker Compose (Docker Desktop or Colima).
 
-Designed against [Flagsmith Experimentation](https://docs.flagsmith.com/experimentation) and the [coding-agent setup prompt](https://docs.flagsmith.com/experimentation/set-up-with-a-coding-agent).
+```sh
+npm ci
+npx playwright install chromium
+```
 
-| Feature | What Lift calls | Why it matters |
-|---------|-----------------|----------------|
-| **Multivariate flags** | `POST /projects/{id}/features/` with `type: MULTIVARIATE`; keyed variant `treatment` via `mv-options` | Each site’s bundled experiment is `<site>_a11y` (`control` vs `treatment`). Per-barrier flags (`hover_menu`, `unlabeled_icon`, …) are separate multivariate flags the page also reads. |
-| **Identities + traits** | Node SDK assignment (`assignVariant`): `getExperimentFlag` / `trackEvent` with `simulated`, `persona`, `converted` (on success), and `site`. Enrollment probe uses `getIdentityFlags` (no `persona`). Browser JS SDK: init traits `simulated: false` and `site`; `converted` on success. | Every visitor is a Flagsmith identity. Bot traits mark simulated traffic so warehouse rows are honest; live browsers set `simulated: false`. **Segments are not used for targeting**; the experiment rollout is 50/50 on the multivariate flag. |
-| **JS SDK (live humans)** | `@flagsmith/flagsmith@12.4.0` from jsDelivr; `getExperimentFlag`, `trackEvent`, `flushEvents` | A real browser loads the environment document and buckets on the experiment flag. `?lift_variant=` is ignored unless the server overlays `allowMock: true` in memory. |
-| **Node SDK local evaluation** | `@flagsmith/nodejs` `enableLocalEvaluation: true` | Playwright bots do **not** hit the Flags API per visitor. One environment document (~1–2 GETs/site) assigns variants locally. That keeps the 50k/month free budget (fleet estimate ~264 HTTP calls). |
-| **Events** | `trackEvent` + `flushEvents` to `https://events.api.flagsmith.com/` | Conversions are Flagsmith metric events (`checkout_completed`, …), not a side-channel. Enrollment probe uses `enableEvents: false` so visitor #0 does not fake an exposure. |
-| **Warehouse** | `GET/POST /environments/{key}/warehouse-connections/`; `test-warehouse-connection`; `warehouse_type: flagsmith` on cloud | Experiments cannot be created until a warehouse is **Connected**. Bootstrap creates the managed Flagsmith warehouse on the free cloud tier and pings it. Self-host uses `warehouse_type: postgres` + `config.source: flagsmith_database`. |
-| **Metrics** | `GET/POST /environments/{key}/experiment-metrics/` | One occurrence metric per site, bound to the conversion event. Flagsmith aggregates n/sum per arm. |
-| **Experiments create / start** | `POST /environments/{key}/experiments/`; `POST .../experiments/{id}/start/` | Native Flagsmith Experiment on the bundled flag, 50/50 rollout, metric direction `increase`. |
-| **Experiments results** | `GET/POST .../experiments/{id}/results/` and `.../results/refresh/` | Lift decides only on Flagsmith `chance_to_win` (plus CI, n/sum, SRM). Refresh is at most once per 5 minutes; Lift polls with backoff. |
-| **Experiments complete** | `POST .../experiments/{id}/complete/` then `GET` to assert `rollout_decision` | `rollout_treatment` → `rollout_decision: variant`; `pull_to_control` → `control`. The winner is Flagsmith’s, not a local if-statement. |
-| **v2 feature versioning** | `PATCH /api/__future__/environments/{key}/features/{id}/` (`environment_default` unicode then string); fallback `PATCH /features/featurestates/` | After complete, Lift sets the environment default so new identities get the winning arm. Cloud Development uses v2 versioning. |
-| **Admin API keys** | Organisation token `Authorization: Api-Key …`; **client** environment key (public, in `config.json`); **server-side** environment key (secret, local eval) | Three keys, three jobs: manage experiments, bucket browsers, evaluate bots. `sites/*/config.json` is gitignored; the Development client key is in git history and is public-by-design. |
+**Self-hosted, one command after installation:**
 
-**Self-host gap:** native Experiments exist on OSS (`EXPERIMENTATION_ENABLED=true`). The missing piece on compose is the **managed warehouse**. If status is not Connected, bootstrap warns and prints how to click **Send your first event**.
+```sh
+npm run selfhost:up
+```
 
-## Quick start (Flagsmith cloud, free tier)
+This starts pinned OSS Flagsmith at `http://127.0.0.1:8000`, then bootstraps a local account, project and Postgres evaluation warehouse. Credentials are generated into `~/.config/lift/lift.env` with mode 0600 and are never printed. [Full setup and reuse guide](selfhost/README.md).
 
-Needs a Flagsmith account on [app.flagsmith.com](https://app.flagsmith.com) (free plan is enough: multivariate flags, identities, events, managed warehouse, Experiments). Org **Lift** (`42178`), project **Lift** (`56470`) is the live demo; you can use your own org.
+```sh
+npm run site -- --selfhost --port 4280
+npm run selfhost:dashboard -- --port 4281
+# Separate terminal: dry run first (exit 3 means waiting, not rollout)
+npm run skill:a11y
+```
 
-1. Create an **Organisation API token** (Organisation Settings → API Access).
-2. Copy the Development **client** key and **server-side** key.
-3. Environment Settings → Warehouse → enable **Flagsmith**. If status is Pending Connection, click **Send your first event**.
-4. Copy `.env.example` to `.env` and fill `FLAGSMITH_ADMIN_API_TOKEN`, `FLAGSMITH_ENVIRONMENT_KEY`, `FLAGSMITH_SERVER_KEY`. For cloud:
+Open `http://127.0.0.1:4280/checkout/`. To run the whole local CLI-backed experiment explicitly: `npm run skill:a11y -- --apply --start --flag my_a11y_demo`. It sends **SIMULATED** events, waits for real results, and requires `APPROVE <id>` at a TTY before rollout. The worker starter is `npm run selfhost:edge -- --config selfhost/edge.example.json`; it starts at control only. [Integration settings](selfhost/README.md#run-the-worker-integration).
 
-   ```bash
+**Flagsmith Cloud, free-tier path:**
+
+1. Create your own Flagsmith account/project and Development environment. Enable its managed experiment warehouse and confirm it is connected.
+2. In a private `~/.config/lift/lift.env` (0600), supply the organisation admin credential, public client environment key and private server-side evaluation key shown in [.env.example](.env.example). Preserve existing entries. Set the four endpoints below; keep credentials out of tracked files.
+
+   ```sh
    FLAGSMITH_API_URL=https://edge.api.flagsmith.com/api/v1/
    FLAGSMITH_ADMIN_API_URL=https://api.flagsmith.com/api/v1/
    FLAGSMITH_EVENTS_URL=https://events.api.flagsmith.com/
    FLAGSMITH_DASHBOARD_URL=https://app.flagsmith.com
    ```
 
-5. Install and (optional) run tests:
+3. Load that private file into your terminal, then bootstrap and run one fixture experiment:
 
-   ```bash
-   npm install
-   npx playwright install chromium
-   npm run typecheck
-   npm run test:unit
-   npm run test:e2e
+   ```sh
+   set -a; . ~/.config/lift/lift.env; set +a
+   npm run bootstrap
+   npm run experiment
+   npm run site -- --port 4280
    ```
 
-6. `npm run bootstrap` — creates flags, warehouse, metric, experiment, and starts it.
-7. `npm run fleet` — eight sites, 400 identities each (~200/arm), one look, complete via Flagsmith. Or `npm run experiment` for one site (`LIFT_SITE=checkout`).
-8. `npm run site -- --allow-mock` — demo pages at http://127.0.0.1:4174 (honours `?lift_variant=` for keyboard walkthroughs).
-9. `npm run dashboard` — local results at http://127.0.0.1:4173. Live copy: https://vasubansal7576.github.io/lift/
+The legacy fixture runner can complete its experiment from Flagsmith’s decision; the L2 and Agent Skill workflows add an explicit approval stop. Local evaluation and batched bot events reduce Cloud API use. Watch your free-tier quota. [Methodology and simulation assumptions](docs/methodology.md).
 
-Self-host instead: `npm run flagsmith:up`, create the first user, enable Warehouse → Flagsmith database, then the same bootstrap/experiment commands.
+**Scan an unfamiliar URL:**
 
-| Script | What it does |
-|--------|----------------|
-| `npm run bootstrap` | Management API: flags, warehouse, metric, experiment, start |
-| `npm run fleet` | Sequential fixed-horizon run of every site, then `dashboard/results.json` |
-| `npm run fleet:rebuild` | Re-aggregate from `dashboard/sites/*.json` (no traffic) |
-| `npm run experiment` | One site end to end; rebuilds the fleet aggregate (`producedBy: experiment`) |
-| `npm run site -- --allow-mock` | Serve fixtures at :4174 |
-| `npm run dashboard` | Serve `dashboard/` at :4173 |
-| `npm run decide` | Poll Flagsmith results; complete if `source=flagsmith` |
-| `npm run scan` | Fixture scan for `data-barrier` markers |
-| `npm run traffic` | Seeded persona bots + local eval + events |
-| `npm run verify:pull` | Recorded complete-to-control probe |
-| `npx tsx agent/src/snapshot.ts` | Re-read a completed experiment without sending traffic |
+```sh
+nice -n 15 npm run scan -- https://example.org/path --out artifacts/site
+npm run lift -- report artifacts/site/result.json --port 4282 --rollout 10
+```
 
-CI runs typecheck, unit, and Playwright on `main` and `lift/**`. E2E uses `tsx scripts/serve-site.ts --allow-mock`.
+Open the local owner report to inspect the evidence and Approve/Undo. A scan is a preview, not a public deployment. [Worker integration, source export, watchdog and model settings](docs/fixer.md). Model keys are optional; rule/local-model paths are labelled. Respect site access restrictions.
 
-## Methodology
+## Built and demonstrated
 
-Eight fixture sites (checkout, signup, pricing, newsletter, donate, booking, login, search). Each has 3–6 real WCAG barriers in control (`data-barrier` markers; axe-core on checkout control). Treatment is the same page with those barriers fixed. Mouse users still convert in control; the lift is accessibility, not a new offer.
+| Capability | Working proof | Details |
+| --- | --- | --- |
+| **L1 any-URL repair**: scan, task evidence, owner Approve/Undo, source export | [Owner flow](recordings/s2/owner-approve-undo.mp4), [real public page through Worker](recordings/s2/worker-real-site.mp4) | [Fixer](docs/fixer.md); residual findings stay visible |
+| **L2 gated evolution**: drafts, rejected candidates, lineage, native Experiments, approval | [Draft review](recordings/s3/gemini-review.webm), [approval](recordings/s3/approve.mp4) | [Proof and completed winner](recordings/s3/README.md); hybrid model/template run |
+| **L3 cognitive-overload balancer**: six needs, reversible supports, session-only evaluation | [Calm mode](recordings/s4/overload.mp4), [motor targets + Undo](recordings/s4/targets.mp4), [current consent](recordings/s4/banner.mp4) | [L3](docs/l3.md); replayed signals labelled SIMULATED |
+| **Accessibility passport**: saved preferences on sites without Lift | [Measured off → on → off](recordings/s5/preferences-v2/passport-off-on-off.webm) | [Extension and limits](docs/s5-ambitious.md) |
+| **Agent readiness and deploy guard** | [Task before/after](recordings/s5/agent-side-by-side.webm), [regression watcher](recordings/s5/deploy-guard.webm) | [Proof ledger](recordings/s5/README.md); bounded tasks, repairs staged at 0% |
+| **Easy read, generated captions, talk to buy** | [Easy read/captions](recordings/s6/easy-read-captions.webm), [shopping agent](recordings/s6/talk-to-buy.webm) | [Reach](docs/reach.md); typed-agent proof, Hindi off |
+| **Self-hosted Flagsmith integration**: reusable client, dashboard, Worker starter | [Cold start](recordings/t3-t4/t3-selfhost-up.mp4), [flag changes real page](recordings/t3-t4/t3-site-reads-selfhosted-flag.mp4) | [Self-host guide](selfhost/README.md) |
+| **Packaged Agent Skill**: full official-CLI job with guarded rollout and cleanup | [Full source recording](recordings/t3-t4/t4-skill-run.mp4), [short T4 cut](recordings/launch/t4-review.mp4) | [Skill](skills/flagsmith-a11y-experiment/SKILL.md), [measured agent usage](skills/flagsmith-a11y-experiment/TOKENS.md) |
 
-**Personas (assumption, not data):** mouse 70%, keyboard 10%, screen-reader 10%, low-vision 10% (`LIFT_PERSONA_MIX`). Blocked personas convert 0% in control; mouse users are never blocked. Expected lift by construction is about `1/(1 − blocked share) − 1` (**+42.9% at 30% blocked**, **+25% at 20%**). Each dashboard row shows observed lift next to that expected value. The size of the lift is set by the assumed mix and which personas each barrier blocks.
+## What Flagsmith actually does
 
-**Low-vision / contrast-threshold persona:** 200% zoom is a realism step. The outcome is decided by the WCAG 4.5:1 contrast threshold on computed colours. Unparsed colours throw; translucent colours are composited or rejected.
+| Layer / workflow | Flagsmith use in current code | Boundary |
+| --- | --- | --- |
+| L1 owner/edge | Dedicated owned multivariate rollout flag, sticky identity evaluation, allocation read-back | Starts at 0%; gate before approval; Undo restores control. Scan alone does not create a conversion experiment. |
+| L2 evolution | New multivariate flag + native Experiment per generation; SDK exposures/occurrence events; warehouse `n`, conversions, `chance_to_win`, confidence interval | Candidate gate precedes enrollment. Sample floors and fresh evidence precede approval. Complete + environment allocation verify rollout. No local math selects this champion. |
+| L3 v2 | Six `lift_state_*` transient traits, six need segments and `lift_l3_*` response flags; `lift_l3_experiment` holds control/calm | Raw interaction signals stay local. The legacy `overstimulated`/`l3_sensory_safe` demo also remains. [Transient-state evidence](recordings/s4/PROOF.md). |
+| Reach / passport | Reach delivery uses its rollout flag in the Worker; passport session sharing is opt-in through transient evaluation | Local preferences work without Flagsmith; no diagnosis or permanent behaviour profile is required. |
+| Self-host integration | Actual OSS Admin API + browser SDK, Postgres evaluation warehouse, managed flags/results dashboard | Docker stack is local; Postgres setup is for evaluation. No public Worker deployment. |
+| T4 Agent Skill | Official Flagsmith CLI native feature/variant/weight verbs; `flagsmith api` for experiment lifecycle and ID-based cleanup | Dry-run default, exact TTY approval, remote/prod guards; cleanup matches recorded ID/name. Repository scripts required. |
+| Legacy fixture fleet | Bundled two-arm experiment per site; Node local evaluation, JS browser assignment, SDK metric events, warehouse inference and complete/default APIs | Assumed persona mix; pricing is a deliberately losing pipeline check. [Full methodology](docs/methodology.md). |
 
-**Horizon:** one look at a pre-registered n. Fleet uses **~200/arm (400/site)**; single-site default is **300/arm**. Lift’s own floors (not Flagsmith’s) are 50 identities and 5 conversions per arm before `chance_to_win` is treated as a decision. `LIFT_CONTINUE_UNTIL=true` is optional stopping and is off by default because peeking inflates false positives.
+## Honest limits
 
-**Ingestion:** a Flagsmith snapshot is used only when **each arm’s n exactly matches the local visit log**. `as_of` after traffic is not enough. If the warehouse is still short, the dashboard says **awaiting ingestion** and Lift does not complete.
+- **Safe by default on unfamiliar sites; largest gains on pages full of basic errors.** An independent private 16-site check reported newly introduced violations **24 → 0** after generalisation fixes and gate failures **5 → 1**. Ordinary-site changes were modest (152→144, 53→49, 105→103 findings). Unjudgeable dynamic pages received no fixes. This is the orchestrator’s private evaluation, not a public benchmark dataset or a guarantee.
+- **SIMULATED visitors are not customer evidence.** Legacy fixture wins depend on assumed persona mixes. L2’s proven G1 champion came from template fallback; G2/G3 were inconclusive. The separate ten-draft Gemini proof passed only one draft. [Exact provenance](recordings/s3/README.md).
+- **No full compliance claim.** Semantic image descriptions, language meaning and real assistive-technology use still need review. Browser accessibility-tree probes are not a real screen reader or disabled-tester study. A paid-tester network is [a design](docs/tester-network.md), not a live service.
+- Strict CSP, complex dynamic pages, ambiguous controls and missing early handler observation can prevent safe repair. Source export produces a patch for review; it does not automatically merge or publish it. Phone-authenticated L2 rollout is not implemented.
+- Hindi is off after meaning errors. Generated English/captions are fallible; public-video word error rate is unknown. The talk-to-buy recording uses typed commands; physical microphone/audio behaviour was not verified. The Indian-site index stays local and unpublished.
+- L3 tuning improved **89.96 → 93.59** on a held-out **SIMULATED** corpus from the same generator. It does not establish benefit for real people. [Tuning evidence](docs/evidence/hillclimb-l3.md).
+- The T4 skill-file footprint fell **18.8%** in the orchestrator’s [PR #16 comparison](https://github.com/VasuBansal7576/lift/pull/16). This is distinct from provider-reported full coding-agent usage, which includes system/tool context and caching. [Measurement limits](skills/flagsmith-a11y-experiment/TOKENS.md).
 
-**Headline:** unweighted median of per-site relative lifts on the **7 real fixes**, source `lift_median_of_flagsmith_lifts`. Pricing is excluded as a designed-to-lose `pull_to_control` pipeline check (60% of treatment conversions dropped by construction; `frictionKeepRate: 0.4` is P(keep); expected −50%). Pooled lift is a sensitivity check, not the headline. Change the `HEADLINE_INCLUDE_DESIGNED_TO_LOSE` constant in `shared/aggregate.ts` to true to count all 8. Eight separate tests at 95% with **no multiple-testing correction**.
+## Verify and tune
 
-**Provenance:** every site doc has `producedBy` (`fleet` \| `snapshot` \| `reused` \| `experiment` \| `rebuild`). The fleet aggregate keeps `dataCommitSha` (the HEAD commit when the live run started) separate from `aggregationCommitSha`.
+```sh
+nice -n 15 npm run typecheck
+nice -n 15 npm run test:unit -- --maxWorkers=2
+nice -n 15 npm run test:e2e -- --workers=1
+```
 
-**Bots vs live:** bots get a variant from the Node SDK, then the page is forced with `?lift_variant=` so they exercise the enrolled HTML. Footer says **URL override (no Flagsmith)** in that case. Live humans are assigned by the JS SDK with no query override. `?lift_bot=1&lift_identity=` is loopback-only unless `LIFT_ALLOW_BOT_OVERRIDE=true`. When that env var is the string `true`, the site servers overlay `allowBotOverride: true` onto the served `/config.json` and the in-page identity code reads it from config (so the query override works off loopback in the browser as well). The traffic runner also fails loudly if `LIFT_SITE_URL` is not loopback and that flag is unset.
+Tunable JSON + evaluation commands: [L1](docs/fixer.md), [L2](docs/evolution.md), [L3](docs/evidence/hillclimb-l3.md). [Submission package](docs/submission/CHECKLIST.md) includes track criteria, proof links and captain-only steps. The full 1080p master is retained outside Git; [delivery manifest](recordings/launch/README.md) records its location and scan results.
 
-## Limitations / what's simulated
+## Credit and license
 
-- **Bots, not humans.** Every result surface says SIMULATED. This is a pipeline demonstration, not evidence about real users.
-- **Persona mix is assumed**, not measured traffic.
-- **Wins are built in** for the real-fix sites: blocked personas convert 0% in control. Pricing is **designed to lose**.
-- Each site has one bundled `<site>_a11y` experiment; per-barrier flags are wired but are not separate experiments.
-- The scanner reads `data-barrier` markers in fixture HTML. It does not crawl unknown sites.
-- Completing from local math requires `LIFT_ALLOW_LOCAL_DECISION=true` and is labelled everywhere.
-- Abandoned experiment IDs are 615, 617, 620, 622, 623, and the unused IDs in 626–651: 626, 627, 628, 629, 630, 631, 633, 634, 636, 638, 639, 641, 643, 645, 646, 648, 649 and 650. The cause of those gaps is unknown. Current dashboard experiments in that range are 632, 635, 637, 640, 642, 644, 647 and 651. Superseded experiment IDs are 586, 593, 605, 613, 614, 616, 618, 619, 621, 624 and 625.
+Lift follows [curbcut](https://github.com/VasuBansal7576/curbcut)’s barrier-first approach. [MIT](LICENSE) © 2026 Vasu Bansal.
 
-## Layer 3 (Cognitive Overload Balancer)
-
-On-device stress scoring writes one identity trait, `overstimulated` (not `is_sensory_safe`). Flagsmith segment `sensory_safe` uses the rule **overstimulated Exactly Matches true** and enables flag `l3_sensory_safe`. See [docs/l3.md](docs/l3.md). Bootstrap is idempotent: it updates that segment in place and does not create duplicates.
-
-## Credit
-
-Lift’s barrier catalogue and persona idea follow [curbcut](https://github.com/VasuBansal7576/curbcut), which repairs accessibility barriers on live sites from the outside and proves them with Kane CLI. Lift is the Flagsmith-experiment half of that story: the same class of WCAG fixes, shipped as flags and tested on conversions.
-
-## License
-
-[MIT](LICENSE) © 2026 VasuBansal7576
-
-### T3: reusable self-hosted integration; T4: packaged skill
-
-`npm run selfhost:up` starts pinned OSS Flagsmith at `127.0.0.1:8000` and bootstraps its experiment warehouse. Run `npm run selfhost:dashboard -- --port 4121` for Lift's flags/results dashboard, and `npm run selfhost:edge -- --apply` for the configurable local Worker starter with a served-page axe gate. Credentials are generated into the private central Lift env file, never tracked config. See [selfhost/README.md](selfhost/README.md) for ports, reuse and safety.
-
-The [Flagsmith Agent Skill](skills/flagsmith-a11y-experiment/SKILL.md) uses the official CLI for its complete job: dry-run, keyed flag, served gate, experiment, simulated events, real results, exact TTY approval and stale cleanup. [TOKENS.md](skills/flagsmith-a11y-experiment/TOKENS.md) reports measured full-agent usage. [Fresh proof clips](recordings/t3-t4/README.md) disclose automated approval in the recording demonstration.
-
-## Scan a live URL (S2)
-
-`npm run scan -- https://example.org/path` runs the generic Playwright/axe scanner, prepares guarded declarative repairs, and re-scans. Open its local owner report to approve or undo a dedicated Flagsmith rollout, or export approved repairs to source. See [the any-URL guide](docs/fixer.md), [proof ledger](docs/evidence/s2/PROOF.md), and `npm run eval:fixer -- --config fixer/config.json --targets docs/evidence/s2/targets.txt`. No public deployment is needed.
+Launch-film music: “Digital Lemonade” by Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/)), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/), edited. Film source and full licences: [video-v2/](video-v2/README.md).
 
 <!-- S14 DEMO DETAILS START -->
 ## Live demo architecture
@@ -194,6 +186,9 @@ These are fixture measurements, not results about disabled users. The audio is g
 
 Reproduce the public artifact: `npm ci && npm run demo:build && npm run demo:audio && npm run demo:scan && npm run test:demo` (Chromium and `espeak-ng` required for the build-time gate/audio job). The local one-command launcher uses the committed narration and does not require Chromium or speech tools. Full proof: [S14 evidence](recordings/s14/README.md).
 <!-- S14 DEMO DETAILS END -->
+### Per-need experiment guardrail (SIMULATED Panel)
+
+[Guardrail CLI and dashboard](guardrail/README.md) scan existing Flagsmith multivariate flags for per-need task lockouts, report Bayesian sample sizes and intervals, and propose audited segment overrides or bounded Thompson allocation changes. Scans are read-only; every write needs a content-bound `APPROVE` phrase at a real TTY. Depends on the S12 Persona Panel runtime.
 
 ### Repairs in the page's language
 

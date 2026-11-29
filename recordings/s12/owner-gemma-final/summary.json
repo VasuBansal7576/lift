@@ -1,0 +1,981 @@
+{
+  "label": "SIMULATED",
+  "specId": "url-91bad45726205c771ef8",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "status": "passed"
+  },
+  "before": {
+    "variant": "before",
+    "completed": 4,
+    "failed": 0,
+    "unmeasured": 1,
+    "headline": "5 of your customers tried to buy; 0 could not; 1 not yet measurable",
+    "results": [
+      {
+        "persona": "blind",
+        "variant": "before",
+        "completion": true,
+        "steps": 1,
+        "timeMs": 2051,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/blind/trace.json",
+        "videoPath": "panel-before-blind.webm",
+        "screenshotPath": "panel-before-blind.png",
+        "planner": "heuristic",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 1,
+          "unexplored": 1,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": false,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      },
+      {
+        "persona": "keyboard",
+        "variant": "before",
+        "completion": true,
+        "steps": 3,
+        "timeMs": 2367,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/keyboard/trace.json",
+        "videoPath": "panel-before-keyboard.webm",
+        "screenshotPath": "panel-before-keyboard.png",
+        "planner": "llm",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 3,
+          "unexplored": 7,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": false,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      },
+      {
+        "persona": "tremor",
+        "variant": "before",
+        "completion": true,
+        "steps": 2,
+        "timeMs": 22922,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/representative-success/trace.json",
+        "videoPath": "panel-before-tremor.webm",
+        "screenshotPath": "panel-before-tremor.png",
+        "planner": "llm",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 186,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": true,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ],
+        "fallbacks": [],
+        "rates": {
+          "completed": 20,
+          "total": 20,
+          "scheduled": 20,
+          "excluded": 0,
+          "complete": true,
+          "completionRate": 1,
+          "ci95": [
+            0.8388748419471806,
+            1
+          ],
+          "method": "wilson-95",
+          "scope": "http://127.0.0.1:4340/checkout/::before",
+          "seeds": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "samples": [
+            {
+              "seed": 12,
+              "sampleId": "265865a7b50e4af33d9c52e2e4550cdea9ce812a5087cbd1b5b7df33785a6851",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 1268,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/12/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 13,
+              "sampleId": "3aaf01d103f2d782f0bbb59ede5765a3a9235e71c1e6b0f249515b197eb30d18",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 724,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/13/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 14,
+              "sampleId": "fb6265edb498de5bb1ff49421999f159a83fefc43fa79f7d4d4983507c39aa82",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 707,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/14/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 15,
+              "sampleId": "79a9d3b1c160a145507ef916c900986f63b751f4df8ab134e1d30e1b89b6143b",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 697,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/15/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 16,
+              "sampleId": "c78a423bb99ac2a86b745dfd42bb52ccb78946308f86701ca8b088815d9321f3",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 698,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/16/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 17,
+              "sampleId": "22bf8eb53d8374970a25e864a0e6139df6718fff1d44b41dcc001490936a09ad",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 696,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/17/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 18,
+              "sampleId": "863e2b80b8753dd5656186328da4381de381b168df65fa15d6caeb94d61a1849",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 695,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/18/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 19,
+              "sampleId": "e6f44143457e993d6f0a753db17dce79f47fdd8cf264fd07d0e41444dfbe7f88",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 944,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/19/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 20,
+              "sampleId": "2d8083ba909807d691ce1251207b7c6f7c180f9a07e694730881f9b228590e3d",
+              "completion": true,
+              "steps": 4,
+              "timeMs": 1165,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/20/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 184,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 21,
+              "sampleId": "c9acccb91c04e72e0b4fc52ddec6c56e3ef983bbcbbcde13f47ec3dbba75d4a3",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 928,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/21/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 22,
+              "sampleId": "0e83bf235453c1faa009fe6ca33f37cc230c0da9355225fa8e95a4bdbb7ce631",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 698,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/22/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 23,
+              "sampleId": "06a62e4194cda8f385f58c0c7edc85ff7d566bf43798e91f703b469f33e8af73",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 948,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/23/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 24,
+              "sampleId": "57994a2ba65c31727810ce0a63ac0a38773e0e65c3862028d8222caa3acc9659",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 699,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/24/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 25,
+              "sampleId": "de2f591e975ceb85f74e2a89152c0fb2dfa9317b9562c92f1394dcd693a0349b",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 982,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/25/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 26,
+              "sampleId": "e0cbde83b4ab7808d1dffcc56d061d1807778a9c551a0b2c8ef6de6035d560cf",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 735,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/26/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 27,
+              "sampleId": "b7c9f325c4ff37dabd143367a64e506fd226f0703813ffd740d7eae57bf86741",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 729,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/27/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 28,
+              "sampleId": "d4a64461ea504f1ef071d1ac01795cfb7bdab3f6b87c4e5e8e5dabd0c587eb48",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 987,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/28/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 29,
+              "sampleId": "ee435d11ccf337c2313a83e7bdf03a09306ed0d13cbcce7a3dd01e3661c332ff",
+              "completion": true,
+              "steps": 8,
+              "timeMs": 4734,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/29/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 194,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 30,
+              "sampleId": "7be66c3c1088e8671339ee61d3ccf64c9dc7d8f7acef1e39d6b38b069362fbe1",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 968,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/30/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 31,
+              "sampleId": "8dec33ad8cb2b75093fe43e5b06525b09b3f795ebe845ae57716271a506b3f22",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 694,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/rollouts/31/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            }
+          ],
+          "representativeSuccess": {
+            "persona": "tremor",
+            "variant": "before",
+            "completion": true,
+            "steps": 2,
+            "timeMs": 2203,
+            "failureReason": null,
+            "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/tremor/representative-success/trace.json",
+            "videoPath": "panel-before-tremor-success.webm",
+            "screenshotPath": "panel-before-tremor-success.png",
+            "planner": "llm",
+            "entryUrl": "http://127.0.0.1:4340/checkout/",
+            "exploration": {
+              "status": "success",
+              "states": 2,
+              "unexplored": 186,
+              "backtracks": 0
+            },
+            "remoteVisionUsed": true,
+            "providersUsed": [
+              "gemini/gemma-4-26b-a4b-it"
+            ]
+          }
+        }
+      },
+      {
+        "persona": "low-vision",
+        "variant": "before",
+        "completion": false,
+        "steps": 80,
+        "timeMs": 44784,
+        "failureReason": "FAIL: budget exhausted (10 states, 68 unexplored): Search budget exhausted or checkpoint drifted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/low-vision/trace.json",
+        "videoPath": "panel-before-low-vision.webm",
+        "screenshotPath": "panel-before-low-vision.png",
+        "planner": "mixed",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 10,
+          "unexplored": 68,
+          "backtracks": 4
+        },
+        "remoteVisionUsed": true,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      },
+      {
+        "persona": "cognitive",
+        "variant": "before",
+        "completion": true,
+        "steps": 2,
+        "timeMs": 5995,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/before/cognitive/trace.json",
+        "videoPath": "panel-before-cognitive.webm",
+        "screenshotPath": "panel-before-cognitive.png",
+        "planner": "llm",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 95,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": true,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "variant": "url-91bad45726205c771ef8",
+    "completed": 4,
+    "failed": 0,
+    "unmeasured": 1,
+    "headline": "5 of your customers tried to buy; 0 could not; 1 not yet measurable",
+    "results": [
+      {
+        "persona": "blind",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": true,
+        "steps": 1,
+        "timeMs": 3035,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/blind/trace.json",
+        "videoPath": "panel-after-blind.webm",
+        "screenshotPath": "panel-after-blind.png",
+        "planner": "llm",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 1,
+          "unexplored": 1,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": false,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      },
+      {
+        "persona": "keyboard",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": true,
+        "steps": 21,
+        "timeMs": 8455,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/keyboard/trace.json",
+        "videoPath": "panel-after-keyboard.webm",
+        "screenshotPath": "panel-after-keyboard.png",
+        "planner": "mixed",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 4,
+          "unexplored": 5,
+          "backtracks": 4
+        },
+        "remoteVisionUsed": false,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      },
+      {
+        "persona": "tremor",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": true,
+        "steps": 2,
+        "timeMs": 21143,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/representative-success/trace.json",
+        "videoPath": "panel-after-tremor.webm",
+        "screenshotPath": "panel-after-tremor.png",
+        "planner": "llm",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 186,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": true,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ],
+        "fallbacks": [],
+        "rates": {
+          "completed": 20,
+          "total": 20,
+          "scheduled": 20,
+          "excluded": 0,
+          "complete": true,
+          "completionRate": 1,
+          "ci95": [
+            0.8388748419471806,
+            1
+          ],
+          "method": "wilson-95",
+          "scope": "http://127.0.0.1:4340/checkout/::url-91bad45726205c771ef8",
+          "seeds": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "samples": [
+            {
+              "seed": 12,
+              "sampleId": "f13db987e8e9214164d6029f831b063572782b49d91cfa6eedcad1e29b9722f0",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 746,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/12/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 13,
+              "sampleId": "7b6130b35d2a7e46eb1416cd38865519b3eff493174e1943b230fc5c80e8ca95",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 772,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/13/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 14,
+              "sampleId": "3fd1b743460c19086fb35cd74dd431ed1667d89cda9e9f6a5c01c43c943ad2da",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 763,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/14/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 15,
+              "sampleId": "5c2505fce9a1b837da87c2613a5d6103a72a243d3b328de9f929b7fd28b1d455",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 765,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/15/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 16,
+              "sampleId": "55328679d8febf3116824fb0b447664a6a252775b5550799c5ce2e7f0ff5b582",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 764,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/16/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 17,
+              "sampleId": "2f122cde35ab49ff40f524978b0afe515fe4113bc7a11bf0b2fc0457e6705c22",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 773,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/17/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 18,
+              "sampleId": "699cbdbbbad9642a243043cbb6a98bb45095a96c1a7146e13824a7486ce301ac",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 783,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/18/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 19,
+              "sampleId": "9bfa44dbecc55c3973a9ffcf680f4f820db1db8eed9e91f3f7ea99206e9a8dae",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 998,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/19/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 20,
+              "sampleId": "c0e96519662ba687bba0cf97f5d2700a88d4b056812fc71d296a960bc06edefb",
+              "completion": true,
+              "steps": 4,
+              "timeMs": 1283,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/20/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 184,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 21,
+              "sampleId": "368226b35b52da1518e107dba580d4c67ac8953b2e490c167817f296d50506b7",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 1019,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/21/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 22,
+              "sampleId": "d92ddf43193d7798914ebccfb3d782276dfd72ec1d0091ca01ed4b19f016c275",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 759,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/22/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 23,
+              "sampleId": "52b27b4daf882e421338e6ccfdbe8f7accfb83aa36c7fbd9aeecab02fb9fe4b1",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 1035,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/23/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 24,
+              "sampleId": "1a27fbfc33cee66fc0b9494d9550a9a6e4c68dd5a743b1d252dfc984504c247a",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 773,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/24/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 25,
+              "sampleId": "2f622375a21042c2aadbebe9e2f924185cd2ee291ffceca84118f0ff8fb89f6d",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 1007,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/25/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 26,
+              "sampleId": "171603dc315502db694eee40b02b697b91ea304c7938882b856b3f0def2b8df4",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 754,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/26/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 27,
+              "sampleId": "0b37cb47c7731c4ab96505ae402b43427bd18fc5cab9860d13717a7784b73104",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 756,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/27/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 28,
+              "sampleId": "569d4fab954bdd51ac339f6de9a7e9316ccb0a8fad308bb01190b6e7d54f04b9",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 1019,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/28/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 29,
+              "sampleId": "899ae8a8a6d4d388ae138a2a8a3eaff1d35e7bc6ee8c538eab3c4bbf23b40cfe",
+              "completion": true,
+              "steps": 8,
+              "timeMs": 2308,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/29/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 194,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 30,
+              "sampleId": "4d143dce5be693058b2198dd432bb15427814dc1ddb8e7200192062a39784d49",
+              "completion": true,
+              "steps": 3,
+              "timeMs": 1012,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/30/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 185,
+                "backtracks": 0
+              }
+            },
+            {
+              "seed": 31,
+              "sampleId": "9ffe0b2c8c168c935a4f8448727a516f4d699ae0e4edafadf8aab8ac34ca35d8",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 771,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/rollouts/31/trace.json",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 186,
+                "backtracks": 0
+              }
+            }
+          ],
+          "representativeSuccess": {
+            "persona": "tremor",
+            "variant": "url-91bad45726205c771ef8",
+            "completion": true,
+            "steps": 2,
+            "timeMs": 2258,
+            "failureReason": null,
+            "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/tremor/representative-success/trace.json",
+            "videoPath": "panel-after-tremor-success.webm",
+            "screenshotPath": "panel-after-tremor-success.png",
+            "planner": "llm",
+            "entryUrl": "http://127.0.0.1:4340/checkout/",
+            "exploration": {
+              "status": "success",
+              "states": 2,
+              "unexplored": 186,
+              "backtracks": 0
+            },
+            "remoteVisionUsed": true,
+            "providersUsed": [
+              "gemini/gemma-4-26b-a4b-it"
+            ]
+          }
+        }
+      },
+      {
+        "persona": "low-vision",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": false,
+        "steps": 80,
+        "timeMs": 26571,
+        "failureReason": "FAIL: budget exhausted (10 states, 69 unexplored): Search budget exhausted or checkpoint drifted",
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/low-vision/trace.json",
+        "videoPath": "panel-after-low-vision.webm",
+        "screenshotPath": "panel-after-low-vision.png",
+        "planner": "mixed",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "budget",
+          "states": 10,
+          "unexplored": 69,
+          "backtracks": 4
+        },
+        "remoteVisionUsed": true,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      },
+      {
+        "persona": "cognitive",
+        "variant": "url-91bad45726205c771ef8",
+        "completion": true,
+        "steps": 2,
+        "timeMs": 2266,
+        "failureReason": null,
+        "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s12/owner-gemma-final/persona-panel/after/cognitive/trace.json",
+        "videoPath": "panel-after-cognitive.webm",
+        "screenshotPath": "panel-after-cognitive.png",
+        "planner": "llm",
+        "entryUrl": "http://127.0.0.1:4340/checkout/",
+        "exploration": {
+          "status": "success",
+          "states": 2,
+          "unexplored": 95,
+          "backtracks": 0
+        },
+        "remoteVisionUsed": true,
+        "providersUsed": [
+          "gemini/gemma-4-26b-a4b-it"
+        ]
+      }
+    ]
+  }
+}

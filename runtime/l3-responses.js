@@ -40,6 +40,21 @@ export function extractSummary(doc) {
     "No article text found. Follow the headings and the main task on this page."
   );
 }
+/** Speaks text with the browser's speech synthesis, replacing anything already speaking. */
+export function speakText(win, text, language = "en") {
+  if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) return false;
+  let lang;
+  try { lang = Intl.getCanonicalLocales(language)[0]; } catch { return false; }
+  if (!lang || ["und", "mul", "zxx"].includes(lang.split("-")[0])) return false;
+  const voices = win.speechSynthesis.getVoices?.() || [];
+  const voice = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.split("-")[0].toLowerCase() === lang.split("-")[0].toLowerCase());
+  if (!voice) return false;
+  win.speechSynthesis.cancel();
+  const utterance = new win.SpeechSynthesisUtterance(text);
+  utterance.lang = lang; utterance.voice = voice;
+  win.speechSynthesis.speak(utterance);
+  return true;
+}
 /** @param {any} doc
  * @param {{undo?:Function, keep?:Function, summarize?:Function, uiPlacement?:string, uiHost?:Element, allowContentHiding?:boolean}} [options]
  */
@@ -246,15 +261,8 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
       if (win.speechSynthesis && win.SpeechSynthesisUtterance)
         support.append(
           button("Read summary aloud", () => {
-            win.speechSynthesis.cancel();
-            const lang = summary.lang;
-            const voices = win.speechSynthesis.getVoices();
-            const voice = voices.find(v => v.lang.toLowerCase() === lang.toLowerCase()) || voices.find(v => v.lang.split("-")[0] === lang.split("-")[0]);
-            if (!voice) { sourceLabel.textContent = `No installed voice for ${lang}; text retained.`; return; }
-            const utterance = new win.SpeechSynthesisUtterance(summary.textContent);
-            utterance.lang = lang;
-            utterance.voice = voice;
-            win.speechSynthesis.speak(utterance);
+            if (!speakText(win, summary.textContent, summary.lang))
+              sourceLabel.textContent = `No installed voice for ${summary.lang}; text retained.`;
           }),
           button("Stop reading", () => win.speechSynthesis.cancel()),
         );
@@ -540,6 +548,7 @@ export function createResponses(doc, { undo, keep, summarize, uiPlacement = "pre
   return {
     apply,
     restore: () => apply({}),
+    speak: (text, language = "en") => speakText(win, text, language),
     destroy() {
       observer.disconnect();
       restore();

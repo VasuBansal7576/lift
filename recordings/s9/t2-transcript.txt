@@ -1,0 +1,37 @@
+[00:00:00.000] Lift
+Lift.
+Visual disclosure:
+
+[00:00:03.000] Lift: repair barriers, test carefully, keep people in control
+Lift repairs existing websites, uses Flagsmith to test what helps, and gives owners and visitors a way back.
+Visual disclosure: Actual owner report · recorded task-evidence status
+
+[00:00:11.000] Layer 1 · Watch the customer fail, then review the repair
+Give Lift a URL. Compare the task before and after. Review guarded repairs before sending traffic. Approve makes the fix live through Flagsmith. Undo restores the original. Approved repairs can move into the site's own code.
+Visual disclosure: SIMULATED task probes / business illustration · real recorded owner states · not a real screen reader
+
+[00:00:30.000] From “image” to a useful description
+Before: the audit shows unnamed images. After: Citylights home. A single white flower with a yellow center. These are real caption probes, presented in screen-reader style.
+Visual disclosure: Accessibility-tree / screen-reader-style presentation · caption probes, not a real screen reader
+
+On-screen proposed captions: Citylights home; A single white flower with a yellow center; Electric seaglider from mit alumni takes flight
+
+[00:00:44.000] Real model drafts, with rejected outputs kept visible
+Ten real Gemini drafts: one passes, nine fail closed. The main evolution run uses a labelled template fallback.
+Visual disclosure: Saved-state review · 10 Gemini drafts: 1 passes, 9 rejected · main run uses labelled fallback
+
+[00:00:52.100] An agent proposes; a person must approve rollout
+The agent waits for exact terminal approval and checks fresh results before rollout. This recording uses a disclosed approval harness; it is not a human review.
+Visual disclosure: SIMULATED traffic · recorded approval uses an explicitly disclosed harness stand-in
+
+[00:01:02.100] Winner at 100%; control at 0%
+The actual Flagsmith allocation confirms the winning version is at one hundred percent.
+Visual disclosure: SIMULATED outcome · actual Flagsmith allocation read-back · not customer revenue evidence
+
+[00:01:07.567] Honest limits · SIMULATED traffic · Hindi off · human review needed
+Traffic is simulated. Hindi stays off. Site policies can block repairs. Real disabled-user testing is still needed.
+Visual disclosure: No compliance claim · site policies can block repairs · microphone unverified
+
+[00:01:15.800] Lift · remove a barrier, prove the path, keep an Undo
+Lift. Clearer paths. Reversible changes.
+Visual disclosure: github.com/VasuBansal7576/lift · MIT · all four Toggle Wars tracks

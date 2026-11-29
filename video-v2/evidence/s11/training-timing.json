@@ -1,0 +1,13 @@
+{
+  "source": "docs/evidence/s11-speed.md and s11-speed-final.json on origin/lift/s11-instant",
+  "sourceRevision": "615fca0185f5912e3a152116b27547798a519361",
+  "sourceDocumentSha256": "664212294b62edcaf775ee7acc3ec6a187ed2c4cadcce362e85d1a0f0130bbf1",
+  "rawDataSha256": "b5cb1c41467619a0f71be7a35768ed8f877bbcff4dc6a5f080344086cc873d71",
+  "trainingUrlsAttempted": 8,
+  "successfulPreviews": 6,
+  "failures": 2,
+  "successfulPreviewMedianSeconds": 19.0,
+  "successfulPreviewP90Seconds": 26.06,
+  "displayRounded": "19\u201326s typical across8sites (median\u2013p90)",
+  "scope": "Successful-preview percentiles exclude2failures; one run per site on shared Mac. Batch benchmark excludes audio export; selected22.2s instant UI run includes it. No comparative gain asserted."
+}

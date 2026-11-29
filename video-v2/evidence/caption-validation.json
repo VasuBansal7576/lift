@@ -1,0 +1,23 @@
+[
+  {
+    "file": "lift-launch-v2",
+    "duration": 179.0,
+    "captionCues": 7,
+    "scenes": 34,
+    "timingsInRange": true
+  },
+  {
+    "file": "t1-v2",
+    "duration": 61.5,
+    "captionCues": 4,
+    "scenes": 12,
+    "timingsInRange": true
+  },
+  {
+    "file": "t2-v2",
+    "duration": 65,
+    "captionCues": 4,
+    "scenes": 12,
+    "timingsInRange": true
+  }
+]

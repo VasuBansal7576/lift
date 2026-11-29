@@ -1,0 +1,324 @@
+{
+  "version": "v2",
+  "files": [
+    {
+      "name": "A",
+      "file": "lift-launch-v2.mp4",
+      "review": false,
+      "sha256": "f9d6d13f2f80247f36f2703936b3462229074f03c0fa8b07d3dec7320e4d9db7",
+      "bytes": 17830924,
+      "duration": 179.0,
+      "video": "H264 High/yuv420p/1920\u00d71080/30fps",
+      "audio": "AAC;320k target;review stream-copy",
+      "faststart": true,
+      "ocrSampledFrames": 438,
+      "privacy": {
+        "stringsFlagCategories": [],
+        "privateExactValuesChecked": 17,
+        "flaggedFrames": [],
+        "reviewedBinaryStringCoincidences": [
+          {
+            "sha256": "b9c6fd8e762e7f38d3b226596f91e8e5cc46843879aba14bedbe4a0b74c0235a",
+            "length": 6,
+            "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+          },
+          {
+            "sha256": "48acf94fcdf29b22b1c90381c82c627ea4079f5f39bb42bacb2190b919df58aa",
+            "length": 6,
+            "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+          }
+        ]
+      }
+    },
+    {
+      "name": "A",
+      "file": "lift-launch-v2-review.mp4",
+      "review": true,
+      "sha256": "cdbb4f6560602106adabc491fb5c8c1fa898370f1428f223c8d5970a039ae056",
+      "bytes": 12028888,
+      "duration": 179.0,
+      "video": "H264 High/yuv420p/1920\u00d71080/30fps",
+      "audio": "AAC;320k target;review stream-copy",
+      "faststart": true,
+      "ocrSampledFrames": 438,
+      "privacy": {
+        "stringsFlagCategories": [],
+        "privateExactValuesChecked": 17,
+        "flaggedFrames": [],
+        "reviewedBinaryStringCoincidences": []
+      }
+    },
+    {
+      "name": "t1",
+      "file": "t1-v2.mp4",
+      "review": false,
+      "sha256": "900fff7f43980349127f1b5ebce3b3f8346ac1ea43d9b753957df7975ea225e2",
+      "bytes": 6810745,
+      "duration": 61.5,
+      "video": "H264 High/yuv420p/1920\u00d71080/30fps",
+      "audio": "AAC;320k target;review stream-copy",
+      "faststart": true,
+      "ocrSampledFrames": 151,
+      "privacy": {
+        "stringsFlagCategories": [],
+        "privateExactValuesChecked": 17,
+        "flaggedFrames": [],
+        "reviewedBinaryStringCoincidences": [
+          {
+            "sha256": "1dd0461388fcb55251dfa037d198eae58a4021bffae41b83d3712d932ea1eea6",
+            "length": 6,
+            "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+          }
+        ]
+      }
+    },
+    {
+      "name": "t1",
+      "file": "t1-v2-review.mp4",
+      "review": true,
+      "sha256": "e6db156311aef34316a53962f683ec7724d700b52f3bea96b482eafde6a3ef86",
+      "bytes": 4409561,
+      "duration": 61.5,
+      "video": "H264 High/yuv420p/1920\u00d71080/30fps",
+      "audio": "AAC;320k target;review stream-copy",
+      "faststart": true,
+      "ocrSampledFrames": 151,
+      "privacy": {
+        "stringsFlagCategories": [],
+        "privateExactValuesChecked": 17,
+        "flaggedFrames": [],
+        "reviewedBinaryStringCoincidences": [
+          {
+            "sha256": "1dd0461388fcb55251dfa037d198eae58a4021bffae41b83d3712d932ea1eea6",
+            "length": 6,
+            "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+          }
+        ]
+      }
+    },
+    {
+      "name": "t2",
+      "file": "t2-v2.mp4",
+      "review": false,
+      "sha256": "45034db85242219db522d92375103fc546bd4312f7f5ecd637ce06e567309313",
+      "bytes": 6841645,
+      "duration": 65.0,
+      "video": "H264 High/yuv420p/1920\u00d71080/30fps",
+      "audio": "AAC;320k target;review stream-copy",
+      "faststart": true,
+      "ocrSampledFrames": 158,
+      "privacy": {
+        "stringsFlagCategories": [],
+        "privateExactValuesChecked": 17,
+        "flaggedFrames": [],
+        "reviewedBinaryStringCoincidences": []
+      }
+    },
+    {
+      "name": "t2",
+      "file": "t2-v2-review.mp4",
+      "review": true,
+      "sha256": "707c20702d2b14ad55c6fcc738f2162b4f2d93f5fd1874137233e53618df6bef",
+      "bytes": 4659839,
+      "duration": 65.0,
+      "video": "H264 High/yuv420p/1920\u00d71080/30fps",
+      "audio": "AAC;320k target;review stream-copy",
+      "faststart": true,
+      "ocrSampledFrames": 158,
+      "privacy": {
+        "stringsFlagCategories": [],
+        "privateExactValuesChecked": 17,
+        "flaggedFrames": [],
+        "reviewedBinaryStringCoincidences": []
+      }
+    }
+  ],
+  "loudness": [
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/launch/lift-launch-v2.mp4",
+      "integratedLUFS": -14.0,
+      "truePeakDBTP": -1.13
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/launch/t1-v2.mp4",
+      "integratedLUFS": -13.94,
+      "truePeakDBTP": -1.27
+    },
+    {
+      "file": "/Users/vasu/Desktop/lift-ops/launch/t2-v2.mp4",
+      "integratedLUFS": -13.95,
+      "truePeakDBTP": -1.04
+    }
+  ],
+  "captions": [
+    {
+      "file": "lift-launch-v2",
+      "duration": 179.0,
+      "captionCues": 7,
+      "scenes": 34,
+      "timingsInRange": true
+    },
+    {
+      "file": "t1-v2",
+      "duration": 61.5,
+      "captionCues": 4,
+      "scenes": 12,
+      "timingsInRange": true
+    },
+    {
+      "file": "t2-v2",
+      "duration": 65,
+      "captionCues": 4,
+      "scenes": 12,
+      "timingsInRange": true
+    }
+  ],
+  "sourceGates": [
+    {
+      "name": "A",
+      "ok": true,
+      "lintErrors": 0,
+      "lintWarnings": 44,
+      "source": "/Users/vasu/Desktop/lift-ops/launch/checkpoints/v2-final-raw.mp4.check.json"
+    },
+    {
+      "name": "t1",
+      "ok": true,
+      "lintErrors": 0,
+      "lintWarnings": 19,
+      "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v2/.hyperframes/check-reports/t1-check.json"
+    },
+    {
+      "name": "t2",
+      "ok": true,
+      "lintErrors": 0,
+      "lintWarnings": 20,
+      "source": "/Users/vasu/.t3/worktrees/scratch/t3-b5e51c14-cf138d3098c4e92c/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/video-v2/.hyperframes/check-reports/t2-check.json"
+    }
+  ],
+  "asr": {
+    "ok": true,
+    "engine": "whisper",
+    "model": "small.en",
+    "detectedLanguage": null,
+    "wordCount": 17,
+    "durationSeconds": 6.64,
+    "speechOnsetSeconds": null,
+    "transcriptPath": "video-v2/transcript.json",
+    "sourceVideoSHA256": "f9d6d13f2f80247f36f2703936b3462229074f03c0fa8b07d3dec7320e4d9db7",
+    "exactWordOrderMatched": true,
+    "asrTokens": 17,
+    "normalizedWords": 18,
+    "normalization": "checkbox \u2192 check box only; remaining words exact and ordered",
+    "actualMixedAudioWindows": [
+      [
+        0,
+        2.5
+      ],
+      [
+        60,
+        64.4
+      ]
+    ],
+    "scope": "Speech content checked in actual final mixed audio. Captions use source WAV placement, not ASR timestamps."
+  },
+  "numericShot": [
+    {
+      "value": "95.9",
+      "decodedFrames": 150,
+      "referenceOCR": "95.9%",
+      "stableFrames": 115,
+      "maxHeldPixelDelta": 0.00034699939629610847,
+      "heldStable": true
+    },
+    {
+      "value": "56.1",
+      "decodedFrames": 150,
+      "referenceOCR": "",
+      "stableFrames": 72,
+      "maxHeldPixelDelta": 1.4052653283465142e-05,
+      "heldStable": true
+    }
+  ],
+  "flashEngineeringMaxLargeTransitionsPerSecond": 1,
+  "flashScope": "Engineering screen, not clinical certification",
+  "palette": {
+    "method": "WCAG sRGB relative luminance",
+    "scope": "Solid editorial palette only; native captured product UI is source footage, not a whole-site accessibility assessment.",
+    "pairs": [
+      {
+        "foreground": "ink",
+        "hex": "F4F4F0",
+        "background": "0A0A0F",
+        "ratio": 17.913,
+        "passes4point5": true
+      },
+      {
+        "foreground": "ink",
+        "hex": "F4F4F0",
+        "background": "17171F",
+        "ratio": 16.157,
+        "passes4point5": true
+      },
+      {
+        "foreground": "accent",
+        "hex": "C8FF3D",
+        "background": "0A0A0F",
+        "ratio": 16.767,
+        "passes4point5": true
+      },
+      {
+        "foreground": "accent",
+        "hex": "C8FF3D",
+        "background": "17171F",
+        "ratio": 15.124,
+        "passes4point5": true
+      },
+      {
+        "foreground": "fail",
+        "hex": "FF5A5F",
+        "background": "0A0A0F",
+        "ratio": 6.471,
+        "passes4point5": true
+      },
+      {
+        "foreground": "fail",
+        "hex": "FF5A5F",
+        "background": "17171F",
+        "ratio": 5.836,
+        "passes4point5": true
+      },
+      {
+        "foreground": "pass",
+        "hex": "71E39B",
+        "background": "0A0A0F",
+        "ratio": 12.38,
+        "passes4point5": true
+      },
+      {
+        "foreground": "pass",
+        "hex": "71E39B",
+        "background": "17171F",
+        "ratio": 11.167,
+        "passes4point5": true
+      },
+      {
+        "foreground": "muted",
+        "hex": "B4B4BF",
+        "background": "0A0A0F",
+        "ratio": 9.614,
+        "passes4point5": true
+      },
+      {
+        "foreground": "muted",
+        "hex": "B4B4BF",
+        "background": "17171F",
+        "ratio": 8.671,
+        "passes4point5": true
+      }
+    ]
+  },
+  "v1Preserved": true,
+  "v1Validation": "recordings/launch/validation.json",
+  "scope": "SIMULATED Panel; no statistical Guardrail winner or real conversion claim. Workflow approval is a recording harness. S12 task=open cart\u2192reach checkout."
+}

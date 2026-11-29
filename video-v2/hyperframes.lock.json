@@ -1,0 +1,8 @@
+{
+  "compositions/code-diff.html": "aff96dad92006220181d6d32f6a889ad1779c79bf23337051880884a6130b201",
+  "compositions/components/before-after-wipe.html": "c04e8bf1bfbcec71d0921a03a786cc09e660732428aa04bf79036a30b7755e09",
+  "compositions/components/browser-device-stage.html": "59b20814d38bf58ec1c6c7727ed954e89e9f38a7392eddf6d266ce586bad6764",
+  "compositions/components/kinetic-type-swap.html": "e98407ad72306094c3f17f25043924c5214428ef290235db0409c44865e259ba",
+  "compositions/components/number-wheel.html": "04e3b1d13a044f9e8ad88b701b27315fc69eded6e951ab99b046ab760dc91110",
+  "compositions/components/svg-stroke-trace.html": "9c57b095e28781e988a9b0ab5b077951fbe9ca2d6d46ee4ccb796502ced62ecd"
+}

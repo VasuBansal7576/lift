@@ -1,0 +1,69 @@
+{
+  "name": "t4",
+  "duration": 51,
+  "clips": [
+    {
+      "id": "hook",
+      "start": 0,
+      "duration": 5,
+      "description": "Real checkout focus run, enlarged so each unnamed control fills the frame. Four textbox role words and a checkbox word build over it. Accessible-name readout is empty. Exact role speech is synthesized, not VoiceOver.",
+      "simulated": false
+    },
+    {
+      "id": "t4-title",
+      "start": 5,
+      "duration": 5,
+      "description": "One skill. The whole experiment. T4 \u00b7 Official CLI, guarded rollout, cleanup.",
+      "simulated": false
+    },
+    {
+      "id": "skill-command-cut",
+      "start": 10,
+      "duration": 6,
+      "description": "The skill drives the official CLI.; Actual command recording \u00b7 waits trimmed.",
+      "simulated": false
+    },
+    {
+      "id": "skill-gate-cut",
+      "start": 16,
+      "duration": 8,
+      "description": "A failed gate gets no traffic.; Actual CLI run \u00b7 deliberately bad canary rejected.",
+      "simulated": true
+    },
+    {
+      "id": "skill-results-cut",
+      "start": 24,
+      "duration": 8,
+      "description": "Actual CLI simulated event count, then native completed experiment5 Results. Two hundred SIMULATED identities. Treatment model belief greater than99percent; relative lift277percent with a wide95percent credible interval121.1to432.8percent. This is a completed-run excerpt before revisiting its approval prompt; not human conversion evidence.",
+      "simulated": true
+    },
+    {
+      "id": "skill-approve-cut",
+      "start": 32,
+      "duration": 6,
+      "description": "APPROVE. Roll out. Clean up.; Actual run \u00b7 approval harness stands in for a person.",
+      "simulated": true
+    },
+    {
+      "id": "skill-cleanup-cut",
+      "start": 38,
+      "duration": 4,
+      "description": "Only its own stale flag.; Actual recorded own-flag cleanup.",
+      "simulated": true
+    },
+    {
+      "id": "honest",
+      "start": 42,
+      "duration": 4,
+      "description": "Confident limitation card and next human validation step.",
+      "simulated": true
+    },
+    {
+      "id": "end",
+      "start": 46,
+      "duration": 5,
+      "description": "Lift. Built on Flagsmith. Try it live at vasubansal7576.github.io/lift/demo. Five-second end card with CC BY music credit.",
+      "simulated": false
+    }
+  ]
+}

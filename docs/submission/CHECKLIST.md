@@ -19,9 +19,9 @@ The signed-in submission form was not accessed, so account-specific fields, exac
 | Title, short description, track build summary, Flagsmith explanation | [T1](T1.md), [T2](T2.md), [T3](T3.md), [T4](T4.md) | Paste the relevant fields; fit any actual length limits |
 | Public GitHub repository | https://github.com/VasuBansal7576/lift | Confirm approved PR is merged before using main links |
 | README and reproducible setup | [README](../../README.md), [self-host guide](../../selfhost/README.md) | Check with a clean local setup if time permits |
-| Main demo video | [Committed review copy](../../recordings/launch/lift-launch-A-review.mp4); full 1080p master at `/Users/vasu/Desktop/lift-ops/launch/lift-launch-A.mp4` | Watch/approve the master; upload personally only if desired/required; paste its resulting shareable URL |
-| Main transcript and caption file | [Text](../../recordings/launch/lift-launch-A-transcript.txt), [WebVTT](../../recordings/launch/lift-launch-A.vtt) | Attach WebVTT to the host; tree speech is also captioned on picture |
-| Per-track demo | [T1](../../recordings/launch/t1-review.mp4), [T2](../../recordings/launch/t2-review.mp4), [T3](../../recordings/launch/t3-review.mp4), [T4](../../recordings/launch/t4-review.mp4) | Upload the matching 1080p track file if a host is required |
+| Main demo video | [Committed review copy](../../recordings/launch/lift-launch-v2-review.mp4); full 1080p master at `/Users/vasu/Desktop/lift-ops/launch/lift-launch-v2.mp4` | Watch/approve the master; upload personally only if desired/required; paste its resulting shareable URL |
+| Main transcript and caption file | [Text](../../recordings/launch/lift-launch-v2-transcript.txt), [WebVTT](../../recordings/launch/lift-launch-v2.vtt) | Attach WebVTT to the host; tree speech is also captioned on picture |
+| Per-track demo | [T1](../../recordings/launch/t1-v2-review.mp4), [T2](../../recordings/launch/t2-v2-review.mp4), [T3](../../recordings/launch/t3-review.mp4), [T4](../../recordings/launch/t4-review.mp4) | Upload the matching 1080p track file if a host is required |
 | Proof / judging map | Each track file above; [video ledger](../../recordings/launch/README.md) | Keep links with the matching entry |
 | Public project/demo URL, if asked | https://vasubansal7576.github.io/lift/ | Historical SIMULATED-results dashboard; [live judge demo](https://vasubansal7576.github.io/lift/demo/) is a separate consented sample shop |
 | License | [MIT](../../LICENSE) | Confirm team ownership |

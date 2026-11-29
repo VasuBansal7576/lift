@@ -1,0 +1,258 @@
+[
+  {
+    "url": "https://example.com/",
+    "startLoad": 5.12451171875,
+    "endLoad": 5.171875,
+    "measurementContended": false,
+    "totalMs": 13528.284042,
+    "timing": {
+      "scope": "audit",
+      "totalMs": 13500.039667,
+      "stagesMs": {
+        "navigation": 4061.1642919999995,
+        "axe": 3497.314083999998,
+        "heuristics_dom": 55.19758399999773,
+        "heuristics_hover": 9.0921670000007,
+        "task_probes": 2421.272417,
+        "spec_building": 3.0606250000000728,
+        "gate_rescan": 1275.1409590000003
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 4,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 27.09254200000032,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 0,
+    "before": 10,
+    "after": 10,
+    "llmCalls": 0,
+    "qualityScore": 5
+  },
+  {
+    "url": "https://info.cern.ch/",
+    "startLoad": 5.171875,
+    "endLoad": 5.07763671875,
+    "measurementContended": false,
+    "totalMs": 1078.211416000002,
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "url": "https://www.python.org/",
+    "startLoad": 5.07763671875,
+    "endLoad": 6.09912109375,
+    "measurementContended": false,
+    "totalMs": 26058.177917,
+    "timing": {
+      "scope": "audit",
+      "totalMs": 26041.765582999997,
+      "stagesMs": {
+        "navigation": 4515.784333000003,
+        "axe": 13174.641999999985,
+        "heuristics_dom": 916.5824149999971,
+        "heuristics_hover": 1190.4457500000062,
+        "task_probes": 2440.1862910000054,
+        "spec_building": 16.615333000001556,
+        "gate_rescan": 3621.032999999996
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 4,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 2.486709000004339,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 8,
+    "before": 152,
+    "after": 145,
+    "llmCalls": 0,
+    "qualityScore": 14.47
+  },
+  {
+    "url": "https://www.rust-lang.org/",
+    "startLoad": 6.09912109375,
+    "endLoad": 6.8115234375,
+    "measurementContended": false,
+    "totalMs": 15276.483957999997,
+    "timing": {
+      "scope": "audit",
+      "totalMs": 15268.705416999997,
+      "stagesMs": {
+        "navigation": 4698.081040999998,
+        "axe": 4562.453457999996,
+        "heuristics_dom": 226.3374580000018,
+        "heuristics_hover": 203.27029100000073,
+        "task_probes": 2138.411834000006,
+        "spec_building": 1.4778329999971902,
+        "gate_rescan": 1489.1483339999977
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 4,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 2.5140410000021802,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 0,
+    "before": 22,
+    "after": 22,
+    "llmCalls": 0,
+    "qualityScore": 10
+  },
+  {
+    "url": "https://www.djangoproject.com/",
+    "startLoad": 6.8115234375,
+    "endLoad": 6.421875,
+    "measurementContended": false,
+    "totalMs": 17682.93904199999,
+    "timing": {
+      "scope": "audit",
+      "totalMs": 17671.817209,
+      "stagesMs": {
+        "navigation": 4655.570042000007,
+        "axe": 5941.7397919999785,
+        "heuristics_dom": 337.4090000000142,
+        "heuristics_hover": 5.979249999989406,
+        "task_probes": 2229.7041660000104,
+        "spec_building": 7.582125000000815,
+        "gate_rescan": 2188.2087080000056
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 4,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 2.513165999989724,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 49,
+    "before": 135,
+    "after": 86,
+    "llmCalls": 0,
+    "qualityScore": 72.76
+  },
+  {
+    "url": "https://www.mozilla.org/en-US/",
+    "startLoad": 6.421875,
+    "endLoad": 5.02685546875,
+    "measurementContended": false,
+    "totalMs": 21797.043458,
+    "timing": {
+      "scope": "audit",
+      "totalMs": 21776.718041999993,
+      "stagesMs": {
+        "navigation": 5303.123583999986,
+        "axe": 8480.518415999992,
+        "heuristics_dom": 683.4209570000239,
+        "heuristics_hover": 971.4114160000172,
+        "task_probes": 2259.747123999987,
+        "spec_building": 2.5712919999932637,
+        "gate_rescan": 2777.2806249999994
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 4,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 2.9725000000034925,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 0,
+    "before": 90,
+    "after": 90,
+    "llmCalls": 0,
+    "qualityScore": 10
+  },
+  {
+    "url": "https://www.gnu.org/",
+    "startLoad": 5.02685546875,
+    "endLoad": 4.5673828125,
+    "measurementContended": false,
+    "totalMs": 10793.27408399999,
+    "error": "TypeError: fetch failed"
+  },
+  {
+    "url": "https://www.kernel.org/",
+    "startLoad": 4.5673828125,
+    "endLoad": 4.869140625,
+    "measurementContended": false,
+    "totalMs": 20317.008792000008,
+    "timing": {
+      "scope": "audit",
+      "totalMs": 20306.627041999993,
+      "stagesMs": {
+        "navigation": 4002.1199180000112,
+        "axe": 8186.756666000016,
+        "heuristics_dom": 684.9550829999935,
+        "heuristics_hover": 12.433875999995507,
+        "task_probes": 2707.372166999994,
+        "spec_building": 11.453792000000249,
+        "gate_rescan": 2026.6385420000006
+      },
+      "calls": {
+        "navigation": 3,
+        "axe": 8,
+        "heuristics_dom": 4,
+        "heuristics_hover": 2,
+        "task_probes": 2,
+        "spec_building": 1,
+        "gate_rescan": 1
+      }
+    },
+    "reportMs": 1.7475839999970049,
+    "gate": {
+      "passed": true,
+      "reasons": [],
+      "status": "passed"
+    },
+    "patches": 7,
+    "before": 104,
+    "after": 97,
+    "llmCalls": 0,
+    "qualityScore": 80
+  }
+]

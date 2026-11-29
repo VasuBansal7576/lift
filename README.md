@@ -2,7 +2,7 @@
 ## Judge path
 
 1. **[Try it live](https://vasubansal7576.github.io/lift/demo/)** — about **30 seconds**. Open Judge mode, consent, then compare Lift off / Lift on. The public demo is live; its separate proof ledger records the Cloud and event checks.
-2. **[Watch the launch film](recordings/launch/lift-launch-A-review.mp4)** — **2:59**. Real checkout barriers, repair previews and Flagsmith experiments; traffic is SIMULATED. [Captions](recordings/launch/lift-launch-A.vtt) · [Audio-described transcript](recordings/launch/lift-launch-A-transcript.txt) · [Continuous demo walkthrough](recordings/s14/live-demo.webm).
+2. **[Watch the launch film](recordings/launch/lift-launch-v2-review.mp4)** — **2:59**. Real checkout barriers, repair previews, Persona Panel and Flagsmith Guardrail; simulated evidence is labelled. [Captions](recordings/launch/lift-launch-v2.vtt) · [Audio-described transcript](recordings/launch/lift-launch-v2-transcript.txt) · [Continuous demo walkthrough](recordings/s14/live-demo.webm).
 3. **Run locally: `npm run demo`** — one command after cloning, with Node 22+. It installs dependencies if needed and opens a server at **http://127.0.0.1:4440/demo/**. No keys are required: absent local credentials, the panel clearly labels its LOCAL / OFFLINE flag provider. With a public client key in `~/.config/lift/lift.env`, it uses real Flagsmith Cloud. Stop with Ctrl+C.
 
 <!-- S14 JUDGE PATH END -->
@@ -15,7 +15,7 @@ For people using screen readers, keyboards, magnification or larger targets, and
 
 ## See it in 30 seconds
 
-[Watch the launch film](recordings/launch/lift-launch-A-review.mp4): hear the barrier, see a repaired preview, and follow the Flagsmith experiment. [Captions](recordings/launch/lift-launch-A.vtt) · [Audio-described transcript](recordings/launch/lift-launch-A-transcript.txt) · [Four track cuts and proof](recordings/launch/README.md) · [Results dashboard](https://vasubansal7576.github.io/lift/).
+[Watch the launch film](recordings/launch/lift-launch-v2-review.mp4): hear the barrier, see a repaired preview, and watch Flagsmith protect a keyboard user with the Guardrail. [Captions](recordings/launch/lift-launch-v2.vtt) · [Audio-described transcript](recordings/launch/lift-launch-v2-transcript.txt) · [Four track cuts and proof](recordings/launch/README.md) · [Results dashboard](https://vasubansal7576.github.io/lift/).
 
 **All experiment traffic is SIMULATED.** The videos show the real system; browser task probes stand in for users. No compliance or real customer-revenue claim is made. This one project enters all four [Toggle Wars tracks](docs/submission/CHECKLIST.md).
 
@@ -147,7 +147,7 @@ Tunable JSON + evaluation commands: [L1](docs/fixer.md), [L2](docs/evolution.md)
 
 Lift follows [curbcut](https://github.com/VasuBansal7576/curbcut)’s barrier-first approach. [MIT](LICENSE) © 2026 Vasu Bansal.
 
-Launch-film music: “Digital Lemonade” by Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/)), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/), edited. Film source and full licences: [video/](video/README.md).
+Launch-film music: “Digital Lemonade” by Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/)), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/), edited. Film source and full licences: [video-v2/](video-v2/README.md).
 
 <!-- S14 DEMO DETAILS START -->
 ## Live demo architecture

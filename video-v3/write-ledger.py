@@ -10,6 +10,13 @@ lines+=['','## Delivery measurements','',f'Master SHA256: `{val["master"]["sha25
 for c in plan:
  t=c['start'];lines.append(f'| {int(t//60):02}:{t%60:06.3f} | {c["id"]} | {c["caption"] or "Original opening / end lockup."} |')
 lines+=['','## Limits and deferred work','', 'A human listening approval and a first-time audience study are not claimed. The automatic naturalness/ASR scores and visual review are the evidence available here. The Guardrail table is the densest shot; a separate slower walkthrough would help phone viewers. T1/T2 narrated cuts were deferred at the captain’s direction to finish the master QA before 19:45. V2 remains available as fallback.','', 'Music: “Digital Lemonade” by Kevin MacLeod, CC BY4.0, edited; the end card and [credits](CREDITS.md) retain attribution. Source, narration, model and font licences are recorded there. Render timings are in [render timing](evidence/render-timing.json).','']
-text='\n'.join(lines);(P/'PROOF.md').write_text(text);(O/'PROOF-v3.md').write_text(text);proof=O.parent/'proofs/s17';proof.mkdir(parents=True,exist_ok=True);(proof/'PROOF.md').write_text(text)
+text='\n'.join(lines);(P/'PROOF.md').write_text(text)
+# Local deliveries have a different folder depth from the repository source.
+shutil.copytree(P/'evidence',V/'evidence',dirs_exist_ok=True)
+shutil.copy2(P/'CREDITS.md',O/'CREDITS-v3.md')
+local=text.replace('(evidence/','(v3/evidence/').replace('(CREDITS.md)','(CREDITS-v3.md)')
+(O/'PROOF-v3.md').write_text(local)
+proof=O.parent/'proofs/s17';proof.mkdir(parents=True,exist_ok=True)
+(proof/'PROOF.md').write_text(local.replace('(v3/evidence/','(../../launch/v3/evidence/').replace('(CREDITS-v3.md)','(../../launch/CREDITS-v3.md)'))
 for f in ['validation-v3.json','asr-final.json','editor-review.json']:shutil.copy2(P/'evidence'/f,proof/f)
 print('v3 ledgers written')

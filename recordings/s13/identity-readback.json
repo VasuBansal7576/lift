@@ -1,0 +1,42 @@
+[
+  {
+    "id": "simulated-0",
+    "variant": "A"
+  },
+  {
+    "id": "simulated-1",
+    "variant": "B"
+  },
+  {
+    "id": "simulated-2",
+    "variant": "B"
+  },
+  {
+    "id": "simulated-3",
+    "variant": "A"
+  },
+  {
+    "id": "simulated-4",
+    "variant": "A"
+  },
+  {
+    "id": "simulated-5",
+    "variant": "B"
+  },
+  {
+    "id": "simulated-6",
+    "variant": "B"
+  },
+  {
+    "id": "simulated-7",
+    "variant": "A"
+  },
+  {
+    "id": "simulated-8",
+    "variant": "B"
+  },
+  {
+    "id": "simulated-9",
+    "variant": "A"
+  }
+]

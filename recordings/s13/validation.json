@@ -1,0 +1,24 @@
+{
+  "label": "SIMULATED",
+  "typecheck": {
+    "command": "npm run typecheck",
+    "exitCode": 0
+  },
+  "tests": {
+    "command": "nice -n 15 npx vitest run tests/unit/guardrail.test.ts tests/unit/dashboard.test.ts tests/unit/orch-approval.test.ts --maxWorkers=2",
+    "passed": 39,
+    "files": 3,
+    "exitCode": 0
+  },
+  "eval": {
+    "label": "SIMULATED",
+    "score": 1,
+    "metrics": {
+      "cases": 3,
+      "correct": 3
+    },
+    "scope": "Bayesian decision calibration on supplied counts; not browser or human completion"
+  },
+  "safePanelHead": "573148177db286c57c521d585a0e793478c3dfdb",
+  "cloudWritesTested": false
+}

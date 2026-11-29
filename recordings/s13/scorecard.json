@@ -1,0 +1,1542 @@
+{
+  "schemaVersion": 1,
+  "label": "SIMULATED",
+  "createdAt": "2026-11-29T10:45:38.272Z",
+  "snapshot": {
+    "scope": {
+      "baseUrl": "http://127.0.0.1:8000/api/v1",
+      "project": 1,
+      "environmentKey": "fv37W47uxXw248qXvDNau4",
+      "flag": "checkout_redesign_s13",
+      "experiment": 11
+    },
+    "feature": {
+      "id": 62,
+      "name": "checkout_redesign_s13",
+      "type": "MULTIVARIATE",
+      "default_enabled": true,
+      "initial_value": "A",
+      "created_date": "2026-11-29T09:43:53.536655Z",
+      "description": "SIMULATED checkout redesign. Variant B is intentionally pointer-only; no real customer traffic. Created by Lift Guardrail S13 demo.\n[Lift Guardrail SIMULATED 2c7f578a2548b5fe6653] reweight; SIMULATED regression rehearsal on dedicated loopback-only checkout; no real users. B gets 50 points solely to demonstrate native segment routing. NOT an accessibility recommendation.\n[Lift Guardrail SIMULATED 4f1020ebb09aefb26117] segment; Measured keyboard A=1/1 B=0/1; safety fallback, not a statistical winner. Evidence report SHA256 d454a11eaa205fa6aea534fbd2c88fabb9d0dc6be733f8eaaec947ccb35dbb2c. Place dedicated keyboard need override first; preserve experiment values and shift prior priority only.\n[Lift Guardrail SIMULATED c5bfe09bd69734a85a20] reweight; SIMULATED dedicated loopback routing rehearsal only. No customers or real conversions. Set native experiment B to 50 points to demonstrate B without a need trait versus accessible A for keyboard. NOT a statistical winner or an accessibility recommendation.",
+      "tags": [],
+      "multivariate_options": [
+        {
+          "id": 59,
+          "uuid": "153fcf36-59a4-4ad2-8bfc-4af92bb8136e",
+          "type": "unicode",
+          "integer_value": null,
+          "string_value": "B",
+          "boolean_value": null,
+          "default_percentage_allocation": 0,
+          "key": null
+        }
+      ],
+      "is_archived": false,
+      "owners": [],
+      "group_owners": [],
+      "uuid": "45dff25b-8013-44b5-a986-0e923a723515",
+      "project": 1,
+      "environment_feature_state": null,
+      "segment_feature_state": null,
+      "num_segment_overrides": 0,
+      "num_identity_overrides": null,
+      "is_num_identity_overrides_complete": true,
+      "is_server_key_only": false,
+      "last_modified_in_any_environment": null,
+      "last_modified_in_current_environment": null,
+      "metadata": [],
+      "code_references_counts": []
+    },
+    "state": {
+      "environment_default": {
+        "enabled": true,
+        "value": {
+          "type": "string",
+          "value": "A"
+        },
+        "variants": [
+          {
+            "id": 59,
+            "weight": 50
+          }
+        ]
+      },
+      "segment_overrides": [
+        {
+          "segment": {
+            "id": 70
+          },
+          "priority": 0,
+          "enabled": true,
+          "value": {
+            "type": "string",
+            "value": "A"
+          },
+          "variants": [
+            {
+              "id": 59,
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "segment": {
+            "id": 68
+          },
+          "priority": 1,
+          "enabled": true,
+          "value": {
+            "type": "string",
+            "value": "A"
+          },
+          "variants": [
+            {
+              "id": 59,
+              "weight": 50
+            }
+          ]
+        }
+      ]
+    },
+    "variants": [
+      {
+        "id": null,
+        "key": "$control",
+        "value": "A",
+        "weight": 50
+      },
+      {
+        "id": 59,
+        "key": "59",
+        "value": "B",
+        "weight": 50
+      }
+    ],
+    "fingerprint": "1ae3a3f10b42bbf0d3fff05cace54b705e2ef11aee868ba9b386d275975e3b56",
+    "experiments": [
+      {
+        "id": 11,
+        "feature": {
+          "id": 62,
+          "name": "checkout_redesign_s13",
+          "type": "MULTIVARIATE",
+          "initial_value": "A",
+          "multivariate_options": [
+            {
+              "id": 59,
+              "uuid": "153fcf36-59a4-4ad2-8bfc-4af92bb8136e",
+              "type": "unicode",
+              "integer_value": null,
+              "string_value": "B",
+              "boolean_value": null,
+              "default_percentage_allocation": 50,
+              "key": null
+            }
+          ]
+        },
+        "name": "SIMULATED checkout redesign · access guardrail",
+        "hypothesis": "SIMULATED Panel tests whether a polished pointer-only checkout locks out keyboard and screen-reader agents. No real customer conversion events.",
+        "status": "created",
+        "metrics": [
+          {
+            "id": 15,
+            "metric": 9,
+            "metric_name": "SIMULATED checkout_redesign_s13 completion",
+            "aggregation": "occurrence",
+            "direction": "up",
+            "expected_direction": "increase",
+            "created_at": "2026-11-29T09:44:29.191823Z"
+          }
+        ],
+        "created_at": "2026-11-29T09:44:29.190944Z",
+        "updated_at": "2026-11-29T09:44:29.206105Z",
+        "started_at": null,
+        "ended_at": null,
+        "rollout_decision": null,
+        "rollout_variant": null
+      }
+    ],
+    "experimentsAvailable": true,
+    "experimentContext": {
+      "id": 11,
+      "status": "created",
+      "rollout": {
+        "enabled": true,
+        "rollout_percentage": 100,
+        "feature_state_value": {
+          "type": "string",
+          "value": "A"
+        },
+        "multivariate_feature_state_values": [
+          {
+            "multivariate_feature_option": 59,
+            "percentage_allocation": 50
+          }
+        ],
+        "audience": {
+          "match": "any",
+          "segments": []
+        }
+      }
+    },
+    "controlEnabled": true
+  },
+  "config": {
+    "completionThreshold": 0.8,
+    "maxDrop": 0.2,
+    "minBreachSamples": 1,
+    "minWinnerSamples": 20,
+    "winnerProbability": 0.95,
+    "credibleMass": 0.95,
+    "draws": 8000,
+    "maxStepPoints": 10,
+    "seed": 1300,
+    "trials": 1
+  },
+  "control": "$control",
+  "gates": [
+    {
+      "snapshotFingerprint": "1ae3a3f10b42bbf0d3fff05cace54b705e2ef11aee868ba9b386d275975e3b56",
+      "variant": "$control",
+      "valueHash": "798640599597df7a8daa32b1132f07850a68b5e71bd295650399a38074f52804",
+      "url": "http://127.0.0.1:4360",
+      "checkedAt": "2026-11-29T10:44:05.598Z",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "snapshotFingerprint": "1ae3a3f10b42bbf0d3fff05cace54b705e2ef11aee868ba9b386d275975e3b56",
+      "variant": "59",
+      "valueHash": "955cca1ceba45052d85984d3a2565f4ce25b7488602c60a165598bf80b26e472",
+      "url": "http://127.0.0.1:4360",
+      "checkedAt": "2026-11-29T10:44:55.348Z",
+      "passed": true,
+      "violations": []
+    }
+  ],
+  "cards": [
+    {
+      "need": "blind",
+      "variants": {
+        "59": {
+          "successes": 0,
+          "n": 1,
+          "errors": 0,
+          "rate": 0,
+          "mean": 0.3333333333333333,
+          "ci": [
+            0.013573408317789873,
+            0.8382011449933944
+          ],
+          "probabilityBest": 0.162375
+        },
+        "$control": {
+          "successes": 1,
+          "n": 1,
+          "errors": 0,
+          "rate": 1,
+          "mean": 0.6666666666666666,
+          "ci": [
+            0.15640877171231163,
+            0.9884822334672005
+          ],
+          "probabilityBest": 0.837625
+        }
+      },
+      "decision": {
+        "status": "not_enough_data",
+        "variant": null,
+        "reason": "Not enough data or posterior separation in one or more needs; keep collecting independent observations"
+      }
+    },
+    {
+      "need": "keyboard",
+      "variants": {
+        "59": {
+          "successes": 0,
+          "n": 1,
+          "errors": 0,
+          "rate": 0,
+          "mean": 0.3333333333333333,
+          "ci": [
+            0.013573408317789873,
+            0.8382011449933944
+          ],
+          "probabilityBest": 0.162375
+        },
+        "$control": {
+          "successes": 1,
+          "n": 1,
+          "errors": 0,
+          "rate": 1,
+          "mean": 0.6666666666666666,
+          "ci": [
+            0.15640877171231163,
+            0.9884822334672005
+          ],
+          "probabilityBest": 0.837625
+        }
+      },
+      "decision": {
+        "status": "not_enough_data",
+        "variant": null,
+        "reason": "Not enough data or posterior separation in one or more needs; keep collecting independent observations"
+      }
+    },
+    {
+      "need": "tremor",
+      "variants": {
+        "59": {
+          "successes": 20,
+          "n": 20,
+          "errors": 0,
+          "sampling": {
+            "method": "wilson-95",
+            "scope": "guardrail:816ac0e498e8c2397be08b025c0460f53ba6dbeeccef3b0ae48c03feeade9cc5",
+            "policy": "c8cf786b0bb284913a0ed9c1ac84750b2d1148707bcfd0c3ed16d7bb79bbcf0a",
+            "ci95": [
+              0.8388748419471806,
+              1
+            ],
+            "duplicatesExcluded": 0,
+            "excludedInfrastructure": 0,
+            "complete": true,
+            "seeds": [
+              1300,
+              1301,
+              1302,
+              1303,
+              1304,
+              1305,
+              1306,
+              1307,
+              1308,
+              1309,
+              1310,
+              1311,
+              1312,
+              1313,
+              1314,
+              1315,
+              1316,
+              1317,
+              1318,
+              1319
+            ]
+          },
+          "rate": 1,
+          "mean": 0.9545454545454546,
+          "ci": [
+            0.8369151571055515,
+            0.998750631105028
+          ],
+          "probabilityBest": 0.49775
+        },
+        "$control": {
+          "successes": 20,
+          "n": 20,
+          "errors": 0,
+          "sampling": {
+            "method": "wilson-95",
+            "scope": "guardrail:8600618153919c342f045d33094e4f109f7415cb0de8a43ecf0efd063a52e54a",
+            "policy": "c8cf786b0bb284913a0ed9c1ac84750b2d1148707bcfd0c3ed16d7bb79bbcf0a",
+            "ci95": [
+              0.8388748419471806,
+              1
+            ],
+            "duplicatesExcluded": 0,
+            "excludedInfrastructure": 0,
+            "complete": true,
+            "seeds": [
+              1300,
+              1301,
+              1302,
+              1303,
+              1304,
+              1305,
+              1306,
+              1307,
+              1308,
+              1309,
+              1310,
+              1311,
+              1312,
+              1313,
+              1314,
+              1315,
+              1316,
+              1317,
+              1318,
+              1319
+            ]
+          },
+          "rate": 1,
+          "mean": 0.9545454545454546,
+          "ci": [
+            0.8394948593761797,
+            0.9987917458970288
+          ],
+          "probabilityBest": 0.50225
+        }
+      },
+      "decision": {
+        "status": "not_enough_data",
+        "variant": null,
+        "reason": "Not enough data or posterior separation in one or more needs; keep collecting independent observations"
+      }
+    },
+    {
+      "need": "low-vision",
+      "variants": {
+        "59": {
+          "successes": 0,
+          "n": 0,
+          "errors": 0,
+          "unknown": 1,
+          "incomplete": true,
+          "rate": null,
+          "mean": 0.5,
+          "ci": [
+            0.024682258205155565,
+            0.9739856506947763
+          ],
+          "probabilityBest": 0.50725
+        },
+        "$control": {
+          "successes": 0,
+          "n": 0,
+          "errors": 0,
+          "unknown": 1,
+          "incomplete": true,
+          "rate": null,
+          "mean": 0.5,
+          "ci": [
+            0.025962491808962578,
+            0.975781277981174
+          ],
+          "probabilityBest": 0.49275
+        }
+      },
+      "decision": {
+        "status": "not_enough_data",
+        "variant": null,
+        "reason": "Not enough data or posterior separation in one or more needs; keep collecting independent observations"
+      }
+    },
+    {
+      "need": "cognitive",
+      "variants": {
+        "59": {
+          "successes": 1,
+          "n": 1,
+          "errors": 0,
+          "rate": 1,
+          "mean": 0.6666666666666666,
+          "ci": [
+            0.14891067928637047,
+            0.9867679261712997
+          ],
+          "probabilityBest": 0.49925
+        },
+        "$control": {
+          "successes": 1,
+          "n": 1,
+          "errors": 0,
+          "rate": 1,
+          "mean": 0.6666666666666666,
+          "ci": [
+            0.1528294052727311,
+            0.9879347200387825
+          ],
+          "probabilityBest": 0.50075
+        }
+      },
+      "decision": {
+        "status": "not_enough_data",
+        "variant": null,
+        "reason": "Not enough data or posterior separation in one or more needs; keep collecting independent observations"
+      }
+    },
+    {
+      "need": "overall",
+      "variants": {
+        "59": {
+          "successes": 21,
+          "n": 23,
+          "errors": 0,
+          "unknown": 1,
+          "replaysExcluded": 0,
+          "incomplete": true,
+          "rate": null,
+          "mean": 0.5575757575757575,
+          "ci": [
+            0.36482708372589384,
+            0.7538269586657241
+          ],
+          "probabilityBest": 0.176125
+        },
+        "$control": {
+          "successes": 23,
+          "n": 23,
+          "errors": 0,
+          "unknown": 1,
+          "replaysExcluded": 0,
+          "incomplete": true,
+          "rate": null,
+          "mean": 0.6909090909090909,
+          "ci": [
+            0.4891447444182531,
+            0.873627414234574
+          ],
+          "probabilityBest": 0.823875
+        }
+      },
+      "decision": {
+        "status": "not_enough_data",
+        "variant": null,
+        "reason": "Not enough data or posterior separation in one or more needs; keep collecting independent observations"
+      }
+    }
+  ],
+  "breaches": [
+    {
+      "need": "blind",
+      "variant": "59",
+      "rate": 0,
+      "controlRate": 1,
+      "reasons": [
+        "Completion 0.000 below 0.8",
+        "Drop 1.000 exceeds 0.2"
+      ],
+      "fallback": "$control"
+    },
+    {
+      "need": "keyboard",
+      "variant": "59",
+      "rate": 0,
+      "controlRate": 1,
+      "reasons": [
+        "Completion 0.000 below 0.8",
+        "Drop 1.000 exceeds 0.2"
+      ],
+      "fallback": "$control"
+    }
+  ],
+  "panels": [
+    {
+      "variant": "$control",
+      "seed": 1300,
+      "report": {
+        "schemaVersion": 1,
+        "label": "SIMULATED",
+        "seed": 1300,
+        "task": {
+          "description": "Complete checkout",
+          "success": {
+            "kind": "text",
+            "includes": "Order confirmed"
+          },
+          "allowMutations": false
+        },
+        "startedAt": "2026-11-29T10:44:04.122Z",
+        "config": {
+          "provider": "heuristic",
+          "model": "qwen2.5:3b",
+          "endpoint": "http://127.0.0.1:4148",
+          "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+          "jitterRadius": 24,
+          "zoom": 4,
+          "blurPx": 0.5,
+          "maxSteps": 80,
+          "maxTimeMs": 90000,
+          "maxTokens": 48000,
+          "cognitive": {
+            "maxSteps": 9,
+            "maxTimeMs": 60000,
+            "maxTokens": 9000,
+            "distractionCost": 2
+          },
+          "lowVisionMinContrast": 4.5,
+          "stochasticRollouts": 20,
+          "stochasticTimeBudgetMs": 180000,
+          "maxStates": 40,
+          "maxCandidatesPerState": 12,
+          "plannerTimeoutMs": 8000
+        },
+        "before": {
+          "variant": "before",
+          "headline": "5 of your customers tried to buy; 1 could not",
+          "completed": 4,
+          "failed": 1,
+          "results": [
+            {
+              "persona": "blind",
+              "variant": "before",
+              "completion": true,
+              "steps": 1,
+              "timeMs": 3782,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/blind/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/blind/page@00acbab2a1b90931ed1bf0e5239e0c84.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/blind/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "success",
+                "states": 1,
+                "unexplored": 0,
+                "backtracks": 0
+              }
+            },
+            {
+              "persona": "keyboard",
+              "variant": "before",
+              "completion": true,
+              "steps": 2,
+              "timeMs": 2618,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/keyboard/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/keyboard/page@0f4ce08a345043e2c70a4d972fa3c1ec.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/keyboard/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "success",
+                "states": 2,
+                "unexplored": 4,
+                "backtracks": 0
+              }
+            },
+            {
+              "persona": "tremor",
+              "variant": "before",
+              "completion": true,
+              "steps": 1,
+              "timeMs": 17870,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/representative-success/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/representative-success/page@380d628532bfae6c4e832d9bf93c83cc.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/representative-success/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "success",
+                "states": 1,
+                "unexplored": 216,
+                "backtracks": 0
+              },
+              "rates": {
+                "completed": 20,
+                "total": 20,
+                "scheduled": 20,
+                "excluded": 0,
+                "complete": true,
+                "completionRate": 1,
+                "ci95": [
+                  0.8388748419471806,
+                  1
+                ],
+                "method": "wilson-95",
+                "scope": "guardrail:8600618153919c342f045d33094e4f109f7415cb0de8a43ecf0efd063a52e54a",
+                "seeds": [
+                  1300,
+                  1301,
+                  1302,
+                  1303,
+                  1304,
+                  1305,
+                  1306,
+                  1307,
+                  1308,
+                  1309,
+                  1310,
+                  1311,
+                  1312,
+                  1313,
+                  1314,
+                  1315,
+                  1316,
+                  1317,
+                  1318,
+                  1319
+                ],
+                "samples": [
+                  {
+                    "seed": 1300,
+                    "sampleId": "f7f0b6cb605fa1225e86e2bf67b276dfbcd0f157edce7f99a0aa916c02619159",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 1500,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1300/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1301,
+                    "sampleId": "7b1193c151c78c22f60cf4874e2ca71442c0ddfa700aa3210b3a2966401b6e5d",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 711,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1301/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1302,
+                    "sampleId": "5c5230b9c7ef982f6e9f8b96c3db2fc638b403473ab8a41813a2316938b2ed63",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 671,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1302/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1303,
+                    "sampleId": "c993ad29525a38e8dead648c583460ca009c0079ca97a1fcd4ce2a009f2bba5b",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 671,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1303/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1304,
+                    "sampleId": "b1bc3213e9036f302c1e30a319d05250296a05f7d7ba9b47cd6798217a02af58",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 681,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1304/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1305,
+                    "sampleId": "73db78ba5c83e94be573173c2e178baedf562c949d560e137c8699fca939e790",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 683,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1305/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1306,
+                    "sampleId": "db549a4ea88789942ece9fce0e7e5e86231553e00a2b09f2bae798b87b4bd46c",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 722,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1306/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1307,
+                    "sampleId": "16bfac364e650fa9c6dc414063a5b95927d446a4f18f2dedf8c9b6545999a939",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 711,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1307/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1308,
+                    "sampleId": "8c1f3ddf88400fdcb6467684a30189cd2d1bc76ae771cff10d35601852bc9a55",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 753,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1308/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1309,
+                    "sampleId": "dcaf087f3b8595d2453bb086aba0a2dc26c5e337ab05ad44055eb3fa6f72de91",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 722,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1309/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1310,
+                    "sampleId": "155344af8923b47c1f58669fc5e6b7953254b0cc994efd6b155f4f6b941f826c",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 742,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1310/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1311,
+                    "sampleId": "e48b155f6548b314067610d2575ee4b2a9bcac7f32457c8eb77fcfab18c4c7a4",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 696,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1311/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1312,
+                    "sampleId": "624f5da5ab4a5f093a30181205f128ca30dc9b08614cda38b435546809be427e",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 714,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1312/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1313,
+                    "sampleId": "fcf938902cd55c685961b50cee591236cb207ee1f084c57313f61789fef934fd",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 730,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1313/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1314,
+                    "sampleId": "137567af538355bc63bd8a01c99faff8f53f37f12c76584342cd8bb39c78777e",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 737,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1314/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1315,
+                    "sampleId": "37792dde05312d3e72a963cf4414a1245b10f507daf3ce92a64bd7e086c9977b",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 735,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1315/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1316,
+                    "sampleId": "34d477f8ab8682a0fd8552900a66dc2420c539c95d436ba22ddb3ac822c1a903",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 712,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1316/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1317,
+                    "sampleId": "85a1fd1704bde8bec59565a2cd969deefbca5c2f3298017e817658fbd722649c",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 760,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1317/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1318,
+                    "sampleId": "c4c89409da83daf2a091d2f6c9f9c928f201dc64882790092b7821f30099c5c8",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 703,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1318/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1319,
+                    "sampleId": "73d67ba019e64f4c5ca9a8b94a6d09f12502c9a9591c81966c0dfe853ab784bf",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 731,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/rollouts/1319/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 216,
+                      "backtracks": 0
+                    }
+                  }
+                ],
+                "representativeSuccess": {
+                  "persona": "tremor",
+                  "variant": "before",
+                  "completion": true,
+                  "steps": 1,
+                  "timeMs": 2751,
+                  "failureReason": null,
+                  "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/representative-success/trace.json",
+                  "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/representative-success/page@380d628532bfae6c4e832d9bf93c83cc.webm",
+                  "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/tremor/representative-success/final.png",
+                  "planner": "heuristic",
+                  "entryUrl": "http://127.0.0.1:4360/",
+                  "exploration": {
+                    "status": "success",
+                    "states": 1,
+                    "unexplored": 216,
+                    "backtracks": 0
+                  }
+                }
+              }
+            },
+            {
+              "persona": "low-vision",
+              "variant": "before",
+              "completion": false,
+              "steps": 61,
+              "timeMs": 22692,
+              "failureReason": "FAIL: budget exhausted (4 states, 30 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/low-vision/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/low-vision/page@8bdf2843e2d1caebd0b8424fea4928aa.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/low-vision/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "budget",
+                "states": 4,
+                "unexplored": 30,
+                "backtracks": 3
+              }
+            },
+            {
+              "persona": "cognitive",
+              "variant": "before",
+              "completion": true,
+              "steps": 1,
+              "timeMs": 2499,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/cognitive/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/cognitive/page@b62c987938cf6b8fda946c5fc11db9ee.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/before/cognitive/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "success",
+                "states": 1,
+                "unexplored": 109,
+                "backtracks": 0
+              }
+            }
+          ]
+        },
+        "jsonPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-control/1300/panel.json"
+      }
+    },
+    {
+      "variant": "59",
+      "seed": 1300,
+      "report": {
+        "schemaVersion": 1,
+        "label": "SIMULATED",
+        "seed": 1300,
+        "task": {
+          "description": "Complete checkout",
+          "success": {
+            "kind": "text",
+            "includes": "Order confirmed"
+          },
+          "allowMutations": false
+        },
+        "startedAt": "2026-11-29T10:44:53.884Z",
+        "config": {
+          "provider": "heuristic",
+          "model": "qwen2.5:3b",
+          "endpoint": "http://127.0.0.1:4148",
+          "cacheDir": "/Users/vasu/Desktop/lift-ops/llm-cache/s12",
+          "jitterRadius": 24,
+          "zoom": 4,
+          "blurPx": 0.5,
+          "maxSteps": 80,
+          "maxTimeMs": 90000,
+          "maxTokens": 48000,
+          "cognitive": {
+            "maxSteps": 9,
+            "maxTimeMs": 60000,
+            "maxTokens": 9000,
+            "distractionCost": 2
+          },
+          "lowVisionMinContrast": 4.5,
+          "stochasticRollouts": 20,
+          "stochasticTimeBudgetMs": 180000,
+          "maxStates": 40,
+          "maxCandidatesPerState": 12,
+          "plannerTimeoutMs": 8000
+        },
+        "before": {
+          "variant": "before",
+          "headline": "5 of your customers tried to buy; 3 could not",
+          "completed": 2,
+          "failed": 3,
+          "results": [
+            {
+              "persona": "blind",
+              "variant": "before",
+              "completion": false,
+              "steps": 0,
+              "timeMs": 3901,
+              "failureReason": "FAIL: no reachable route (1 states, 0 unexplored): No reachable route in the explored constrained state graph (1 states)",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/blind/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/blind/page@fa3860c9c1ee1a412a39f7bd73501433.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/blind/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "unreachable",
+                "states": 1,
+                "unexplored": 0,
+                "backtracks": 0
+              }
+            },
+            {
+              "persona": "keyboard",
+              "variant": "before",
+              "completion": false,
+              "steps": 6,
+              "timeMs": 3525,
+              "failureReason": "FAIL: no reachable route (2 states, 0 unexplored): No reachable route in the explored constrained state graph (2 states)",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/keyboard/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/keyboard/page@6161ebbd882b7b9b2a12292e6098bfdf.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/keyboard/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "unreachable",
+                "states": 2,
+                "unexplored": 0,
+                "backtracks": 2
+              }
+            },
+            {
+              "persona": "tremor",
+              "variant": "before",
+              "completion": true,
+              "steps": 1,
+              "timeMs": 17137,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/representative-success/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/representative-success/page@8c0d6b4d4dc4f86354ce279641e7a4a8.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/representative-success/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "success",
+                "states": 1,
+                "unexplored": 218,
+                "backtracks": 0
+              },
+              "rates": {
+                "completed": 20,
+                "total": 20,
+                "scheduled": 20,
+                "excluded": 0,
+                "complete": true,
+                "completionRate": 1,
+                "ci95": [
+                  0.8388748419471806,
+                  1
+                ],
+                "method": "wilson-95",
+                "scope": "guardrail:816ac0e498e8c2397be08b025c0460f53ba6dbeeccef3b0ae48c03feeade9cc5",
+                "seeds": [
+                  1300,
+                  1301,
+                  1302,
+                  1303,
+                  1304,
+                  1305,
+                  1306,
+                  1307,
+                  1308,
+                  1309,
+                  1310,
+                  1311,
+                  1312,
+                  1313,
+                  1314,
+                  1315,
+                  1316,
+                  1317,
+                  1318,
+                  1319
+                ],
+                "samples": [
+                  {
+                    "seed": 1300,
+                    "sampleId": "7dc0c2d583716edb7f162dd9214183e0dd12b7b2c45fd64285421d80fee58a6a",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 1640,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1300/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1301,
+                    "sampleId": "7fb8263f3039caf4ded43fa04df1b0c42900fd751800e7d371a1a1bdb4f0b1e3",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 694,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1301/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1302,
+                    "sampleId": "e1e3336710d78bd94a15bdd5b06fec621f9def4cbaa51804a3e37bfbe6d57a46",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 737,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1302/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1303,
+                    "sampleId": "a79a0484622ae68713bdeb6f7006821e51b2b7c5f9c0ec6fe563d83e4314c5f3",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 685,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1303/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1304,
+                    "sampleId": "882ed6ef0327da2816f2f86c340a96a17139c0d7491db938b283b6b5ad548230",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 718,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1304/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1305,
+                    "sampleId": "3c6c541b8b6f6d0a8cdff31474079c46093f743ff397c30ba74eea73fe62db67",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 752,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1305/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1306,
+                    "sampleId": "9eae40f2ccf56c9b8e4d1431f4ccafcc5367158d554f9767e8f4d65de262c8ea",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 793,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1306/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1307,
+                    "sampleId": "ed4216cade80e849095d521c0964e79145ddae2ae8b67a5b3d799ed8a8680cd6",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 845,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1307/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1308,
+                    "sampleId": "a35d08f2b518e9ff7bbaf23e81aead3f363aae94f00cddbe3ac29b9ae6bfd54c",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 775,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1308/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1309,
+                    "sampleId": "dab5c4b154d89e9b288c01eebb37d29da147cf9b19e030f432517dca9b116a9a",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 738,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1309/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1310,
+                    "sampleId": "e87236ad6bd75b2892f1160f82b2cff1c58cf243dcd0e50e45a14b9d4c231995",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 769,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1310/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1311,
+                    "sampleId": "f6bffc85f9978a55077af2ea5db9172dc56d4dd70f57f852ce69f7f15df4d5ba",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 842,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1311/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1312,
+                    "sampleId": "3d79b77717cfc789cf075969ffa20bd92a21beb5e690d39c5addb77bc2a7373f",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 737,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1312/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1313,
+                    "sampleId": "ced120e4243963cc47afc80f395ef2a0aa92356a108a1fa2ac07dbdf5982e3f9",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 664,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1313/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1314,
+                    "sampleId": "d518914788bb1bcf794aac9c3f7b713d7f9bb812d50ffbb40d4426a81b714375",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 631,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1314/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1315,
+                    "sampleId": "5358bbf9fe6e726d7f5cd1ef9aa7af82a4fe00b2def754f6e7edd9504ce52f1b",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 606,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1315/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1316,
+                    "sampleId": "ea1a9d7ba671aa1da561d5743094b371e6dcac97899f7b96f8a1dd69c01d9454",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 601,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1316/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1317,
+                    "sampleId": "d2ac43649212c5cacfa04aef490deed34466e8d5ec39770ddf22e6d1e7c24b52",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 579,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1317/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1318,
+                    "sampleId": "f3d22f15477c438e8918d1f091d0b815283c87068a1b877b45aa410bd896837a",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 577,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1318/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  },
+                  {
+                    "seed": 1319,
+                    "sampleId": "8884cf789f67f419407db21f8b82dbe3fa0ce6565d631dd3df8cee4cfcec8853",
+                    "completion": true,
+                    "steps": 1,
+                    "timeMs": 572,
+                    "failureReason": null,
+                    "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/rollouts/1319/trace.json",
+                    "exploration": {
+                      "status": "success",
+                      "states": 1,
+                      "unexplored": 218,
+                      "backtracks": 0
+                    }
+                  }
+                ],
+                "representativeSuccess": {
+                  "persona": "tremor",
+                  "variant": "before",
+                  "completion": true,
+                  "steps": 1,
+                  "timeMs": 2150,
+                  "failureReason": null,
+                  "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/representative-success/trace.json",
+                  "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/representative-success/page@8c0d6b4d4dc4f86354ce279641e7a4a8.webm",
+                  "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/tremor/representative-success/final.png",
+                  "planner": "heuristic",
+                  "entryUrl": "http://127.0.0.1:4360/",
+                  "exploration": {
+                    "status": "success",
+                    "states": 1,
+                    "unexplored": 218,
+                    "backtracks": 0
+                  }
+                }
+              }
+            },
+            {
+              "persona": "low-vision",
+              "variant": "before",
+              "completion": false,
+              "steps": 61,
+              "timeMs": 17477,
+              "failureReason": "FAIL: budget exhausted (4 states, 30 unexplored): Candidate budget exhausted",
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/low-vision/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/low-vision/page@3cebffc7ed2e5f8a65e31aa51ac94742.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/low-vision/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "budget",
+                "states": 4,
+                "unexplored": 30,
+                "backtracks": 3
+              }
+            },
+            {
+              "persona": "cognitive",
+              "variant": "before",
+              "completion": true,
+              "steps": 1,
+              "timeMs": 2084,
+              "failureReason": null,
+              "tracePath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/cognitive/trace.json",
+              "videoPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/cognitive/page@533fae8d298133a89748dacc1cf197d5.webm",
+              "screenshotPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/before/cognitive/final.png",
+              "planner": "heuristic",
+              "entryUrl": "http://127.0.0.1:4360/",
+              "exploration": {
+                "status": "success",
+                "states": 1,
+                "unexplored": 110,
+                "backtracks": 0
+              }
+            }
+          ]
+        },
+        "jsonPath": "/Users/vasu/Desktop/lift-ops/proofs/s13/final-calibrated/variant-59/1300/panel.json"
+      }
+    }
+  ],
+  "limitations": [
+    "SIMULATED constrained agents, not disabled user research, compliance or real conversion traffic.",
+    "Beta(1,1) prior; equal-tail Monte Carlo credible intervals; probabilityBest is local posterior belief, not Flagsmith experiment win probability.",
+    "Overall pools five equally weighted needs; it does not estimate the organisation audience mix.",
+    "Repeated deterministic/heuristic trials are correlated; more seeds do not create independent human observations.",
+    "Transient identity POSTs are evaluated offline from a fresh environment document; persisted identity GET traits are unsupported and count as infrastructure errors.",
+    "Only browser remote-evaluation requests at the configured API URL are forced. Server/local SDKs need a custom adapter. Missing forcing is an infrastructure error, not failure.",
+    "Proposed safety fallback is best observed above threshold; a fallback is not a statistically established per-need winner."
+  ]
+}

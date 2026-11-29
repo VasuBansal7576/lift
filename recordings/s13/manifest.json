@@ -1,0 +1,158 @@
+{
+  "final-native-override.png": {
+    "bytes": 161983,
+    "sha256": "687566a5cbe129a8044fb653540196d5bcf36e74a6ae1c76783de8a6118fb873"
+  },
+  "native-allocation-audit.jsonl": {
+    "bytes": 2209,
+    "sha256": "6a8978f6cd92d79e15396fa1b8d021f40f961b8f2dbb8e0e35b597fa23d4a5c3"
+  },
+  "approval-terminal.txt": {
+    "bytes": 1956,
+    "sha256": "21b8e68fccc548b1535e853ef41e92ca6844e9fe52cbd97b714d473e7e809505"
+  },
+  "keyboard-B-trace.json": {
+    "bytes": 6555,
+    "sha256": "7ac6eda1bba1a9041a5117d529d016d86cf75bf80583acfe844e2e7e92f5703e"
+  },
+  "final-proposals.png": {
+    "bytes": 162884,
+    "sha256": "c63aa321ec132a0d0b80b48b568149a0ea2bac0546a15b44b8edd70e23c30713"
+  },
+  "blind-B-trace.json": {
+    "bytes": 8360,
+    "sha256": "9bb7758d73e7816af2e46573586c15b467ac2788580e8202aa367e6f194f53ee"
+  },
+  "scorecard.png": {
+    "bytes": 278479,
+    "sha256": "cc0c7cb1c90ae378fe2a238c967825bfb661fa5944d45d816b3c4d5fe549d26d"
+  },
+  "keyboard-A.webm": {
+    "bytes": 177558,
+    "sha256": "d378a8f691cc5eb9fcf8557ddbb0e2db573683dee33d34fca7119faaaade85f9"
+  },
+  "low-vision-B-unknown-trace.json": {
+    "bytes": 343273,
+    "sha256": "b8835af3acb5c5754dd0f3a02552aa069a1a155e892b8d33d2280179e48c521e"
+  },
+  "native-B-keyboard-blocked.png": {
+    "bytes": 144531,
+    "sha256": "b1b489e006b7f335aab77fefa1f93599c2807952e69da83e928b5cbb45cfbaa4"
+  },
+  "verified-repair-audit.jsonl": {
+    "bytes": 520,
+    "sha256": "92df729a3cf821a430263edb0fa300b832d13735e09fdb514384c5a7e5808ab6"
+  },
+  "blind-B.webm": {
+    "bytes": 185093,
+    "sha256": "2cc448b1e9eeaa9a81b979fa1ff38bf68c17c1183d8bc12d887c07f060d39759"
+  },
+  "identity-readback.json": {
+    "bytes": 532,
+    "sha256": "e836e9d04c8f258e7162f23c27d9033e1b3d54868215a3c76006b6dfa2b51e98"
+  },
+  "native-evaluation.json": {
+    "bytes": 767,
+    "sha256": "b1a9ea1093cecc1a33e82c228ca8c1b0e754d6bf4ab46ffd5443da2a397b264b"
+  },
+  "flagsmith-native-override.png": {
+    "bytes": 357336,
+    "sha256": "d45ac5f94b5ee5ee67a2eb966917883004e915a66eb59b65feaef98dd35a5f00"
+  },
+  "native-keyboard-A-confirmed.png": {
+    "bytes": 140753,
+    "sha256": "5599eea99021e6f0a26d2ea93cd01fc31552cbc48ddd7f5ad06cda8c856a0530"
+  },
+  "low-vision-A-unknown-trace.json": {
+    "bytes": 343332,
+    "sha256": "46f5b87bdee67d47e45fd2e657a2d73b77dd8300e2f46a010159f836d5afe9f8"
+  },
+  "guardrail-flow.mp4": {
+    "bytes": 1183817,
+    "sha256": "f34cc08919d5ccf6dfb5be23d045af3b8a0d68f3fe4205f60316a77f39a9e719"
+  },
+  "proposal.png": {
+    "bytes": 424516,
+    "sha256": "da4f1a78fa4fc3062e98d66bb2fb7bc65e48295c0598a95c676da52cd10c4c8a"
+  },
+  "README.md": {
+    "bytes": 7652,
+    "sha256": "863c622532c9f1b2bc862b155d6134be81c30989a8e492ed9d851ba289b669a1"
+  },
+  "low-vision-B-unknown.png": {
+    "bytes": 156879,
+    "sha256": "cc8be2f00b909eb328b88d86a7606e37d510ad9df2752994e28d619efa71589f"
+  },
+  "cloud-readonly.json": {
+    "bytes": 320,
+    "sha256": "9db364da0e3e342aae0f9db0bca37b5c22d35b482f2e3cb3df166cea174a29f7"
+  },
+  "approval-applied.png": {
+    "bytes": 429703,
+    "sha256": "8fbcc5afd63f338017aa3e7d6ede174742d5c71d87ec53319d2d91a7bed950cb"
+  },
+  "scorecard.json": {
+    "bytes": 60278,
+    "sha256": "99a5837b71588cbeeaa2f7df993d50f94a4b50b2665f91e16eb44e01ea20ea03"
+  },
+  "keyboard-apply-audit.jsonl": {
+    "bytes": 1330,
+    "sha256": "c9b53ffb9ddaffb03206a9a2a347895603dbc6264f6d3766ec1f5f08af2cf5b7"
+  },
+  "secret-scan.json": {
+    "bytes": 236,
+    "sha256": "00e4047978fdc24b156e2ce63c9d50ab16fb76216e40be7d59fd2f5784139df7"
+  },
+  "blind-A.webm": {
+    "bytes": 243304,
+    "sha256": "d1aac921530f29f70147ab0c3a7abaa7a7ef837ba0350f382a72f26ce113f713"
+  },
+  "validation.json": {
+    "bytes": 632,
+    "sha256": "2035b1d5a20ed02b713e9064960253b4879080eb67926cce443e5ba44fd8650b"
+  },
+  "keyboard-B.webm": {
+    "bytes": 234370,
+    "sha256": "9abdce0707f0d17a8bd554905693b3fd09e22b4b343987a123de634d8efdfb5b"
+  },
+  "keyboard-confirmed.png": {
+    "bytes": 345330,
+    "sha256": "a4998496012a5fc1ad1bc32d29985d8dddd2b495c14e642d1cd1998510088bc5"
+  },
+  "keyboard-A-trace.json": {
+    "bytes": 4988,
+    "sha256": "94b636d7ce14984d6c9f702a5c9e0ae080645834b9f0521dc560f48a4fdca532"
+  },
+  "native-routing.mp4": {
+    "bytes": 303272,
+    "sha256": "de97caea9da052fdf40618a94a789422de880438fbb26078b0e8c73b23e3ea81"
+  },
+  "eval.json": {
+    "bytes": 158,
+    "sha256": "0118f6336659702ba646294617b4910586aa9a0a1808331a55d3ed0ec7773d75"
+  },
+  "blind-A-trace.json": {
+    "bytes": 15368,
+    "sha256": "d80450585246776dc42a56e6347845bf28b6d1a6e16da4a76d238755772aa0fe"
+  },
+  "final-scorecard.png": {
+    "bytes": 116706,
+    "sha256": "71288fcd5da8ebd6cdcbe69bb9d600d563aa307b8c3560706d85c253fad52ce9"
+  },
+  "motor-B-representative.webm": {
+    "bytes": 171625,
+    "sha256": "66fc354b7bfa9811c199b27cf3acc490d12f0b2058c820f2eb26f44408f07991"
+  },
+  "wrong-id-refused.png": {
+    "bytes": 270354,
+    "sha256": "f17e17ba0afc1a8bd0efb83d6aee28c6d87c9def63d5f5c53451220238d19e33"
+  },
+  "motor-A-representative.webm": {
+    "bytes": 224532,
+    "sha256": "ecb57b066d75d8a9893f0ca4f5800367fe46eb05dd6a49dc59bd8b8adbfee1cb"
+  },
+  "low-vision-A-unknown.png": {
+    "bytes": 156879,
+    "sha256": "cc8be2f00b909eb328b88d86a7606e37d510ad9df2752994e28d619efa71589f"
+  }
+}

@@ -5,7 +5,7 @@ SIMULATED constrained Panel agents measure task completion for every existing mu
 ```sh
 npm run guardrail -- --selfhost --project 1 --flag checkout_redesign \
   --url http://127.0.0.1:4360 --task 'Complete checkout' \
-  --success-text 'Order confirmed' --out guardrail/output --dashboard
+  --success-text 'Order confirmed' --allow-local-mutations --out guardrail/output --dashboard
 npm run dashboard -- --port 4361
 # Open /guardrail.html, or the Guardrail section of the existing dashboard.
 ```

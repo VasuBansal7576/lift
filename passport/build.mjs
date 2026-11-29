@@ -7,12 +7,12 @@ export async function buildPassport(destination = fileURLToPath(new URL('../dist
   const outdir = resolve(destination);
   await mkdir(outdir, { recursive: true });
   const result = await build({
-    entryPoints: ['passport/content.ts', 'passport/popup.ts', 'passport/bridge.ts',
+    entryPoints: ['passport/content.ts', 'passport/popup.ts', 'passport/bridge.ts', 'passport/background.ts',
       { in: 'runtime/activation-observer.js', out: 'activation-observer' }],
     bundle: true, outdir, platform: 'browser', format: 'iife', target: 'chrome120',
     legalComments: 'eof', metafile: true, logLevel: 'silent',
   });
-  for (const file of ['manifest.json', 'popup.html', 'popup.css', 'background.js'])
+  for (const file of ['manifest.json', 'popup.html', 'popup.css'])
     await copyFile(new URL(file, import.meta.url), join(outdir, file));
   return { outdir, metafile: result.metafile };
 }

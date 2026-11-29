@@ -25,8 +25,8 @@ export async function serveReport(
   pct = 10,
   watchMs = 60000,
 ) {
-  if (!((port >= 4140 && port <= 4159) || (port >= 4200 && port <= 4219)))
-    throw new Error("Report port must be 4140..4159 or S5 4200..4219");
+  if (!((port >= 4140 && port <= 4159) || (port >= 4200 && port <= 4219) || (port >= 4320 && port <= 4339)))
+    throw new Error("Report port must be 4140..4159, S5 4200..4219, or S11 4320..4339");
   if (pct <= 0 || pct > 100) throw new Error("Rollout must be 1..100");
   if (watchMs < 10000) throw new Error("Watch interval minimum 10s");
   const flag = new OwnerFlag(result.finalUrl, result.spec.id);
@@ -137,6 +137,7 @@ export async function serveReport(
         "before.png",
         "after.png",
         "visual-diff.png",
+        ...(result.hear ? [result.hear.before.audio,result.hear.before.transcript,...(result.hear.after ? [result.hear.after.audio,result.hear.after.transcript] : [])] : []),
         result.artifacts.recording,
         ...(result.visionSamples || []).map((s) => s.image),
       ]);
@@ -144,7 +145,7 @@ export async function serveReport(
         return reply(404, { error: "Not found" });
       const data = readFileSync(join(base, file));
       res.writeHead(200, {
-        "Content-Type": file.endsWith(".webm")
+        "Content-Type": file.endsWith(".wav") ? "audio/wav" : file.endsWith(".txt") ? "text/plain; charset=utf-8" : file.endsWith(".webm")
           ? "video/webm"
           : file.endsWith(".jpg")
             ? "image/jpeg"

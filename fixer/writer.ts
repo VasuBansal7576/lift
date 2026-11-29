@@ -1,3 +1,5 @@
+import { readLibrary, instantiateFingerprints } from "./fingerprints.ts";
+import { timed } from "./profile.ts";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -26,7 +28,12 @@ export {
   fallbackOps,
   limitRepairOps,
 } from "./rules.ts";
-import { fallbackOps, imageName, destinationName, limitRepairOps } from "./rules.ts";
+import {
+  fallbackOps,
+  imageName,
+  destinationName,
+  limitRepairOps,
+} from "./rules.ts";
 export async function writeSpec(
   page: Page,
   scan: ScanSnapshot,
@@ -36,9 +43,34 @@ export async function writeSpec(
 ) {
   loadSecrets();
   const key = process.env.GEMINI_API_KEY;
-  const { ops, pending, evidence } = fallbackOps(scan, c);
-  if (scan.findings.some(f => /duplicate-id/.test(f.rule)))
-    pending.push("Duplicate ids need source repair: external CSS, scripts and IDREF consumers cannot be proven safe by a read-only DOM scan.");
+  const reused = c.fingerprints?.enabled
+    ? instantiateFingerprints(
+        scan,
+        c,
+        readLibrary(c.fingerprints.path),
+        new URL(page.url()).origin,
+      )
+    : undefined;
+  const fallback = fallbackOps(scan, c, reused?.satisfied);
+  const ops = [...(reused?.ops || []), ...fallback.ops],
+    evidence = [...(reused?.evidence || []), ...fallback.evidence],
+    pending = fallback.pending;
+  const fingerprints = reused?.metrics;
+  const reusedAttribute = (e: ElementEvidence, name: string) =>
+    fingerprints?.matchedOps.some(
+      (op) =>
+        op.op === "setAttribute" &&
+        op.selector === e.selector &&
+        op.name === name,
+    );
+  if (fingerprints?.hits)
+    pending.push(
+      `${fingerprints.hits} structural template operations rebound to current page evidence; this site's full gate still required.`,
+    );
+  if (scan.findings.some((f) => /duplicate-id/.test(f.rule)))
+    pending.push(
+      "Duplicate ids need source repair: external CSS, scripts and IDREF consumers cannot be proven safe by a read-only DOM scan.",
+    );
   let calls = 0,
     used = 0,
     quotaExhausted = false;
@@ -174,21 +206,24 @@ export async function writeSpec(
         : "rules";
   const chosenProvider = new Map<string, string>();
   const shouldTry = (e: ElementEvidence, provider: string) =>
-    !existing(e) ||
-    rankProvider(provider) <
-      rankProvider(
-        chosenProvider.get(e.selector) || sourceProvider(existing(e)!.source),
-      );
+    !reusedAttribute(e, "alt") &&
+    (!existing(e) ||
+      rankProvider(provider) <
+        rankProvider(
+          chosenProvider.get(e.selector) || sourceProvider(existing(e)!.source),
+        ));
   const localRun = async () => {
     if (!c.rules.alt || !c.vision.local.enabled) return;
-    for (const e of scan.elements.filter(
-      (e) =>
-        e.image &&
-        e.imageLoaded &&
-        e.alt === null &&
-        !imageName(e, c)?.source.startsWith("decorative:") &&
-        shouldTry(e, "local"),
-    ).slice(0, c.vision.maxImages)) {
+    for (const e of scan.elements
+      .filter(
+        (e) =>
+          e.image &&
+          e.imageLoaded &&
+          e.alt === null &&
+          !imageName(e, c)?.source.startsWith("decorative:") &&
+          shouldTry(e, "local"),
+      )
+      .slice(0, c.vision.maxImages)) {
       try {
         const image = await imageBytes(e);
         const ocr =
@@ -200,10 +235,12 @@ export async function writeSpec(
           )?.value ||
           (await readImageText(page, e, c, true)) ||
           "";
-        const description = await local.describe(image, {
-          ocr,
-          ...imageContext(e, e.href ? destinationName(e.href) : null),
-        });
+        const description = await timed("vision", () =>
+          local.describe(image, {
+            ocr,
+            ...imageContext(e, e.href ? destinationName(e.href) : null),
+          }),
+        );
         const file =
           "alt-sample-" + description.imageHash.slice(0, 20) + ".png";
         if (sampleDir) writeFileSync(join(sampleDir, file), image);
@@ -268,26 +305,28 @@ export async function writeSpec(
       )
     )
       try {
-        const raw = await call(
-          "context",
-          [
-            {
-              text: JSON.stringify({
-                sample: scan.elements
-                  .map((e) => e.text)
-                  .filter(Boolean)
-                  .join(" ")
-                  .slice(0, 5000),
-                controls: candidates.map((e, i) => ({
-                  selector: String(i),
-                  context: e.context,
-                  placeholder: e.placeholder,
-                  title: e.title,
-                })),
-              }),
-            },
-          ],
-          c.gemini.contextPrompt,
+        const raw = await timed("llm", () =>
+          call(
+            "context",
+            [
+              {
+                text: JSON.stringify({
+                  sample: scan.elements
+                    .map((e) => e.text)
+                    .filter(Boolean)
+                    .join(" ")
+                    .slice(0, 5000),
+                  controls: candidates.map((e, i) => ({
+                    selector: String(i),
+                    context: e.context,
+                    placeholder: e.placeholder,
+                    title: e.title,
+                  })),
+                }),
+              },
+            ],
+            c.gemini.contextPrompt,
+          ),
         );
         if (!scan.lang && c.rules.lang && raw.lang)
           set(
@@ -368,7 +407,9 @@ export async function writeSpec(
           }
         if (!sent.size) continue;
         try {
-          const raw = await call("imageBatch", parts, c.gemini.prompt);
+          const raw = await timed("llm", () =>
+            call("imageBatch", parts, c.gemini.prompt),
+          );
           const seen = new Set<string>();
           for (const item of raw.images) {
             if (seen.has(item.id) || !sent.has(item.id))
@@ -504,6 +545,7 @@ export async function writeSpec(
     evidence,
     visionSamples: samples,
     llmCalls: calls + local.calls,
+    fingerprints,
     writer:
       [
         ...new Set(

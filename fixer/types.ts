@@ -1,5 +1,6 @@
 import type { CssSelector, PatchSpec } from "../shared/patch-spec.ts";
 export interface FixerConfig {
+  fingerprints: { enabled: boolean; learn: boolean; path: string };
   vision: {
     order: ("gemini" | "local" | "rules" | "needs_description")[];
     maxAltChars: number;
@@ -94,7 +95,16 @@ export interface Finding {
   groups: Barrier[];
   review?: boolean;
 }
+export interface StructuralNode {
+  tag: string;
+  role: string;
+  attributes: string[];
+  inputType?: string;
+  children: { tag: string; role: string }[];
+  ancestors: { tag: string; role: string }[];
+}
 export interface ElementEvidence {
+  structure?: StructuralNode;
   selector: string;
   tag: string;
   id: string;
@@ -147,6 +157,7 @@ export interface TaskResult {
   simulation: true;
 }
 export interface ScanSnapshot {
+  reading?: import("./hear.ts").TreeReading;
   findings: Finding[];
   elements: ElementEvidence[];
   axeIncomplete: number;
@@ -157,6 +168,23 @@ export interface ScanSnapshot {
   title: string;
 }
 export interface SiteResult {
+  native?: {
+    directory: string;
+    htmlDigest: string;
+    csp: string;
+    specDigest: string;
+    gate: NonNullable<import("./native.ts").NativeBundle["gate"]>;
+  };
+  fingerprints?: Omit<
+    import("./fingerprints.ts").FingerprintMatches,
+    "matchedOps"
+  > & { learnedEntries: number; gatedHits: number };
+  timing?: import("./profile.ts").PipelineProfile;
+  hear?: {
+    label: string;
+    before: import("./hear.ts").AudioClip;
+    after?: import("./hear.ts").AudioClip;
+  };
   agentReadiness?: import("../agent-readiness/tasks.ts").AgentReadyScore & {
     specDigest: string;
   };
@@ -207,8 +235,17 @@ export interface SiteResult {
     llm_calls: number;
     visual_change: number;
   };
-  gate: { passed: boolean; reasons: string[]; status?: "passed" | "blocked" | "unstable" };
-  stability?: { baselineDrift: number; maskedPixels: number; samples: number; axeStable: boolean };
+  gate: {
+    passed: boolean;
+    reasons: string[];
+    status?: "passed" | "blocked" | "unstable";
+  };
+  stability?: {
+    baselineDrift: number;
+    maskedPixels: number;
+    samples: number;
+    axeStable: boolean;
+  };
   score: number;
   artifacts: Record<string, string>;
 }

@@ -1,0 +1,34 @@
+import {chromium} from '@playwright/test';
+import {mkdir,writeFile,copyFile} from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
+import {serve} from './server.mjs';
+const out='/Users/vasu/Desktop/lift-ops/proofs/s14';await mkdir(out,{recursive:true});
+const server=await serve(4440);let browser;
+try {
+ browser=await chromium.launch();const context=await browser.newContext({viewport:{width:1440,height:1000},recordVideo:{dir:out,size:{width:1440,height:1000}}});
+ const page=await context.newPage();const log=[];
+ page.on('response',async r=>{if(r.url().includes('/identities/')) {try {const p=await r.json();log.push({at:new Date().toISOString(),status:r.status(),flags:p.flags.filter(f=>f.feature.name.startsWith('lift_s14_')).map(f=>({name:f.feature.name,enabled:f.enabled,value:f.feature_state_value}))});}catch{}}});
+ const cdp=await context.newCDPSession(page);await cdp.send('Network.enable');await cdp.send('Network.setCacheDisabled',{cacheDisabled:true});
+ await cdp.send('Network.emulateNetworkConditions',{offline:false,downloadThroughput:1.6*1024*1024/8,uploadThroughput:750*1024/8,latency:562.5});
+ await page.goto('http://127.0.0.1:4440/demo/');await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0);
+ const paint=await page.evaluate(()=>performance.getEntriesByName('first-contentful-paint')[0].startTime);
+ await writeFile(`${out}/cold-paint.json`,JSON.stringify({at:new Date().toISOString(),url:'local build /demo/',profile:'Fast 3G: 1.6 Mbps down, 750 Kbps up, 562.5 ms latency, cache disabled, fresh context',firstContentfulPaintMs:paint,targetMs:10000,passed:paint<10000,limit:'Local HTTP build under CDP throttling; public Pages performance must be rechecked after merge.'},null,2));
+ await page.screenshot({path:`${out}/01-original.png`,fullPage:true});
+ await cdp.send('Network.emulateNetworkConditions',{offline:false,downloadThroughput:-1,uploadThroughput:-1,latency:0});
+ await page.getByRole('button',{name:'Start live demo',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled,{},{timeout:30000});
+ if((await page.locator('#status').innerText()).includes('fail-open'))throw new Error('Live Cloud evaluation failed');
+ await page.getByRole('button',{name:'Lift off',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled);
+ await page.screenshot({path:`${out}/02-cloud-control.png`,fullPage:true});await page.waitForTimeout(1500);
+ await page.getByRole('button',{name:'Lift on',exact:true}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled);
+ if(await page.locator('#variant').innerText()!=='treatment')throw new Error('Cloud did not return treatment');
+ await page.screenshot({path:`${out}/03-cloud-treatment.png`,fullPage:true});await page.waitForTimeout(1500);
+ await page.getByRole('button',{name:'Try L3 calm mode'}).click();await page.screenshot({path:`${out}/04-calm-consent.png`,fullPage:true});await page.waitForTimeout(1000);
+ await page.getByRole('button',{name:'Allow calm mode'}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled);
+ await page.screenshot({path:`${out}/05-calm.png`,fullPage:true});
+ const axe=await new AxeBuilder({page}).include('#judge-panel').analyze();await writeFile(`${out}/panel-axe.json`,JSON.stringify({at:new Date().toISOString(),violationCount:axe.violations.length,violations:axe.violations.map(v=>v.id)},null,2));
+ await page.getByRole('button',{name:'Undo all changes'}).click();await page.waitForFunction(()=>!document.getElementById('on').disabled);await page.screenshot({path:`${out}/06-undo.png`,fullPage:true});
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:`${out}/07-mobile.png`,fullPage:true});
+ await writeFile(`${out}/live-evaluations.json`,JSON.stringify(log,null,2));
+ const video=page.video();await context.close();await copyFile(await video.path(),`${out}/live-demo.webm`);
+ console.log(JSON.stringify({paintMs:paint,liveEvaluations:log.length,panelAxeViolations:axe.violations.length,video:`${out}/live-demo.webm`}));
+} finally {await browser?.close();await new Promise(r=>server.close(r));}

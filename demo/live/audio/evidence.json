@@ -1,0 +1,19 @@
+{
+  "label": "SIMULATED fixture; Chromium tree narration, not a screen-reader recording",
+  "generatedAt": "2026-11-29T09:43:32.199Z",
+  "before": {
+    "axeViolations": 3,
+    "rules": [
+      "button-name",
+      "color-contrast",
+      "label"
+    ],
+    "treeSha256": "d510005ef9e86dc1e4ced6d6ab834c478f2e459dcf5cdfcc4858ccb251e6cdc6"
+  },
+  "after": {
+    "axeViolations": 0,
+    "treeSha256": "77066a4e1be59c5d838ebe48ff1113860dce8aafd8ce2f7e6b6d1c669235b416"
+  },
+  "sourceSha256": "df51bfa474c8c594253124ad8e8aab3aa628f6f45f3ffd729935a49c401d8519",
+  "tts": "espeak-ng 165 words/minute"
+}

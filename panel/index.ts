@@ -18,7 +18,7 @@ import {
   stateKey,
   type Candidate,
 } from "./search.ts";
-import { plan, validAction } from "./planner.ts";
+import { plan, validAction, plannerTokenEstimate } from "./planner.ts";
 import {
   PERSONAS,
   type PanelAction,
@@ -451,13 +451,13 @@ async function attempt(
             source: "heuristic",
             reason: "Deterministic candidate ranking",
           };
-          const estimate =
-            Math.ceil(
-              (JSON.stringify(seen.observation).length +
-                JSON.stringify(choices).length +
-                1000) /
-                4,
-            ) + 180;
+          const estimate = plannerTokenEstimate({
+            persona,
+            task: input.task.description,
+            observation: seen.observation,
+            history,
+            candidates: choices.map(({ action, label }) => ({ action, label })),
+          });
           if (
             choices.length &&
             c.provider !== "heuristic" &&

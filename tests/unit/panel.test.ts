@@ -631,3 +631,30 @@ it("owner counts exclude budget-censored motor cohorts and deterministic searche
   });
   expect(ownerHeadline(run)).toBe("2 of 4 customer attempts measurable");
 });
+
+it("cognitive token preflight uses the bounded prompt rather than untransmitted OCR data", async () => {
+  const { plannerTokenEstimate } = await import("../../panel/planner.ts");
+  const observation = {
+    kind: "screenshot-ocr" as const,
+    width: 1024,
+    height: 768,
+    words: Array.from({ length: 1000 }, (_, n) => ({
+      text: "Visible text " + n,
+      x: 1,
+      y: 1,
+      width: 20,
+      height: 20,
+    })),
+  };
+  const estimate = plannerTokenEstimate({
+    persona: "cognitive",
+    task: "Continue",
+    observation,
+    history: [],
+    candidates: [
+      { action: { type: "click", x: 20, y: 20 }, label: "Continue" },
+    ],
+  });
+  expect(JSON.stringify(observation).length / 4).toBeGreaterThan(9000);
+  expect(estimate).toBeLessThan(1000);
+});

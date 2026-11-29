@@ -1,5 +1,9 @@
 {
-  "fingerprints": {"enabled": true, "learn": true, "path": "artifacts/fingerprints/library.json"},
+  "fingerprints": {
+    "enabled": true,
+    "learn": true,
+    "path": "artifacts/fingerprints/library.json"
+  },
   "navigationTimeoutMs": 25000,
   "settleMs": 1200,
   "requestIntervalMs": 1500,
@@ -310,12 +314,7 @@
     "timeoutMs": 3000
   },
   "vision": {
-    "order": [
-      "gemini",
-      "local",
-      "rules",
-      "needs_description"
-    ],
+    "order": ["gemini", "local", "rules", "needs_description"],
     "maxAltChars": 125,
     "minSpecificWords": 2,
     "genericWords": [
@@ -349,9 +348,7 @@
       "keepAlive": "2m",
       "prompt": "Describe this image.",
       "maxSystemLoad": 8,
-      "stop": [
-        ". "
-      ]
+      "stop": [". "]
     },
     "minPixelRange": 8,
     "nonDescriptiveWords": [

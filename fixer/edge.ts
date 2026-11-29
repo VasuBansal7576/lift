@@ -1,5 +1,5 @@
-import {specHash} from '../edge/lib/native.js';
-import {validateNativeFiles} from '../edge/put-native.ts';
+import { specHash } from "../edge/lib/native.js";
+import { validateNativeFiles } from "../edge/put-native.ts";
 import { mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { ROOT } from "./config.ts";
@@ -8,10 +8,19 @@ import { OwnerFlag } from "./flags.ts";
 export async function prepareEdge(r: SiteResult, dir: string, port = 4141) {
   if (!r.gate.passed)
     throw new Error("Unsafe spec cannot be prepared for traffic");
-  if(r.native){
-    const n=r.native.directory;
-    const validated=await validateNativeFiles(join(n,"native-bundle.json"),join(n,"native-spec.json"),join(n,"native-source.html"));
-    if(validated.spec.id!==r.spec.id||validated.bundle.specDigest!==r.native.specDigest||validated.bundle.specDigest!==await specHash(r.spec))throw new Error("Native artifact differs from approved result");
+  if (r.native) {
+    const n = r.native.directory;
+    const validated = await validateNativeFiles(
+      join(n, "native-bundle.json"),
+      join(n, "native-spec.json"),
+      join(n, "native-source.html"),
+    );
+    if (
+      validated.spec.id !== r.spec.id ||
+      validated.bundle.specDigest !== r.native.specDigest ||
+      validated.bundle.specDigest !== (await specHash(r.spec))
+    )
+      throw new Error("Native artifact differs from approved result");
   }
   const flag = new OwnerFlag(r.finalUrl, r.spec.id);
   await flag.ensure();
@@ -31,9 +40,18 @@ export async function prepareEdge(r: SiteResult, dir: string, port = 4141) {
     `npx wrangler kv key put ${r.spec.id} --path ${join(out, "spec.json")} --binding SPECS --local --config ${join(out, "wrangler.toml")} --persist-to ${join(out, "state")}`,
     `npx wrangler dev --config ${join(out, "wrangler.toml")} --persist-to ${join(out, "state")}`,
   ];
-  if(r.native){
-    for(const file of ["native-bundle.json","native-spec.json","native-source.html"])copyFileSync(join(r.native.directory,file),join(out,file));
-    commands.splice(1,0,`npx tsx ${join(ROOT,"edge/put-native.ts")} --bundle ${join(out,"native-bundle.json")} --spec ${join(out,"native-spec.json")} --source ${join(out,"native-source.html")} --config ${join(out,"wrangler.toml")} --persist-to ${join(out,"state")}`);
+  if (r.native) {
+    for (const file of [
+      "native-bundle.json",
+      "native-spec.json",
+      "native-source.html",
+    ])
+      copyFileSync(join(r.native.directory, file), join(out, file));
+    commands.splice(
+      1,
+      0,
+      `npx tsx ${join(ROOT, "edge/put-native.ts")} --bundle ${join(out, "native-bundle.json")} --spec ${join(out, "native-spec.json")} --source ${join(out, "native-source.html")} --config ${join(out, "wrangler.toml")} --persist-to ${join(out, "state")}`,
+    );
   }
   writeFileSync(
     join(out, "README.txt"),

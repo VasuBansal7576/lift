@@ -117,6 +117,12 @@ export async function validateNativeBundle(
       throw new Error("native-attribute");
     if (
       op.op === "setAttribute" &&
+      op.name === "aria-label" &&
+      !op.value.trim()
+    )
+      throw new Error("native-label-required");
+    if (
+      op.op === "setAttribute" &&
       op.name === "lang" &&
       !/^[a-zA-Z]{2,8}(?:-[a-zA-Z0-9]{1,8})*$/.test(op.value)
     )

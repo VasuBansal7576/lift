@@ -22,10 +22,23 @@ export async function main(argv = process.argv.slice(2)) {
   const c = loadConfig(arg("--config"));
   if (command === "instant") {
     const { serveInstant } = await import("./instant.ts");
-    process.env.LIFT_LLM_CACHE ||= arg("--cache", join(process.env.HOME || ".", "Desktop/lift-ops/llm-cache/s11"));
-    const app=await serveInstant(c,arg("--out","artifacts/instant")!,Number(arg("--port","4320")),argv.includes("--controls"));
-    console.log(`Lift instant: ${app.url} · local read-only scans; Ctrl-C closes browser and server`);
-    for(const signal of ["SIGINT","SIGTERM"] as const) process.once(signal,()=>{void app.close().then(()=>process.exit(0));});
+    process.env.LIFT_LLM_CACHE ||= arg(
+      "--cache",
+      join(process.env.HOME || ".", "Desktop/lift-ops/llm-cache/s11"),
+    );
+    const app = await serveInstant(
+      c,
+      arg("--out", "artifacts/instant")!,
+      Number(arg("--port", "4320")),
+      argv.includes("--controls"),
+    );
+    console.log(
+      `Lift instant: ${app.url} · local read-only scans; Ctrl-C closes browser and server`,
+    );
+    for (const signal of ["SIGINT", "SIGTERM"] as const)
+      process.once(signal, () => {
+        void app.close().then(() => process.exit(0));
+      });
     return;
   }
   if (command === "reach-attach") {
@@ -134,7 +147,8 @@ export async function main(argv = process.argv.slice(2)) {
     const result = await evaluateUrl(subject, c, dir, undefined, {
       record: argv.includes("--record"),
       hear: argv.includes("--hear"),
-      onProgress: event => console.error(JSON.stringify({url:subject,...event})),
+      onProgress: (event) =>
+        console.error(JSON.stringify({ url: subject, ...event })),
     });
     writeFileSync(join(dir, "report.html"), renderReport(result));
     writeFileSync(join(dir, "config.json"), JSON.stringify(c, null, 2));
@@ -151,17 +165,39 @@ export async function main(argv = process.argv.slice(2)) {
     return;
   }
   if (command === "native") {
-    if(!subject)throw new Error("Usage: lift native result.json --out directory");
-    const result=readResult(resolve(subject));
-    const config=loadConfig(arg("--config",join(resolve(subject,".."),"config.json")));
-    const {prepareNative}=await import("./native.ts");
-    const proof=await prepareNative(result,config,arg("--out","artifacts/native")!);
-    if(proof.bundle.gate?.passed){
-      result.native={directory:resolve(arg("--out","artifacts/native")!),htmlDigest:proof.bundle.htmlDigest,csp:proof.bundle.csp,specDigest:proof.bundle.specDigest,gate:proof.bundle.gate};
-      writeFileSync(resolve(subject),JSON.stringify(result,null,2));
-      writeFileSync(join(resolve(subject,".."),"report.html"),renderReport(result));
+    if (!subject)
+      throw new Error("Usage: lift native result.json --out directory");
+    const result = readResult(resolve(subject));
+    const config = loadConfig(
+      arg("--config", join(resolve(subject, ".."), "config.json")),
+    );
+    const { prepareNative } = await import("./native.ts");
+    const proof = await prepareNative(
+      result,
+      config,
+      arg("--out", "artifacts/native")!,
+    );
+    if (proof.bundle.gate?.passed) {
+      result.native = {
+        directory: resolve(arg("--out", "artifacts/native")!),
+        htmlDigest: proof.bundle.htmlDigest,
+        csp: proof.bundle.csp,
+        specDigest: proof.bundle.specDigest,
+        gate: proof.bundle.gate,
+      };
+      writeFileSync(resolve(subject), JSON.stringify(result, null, 2));
+      writeFileSync(
+        join(resolve(subject, ".."), "report.html"),
+        renderReport(result),
+      );
     }
-    console.log(JSON.stringify({gate:proof.bundle.gate,metrics:proof.metrics,bundle:join(arg("--out","artifacts/native")!,"native-bundle.json")}));
+    console.log(
+      JSON.stringify({
+        gate: proof.bundle.gate,
+        metrics: proof.metrics,
+        bundle: join(arg("--out", "artifacts/native")!, "native-bundle.json"),
+      }),
+    );
     return;
   }
   if (command === "vision-samples") {
@@ -223,7 +259,7 @@ export async function main(argv = process.argv.slice(2)) {
         | "worker_cpu_ms_est"
         | "llm_calls",
     ) => results.reduce((n, r) => n + r.metrics[key], 0);
-    const judged = results.filter(r => r.gate.status !== "unstable");
+    const judged = results.filter((r) => r.gate.status !== "unstable");
     const object = {
       score:
         (judged.reduce((n, r) => n + r.score, 0) - 100 * failures.length) /
@@ -252,8 +288,11 @@ export async function main(argv = process.argv.slice(2)) {
           url: r.url,
           ratio: r.metrics.visual_change,
         })),
-        gate_failures: results.filter((r) => r.gate.status !== "unstable" && !r.gate.passed).length,
-        unstable_not_judged: results.filter(r => r.gate.status === "unstable").length,
+        gate_failures: results.filter(
+          (r) => r.gate.status !== "unstable" && !r.gate.passed,
+        ).length,
+        unstable_not_judged: results.filter((r) => r.gate.status === "unstable")
+          .length,
         scan_failures: failures,
       },
       results: results.map((r) => ({

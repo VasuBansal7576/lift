@@ -18,7 +18,7 @@ const target = process.argv[2];
 if (!target) throw new Error("Pass one public URL to record");
 const slug = new URL(target).hostname;
 const base = "/Users/vasu/Desktop/lift-ops/proofs/s11",
-  footage = join(base, "footage");
+  footage = process.argv[3] || join(base, "footage");
 mkdirSync(footage, { recursive: true });
 const config = loadConfig();
 config.fingerprints.path = join(base, "instant-fingerprints.json");

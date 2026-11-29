@@ -17,18 +17,23 @@ export function improveContrast(
   if (!f || !b || contrastRatio(f, b) >= min) return null;
   const options: { color: number[]; distance: number }[] = [];
   for (const end of [0, 255]) {
-    const mixed = (step: number) => f.map(x => Math.round(x + ((end - x) * step) / 100));
+    const mixed = (step: number) =>
+      f.map((x) => Math.round(x + ((end - x) * step) / 100));
     if (contrastRatio(mixed(100), b) < min) continue;
     // Starting contrast fails. Moving every channel toward one endpoint exits
     // the failing luminance interval only once; find the same first integer step.
-    let low = 1, high = 100;
+    let low = 1,
+      high = 100;
     while (low < high) {
       const middle = Math.floor((low + high) / 2);
       if (contrastRatio(mixed(middle), b) >= min) high = middle;
       else low = middle + 1;
     }
     const rgb = mixed(low);
-    options.push({color: rgb, distance: rgb.reduce((a, x, i) => a + (x - f[i]) ** 2, 0)});
+    options.push({
+      color: rgb,
+      distance: rgb.reduce((a, x, i) => a + (x - f[i]) ** 2, 0),
+    });
   }
   const best = options.sort((a, b) => a.distance - b.distance)[0];
   return best
@@ -188,7 +193,7 @@ export function fallbackOps(
     source: string,
     review = false,
   ) => {
-    if(satisfied.has(selector+"|"+name))return;
+    if (satisfied.has(selector + "|" + name)) return;
     ops.push({ op: "setAttribute", selector, name, value });
     evidence.push({ selector, attribute: name, value, source, review });
   };
@@ -217,12 +222,29 @@ export function fallbackOps(
   for (const e of scan.elements) {
     // A non-native click target can become a named control only with explicit
     // author intent. The runtime still rejects structural/interactive hosts.
-    if (c.rules.keyboard && e.named && e.activationHandler &&
-        keyboardRepairs < c.keyboardRepairLimit && ["span", "div"].includes(e.tag) &&
-        !e.role && e.title.trim() && e.title.length <= 100 && e.text.length <= 25) {
+    if (
+      c.rules.keyboard &&
+      e.named &&
+      e.activationHandler &&
+      keyboardRepairs < c.keyboardRepairLimit &&
+      ["span", "div"].includes(e.tag) &&
+      !e.role &&
+      e.title.trim() &&
+      e.title.length <= 100 &&
+      e.text.length <= 25
+    ) {
       const title = e.title.trim();
-      const name = e.text.trim() && !title.includes(e.text.trim()) ? title + " " + e.text.trim() : title;
-      attr(e.selector, "aria-label", name, "author title and visible text", false);
+      const name =
+        e.text.trim() && !title.includes(e.text.trim())
+          ? title + " " + e.text.trim()
+          : title;
+      attr(
+        e.selector,
+        "aria-label",
+        name,
+        "author title and visible text",
+        false,
+      );
       ops.push({ op: "promoteToControl", selector: e.selector, as: "button" });
       keyboardRepairs++;
     }
@@ -256,11 +278,26 @@ export function fallbackOps(
         );
     }
     if (c.rules.alt && e.redundantAlt)
-      attr(e.selector, "alt", "", "decorative: exact duplicate of visible same-control text");
+      attr(
+        e.selector,
+        "alt",
+        "",
+        "decorative: exact duplicate of visible same-control text",
+      );
     if (c.rules.labels && e.mainCandidate)
-      attr(e.selector, "role", "main", "unique heading and majority of page text in an unlandmarked container");
+      attr(
+        e.selector,
+        "role",
+        "main",
+        "unique heading and majority of page text in an unlandmarked container",
+      );
     if (c.rules.keyboard && e.hiddenFocusable)
-      attr(e.selector, "aria-hidden", "false", "visible native focusable control hidden from accessibility tree");
+      attr(
+        e.selector,
+        "aria-hidden",
+        "false",
+        "visible native focusable control hidden from accessibility tree",
+      );
     if (e.image && e.alt === null && c.rules.alt) {
       const name = imageName(e, c);
       if (name) attr(e.selector, "alt", name.value, name.source, name.review);
@@ -269,8 +306,14 @@ export function fallbackOps(
           `${e.selector}: needs description (UNFIXED): generic/unknown filename and insufficient descriptive evidence`,
         );
     }
-    if (e.css && e.background && e.text && c.rules.contrast && !satisfied.has(e.selector+"|color") &&
-      (!e.failedRules || e.failedRules.includes("color-contrast"))) {
+    if (
+      e.css &&
+      e.background &&
+      e.text &&
+      c.rules.contrast &&
+      !satisfied.has(e.selector + "|color") &&
+      (!e.failedRules || e.failedRules.includes("color-contrast"))
+    ) {
       const color = improveContrast(e.color, e.background, c.contrastRatio);
       if (color)
         ops.push({
@@ -351,27 +394,53 @@ export function fallbackOps(
         ],
       });
     if (
-      c.rules.keyboard && e.named && e.activationHandler &&
-      !ops.some(o => o.op === "promoteToControl" && o.selector === e.selector) &&
+      c.rules.keyboard &&
+      e.named &&
+      e.activationHandler &&
+      !ops.some(
+        (o) => o.op === "promoteToControl" && o.selector === e.selector,
+      ) &&
       keyboardRepairs < c.keyboardRepairLimit &&
       ["div", "span"].includes(e.tag) &&
       (!e.role || ["button", "link"].includes(e.role)) &&
       e.tabIndex < 0
-    )
-      { ops.push({ op: "promoteToControl", selector: e.selector, as: e.role === "link" ? "link" : "button" });
-        keyboardRepairs++; }
+    ) {
+      ops.push({
+        op: "promoteToControl",
+        selector: e.selector,
+        as: e.role === "link" ? "link" : "button",
+      });
+      keyboardRepairs++;
+    }
   }
   return { ops, pending, evidence };
 }
 
 /** Keep synthesized names coupled to their promotion at every consumer's budget boundary. */
-export function limitRepairOps(ops: PatchOp[], limit: number, pending: string[] = []): PatchOp[] {
+export function limitRepairOps(
+  ops: PatchOp[],
+  limit: number,
+  pending: string[] = [],
+): PatchOp[] {
   const selected = ops.slice(0, limit);
-  return selected.filter(op => {
-    if (op.op !== "setAttribute" || !["aria-label", "aria-labelledby"].includes(op.name)) return true;
-    const paired = ops.some(other => other.op === "promoteToControl" && other.selector === op.selector);
-    const retained = selected.some(other => other.op === "promoteToControl" && other.selector === op.selector);
-    if (paired && !retained) pending.push(`${op.selector}: name/promotion pair exceeds patch budget; both withheld`);
+  return selected.filter((op) => {
+    if (
+      op.op !== "setAttribute" ||
+      !["aria-label", "aria-labelledby"].includes(op.name)
+    )
+      return true;
+    const paired = ops.some(
+      (other) =>
+        other.op === "promoteToControl" && other.selector === op.selector,
+    );
+    const retained = selected.some(
+      (other) =>
+        other.op === "promoteToControl" && other.selector === op.selector,
+    );
+    if (paired && !retained)
+      pending.push(
+        `${op.selector}: name/promotion pair exceeds patch budget; both withheld`,
+      );
     return !paired || retained;
   });
 }

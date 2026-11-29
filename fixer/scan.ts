@@ -1,4 +1,10 @@
-import {startProbeWatch,beginProbeTab,endProbeTab,rememberProbeFocus,stopProbeWatch} from "./probe-watch.ts";
+import {
+  startProbeWatch,
+  beginProbeTab,
+  endProbeTab,
+  rememberProbeFocus,
+  stopProbeWatch,
+} from "./probe-watch.ts";
 import { treeTranscript, type TreeReading } from "./hear.ts";
 import { timed } from "./profile.ts";
 import { collectDom } from "./dom.ts";
@@ -40,11 +46,26 @@ export async function collect(
       groups: groupsFor(v.id),
     })),
   );
-  if (options.evidence === false) return {findings, elements: [], axeIncomplete: axe.incomplete.length, lang: "", languageHint: "", title: ""};
+  if (options.evidence === false)
+    return {
+      findings,
+      elements: [],
+      axeIncomplete: axe.incomplete.length,
+      lang: "",
+      languageHint: "",
+      title: "",
+    };
   return collectEvidence(page, c, findings, axe.incomplete.length);
 }
-export async function collectEvidence(page: Page, c: FixerConfig, findings: Finding[], axeIncomplete: number) {
-  const dom = await timed("heuristics_dom", () => page.evaluate(collectDom, { ...c, findings }));
+export async function collectEvidence(
+  page: Page,
+  c: FixerConfig,
+  findings: Finding[],
+  axeIncomplete: number,
+) {
+  const dom = await timed("heuristics_dom", () =>
+    page.evaluate(collectDom, { ...c, findings }),
+  );
   findings.push(
     ...dom.extra.map((f) => ({
       ...f,
@@ -236,21 +257,32 @@ export async function taskProbe(
   }
   // Preserve a full 160ms observation window after the final press. Earlier
   // windows overlap; asynchronous focus/name/visibility changes are withheld.
-  await page.waitForTimeout(Math.max(0,160-c.stepMs));
-  const watched=await page.evaluate(stopProbeWatch);
-  const probeChanging=watched.focusChanges>0||watched.semanticChanges>0;
-  if(probeChanging)findings.push({rule:"probe-semantics-changing",selector:"html",help:"Focus or accessible semantics changed asynchronously during the bounded Tab observation; not judged, manual review required",source:"heuristic",review:true,groups:["keyboard_motor","blind_sr"]});
+  await page.waitForTimeout(Math.max(0, 160 - c.stepMs));
+  const watched = await page.evaluate(stopProbeWatch);
+  const probeChanging = watched.focusChanges > 0 || watched.semanticChanges > 0;
+  if (probeChanging)
+    findings.push({
+      rule: "probe-semantics-changing",
+      selector: "html",
+      help: "Focus or accessible semantics changed asynchronously during the bounded Tab observation; not judged, manual review required",
+      source: "heuristic",
+      review: true,
+      groups: ["keyboard_motor", "blind_sr"],
+    });
   const keyboard: TaskResult = {
     task: `Identify every visited control using only Tab (${c.keyboardSteps} press budget; no activation or submission)`,
     completed:
       interactive > 0 &&
       namedReached === interactive &&
-      !findings.some((f) => f.rule === "keyboard-trap-risk") && !probeChanging,
+      !findings.some((f) => f.rule === "keyboard-trap-risk") &&
+      !probeChanging,
     status: "failed",
     simulation: true,
     evidence: [
       `${namedReached}/${interactive} visited controls named`,
-      ...(probeChanging ? ["Asynchronous focus/semantic changes; task withheld"] : []),
+      ...(probeChanging
+        ? ["Asynchronous focus/semantic changes; task withheld"]
+        : []),
       ...sequence,
     ],
   };
@@ -264,7 +296,16 @@ export async function taskProbe(
     (document.activeElement as HTMLElement)?.blur();
     window.scrollTo(0, 0);
   });
-  return { tasks: { keyboard, screen_reader: sr }, tree, findings, reading: {source:"Chromium CDP Accessibility.getFullAXTree",nodes:ax.nodes,transcript:treeTranscript(ax.nodes)} };
+  return {
+    tasks: { keyboard, screen_reader: sr },
+    tree,
+    findings,
+    reading: {
+      source: "Chromium CDP Accessibility.getFullAXTree",
+      nodes: ax.nodes,
+      transcript: treeTranscript(ax.nodes),
+    },
+  };
 }
 
 export async function hoverProbe(

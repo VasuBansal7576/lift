@@ -1,6 +1,6 @@
-import {rewriteNative} from './native.js';
-import {validateReach} from '../../runtime/reach-schema.js';
-import {readSessionCookie} from '../../runtime/l3-session.js';
+import { rewriteNative } from "./native.js";
+import { validateReach } from "../../runtime/reach-schema.js";
+import { readSessionCookie } from "../../runtime/l3-session.js";
 import { bootstrapResponse } from "./bootstrap-source.js";
 import {
   COOKIE_CACHE_CONTROL,
@@ -20,7 +20,11 @@ import {
 import { visitorFromRequest } from "./cookie.js";
 import { adjustCsp, findMetaCsp, inspectCsp, sdkOriginFromUrl } from "./csp.js";
 import { evaluateSpecId } from "./flagsmith.js";
-import { buildHeadSnippet, injectHtmlResponse, stripValidators } from "./inject.js";
+import {
+  buildHeadSnippet,
+  injectHtmlResponse,
+  stripValidators,
+} from "./inject.js";
 import { buildOriginRequest } from "./origin-url.js";
 
 export { buildOriginRequest, resolveOriginDestination } from "./origin-url.js";
@@ -42,7 +46,9 @@ function clientEnvironmentKey(raw) {
   if (key.startsWith("ser.")) {
     if (!warnedServerEnvKey) {
       warnedServerEnvKey = true;
-      console.warn("FLAGSMITH_ENVIRONMENT_KEY looks like a server-side key; treating as unset");
+      console.warn(
+        "FLAGSMITH_ENVIRONMENT_KEY looks like a server-side key; treating as unset",
+      );
     }
     return "";
   }
@@ -57,11 +63,18 @@ export function readEnv(env) {
     environmentKey: clientEnvironmentKey(env?.FLAGSMITH_ENVIRONMENT_KEY),
     flagName: String(env?.FLAGSMITH_FLAG_NAME || DEFAULT_FLAG_NAME),
     sdkUrl: String(env?.FLAGSMITH_SDK_URL || FLAGSMITH_SDK_URL_DEFAULT),
-    timeoutMs: Number.isFinite(timeout) && timeout > 0 ? timeout : DEFAULT_EVAL_TIMEOUT_MS,
+    timeoutMs:
+      Number.isFinite(timeout) && timeout > 0
+        ? timeout
+        : DEFAULT_EVAL_TIMEOUT_MS,
     nativeRewrite: env?.LIFT_NATIVE_REWRITE === "true",
     l3Enabled: env?.LIFT_L3_ENABLED === "true",
-    l3ApiUrl: trailingSlash(String(env?.LIFT_L3_API_URL || env?.FLAGSMITH_API_URL || "")),
-    l3EnvironmentKey: clientEnvironmentKey(env?.LIFT_L3_ENVIRONMENT_KEY || env?.FLAGSMITH_ENVIRONMENT_KEY),
+    l3ApiUrl: trailingSlash(
+      String(env?.LIFT_L3_API_URL || env?.FLAGSMITH_API_URL || ""),
+    ),
+    l3EnvironmentKey: clientEnvironmentKey(
+      env?.LIFT_L3_ENVIRONMENT_KEY || env?.FLAGSMITH_ENVIRONMENT_KEY,
+    ),
     specs: env?.SPECS || null,
     assets: env?.ASSETS || null,
   };
@@ -69,7 +82,10 @@ export function readEnv(env) {
 
 export function isHtmlResponse(response) {
   if (!response) return false;
-  const type = response.headers.get("content-type") || response.headers.get("Content-Type") || "";
+  const type =
+    response.headers.get("content-type") ||
+    response.headers.get("Content-Type") ||
+    "";
   return /text\/html/i.test(type);
 }
 
@@ -112,7 +128,10 @@ function withServerTiming(headers, wallMs, failOpen) {
 
 function appendVary(headers, tokens) {
   const current = headers.get("Vary") || "";
-  const parts = current.split(",").map((s) => s.trim()).filter(Boolean);
+  const parts = current
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
   if (parts.some((p) => p === "*")) return;
   const seen = new Set(parts.map((p) => p.toLowerCase()));
   for (const token of tokens) {
@@ -143,7 +162,9 @@ function applyInjectedHtmlHeaders(headers, opts) {
       adjustCsp(headers.get(key), {
         sdkOrigin: sdkOriginFromUrl(opts.sdkUrl),
         flagsmithOrigin: originOf(opts.apiUrl),
-        additionalConnectOrigins: opts.l3ApiUrl ? [originOf(opts.l3ApiUrl)] : [],
+        additionalConnectOrigins: opts.l3ApiUrl
+          ? [originOf(opts.l3ApiUrl)]
+          : [],
         scriptNonce: opts.scriptNonce || null,
       }),
     );
@@ -159,16 +180,24 @@ function finalizePassthrough(response, opts) {
   if (opts.injected) {
     applyInjectedHtmlHeaders(headers, opts);
   } else {
-    if (opts.failOpen && opts.personalize && !isNullBodyStatus(response.status)) {
+    if (
+      opts.failOpen &&
+      opts.personalize &&
+      !isNullBodyStatus(response.status)
+    ) {
       stripValidators(headers);
     }
     if (opts.setCookie) {
       headers.append("Set-Cookie", opts.setCookie);
       headers.set("Cache-Control", COOKIE_CACHE_CONTROL);
     }
-    if (opts.cpuMs != null) withServerTiming(headers, opts.cpuMs, opts.failOpen);
+    if (opts.cpuMs != null)
+      withServerTiming(headers, opts.cpuMs, opts.failOpen);
   }
-  const body = isNullBodyStatus(response.status) || response.body == null ? null : response.body;
+  const body =
+    isNullBodyStatus(response.status) || response.body == null
+      ? null
+      : response.body;
   return new Response(body, {
     status: response.status,
     statusText: response.statusText,
@@ -188,7 +217,9 @@ async function serveRuntime(request, url, cfg, wall) {
   if (cfg.assets && typeof cfg.assets.fetch === "function") {
     try {
       const assetUrl = new URL(relative, url.origin);
-      const res = await cfg.assets.fetch(new Request(assetUrl, { method: "GET" }));
+      const res = await cfg.assets.fetch(
+        new Request(assetUrl, { method: "GET" }),
+      );
       if (res && res.ok) {
         const headers = new Headers(res.headers);
         if (relative.endsWith(".js") || url.pathname.endsWith(".js")) {
@@ -213,7 +244,8 @@ async function serveRuntime(request, url, cfg, wall) {
     }
     const proxied = await fetch(built.request);
     const headers = new Headers(proxied.headers);
-    if (url.pathname.endsWith(".js")) headers.set("Content-Type", "text/javascript; charset=utf-8");
+    if (url.pathname.endsWith(".js"))
+      headers.set("Content-Type", "text/javascript; charset=utf-8");
     withServerTiming(headers, wall.ms(), null);
     return new Response(proxied.body, { status: proxied.status, headers });
   } catch {
@@ -256,7 +288,12 @@ async function serveSpec(url, cfg, wall) {
 }
 
 async function loadSpecJson(specs, specId) {
-  if (!specId || !isSpecKey(specId) || !specs || typeof specs.get !== "function") {
+  if (
+    !specId ||
+    !isSpecKey(specId) ||
+    !specs ||
+    typeof specs.get !== "function"
+  ) {
     return { miss: true };
   }
   let raw;
@@ -275,7 +312,9 @@ async function loadSpecJson(specs, specId) {
 }
 
 function declaredContentLength(originRes) {
-  const raw = originRes.headers.get("content-length") || originRes.headers.get("Content-Length");
+  const raw =
+    originRes.headers.get("content-length") ||
+    originRes.headers.get("Content-Length");
   if (raw == null || raw === "") return null;
   const n = Number(raw);
   return Number.isFinite(n) && n >= 0 ? n : null;
@@ -333,7 +372,8 @@ async function bufferHtml(originRes) {
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
-    const chunk = value instanceof Uint8Array ? value.slice() : new Uint8Array(value);
+    const chunk =
+      value instanceof Uint8Array ? value.slice() : new Uint8Array(value);
     total += chunk.byteLength;
     if (total > MAX_HTML_BYTES) {
       return { tooLarge: true, stream: remainderStream(chunks, chunk, reader) };
@@ -357,16 +397,38 @@ function replayResponse(originRes, body) {
   });
 }
 
-function nativeDocumentResponse(originRes, bytes, cfg, url, visitor, wall, transformed) {
-  const headers=new Headers(originRes.headers);
-  for(const key of ['Content-Length','Content-Encoding','Age','Expires','s-maxage','Surrogate-Control'])headers.delete(key);
+function nativeDocumentResponse(
+  originRes,
+  bytes,
+  cfg,
+  url,
+  visitor,
+  wall,
+  transformed,
+) {
+  const headers = new Headers(originRes.headers);
+  for (const key of [
+    "Content-Length",
+    "Content-Encoding",
+    "Age",
+    "Expires",
+    "s-maxage",
+    "Surrogate-Control",
+  ])
+    headers.delete(key);
   stripValidators(headers);
-  if(transformed)headers.set('Content-Type','text/html; charset=utf-8');
-  headers.set('Cache-Control',PERSONAL_CACHE_CONTROL);
-  headers.set('X-Lift-Native',transformed?'declarative':'control');
-  if(visitor.setCookie)headers.append('Set-Cookie',visitor.setCookie);
-  rewriteLocation(headers,cfg.origin,url.origin);withServerTiming(headers,wall.ms(),null);applyHtmlVary(headers);
-  return new Response(bytes,{status:originRes.status,statusText:originRes.statusText,headers});
+  if (transformed) headers.set("Content-Type", "text/html; charset=utf-8");
+  headers.set("Cache-Control", PERSONAL_CACHE_CONTROL);
+  headers.set("X-Lift-Native", transformed ? "declarative" : "control");
+  if (visitor.setCookie) headers.append("Set-Cookie", visitor.setCookie);
+  rewriteLocation(headers, cfg.origin, url.origin);
+  withServerTiming(headers, wall.ms(), null);
+  applyHtmlVary(headers);
+  return new Response(bytes, {
+    status: originRes.status,
+    statusText: originRes.statusText,
+    headers,
+  });
 }
 
 /**
@@ -403,16 +465,32 @@ export async function handleRequest(request, env) {
 
   const built = buildOriginRequest(request, cfg.origin);
   if ("error" in built) {
-    return new Response(built.reason === "open-proxy" ? "bad request" : "not found", {
-      status: statusFor(built.error),
-    });
+    return new Response(
+      built.reason === "open-proxy" ? "bad request" : "not found",
+      {
+        status: statusFor(built.error),
+      },
+    );
   }
 
   const personalize = isDocumentRequest(request);
-  const visitor = personalize ? visitorFromRequest(request, url) : { id: null, setCookie: null, minted: false };
+  const visitor = personalize
+    ? visitorFromRequest(request, url)
+    : { id: null, setCookie: null, minted: false };
 
-  const l3Session = cfg.l3Enabled && personalize ? readSessionCookie(request.headers.get("Cookie") || "") : null;
-  const l3Promise = l3Session ? evaluateSpecId({apiUrl:cfg.l3ApiUrl, environmentKey:cfg.l3EnvironmentKey, identifier:l3Session.id, states:l3Session.states, timeoutMs:cfg.timeoutMs}) : Promise.resolve(null);
+  const l3Session =
+    cfg.l3Enabled && personalize
+      ? readSessionCookie(request.headers.get("Cookie") || "")
+      : null;
+  const l3Promise = l3Session
+    ? evaluateSpecId({
+        apiUrl: cfg.l3ApiUrl,
+        environmentKey: cfg.l3EnvironmentKey,
+        identifier: l3Session.id,
+        states: l3Session.states,
+        timeoutMs: cfg.timeoutMs,
+      })
+    : Promise.resolve(null);
 
   const evalPromise =
     personalize && visitor.id
@@ -433,7 +511,11 @@ export async function handleRequest(request, env) {
       (res) => ({ ok: true, res }),
       (err) => ({ ok: false, err }),
     );
-    const [evalResult, originSettled, l3Result] = await Promise.all([evalPromise, originPromise, l3Promise]);
+    const [evalResult, originSettled, l3Result] = await Promise.all([
+      evalPromise,
+      originPromise,
+      l3Promise,
+    ]);
     l3Evaluated = l3Result;
     evaluated = evalResult;
     if (!originSettled.ok) {
@@ -455,7 +537,8 @@ export async function handleRequest(request, env) {
     html,
     personalize,
     varyHtml:
-      (request.method === "GET" || request.method === "HEAD") && (html || isDocumentLike(request)),
+      (request.method === "GET" || request.method === "HEAD") &&
+      (html || isDocumentLike(request)),
   };
 
   if (!html || !personalize) {
@@ -466,11 +549,19 @@ export async function handleRequest(request, env) {
         : request.method === "GET"
           ? "non-document"
           : "method";
-    return finalizePassthrough(originRes, { ...baseOpts, failOpen: reason, cpuMs: wall.ms() });
+    return finalizePassthrough(originRes, {
+      ...baseOpts,
+      failOpen: reason,
+      cpuMs: wall.ms(),
+    });
   }
 
   if (isNullBodyStatus(originRes.status) || originRes.body == null) {
-    return finalizePassthrough(originRes, { ...baseOpts, failOpen: "empty-body", cpuMs: wall.ms() });
+    return finalizePassthrough(originRes, {
+      ...baseOpts,
+      failOpen: "empty-body",
+      cpuMs: wall.ms(),
+    });
   }
 
   const failOpenFrom = (bytes, originLike, reason) =>
@@ -488,13 +579,23 @@ export async function handleRequest(request, env) {
   }
   if (buffered.tooLarge) {
     if (buffered.unbuffered) {
-      return finalizePassthrough(originRes, { ...baseOpts, failOpen: "html-too-large", cpuMs: wall.ms() });
+      return finalizePassthrough(originRes, {
+        ...baseOpts,
+        failOpen: "html-too-large",
+        cpuMs: wall.ms(),
+      });
     }
-    return failOpenFrom(buffered.stream || buffered.bytes, originRes, "html-too-large");
+    return failOpenFrom(
+      buffered.stream || buffered.bytes,
+      originRes,
+      "html-too-large",
+    );
   }
 
   const headerCsp =
-    originRes.headers.get("Content-Security-Policy") || originRes.headers.get("content-security-policy") || "";
+    originRes.headers.get("Content-Security-Policy") ||
+    originRes.headers.get("content-security-policy") ||
+    "";
   const metaCsp = findMetaCsp(buffered.html);
   const headerInfo = inspectCsp(headerCsp);
   if (!headerInfo.ok && !cfg.nativeRewrite) {
@@ -514,35 +615,94 @@ export async function handleRequest(request, env) {
     if (!evaluated || evaluated.skipped) {
       return failOpenFrom(buffered.bytes, originRes, "flagsmith-down");
     }
-    if (!evaluated.ok) return failOpenFrom(buffered.bytes, originRes, evaluated.reason);
-    if (l3Evaluated && !l3Evaluated.ok) return failOpenFrom(buffered.bytes, originRes, l3Evaluated.reason);
+    if (!evaluated.ok)
+      return failOpenFrom(buffered.bytes, originRes, evaluated.reason);
+    if (l3Evaluated && !l3Evaluated.ok)
+      return failOpenFrom(buffered.bytes, originRes, l3Evaluated.reason);
 
     let spec = null;
     if (evaluated.specId) {
       const loaded = await loadSpecJson(cfg.specs, evaluated.specId);
-      if (loaded.miss) return failOpenFrom(buffered.bytes, originRes, "kv-miss");
-      if (loaded.parseError) return failOpenFrom(buffered.bytes, originRes, "parse-error");
+      if (loaded.miss)
+        return failOpenFrom(buffered.bytes, originRes, "kv-miss");
+      if (loaded.parseError)
+        return failOpenFrom(buffered.bytes, originRes, "parse-error");
       spec = loaded.spec;
     }
 
-    if(cfg.nativeRewrite&&!spec&&!cfg.l3Enabled)return nativeDocumentResponse(originRes,buffered.bytes,cfg,url,visitor,wall,false);
-    let injectedBytes=buffered.bytes;
-    if(cfg.nativeRewrite && spec) {
-      const charset=originRes.headers.get('content-type')?.match(/charset\s*=\s*["']?([^;"'\s]+)/i)?.[1];
-      if(charset&&!/^(?:utf-?8|us-ascii)$/i.test(charset))return failOpenFrom(buffered.bytes,originRes,'native-encoding');
-      new TextDecoder('utf-8',{fatal:true}).decode(buffered.bytes);
+    if (cfg.nativeRewrite && !spec && !cfg.l3Enabled)
+      return nativeDocumentResponse(
+        originRes,
+        buffered.bytes,
+        cfg,
+        url,
+        visitor,
+        wall,
+        false,
+      );
+    let injectedBytes = buffered.bytes;
+    if (cfg.nativeRewrite && spec) {
+      const charset = originRes.headers
+        .get("content-type")
+        ?.match(/charset\s*=\s*["']?([^;"'\s]+)/i)?.[1];
+      if (charset && !/^(?:utf-?8|us-ascii)$/i.test(charset))
+        return failOpenFrom(buffered.bytes, originRes, "native-encoding");
+      new TextDecoder("utf-8", { fatal: true }).decode(buffered.bytes);
       let bundle;
-      try {const raw=await cfg.specs.get('native:'+evaluated.specId);if(typeof raw!=='string'||raw.length>262144)return failOpenFrom(buffered.bytes,originRes,'native-bundle-budget');bundle=JSON.parse(raw);}
-      catch {return failOpenFrom(buffered.bytes,originRes,'native-bundle-missing');}
-      if(cfg.l3Enabled&&bundle.plan?.some(binding=>spec.ops[binding.index]?.op==='injectCSS'))return failOpenFrom(buffered.bytes,originRes,'native-css-l3-guard-required');
-      let native;try{native=await rewriteNative(buffered.html,bundle,spec,new URL(url.pathname+url.search,cfg.origin).href,{csp:headerCsp});}catch(error){const reason=/^native-[a-z-]+$/.test(error?.message||'')?error.message:'native-error';return failOpenFrom(buffered.bytes,originRes,reason);}
-      injectedBytes=new TextEncoder().encode(native.html);
-      spec=native.spec;
-      if(!spec.ops.length && !cfg.l3Enabled && !spec.reach){
-        return nativeDocumentResponse(originRes,injectedBytes,cfg,url,visitor,wall,true);
+      try {
+        const raw = await cfg.specs.get("native:" + evaluated.specId);
+        if (typeof raw !== "string" || raw.length > 262144)
+          return failOpenFrom(
+            buffered.bytes,
+            originRes,
+            "native-bundle-budget",
+          );
+        bundle = JSON.parse(raw);
+      } catch {
+        return failOpenFrom(buffered.bytes, originRes, "native-bundle-missing");
+      }
+      if (
+        cfg.l3Enabled &&
+        bundle.plan?.some(
+          (binding) => spec.ops[binding.index]?.op === "injectCSS",
+        )
+      )
+        return failOpenFrom(
+          buffered.bytes,
+          originRes,
+          "native-css-l3-guard-required",
+        );
+      let native;
+      try {
+        native = await rewriteNative(
+          buffered.html,
+          bundle,
+          spec,
+          new URL(url.pathname + url.search, cfg.origin).href,
+          { csp: headerCsp },
+        );
+      } catch (error) {
+        const reason = /^native-[a-z-]+$/.test(error?.message || "")
+          ? error.message
+          : "native-error";
+        return failOpenFrom(buffered.bytes, originRes, reason);
+      }
+      injectedBytes = new TextEncoder().encode(native.html);
+      spec = native.spec;
+      if (!spec.ops.length && !cfg.l3Enabled && !spec.reach) {
+        return nativeDocumentResponse(
+          originRes,
+          injectedBytes,
+          cfg,
+          url,
+          visitor,
+          wall,
+          true,
+        );
       }
     }
-    if(!headerInfo.ok||!metaInfo.ok)return failOpenFrom(buffered.bytes,originRes,'csp');
+    if (!headerInfo.ok || !metaInfo.ok)
+      return failOpenFrom(buffered.bytes, originRes, "csp");
 
     const cspOpts = {
       sdkOrigin: sdkOriginFromUrl(cfg.sdkUrl),
@@ -551,9 +711,20 @@ export async function handleRequest(request, env) {
       scriptNonce: cspInfo.scriptNonce,
     };
 
-    const l3 = cfg.l3Enabled ? {flagsmithApiUrl:cfg.l3ApiUrl, flagsmithEnvironmentKey:cfg.l3EnvironmentKey, rules:l3Evaluated?.l3Rules || {}} : null;
+    const l3 = cfg.l3Enabled
+      ? {
+          flagsmithApiUrl: cfg.l3ApiUrl,
+          flagsmithEnvironmentKey: cfg.l3EnvironmentKey,
+          rules: l3Evaluated?.l3Rules || {},
+        }
+      : null;
     const reach = spec?.reach;
-    if (reach && (reach.origin !== new URL(cfg.origin).origin || !await validateReach(reach))) return failOpenFrom(buffered.bytes, originRes, "reach-gate");
+    if (
+      reach &&
+      (reach.origin !== new URL(cfg.origin).origin ||
+        !(await validateReach(reach)))
+    )
+      return failOpenFrom(buffered.bytes, originRes, "reach-gate");
     const snippet = buildHeadSnippet({
       reach: reach || null,
       l3,
@@ -579,8 +750,12 @@ export async function handleRequest(request, env) {
     }
 
     const toInject = replayResponse(originRes, injectedBytes);
-    const injected = await injectHtmlResponse(toInject, snippet, extra, { cspOpts, l3Rules: l3?.rules });
-    if (!injected) return failOpenFrom(buffered.bytes, originRes, "parse-error");
+    const injected = await injectHtmlResponse(toInject, snippet, extra, {
+      cspOpts,
+      l3Rules: l3?.rules,
+    });
+    if (!injected)
+      return failOpenFrom(buffered.bytes, originRes, "parse-error");
     rewriteLocation(injected.headers, cfg.origin, url.origin);
     stripValidators(injected.headers);
     withServerTiming(injected.headers, wall.ms(), null);

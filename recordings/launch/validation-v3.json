@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "master": {
+    "file": "/Users/vasu/Desktop/lift-ops/launch/lift-launch-v3.mp4",
+    "sha256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8",
+    "duration": 169.5,
+    "bytes": 16490741,
+    "faststart": true
+  },
+  "review": {
+    "file": "/Users/vasu/.t3/worktrees/scratch/t3-72f43bd8-433233141a13b00f/2026-11-28-checkoyt-lift-project-on-my-9bb131c9/lift/recordings/launch/lift-launch-v3-review.mp4",
+    "sha256": "45f9afa44b3295d089cec443760841a9b05a66278cad60d09e3a02c357a7f2bb",
+    "bytes": 11351976
+  },
+  "source": {
+    "passed": true,
+    "duration": 169.458,
+    "narrationWords": 281,
+    "meanWPM": 149.5954003407155,
+    "voice": "af_heart",
+    "maxCaptionWords": 7,
+    "chapters": 6,
+    "captionGroups": 59,
+    "timing": "source WAV durations + Whisper word timestamps; actual encoded mix checked separately",
+    "v2TrackedFilesUnchanged": true
+  },
+  "loudness": {
+    "file": "/Users/vasu/Desktop/lift-ops/launch/lift-launch-v3.mp4",
+    "sha256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8",
+    "integratedLUFS": -14.18,
+    "truePeakDBTP": -1.23
+  },
+  "flash": {
+    "method": "30fps mean-luminance transitions >0.15; engineering screen, not clinical certification",
+    "maximumLargeTransitionsInAnySecond": 1,
+    "passScreen": true
+  },
+  "masterOCR": {
+    "samples": 407,
+    "sha256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8",
+    "passed": true,
+    "exactPrivateValuesChecked": 17,
+    "reviewedBinaryStringCoincidences": [
+      {
+        "sha256": "1c4386d3fbe7cbced3f7d760858c5c2d58cd0f64ea0dba4a36e0104922938471",
+        "length": 6,
+        "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+      },
+      {
+        "sha256": "6eea0911226c13b63e5b95ed1c44cf30c5ef75fb109ed0e74334ee2ab4657322",
+        "length": 6,
+        "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+      },
+      {
+        "sha256": "abf9b3f7744954e0f9810ca92c674c938b88d9815979293c6610867c9a9cd8a9",
+        "length": 6,
+        "reason": "Six-byte mixed-case random string in compressed media; not container metadata or a pictured email."
+      }
+    ]
+  },
+  "reviewOCR": {
+    "samples": 407,
+    "sha256": "45f9afa44b3295d089cec443760841a9b05a66278cad60d09e3a02c357a7f2bb",
+    "passed": true,
+    "exactPrivateValuesChecked": 17,
+    "reviewedBinaryStringCoincidences": []
+  },
+  "ASR": {
+    "rawWER": 0.014234875444839857,
+    "orthographicNormalizedWER": 0.0,
+    "normalizations": [
+      "Lyft \u2192 Lift (homophone brand spelling)",
+      "eight hundred \u2194 800",
+      "sixteen \u2194 16",
+      "ten \u2194 10"
+    ],
+    "diegetic": {
+      "reference": "textbox. textbox. textbox. textbox. checkbox. link. link. Try it live!, link. fiddle, link.",
+      "transcript": "Text box, text box, text box, text box, check box. Link, link, try it live. Link, fiddle, link.",
+      "compactRoleWER": 0.0,
+      "normalizations": [
+        "text box \u2192 textbox",
+        "check box \u2192 checkbox"
+      ]
+    },
+    "reviewAudioBitIdentical": true,
+    "sha256": "e31b624b989f4659daf1ff753cc3d8f7bad11d48e5d2c93b7e153fcda820a1b8"
+  },
+  "v2FallbackUnchanged": true,
+  "limits": [
+    "Automatic MOS, not a human listening score.",
+    "Flash screen is engineering, not clinical certification.",
+    "No disabled-user study or real conversion evidence is claimed."
+  ]
+}

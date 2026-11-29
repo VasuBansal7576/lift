@@ -1,0 +1,4 @@
+<template><style>#root{position:absolute;inset:0;overflow:hidden;background:var(--ground);color:var(--ink)}.meaning{position:absolute;left:192px;top:285px;font-size:108px;line-height:1.18}</style>
+<div id="root" data-composition-id="meaning" data-width="1920" data-height="1080"><div id="meaning-clip" class="scene-content"><div id="meaning-stage" class="stage"><h1 class="meaning hero" data-hold>This is what<br>your checkout sounds like<br>to someone who can’t see it.</h1><p class="source">Same local checkout, before repair.</p></div></div></div>
+<script>const tl=gsap.timeline({paused:true});tl.fromTo("#meaning-stage .hero",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0 0 0)",duration:.65,ease:"expo.out"},0);
+window.__timelines["meaning"]=tl;</script></template>

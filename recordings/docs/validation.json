@@ -1,0 +1,15 @@
+{
+  "scope": "Documentation consolidation; no runtime behavior changed.",
+  "base": "ba96bb7c122aaa77ee745dbd10ee6db20d5a2be2",
+  "unit": {
+    "passed": 940,
+    "skipped": 10,
+    "files_passed": 99,
+    "duration_seconds": 47.78
+  },
+  "typecheck": "passed",
+  "link_checker_negative_control": "Four deliberate missing-file/fragment/reference/same-repository targets detected.",
+  "readme_render": "GitHub Markdown API output prepared locally; screenshot pair pending shared-machine priority window.",
+  "large_unreferenced_media": 0,
+  "film_compositions_changed": false
+}

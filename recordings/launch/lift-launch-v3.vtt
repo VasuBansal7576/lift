@@ -1,0 +1,237 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.244
+textbox. textbox. textbox. textbox. checkbox.
+
+2
+00:00:10.300 --> 00:00:12.360
+Your checkout can look fine, yet
+
+3
+00:00:12.360 --> 00:00:13.320
+leave someone guessing.
+
+4
+00:00:14.442 --> 00:00:16.882
+These are common barriers. Automated checks
+
+5
+00:00:16.882 --> 00:00:18.522
+catch some, but never everything.
+
+6
+00:00:19.565 --> 00:00:21.945
+A missing label can turn a
+
+7
+00:00:21.945 --> 00:00:23.805
+simple form into a puzzle.
+
+8
+00:00:24.944 --> 00:00:26.884
+Lift helps you try a repair,
+
+9
+00:00:27.344 --> 00:00:28.744
+then check what changed.
+
+10
+00:00:29.833 --> 00:00:31.433
+You give it a page. It
+
+11
+00:00:31.433 --> 00:00:33.893
+scans, proposes fixes, and builds a
+
+12
+00:00:33.893 --> 00:00:36.453
+preview. This recording shows one run.
+
+13
+00:00:39.833 --> 00:00:42.153
+An accessibility gate checks changes before
+
+14
+00:00:42.153 --> 00:00:42.593
+traffic.
+
+15
+00:00:43.520 --> 00:00:44.245
+link. link.
+
+16
+00:00:45.520 --> 00:00:47.296
+Try it live!, link. fiddle, link.
+
+17
+00:00:49.570 --> 00:00:52.010
+You review the labels, approve, or
+
+18
+00:00:52.010 --> 00:00:54.430
+undo. Export can move a fix
+
+19
+00:00:54.430 --> 00:00:55.130
+into your code.
+
+20
+00:00:56.187 --> 00:00:57.867
+Here, the model wrote ten drafts.
+
+21
+00:00:58.327 --> 00:01:00.927
+Only one passed. Evolution tests survivors,
+
+22
+00:01:01.307 --> 00:01:03.467
+then combines and changes promising drafts.
+
+23
+00:01:04.510 --> 00:01:07.210
+A typed approval guards rollout. In
+
+24
+00:01:07.210 --> 00:01:09.450
+this recording, a harness stands in
+
+25
+00:01:09.450 --> 00:01:09.830
+for you.
+
+26
+00:01:10.764 --> 00:01:13.364
+Sometimes the barrier is overload. Lift
+
+27
+00:01:13.364 --> 00:01:15.364
+can simplify a form or pause
+
+28
+00:01:15.364 --> 00:01:15.884
+a countdown.
+
+29
+00:01:17.264 --> 00:01:19.504
+Signals stay in your browser. A
+
+30
+00:01:19.504 --> 00:01:21.824
+session state goes to Flagsmith. You
+
+31
+00:01:21.824 --> 00:01:22.344
+can undo.
+
+32
+00:01:23.433 --> 00:01:25.393
+These five simulated agents tried to
+
+33
+00:01:25.393 --> 00:01:28.293
+reach checkout. Four completed. Low vision
+
+34
+00:01:28.293 --> 00:01:30.733
+stayed unknown. These are not disabled
+
+35
+00:01:30.733 --> 00:01:31.413
+user studies.
+
+36
+00:01:32.439 --> 00:01:35.179
+Flagsmith chooses the experience. The edge
+
+37
+00:01:35.179 --> 00:01:37.619
+delivers it. Lift applies the change,
+
+38
+00:01:37.619 --> 00:01:38.439
+with a way back.
+
+39
+00:01:39.418 --> 00:01:41.578
+But an average can hide someone
+
+40
+00:01:41.578 --> 00:01:42.458
+getting stuck.
+
+41
+00:01:43.539 --> 00:01:45.939
+This separate, simulated rehearsal checks each
+
+42
+00:01:45.939 --> 00:01:48.439
+need. The sample is tiny. There
+
+43
+00:01:48.439 --> 00:01:49.679
+is no statistical winner.
+
+44
+00:01:50.689 --> 00:01:52.889
+The earlier approval recording shows a
+
+45
+00:01:52.889 --> 00:01:53.889
+wrong code refused.
+
+46
+00:01:55.689 --> 00:01:57.349
+Flagsmith holds the fallback rule.
+
+47
+00:01:58.689 --> 00:02:00.489
+With the same identity, a keyboard
+
+48
+00:02:00.489 --> 00:02:02.909
+preference changes the route. The task
+
+49
+00:02:02.909 --> 00:02:04.229
+completes, in simulation.
+
+50
+00:02:05.689 --> 00:02:08.009
+The Cloud experiment is separate: eight hundred
+
+51
+00:02:08.009 --> 00:02:10.969
+simulated identities. That confidence is a
+
+52
+00:02:10.969 --> 00:02:13.329
+model belief, not human conversion evidence.
+
+53
+00:02:21.189 --> 00:02:23.169
+The agent skill makes the workflow
+
+54
+00:02:23.169 --> 00:02:23.769
+repeatable.
+
+55
+00:02:33.189 --> 00:02:35.929
+On sixteen unseen sites, newly introduced
+
+56
+00:02:35.929 --> 00:02:38.389
+violations fell to zero. That is
+
+57
+00:02:38.389 --> 00:02:39.449
+not a compliance claim.
+
+58
+00:02:40.424 --> 00:02:42.544
+Next, test with real people, and
+
+59
+00:02:42.544 --> 00:02:43.684
+pay disabled testers.

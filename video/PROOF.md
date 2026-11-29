@@ -243,7 +243,7 @@ Total final OCR samples: **1872**. Separate file hash checks prevent a scan of a
 | 42–46 | honest | Confident limitation card and next human validation step. |
 | 46–51 | end | Lift, Built on Flagsmith, repo URL, CC BY music credit. |
 
-Primary-source URLs and scopes: [claims.json](../../video/evidence/claims.json). Original music and font licences: [CREDITS](../../video/CREDITS.md). Exact local build and4-thread/slot policy: [video source](../../video/README.md).
+Primary-source URLs and scopes: [claims.json](evidence/claims.json). Original music and font licences: [CREDITS](CREDITS.md). Exact local build and4-thread/slot policy: [video source](README.md).
 
 Music: “Digital Lemonade” — Kevin MacLeod ([incompetech.com](https://incompetech.com/music/royalty-free/)), [CC BY4.0](https://creativecommons.org/licenses/by/4.0/), edited. Original synthesized SFX:MIT. Space Grotesk:OFL.
 

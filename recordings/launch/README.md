@@ -1,5 +1,9 @@
 # Lift launch films
 
+Recommended narrated film: **[Lift v3](lift-launch-v3-review.mp4)**, 2:49.5. Six chapter signposts explain the drafts, approval, Persona attempts and Flagsmith routing. [Captions](lift-launch-v3.vtt) · [Audio-described transcript](lift-launch-v3-transcript.txt) · [Voice auditions](../../video-v3/evidence/voice-auditions.md) · [QA](validation-v3.json) · [Source and proof](../../video-v3/PROOF.md).
+
+V2 remains the fallback. The track cuts below are unchanged; narrated T1/T2 cuts were deferred to finish the master review first.
+
 **[Watch launch v2 (2:59)](lift-launch-v2-review.mp4)** · [Captions](lift-launch-v2.vtt) · [Audio-described transcript](lift-launch-v2-transcript.txt) · [Proof and review ledger](PROOF-v2.md) · [Validation](validation-v2.json).
 
 V2 adds the Persona Panel and24s Guardrail: per-need scorecard, exact approval refusal, Flagsmith override and same visitor→Order confirmed. Panel and Guardrail are SIMULATED; exact task, wide intervals, unknowns and historical workflow scope remain disclosed.

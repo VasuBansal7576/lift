@@ -76,7 +76,7 @@ The whole bundled run gates the served checkout demo, starts a real Flagsmith ex
 
 The winner remains in place.
 
-[Measured agent usage and reproduction](../skills/flagsmith-a11y-experiment/TOKENS.md) includes provider-reported counts for a complete coding-agent run, not just a file-size estimate.
+[Measured agent usage and reproduction](skill.md#measured-usage) includes provider-reported counts for a complete coding-agent run, not just a file-size estimate.
 
 ## Capture and verify proof
 

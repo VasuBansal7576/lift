@@ -26,7 +26,7 @@ For an application's own URLs, use [scan.sh](scripts/scan.sh) and [axe-gate.sh](
 4. With the owner at a real TTY: `npm run guardrail -- --selfhost --apply FILE --approve HASH`; the owner types exactly `APPROVE HASH`. Every write, including small reweights, needs this phrase. Changed/expired proposals or stale flag state refuse. Never type approval on behalf of a real owner.
 5. Verify the native segment override and evaluation with the intended trait; rescan after each write. On partial failure, check the verified compensation or exact state-now/manual-undo summary before retrying. Optional `--report FILE --thompson` makes a bounded, dry-run allocation proposal only.
 
-[Guardrail adapter, statistics and limits](../../guardrail/README.md). Existing experiment scans do not authorize new traffic or change production automatically.
+[Guardrail adapter, statistics and limits](../../docs/guardrail.md). Existing experiment scans do not authorize new traffic or change production automatically.
 
 ## Mutation boundaries
 
@@ -37,4 +37,4 @@ For an application's own URLs, use [scan.sh](scripts/scan.sh) and [axe-gate.sh](
 - Start and complete experiments only through these scripts, never through Flagsmith MCP tools.
 - Keep keys, tokens and passwords out of output and recordings. Fail open on SDK outage. Never claim WCAG compliance from axe results.
 
-CLI errors: [references/cli-vs-api.md](references/cli-vs-api.md). Measurements: [TOKENS.md](TOKENS.md).
+CLI errors: [references/cli-vs-api.md](references/cli-vs-api.md). Measurements: [Usage measurements](../../docs/skill.md#measured-usage).
